@@ -1,0 +1,15 @@
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Debug\net8.0\InterFacer.Infrastructure.deps.json
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Debug\net8.0\InterFacer.Infrastructure.dll
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Debug\net8.0\InterFacer.Infrastructure.pdb
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Debug\net8.0\InterFacer.Core.dll
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Debug\net8.0\InterFacer.Core.pdb
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.csproj.AssemblyReference.cache
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.AssemblyInfoInputs.cache
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.AssemblyInfo.cs
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.csproj.CoreCompileInputs.cache
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFac.9329118F.Up2Date
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.dll
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\refint\InterFacer.Infrastructure.dll
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.pdb
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\ref\InterFacer.Infrastructure.dll

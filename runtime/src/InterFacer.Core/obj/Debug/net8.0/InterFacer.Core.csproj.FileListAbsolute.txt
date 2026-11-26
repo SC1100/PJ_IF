@@ -1,0 +1,12 @@
+d:\PJ_IF\runtime\src\InterFacer.Core\bin\Debug\net8.0\InterFacer.Core.deps.json
+d:\PJ_IF\runtime\src\InterFacer.Core\bin\Debug\net8.0\InterFacer.Core.dll
+d:\PJ_IF\runtime\src\InterFacer.Core\bin\Debug\net8.0\InterFacer.Core.pdb
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.GeneratedMSBuildEditorConfig.editorconfig
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.AssemblyInfoInputs.cache
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.AssemblyInfo.cs
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.csproj.CoreCompileInputs.cache
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.dll
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\refint\InterFacer.Core.dll
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.pdb
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\ref\InterFacer.Core.dll
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFac.E4CD9D89.Up2Date

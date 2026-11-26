@@ -1,0 +1,260 @@
+{
+  "sessionId": "sess_20261127_032557_539ef0",
+  "state": "FinalBriefing",
+  "createdAt": "2026-11-27T03:25:57.2690533+09:00",
+  "updatedAt": "2026-11-27T03:31:25.157125+09:00",
+  "userGoal": "병원 방문에 따른 보험 청구 가능 여부 확인",
+  "situationSummary": "이용자가 업무 중 가스 흡입으로 인한 어지러움과 구역감으로 병원을 방문하여 비급여 진료비를 직접 결제하였으며, '비중증 비급여 실손의료비(특별약관2)'에 가입되어 있는 것으로 파악됨. 현재 상담사가 안내한 산재보험 관련 면책 사항(해당 사항 없음)에 대해 구체적인 의미를 확인하고자 함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Unknown",
+      "rider_non_severe_non_covered": "Subscribed"
+    }
+  },
+  "activatedTags": [
+    "통원",
+    "계약특칙",
+    "질병",
+    "비급여",
+    "산재자보"
+  ],
+  "activatedClauseIds": [
+    "base::def-outpatient",
+    "rider_severe::2-def-severe-disease",
+    "base::def-admission",
+    "rider_severe::3-disease-2to4",
+    "rider_severe::3-disease-8",
+    "rider_severe::3-disease-1",
+    "rider_severe::3-disease-5to7",
+    "rider_severe::5-limit-1to5",
+    "rider_severe::4-disease-3-6",
+    "rider_severe::4-disease-1-1to3",
+    "rider_severe::4-disease-1-4to5",
+    "rider_severe::4-disease-3-8"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::def-admission",
+        "rider_severe::3-disease-1",
+        "rider_severe::3-disease-2to4",
+        "rider_severe::4-disease-1-4to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 내원 후 귀가한 통원 치료로 판단됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::2-def-severe-disease",
+        "rider_severe::3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "가스 흡입으로 인한 급성 증상으로 내원하였으며, 산정특례 대상 중증질환(암, 뇌, 심장 등) 치료와 무관함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "업무 중 가스 흡입으로 인한 어지러움 및 구역감 증상으로 내원함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::3-disease-2to4",
+        "rider_severe::3-disease-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 항목으로 진료받은 것으로 파악됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::3-disease-2to4",
+        "rider_severe::3-disease-5to7"
+      ],
+      "status": "Filled",
+      "recordedContent": "증상 발생 당일 병원 방문함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_institution_and_special_exclusion",
+      "title": "방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인",
+      "sourceClauseIds": [
+        "rider_severe::4-disease-1-4to5",
+        "rider_severe::4-disease-1-1to3",
+        "rider_severe::4-disease-3-6",
+        "rider_severe::4-disease-3-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "본인이 직접 결제하였으며, 산재보험 및 자동차보험 처리 여부에 대해 문의함. 산재보험 면책 관련 안내 내용에 대해 재확인 요청 중임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증, 세부산정내역서 및 응급실 진료기록부"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::def-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::2-def-severe-disease",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "나 병원갔어",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:26:08.0813526+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "병원에 다녀오셨군요. 고생 많으셨습니다. 정확한 보장 내용과 청구 가능 여부를 확인해 드리기 위해, 현재 가입 중이신 보험 상품명을 알려주실 수 있을까요? (예: KB개인실손의료비보험 등)",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:26:08.0813526+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "아마 그거 맞을거야",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:26:18.638138+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "보험 상품 확인 감사합니다. 정확한 보장 여부를 확인해 드리기 위해 두 가지만 먼저 여쭤볼게요.\n\n1. 혹시 '중증 비급여 실손의료비(특별약관1)'라는 특약에 가입되어 있으신가요? (잘 모르신다면 보험증권이나 앱에서 확인 가능하시며, 모르셔도 괜찮습니다!)\n\n2. 이번에 병원에는 어떤 증상이나 진단으로 방문하셨고, 어떤 치료를 받으셨나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:26:18.638138+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "미안 특약 가입인지는 잘 모르겠는데 오늘 일하다가 무슨 가스를 마셨는지 어지럽고 구역감때문에 병원갔어",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:27:08.4890312+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "갑작스러운 증상으로 많이 놀라셨을 텐데, 지금은 좀 괜찮으신가요?\n\n정확한 보장 가능 금액을 확인해 드리기 위해 두 가지만 더 여쭤볼게요.\n\n1. 병원 영수증을 보셨을 때, 지불하신 비용이 '급여' 칸에 적혀 있나요, 아니면 '비급여' 칸에 적혀 있나요?\n\n2. 혹시 이번 진료비를 산재보험이나 자동차보험으로 처리하셨나요, 아니면 본인이 직접 결제하셨나요?",
+      "citedClauseIds": [
+        "base::def-admission",
+        "rider_severe::2-def-severe-disease"
+      ],
+      "timestamp": "2026-11-27T03:27:08.4890312+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "비급여였던것 같은데, 그리고 그냥 결제했는데 산재보험이나 자동차 보험으로 돼?",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:27:57.3148018+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "### [1. 약관 원문 기준 안내]\n\n**1) 중증 비급여 특별약관1 기준**\n말씀하신 '가스 흡입으로 인한 어지러움 및 구역감' 치료는 **약관 [특별약관1 제2조]상 '산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)'에 해당하지 않으므로**, 해당 특별약관을 통한 비급여 의료비 보상은 대상이 아닙니다.\n\n**2) 산재보험 관련 안내**\n**약관 [특별약관1 제4조 ③항 6호]**에 따라 산재보험에서 보상받는 의료비는 보상하지 않는 사항으로 명시되어 있습니다. 다만, 산재보험 요양급여 산정기준에 따라 발생한 **'실제 본인 부담 의료비'**에 대해서는 약관의 보상 기준에 따라 청구가 가능합니다.\n\n**3) 자동차보험 관련 안내**\n자동차보험 처리 여부에 대해 문의하셨으나, 제공된 약관 원문상으로는 자동차보험에 대한 별도의 면책이나 보상 규정이 명시되어 있지 않습니다. 통상적으로 타 보험에서 보상받은 금액은 실손보험의 보상 범위에서 제외될 수 있습니다.\n\n### [2. 추가 확인이 필요한 사항]\n\n현재 안내해 드린 내용은 '중증 비급여(특별약관1)' 기준입니다. 만약 고객님께서 **'비중증 비급여(특별약관2)'**에 가입되어 있으시다면, 산정특례 대상 질환이 아니더라도 일반적인 질병 치료비로서 비급여 항목의 보상이 가능할 수 있습니다. 가입하신 보험 증권이나 앱을 통해 **'특별약관2'** 가입 여부를 확인해 보시길 권장합니다.",
+      "citedClauseIds": [
+        "rider_severe::2-def-severe-disease",
+        "rider_severe::3-disease-1",
+        "rider_severe::4-disease-3-6"
+      ],
+      "timestamp": "2026-11-27T03:27:57.3148018+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "user",
+      "content": "비중증 비급여 가입돼있는거같아",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:29:16.1185997+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "assistant",
+      "content": "### [1. 약관 원문 기준 안내]\n\n**1) 중증 비급여(특별약관1) 기준**\n말씀하신 '가스 흡입으로 인한 어지러움 및 구역감' 치료는 **약관 [특별약관1 제2조]상 '산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)'에 해당하지 않습니다.** 따라서 중증 비급여 실손의료비(특별약관1)를 통해서는 보상 대상에 해당하지 않습니다.\n\n**2) 산재보험 관련 안내**\n**약관 [특별약관1 제4조 ③항 6호]**에 따라 산재보험에서 보상받는 의료비는 보상하지 않는 사항으로 명시되어 있습니다. 다만, 산재보험 요양급여 산정기준에 따라 발생한 **'실제 본인 부담 의료비'**에 대해서는 약관의 보상 기준에 따라 청구가 가능합니다. 현재 본인이 직접 결제하셨으므로 이 부분은 해당 사항이 없습니다.\n\n### [2. 추가 확인이 필요한 사항]\n\n현재 안내해 드린 내용은 '중증 비급여(특별약관1)' 기준이며, 고객님께서 말씀하신 **'비중증 비급여(특별약관2)'**에 가입되어 있으시다면 결과가 달라집니다. \n\n**비중증 비급여(특별약관2)**는 산정특례 대상 질환이 아니더라도 일반적인 질병 치료비로서 비급여 항목의 보상이 가능하므로, 해당 특약의 보상 한도와 공제 금액을 확인하시어 청구를 진행하시길 권장합니다.",
+      "citedClauseIds": [
+        "rider_severe::2-def-severe-disease",
+        "rider_severe::3-disease-1",
+        "rider_severe::4-disease-3-6"
+      ],
+      "timestamp": "2026-11-27T03:29:16.1185997+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "user",
+      "content": "'실제 본인 부담 의료비'**에 대해서는 약관의 보상 기준에 따라 청구가 가능합 니다. 현재 본인이 직접 결제하셨으므로 이 부분은 해당 사항이 없습니다. 라고 했잖아 그게 해당사항이 없다는게**2) 산재보험 관련 안내**",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-27T03:31:25.1571113+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "assistant",
+      "content": "### [1. 약관 원문 기준 안내]\n\n**1) 산재보험 관련 안내 (문의하신 내용)**\n**약관 [특별약관1 제4조 ③항 6호]**에서는 '산재보험에서 보상받는 의료비'는 보상하지 않는다고 명시하고 있습니다. 즉, 산재보험(근로복지공단)에서 병원비를 대신 내준 경우에는 실손보험에서 중복으로 받을 수 없다는 뜻입니다.\n\n하지만 고객님께서는 **'본인이 직접 결제'**하셨으므로, 산재보험으로부터 보상받은 금액이 없는 상태입니다. 따라서 **'산재보험 보상으로 인해 보험금이 지급되지 않는 면책 상황'에 해당하지 않는다**는 의미에서 \"해당 사항이 없다\"고 안내해 드린 것입니다. 결론적으로 산재보험 처리 여부 때문에 보상을 못 받으시는 일은 없습니다.\n\n**2) 중증 비급여(특별약관1) 기준**\n다만, **약관 [특별약관1 제2조]**에 따르면 이 특약은 암, 뇌혈관, 심장질환 등 '산정특례 대상 질환'의 치료비만 보상합니다. 말씀하신 '가스 흡입으로 인한 증상'은 이에 해당하지 않으므로, **[특별약관1]**으로는 보상이 어렵습니다.\n\n### [2. 추가 확인이 필요한 사항]\n\n고객님께서 **'비중증 비급여(특별약관2)'**에 가입되어 있으시다면 상황이 달라집니다. \n\n**비중증 비급여(특별약관2)**는 산정특례 대상 질환이 아니더라도 일반적인 질병 치료비(비급여 포함)를 보상하는 특약입니다. 따라서 이 특약에 가입되어 있으시다면, 이번 진료비는 약관의 보상 기준(공제금액 제외 등)에 따라 청구가 가능할 것으로 보입니다. 가입하신 보험 증권을 통해 **'특별약관2'** 가입 여부를 최종 확인하시어 청구를 진행하시길 권장합니다.",
+      "citedClauseIds": [
+        "rider_severe::4-disease-3-6",
+        "rider_severe::2-def-severe-disease",
+        "rider_severe::3-disease-1"
+      ],
+      "timestamp": "2026-11-27T03:31:25.1571113+09:00"
+    }
+  ]
+}

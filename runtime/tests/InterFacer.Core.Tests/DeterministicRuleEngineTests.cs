@@ -1,0 +1,555 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using InterFacer.Core.Engine;
+using InterFacer.Core.Models;
+using InterFacer.Core.Options;
+using InterFacer.Core.Utilities;
+using InterFacer.Infrastructure.Storage.Json;
+using Xunit;
+
+namespace InterFacer.Core.Tests;
+
+public sealed class DeterministicRuleEngineTests
+{
+    private readonly WorkspacePathResolver _resolver = new();
+    private readonly JsonPolicyRepository _repo;
+    private readonly ContractPolicyPackage _kbContract;
+    private readonly PolicyVersionPackage _kbVersion;
+    private readonly DomainMasterTemplates _insuranceTemplates;
+
+    public DeterministicRuleEngineTests()
+    {
+        _repo = new JsonPolicyRepository(new StorageSettings(), _resolver);
+        _kbContract = _repo.GetContract("kb_insurer::kb_personal_silson")!;
+        _kbVersion = _repo.ResolveVersion("kb_insurer::kb_personal_silson")!;
+        _insuranceTemplates = _repo.GetDomainTemplates("insurance");
+    }
+
+    [Fact]
+    public void RealGoldenQueries_All13Cases_PassRecallSheetCompositionIssueFlaggingAndLogicalOrdering()
+    {
+        var goldenPath = _resolver.ResolvePath("data/sources/golden_queries_kb_silson.json");
+        var suite = JsonSerializer.Deserialize<GoldenSuiteDto>(
+            File.ReadAllText(goldenPath),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+
+        Assert.Equal(13, suite.Queries.Count);
+
+        var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
+        var activationEngine = new ClauseActivationEngine();
+        var sheetComposer = new SheetComposer();
+        var scanner = new VersionAndRiderScanner();
+        var evaluator = new SheetRuleEvaluator();
+        var engineSettings = new EngineSettings
+        {
+            MaxActiveClauses = suite.MaxActiveClauses > 0 ? suite.MaxActiveClauses : 8,
+            MaxActivatedClausesHardCap = 0 // 순수 합집합 검증
+        };
+
+        foreach (var query in suite.Queries)
+        {
+            var sheet = ConsultationSheet.CreateNew($"sess_{query.CaseId}");
+            ContractCatalogMatcher.InitializeContractContext(sheet, _kbContract);
+
+            var lexicalTags = matcher.MatchUtterance(query.UserUtterance);
+            var activation = activationEngine.Activate(
+                _kbContract,
+                _kbVersion,
+                sheet,
+                _insuranceTemplates.NormalizationRules.Scoring,
+                engineSettings,
+                lexicalTags,
+                query.SimulatedStage1SemanticTags);
+
+            var composeResult = sheetComposer.Compose(sheet, activation.ActiveClauses, _insuranceTemplates);
+            var scanResult = scanner.Scan(_kbContract, sheet, activation.ActiveClauses, engineSettings);
+            var directive = evaluator.Evaluate(sheet, activation.ActiveClauses, scanResult, _insuranceTemplates, engineSettings);
+
+            // 1) 금지 태그 오작동 없음
+            foreach (var forbidden in query.ExpectedForbiddenTags)
+            {
+                Assert.DoesNotContain(forbidden, activation.CumulativeTags);
+            }
+
+            // 2) 기대 조항 100% 활성화
+            var activeIds = activation.ActiveClauses.Select(c => c.Clause.ClauseId).ToHashSet(StringComparer.Ordinal);
+            foreach (var expectedClauseId in query.ExpectedClauseIds)
+            {
+                Assert.True(
+                    activeIds.Contains(expectedClauseId),
+                    $"[{query.CaseId}] 기대 조항 미활성화: {expectedClauseId} (활성: {string.Join(", ", activeIds)})");
+            }
+
+            // 3) 논리 순서 정렬 확인 (Definition(0) <= Coverage(1) <= Limit(2) <= Exclusion(3))
+            for (var i = 1; i < activation.ActiveClauses.Count; i++)
+            {
+                Assert.True(
+                    activation.ActiveClauses[i - 1].LogicalOrderRank <= activation.ActiveClauses[i].LogicalOrderRank,
+                    $"[{query.CaseId}] 논리 순서 위반");
+            }
+
+            // 4) 최소 상담 시트 항목 정상 조립
+            Assert.NotEmpty(composeResult.TotalRequiredFieldIds);
+            Assert.NotEmpty(sheet.Fields);
+
+            // 5) 기대 실무 쟁점 무질문 자동 포착 확인
+            var flaggedIssueIds = sheet.DetectedIssues.Select(i => i.IssueId).ToHashSet(StringComparer.Ordinal);
+            foreach (var expectedIssue in query.ExpectedIssuePatternIds)
+            {
+                Assert.Contains(expectedIssue, flaggedIssueIds);
+            }
+
+            Assert.Equal(TurnActionMode.AskQuestion, directive.ActionMode);
+        }
+    }
+
+    [Fact]
+    public void ActiveMenuWhitelistGuard_DropsFabricatedAndPrunedTags_AndRendersCompactPromptMenu()
+    {
+        var (allowed, dropped) = ActiveMenuWhitelistGuard.FilterAllowedTags(
+            new[] { "약제투여", "치아보철임플란트", "자의적신규태그", "비급여", "약제투여" },
+            _kbContract.ActiveMenu);
+
+        Assert.Equal(new[] { "약제투여", "비급여" }, allowed);
+        Assert.Equal(new[] { "치아보철임플란트", "자의적신규태그" }, dropped);
+
+        var renderedMenu = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(_kbContract.ActiveMenu);
+        Assert.Contains("약제투여", renderedMenu, StringComparison.Ordinal);
+        Assert.DoesNotContain("matcherTerms", renderedMenu, StringComparison.Ordinal);
+        Assert.DoesNotContain("codePatterns", renderedMenu, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ClauseActivationEngine_Q1_RetainsStickyPinnedFilledClauses_AndAutoClosesNotSubscribedRiderFields()
+    {
+        var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
+        var activationEngine = new ClauseActivationEngine();
+        var sheetComposer = new SheetComposer();
+        var engineSettings = new EngineSettings { MaxActiveClauses = 8, MaxActivatedClausesHardCap = 16 };
+
+        var sheet = ConsultationSheet.CreateNew("sess_q1");
+        ContractCatalogMatcher.InitializeContractContext(sheet, _kbContract);
+
+        // Turn 1: 암 환자 영양수액 비급여 발화
+        var turn1Lex = matcher.MatchUtterance("암 환자이고 병원에서 치료 중 비급여로 영양수액을 맞았어요.");
+        var turn1Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, turn1Lex, new[] { "질병" });
+        sheetComposer.Compose(sheet, turn1Act.ActiveClauses, _insuranceTemplates);
+
+        // 영양수액 항목을 Filled로 마감 (FinalBriefing 시점까지 원문 Sticky 보호되어야 함)
+        var medField = sheet.Fields.Single(f => f.FieldId == "field_medication_injection_purpose");
+        medField.Status = SheetFieldStatus.Filled;
+        medField.RecordedContent = "암 치료 보조 목적 비타민 영양수액";
+
+        // Turn 2: 짧은 응답("네") — 신규 태그가 없어도 누적 태그 + Filled 항목 Sticky Pin으로 조항 유지
+        var turn2Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, Array.Empty<string>(), Array.Empty<string>());
+
+        var nutrientClause = turn2Act.ActiveClauses.FirstOrDefault(c => c.Clause.ClauseId == "rider_severe::4-disease-3-2");
+        Assert.NotNull(nutrientClause);
+        Assert.True(nutrientClause!.IsStickyPinned);
+
+        // Turn 3: 사용자가 'rider_severe_non_covered' 특약 미가입(NotSubscribed) 확정
+        sheet.ContractContext.RiderStates["rider_severe_non_covered"] = RiderSubscriptionState.NotSubscribed;
+
+        // base 조항과 공유되는 Pending 항목(field_admission_stay_details)에 base 출처를 연결
+        var existingAdmissionField = sheet.Fields.FirstOrDefault(f => f.FieldId == "field_admission_stay_details");
+        if (existingAdmissionField is not null)
+        {
+            existingAdmissionField.SourceClauseIds.Add("base::def-admission");
+        }
+        else
+        {
+            sheet.Fields.Add(new SheetField
+            {
+                FieldId = "field_admission_stay_details",
+                Title = "입원 체류 시간·치료 경위 및 병실 등급",
+                SourceClauseIds = new List<string> { "base::def-admission" },
+                Status = SheetFieldStatus.Pending
+            });
+        }
+
+        var turn3Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, new[] { "입원" }, Array.Empty<string>());
+
+        // NotSubscribed 특약 조항은 Sticky Pin/Linked보다 최우선 제외
+        Assert.DoesNotContain(turn3Act.ActiveClauses, c => c.Clause.ScopeId == "rider_severe_non_covered");
+        Assert.NotEmpty(turn3Act.ExcludedByNotSubscribedClauseIds);
+
+        // rider_severe에만 독점 연결된 Pending 항목(field_severe_disease_status)은 자동 NotApplicable 마감
+        var severeField = sheet.Fields.Single(f => f.FieldId == "field_severe_disease_status");
+        Assert.Equal(SheetFieldStatus.NotApplicable, severeField.Status);
+        Assert.Contains("field_severe_disease_status", turn3Act.AutoClosedPendingFieldIds);
+
+        // base와 연결된 Pending 항목은 그대로 유지
+        var admissionField = sheet.Fields.Single(f => f.FieldId == "field_admission_stay_details");
+        Assert.Equal(SheetFieldStatus.Pending, admissionField.Status);
+    }
+
+    [Fact]
+    public void SheetRuleEvaluator_Q2_GuardsProviso_AndDifferentiatesEncounterWideVsItemSpecificCompositeClaims()
+    {
+        var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
+        var activationEngine = new ClauseActivationEngine();
+        var sheetComposer = new SheetComposer();
+        var scanner = new VersionAndRiderScanner();
+        var evaluator = new SheetRuleEvaluator();
+        var engineSettings = new EngineSettings { MaxActiveClauses = 8, EnableLazyRiderResolution = false };
+
+        // Case A: ConditionalWithException 단서 보호 (GQ-01 영양수액 4-disease-3-2)
+        var sheetProviso = ConsultationSheet.CreateNew("sess_proviso");
+        ContractCatalogMatcher.InitializeContractContext(sheetProviso, _kbContract);
+        var actProviso = activationEngine.Activate(
+            _kbContract, _kbVersion, sheetProviso, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, matcher.MatchUtterance("암 환자인데 비급여 영양수액을 맞았어요"), new[] { "질병" });
+        sheetComposer.Compose(sheetProviso, actProviso.ActiveClauses, _insuranceTemplates);
+
+        var dirProviso = evaluator.Evaluate(
+            sheetProviso,
+            actProviso.ActiveClauses,
+            scanner.Scan(_kbContract, sheetProviso, actProviso.ActiveClauses, engineSettings),
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                ExcludesEntireGoal = true,
+                FieldUpdates = new[]
+                {
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_medication_injection_purpose",
+                        Status = SheetFieldStatus.Filled,
+                        RecordedContent = "영양수액 투여",
+                        TriggersExclusion = true,
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-2" }
+                    }
+                }
+            });
+
+        Assert.False(dirProviso.ShortCircuitExcluded);
+        Assert.True(dirProviso.ShortCircuitBlockedByProviso);
+        Assert.Equal(TurnActionMode.AskQuestion, dirProviso.ActionMode);
+
+        // Case B: StrictShortCircuit + EncounterWide (GQ-10 해외병원 4-disease-3-8) + Unknown 헛수고 방지
+        var sheetEncounter = ConsultationSheet.CreateNew("sess_encounter");
+        ContractCatalogMatcher.InitializeContractContext(sheetEncounter, _kbContract);
+        var actEncounter = activationEngine.Activate(
+            _kbContract, _kbVersion, sheetEncounter, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, matcher.MatchUtterance("해외병원에서 암 치료 비급여 받았는데 청구 되나요?"), Array.Empty<string>());
+        sheetComposer.Compose(sheetEncounter, actEncounter.ActiveClauses, _insuranceTemplates);
+
+        var dirEncounter = evaluator.Evaluate(
+            sheetEncounter,
+            actEncounter.ActiveClauses,
+            scanner.Scan(_kbContract, sheetEncounter, actEncounter.ActiveClauses, engineSettings),
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                ExcludesEntireGoal = true,
+                FieldUpdates = new[]
+                {
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_institution_and_special_exclusion",
+                        Status = SheetFieldStatus.Filled,
+                        RecordedContent = "미국 현지 해외병원에서 진료받음",
+                        TriggersExclusion = true,
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-8" }
+                    },
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_cost_category",
+                        Status = SheetFieldStatus.Unknown,
+                        RecordedContent = "영수증 미소지"
+                    }
+                }
+            });
+
+        Assert.True(dirEncounter.ShortCircuitExcluded);
+        Assert.Equal(TurnActionMode.FinalBriefing, dirEncounter.ActionMode);
+        Assert.Empty(dirEncounter.DecisiveUnknownFieldIds); // 확정 결격 시 Unknown 헛수고 확인 요청 생략
+        Assert.Contains("rider_severe::4-disease-3-8", dirEncounter.ShortCircuitClauseIds);
+
+        // Case C: StrictShortCircuit + ItemSpecific (간병비 4-disease-3-5)
+        // C-1) 복합 청구(입원 치료비 + 간병비, ExcludesEntireGoal == false) -> 단락 종료 차단!
+        var sheetComposite = ConsultationSheet.CreateNew("sess_composite");
+        ContractCatalogMatcher.InitializeContractContext(sheetComposite, _kbContract);
+        var actComposite = activationEngine.Activate(
+            _kbContract, _kbVersion, sheetComposite, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, matcher.MatchUtterance("암 입원 치료비랑 간병인 비용 둘 다 청구 되나요?"), new[] { "비급여" });
+        sheetComposer.Compose(sheetComposite, actComposite.ActiveClauses, _insuranceTemplates);
+
+        var dirComposite = evaluator.Evaluate(
+            sheetComposite,
+            actComposite.ActiveClauses,
+            scanner.Scan(_kbContract, sheetComposite, actComposite.ActiveClauses, engineSettings),
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                ExcludesEntireGoal = false,
+                FieldUpdates = new[]
+                {
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_institution_and_special_exclusion",
+                        Status = SheetFieldStatus.Filled,
+                        RecordedContent = "입원 기간 간병인 비용 발생",
+                        TriggersExclusion = true,
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-5" }
+                    }
+                }
+            });
+
+        Assert.False(dirComposite.ShortCircuitExcluded);
+        Assert.Equal(TurnActionMode.AskQuestion, dirComposite.ActionMode);
+
+        // C-2) 단독 청구(간병비·서류비만 문의, ExcludesEntireGoal == true) -> 즉시 단락 종료 허용!
+        var dirSolo = evaluator.Evaluate(
+            sheetComposite,
+            actComposite.ActiveClauses,
+            scanner.Scan(_kbContract, sheetComposite, actComposite.ActiveClauses, engineSettings),
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                ExcludesEntireGoal = true
+            });
+
+        Assert.True(dirSolo.ShortCircuitExcluded);
+        Assert.Equal(TurnActionMode.FinalBriefing, dirSolo.ActionMode);
+    }
+
+    [Fact]
+    public void VersionAndRiderScanner_Q3_TriggersLazilyOnlyOnDiffOverlapOrSubstantiveRiderClauses()
+    {
+        var scanner = new VersionAndRiderScanner();
+        var engineSettings = new EngineSettings
+        {
+            EnableLazyVersionResolution = true,
+            EnableLazyRiderResolution = true
+        };
+
+        // 1) 다중 버전 가상 상품에 Diff 인덱스 구성
+        var diffVersion = new PolicyVersionPackage
+        {
+            VersionInfo = new PolicyVersionEntry { VersionId = "2026-05", EffectiveFrom = "2026-05-20", PreviousVersionId = "2021-07" },
+            ClausesDocument = _kbVersion.ClausesDocument,
+            MetadataDocument = new PolicyMetadataDocument
+            {
+                VersionId = "2026-05",
+                ClauseBookmarks = _kbVersion.MetadataDocument.ClauseBookmarks,
+                DiffFromPrevious = new List<VersionDiffEntry>
+                {
+                    new()
+                    {
+                        DiffId = "diff_202605_manual_therapy",
+                        ChangedClauseIds = new List<string> { "rider_severe::2-def-3major-musculo" },
+                        AffectedTags = new List<string> { "도수충격파증식" },
+                        BoundaryDate = "2026-05-20",
+                        PreviousVersionId = "2021-07",
+                        Summary = "도수치료 비급여 한도 개정"
+                    }
+                }
+            },
+            ClausesById = _kbVersion.ClausesById,
+            BookmarksById = _kbVersion.BookmarksById
+        };
+
+        var multiVersionContract = new ContractPolicyPackage
+        {
+            ContractGroupId = _kbContract.ContractGroupId,
+            DomainId = _kbContract.DomainId,
+            PackageDirectory = _kbContract.PackageDirectory,
+            Manifest = new ProductManifestDocument
+            {
+                ContractGroupId = _kbContract.ContractGroupId,
+                DomainId = _kbContract.DomainId,
+                DisplayName = _kbContract.Manifest.DisplayName,
+                Scopes = _kbContract.Manifest.Scopes,
+                Versions = new List<PolicyVersionEntry>
+                {
+                    new() { VersionId = "2021-07", EffectiveFrom = "2021-07-01", EffectiveTo = "2026-05-19" },
+                    new() { VersionId = "2026-05", EffectiveFrom = "2026-05-20", PreviousVersionId = "2021-07" }
+                }
+            },
+            ActiveMenu = _kbContract.ActiveMenu,
+            ScopesById = _kbContract.ScopesById,
+            VersionsById = new Dictionary<string, PolicyVersionPackage> { ["2026-05"] = diffVersion },
+            VersionDiffIndex = PolicyIndexBuilder.BuildVersionDiffIndex(new[] { diffVersion })
+        };
+
+        var sheet = ConsultationSheet.CreateNew("sess_lazy");
+        ContractCatalogMatcher.InitializeContractContext(sheet, multiVersionContract);
+        Assert.Equal(VersionResolutionState.Unresolved, sheet.ContractContext.VersionResolutionState);
+
+        // 2) 선택특약의 단순 Definition 조항만 ON + Diff 무관 태그 -> 둘 다 false (묻지 않음!)
+        sheet.ActivatedTags = new List<string> { "입원" };
+        var defOnlyClause = new ActiveClauseContext
+        {
+            Clause = _kbVersion.ClausesById["rider_severe::2-def-severe-disease"],
+            Bookmark = _kbVersion.BookmarksById["rider_severe::2-def-severe-disease"]
+        };
+
+        var scanDefOnly = scanner.Scan(multiVersionContract, sheet, new[] { defOnlyClause }, engineSettings);
+        Assert.False(scanDefOnly.RequireVersionResolution);
+        Assert.False(scanDefOnly.RequireRiderResolution);
+
+        // 3) Diff 충돌 태그 + 선택특약 실질 Coverage 조항 ON -> 둘 다 true (시트 가상 필드 오염 0)
+        sheet.ActivatedTags = new List<string> { "도수충격파증식" };
+        var covClause = new ActiveClauseContext
+        {
+            Clause = _kbVersion.ClausesById["rider_severe::3-disease-1"],
+            Bookmark = _kbVersion.BookmarksById["rider_severe::3-disease-1"]
+        };
+
+        var scanConflict = scanner.Scan(multiVersionContract, sheet, new[] { covClause }, engineSettings);
+        Assert.True(scanConflict.RequireVersionResolution);
+        Assert.Equal(new[] { "2026-05-20" }, scanConflict.PendingBoundaryDates);
+        Assert.True(scanConflict.RequireRiderResolution);
+        Assert.Equal(new[] { "rider_severe_non_covered" }, scanConflict.PendingRiderScopeIds);
+        Assert.Empty(sheet.Fields); // Q3 안 A: 가상 시스템 필드 삽입 없음
+    }
+
+    [Fact]
+    public void SheetRuleEvaluator_Q5_ConflictTakesPriorityOverShortCircuit_AndPreservesOriginalContentUntilResolved()
+    {
+        var evaluator = new SheetRuleEvaluator();
+        var engineSettings = new EngineSettings { EnableShortCircuitExclusion = true };
+        var emptyScan = new VersionAndRiderScanResult();
+
+        var foreignClause = new ActiveClauseContext
+        {
+            Clause = _kbVersion.ClausesById["rider_severe::4-disease-3-8"],
+            Bookmark = _kbVersion.BookmarksById["rider_severe::4-disease-3-8"]
+        };
+
+        var sheet = ConsultationSheet.CreateNew("sess_conflict");
+        sheet.Fields.Add(new SheetField
+        {
+            FieldId = "field_institution_and_special_exclusion",
+            Title = "방문 의료기관 성격",
+            SourceClauseIds = new List<string> { "rider_severe::4-disease-3-8" },
+            Status = SheetFieldStatus.Filled,
+            RecordedContent = "국내 대학병원에서 진료받음"
+        });
+        sheet.Fields.Add(new SheetField
+        {
+            FieldId = "field_cost_category",
+            Title = "급여/비급여 구분",
+            SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+            Status = SheetFieldStatus.Unknown,
+            RecordedContent = "영수증 미확인"
+        });
+
+        // 1) 기존 Filled에 대한 보충 갱신(Filled)은 수용
+        evaluator.Evaluate(
+            sheet,
+            new[] { foreignClause },
+            emptyScan,
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                FieldUpdates = new[]
+                {
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_institution_and_special_exclusion",
+                        Status = SheetFieldStatus.Filled,
+                        RecordedContent = "국내 서울 소재 대학병원 외래 진료"
+                    }
+                }
+            });
+        Assert.Equal("국내 서울 소재 대학병원 외래 진료", sheet.Fields[0].RecordedContent);
+
+        // 2) Conflict 발생 + 동시에 ShortCircuit 시그널이 와도 Conflict가 최우선 (기존 RecordedContent 보존)
+        var conflictDir = evaluator.Evaluate(
+            sheet,
+            new[] { foreignClause },
+            emptyScan,
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                ExcludesEntireGoal = true,
+                FieldUpdates = new[]
+                {
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_institution_and_special_exclusion",
+                        Status = SheetFieldStatus.Conflict,
+                        ConflictingContent = "사실 해외 출장 중 일본 병원에서 진료받음",
+                        TriggersExclusion = true,
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-8" }
+                    }
+                }
+            });
+
+        Assert.Equal(TurnActionMode.ResolveConflict, conflictDir.ActionMode);
+        Assert.False(conflictDir.ShortCircuitExcluded);
+        Assert.Equal("국내 서울 소재 대학병원 외래 진료", sheet.Fields[0].RecordedContent);
+        Assert.Equal("사실 해외 출장 중 일본 병원에서 진료받음", sheet.Fields[0].ConflictingContent);
+
+        // 3) Conflict 해소 -> Filled 전환 시 ConflictingContent 초기화 + 전 항목 종료 상태로 FinalBriefing(DecisiveUnknown 포함)
+        var resolvedDir = evaluator.Evaluate(
+            sheet,
+            new[] { foreignClause },
+            emptyScan,
+            _insuranceTemplates,
+            engineSettings,
+            new SheetEvaluationInput
+            {
+                ExcludesEntireGoal = false,
+                FieldUpdates = new[]
+                {
+                    new SheetFieldUpdateInput
+                    {
+                        FieldId = "field_institution_and_special_exclusion",
+                        Status = SheetFieldStatus.Filled,
+                        RecordedContent = "국내 서울 소재 대학병원 외래 진료 확정",
+                        TriggersExclusion = false
+                    }
+                }
+            });
+
+        Assert.Equal(TurnActionMode.FinalBriefing, resolvedDir.ActionMode);
+        Assert.Null(sheet.Fields[0].ConflictingContent);
+        Assert.False(resolvedDir.ShortCircuitExcluded);
+        Assert.Equal(new[] { "field_cost_category" }, resolvedDir.DecisiveUnknownFieldIds);
+    }
+
+    private sealed class GoldenSuiteDto
+    {
+        [JsonPropertyName("maxActiveClauses")]
+        public int MaxActiveClauses { get; set; }
+
+        [JsonPropertyName("queries")]
+        public List<GoldenQueryDto> Queries { get; set; } = new();
+    }
+
+    private sealed class GoldenQueryDto
+    {
+        [JsonPropertyName("caseId")]
+        public string CaseId { get; set; } = string.Empty;
+
+        [JsonPropertyName("userUtterance")]
+        public string UserUtterance { get; set; } = string.Empty;
+
+        [JsonPropertyName("simulatedStage1SemanticTags")]
+        public List<string> SimulatedStage1SemanticTags { get; set; } = new();
+
+        [JsonPropertyName("expectedClauseIds")]
+        public List<string> ExpectedClauseIds { get; set; } = new();
+
+        [JsonPropertyName("expectedForbiddenTags")]
+        public List<string> ExpectedForbiddenTags { get; set; } = new();
+
+        [JsonPropertyName("expectedIssuePatternIds")]
+        public List<string> ExpectedIssuePatternIds { get; set; } = new();
+    }
+}

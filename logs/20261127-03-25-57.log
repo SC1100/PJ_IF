@@ -1,0 +1,623 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-11-27 03:25:57)
+  Text Log     : D:\PJ_IF\logs\20261127-03-25-57.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261127-03-25-57.jsonl
+================================================================
+[03:25:57.528] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    ReadableLog: D:\PJ_IF\logs\20261127-03-25-57.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261127-03-25-57.jsonl
+----------------------------------------------------------------
+[03:26:06.548] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (6자, 상태: Opening -> ContextGathering)
+    | 나 병원갔어
+[03:26:06.564] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[03:26:06.584] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 4085
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[03:26:08.078] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1487ms, in=981 / out=146)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1487ms
+    PromptTokens: 981
+    CompletionTokens: 146
+    TotalTokens: 1127
+    RawChars: 337
+    ThinkingChars: 0
+[03:26:08.078] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 337자 -> 정제 325자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 병원에 방문하였으며, 이에 대한 보험 혜택이나 청구 가능성을 확인하고자 함",   "mentionedProductName": null,  ...
+[03:26:08.103] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1554ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1554ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1487ms
+    | 병원에 다녀오셨군요. 고생 많으셨습니다. 정확한 보장 내용과 청구 가능 여부를 확인해 드리기 위해, 현재 가입 중이신 보험 상품명을 알려주실 수 있을까요? (예: KB개인실손의료비보험 등)
+----------------------------------------------------------------
+[03:26:14.932] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (10자, 상태: ContextGathering -> ContextGathering)
+    | 아마 그거 맞을거야
+[03:26:14.932] [Turn 2] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[03:26:14.933] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 4599
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[03:26:16.110] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1176ms, in=1096 / out=103)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1176ms
+    PromptTokens: 1096
+    CompletionTokens: 103
+    TotalTokens: 1199
+    RawChars: 264
+    ThinkingChars: 0
+[03:26:16.110] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 264자 -> 정제 252자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 병원에 방문하였으며, 제시된 보험 상품에 대해 가입 사실을 긍정함",   "mentionedProductName": "KB개인실손의료비보험...
+[03:26:16.110] [Turn 2] [ContractMatch] ContractMatchEvaluated — Stage0 이용자 동의 계약 확정: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(DisplayName:kb_insurer::kb_personal_silson)
+[03:26:16.133] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (0개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: (없음)
+[03:26:16.140] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 23227
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[03:26:17.560] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1420ms, in=7176 / out=142)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1420ms
+    PromptTokens: 7176
+    CompletionTokens: 142
+    TotalTokens: 7318
+    RawChars: 369
+    ThinkingChars: 0
+[03:26:17.566] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 369자 -> 정제 357자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 병원에 방문하였으며, KB개인실손의료비보험 가입 사실을 긍정함",   "selectedTagIds": [     "통원"   ],   "d...
+[03:26:17.570] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 통원
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[03:26:17.585] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 9개 ON, 신규 시트항목 6개, Action=AskQuestion)
+    CumulativeTags: 통원
+    ActiveClauses: base::def-outpatient(Definition:6), base::def-admission(Definition:0), rider_severe::2-def-severe-disease(Definition:0), rider_severe::3-disease-1(Coverage:6), rider_severe::3-disease-2to4(Coverage:6), rider_severe::3-disease-5to7(Coverage:6), rider_severe::3-disease-8(Coverage:6), rider_severe::5-limit-1to5(Limit:6), rider_severe::4-disease-1-4to5(Exclusion:6)
+    NewlyComposedFields: field_admission_stay_details, field_severe_disease_status, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_institution_and_special_exclusion
+    PendingFields: field_admission_stay_details, field_severe_disease_status, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_institution_and_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[03:26:17.598] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 35187
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[03:26:18.631] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1033ms, in=9593 / out=165)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1033ms
+    PromptTokens: 9593
+    CompletionTokens: 165
+    TotalTokens: 9758
+    RawChars: 344
+    ThinkingChars: 0
+[03:26:18.631] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 344자 -> 정제 332자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "AskQuestion",   "citedClauseIds": [],   "responseMessage": "보험 상품 확인 감사합니다. 정확한 보장 여부...
+[03:26:18.637] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[03:26:18.644] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 0 / Pending 6 / Unknown 0 / N/A 0 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked
+    | 시트 항목 (6개):
+    |   [Pending]       field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> (미작성)
+    |   [Pending]       field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> (미작성)
+    |   [Pending]       field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> (미작성)
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [Pending]       field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> (미작성)
+    | 활성 조항 (9개, 논리 정렬 순):
+    |   - base::def-outpatient (Definition, score=6) : 보통약관 <붙임1> 용어의 정의 — 통원 및 처방조제
+    |   - base::def-admission (Definition, score=0, Link) : 보통약관 <붙임1> 용어의 정의 — 입원
+    |   - rider_severe::2-def-severe-disease (Definition, score=0, Link) : 특별약관1 제2조(용어의 정의) — 산정특례 대상 질환 및 치료
+    |   - rider_severe::3-disease-1 (Coverage, score=6) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ①항
+    |   - rider_severe::3-disease-2to4 (Coverage, score=6) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ②~④항
+    |   - rider_severe::3-disease-5to7 (Coverage, score=6) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑤~⑦항
+    |   - rider_severe::3-disease-8 (Coverage, score=6) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑧항
+    |   - rider_severe::5-limit-1to5 (Limit, score=6) : 특별약관1 제5조(보험가입금액 한도 등) ①~⑤항
+    |   - rider_severe::4-disease-1-4to5 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 4~5호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::def-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::2-def-severe-disease) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[03:26:18.644] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (3708ms, 상태=ActiveExploration, 시트항목 6개)
+    State: ActiveExploration
+    TotalTurnMs: 3708ms
+    FilledFields: 0
+    PendingFields: 6
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1033ms
+    | 보험 상품 확인 감사합니다. 정확한 보장 여부를 확인해 드리기 위해 두 가지만 먼저 여쭤볼게요.  1. 혹시 '중증 비급여 실손의료비(특별약관1)'라는 특약에 가입되어 있으신가요? (잘 모르신다면 보험증권이나 앱에서 확인 가능하시며, 모르셔도 괜찮습니다!)  2. 이번에 병원에는 어떤 증상이나 진단으로 방문하셨고, 어떤 치료를 받으셨나요?
+----------------------------------------------------------------
+[03:27:05.340] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (56자, 상태: ActiveExploration -> ActiveExploration)
+    | 미안 특약 가입인지는 잘 모르겠는데 오늘 일하다가 무슨 가스를 마셨는지 어지럽고 구역감때문에 병원갔어
+[03:27:05.354] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 계약특칙
+[03:27:05.355] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 24970
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[03:27:07.061] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1705ms, in=7652 / out=305)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1705ms
+    PromptTokens: 7652
+    CompletionTokens: 305
+    TotalTokens: 7957
+    RawChars: 840
+    ThinkingChars: 0
+[03:27:07.061] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 840자 -> 정제 828자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 가스 흡입으로 인한 어지러움과 구역감으로 병원을 방문하였으며, 특약 가입 여부는 알지 못함",   "selectedTagIds":...
+[03:27:07.064] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Unknown)
+[03:27:07.064] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 2개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 통원, 질병
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[03:27:07.065] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 12개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 통원, 계약특칙, 질병
+    ActiveClauses: base::def-outpatient(Definition:6), base::def-admission(Definition:0,Pin), rider_severe::2-def-severe-disease(Definition:0,Pin), rider_severe::3-disease-2to4(Coverage:19,Pin), rider_severe::3-disease-8(Coverage:19,Pin), rider_severe::3-disease-1(Coverage:13,Pin), rider_severe::3-disease-5to7(Coverage:10,Pin), rider_severe::5-limit-1to5(Limit:15), rider_severe::4-disease-1-1to3(Exclusion:13), rider_severe::4-disease-1-4to5(Exclusion:13,Pin), rider_severe::4-disease-3-6(Exclusion:13), rider_severe::4-disease-3-8(Exclusion:13)
+    NewlyComposedFields: (없음)
+    PendingFields: field_admission_stay_details, field_severe_disease_status, field_cost_category, field_institution_and_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[03:27:07.066] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 38815
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[03:27:08.487] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1420ms, in=10584 / out=380)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1420ms
+    PromptTokens: 10584
+    CompletionTokens: 380
+    TotalTokens: 10964
+    RawChars: 904
+    ThinkingChars: 0
+[03:27:08.487] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 904자 -> 정제 892자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_admission_stay_details",       "status": "NotApplicable",       "recordedContent": "단순 내원 후 귀가한 통원 치료로 판단...
+[03:27:08.488] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::def-admission, rider_severe::2-def-severe-disease
+    DroppedClauseIds: (없음)
+[03:27:08.490] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 2 / Pending 2 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unknown, rider_non_severe_non_covered=Unasked
+    | 시트 항목 (6개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 단순 내원 후 귀가한 통원 치료로 판단됨
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 가스 흡입으로 인한 급성 증상으로 내원하였으며, 산정특례 대상 중증질환(암, 뇌, 심장 등) 치료와 무관함
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 가스 흡입으로 인한 어지러움 및 구역감 증상으로 내원함
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 증상 발생 당일 병원 방문함
+    |   [Pending]       field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> (미작성)
+    | 활성 조항 (12개, 논리 정렬 순):
+    |   - base::def-outpatient (Definition, score=6, Link) : 보통약관 <붙임1> 용어의 정의 — 통원 및 처방조제
+    |   - base::def-admission (Definition, score=0, Pin) : 보통약관 <붙임1> 용어의 정의 — 입원
+    |   - rider_severe::2-def-severe-disease (Definition, score=0, Pin) : 특별약관1 제2조(용어의 정의) — 산정특례 대상 질환 및 치료
+    |   - rider_severe::3-disease-2to4 (Coverage, score=19, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ②~④항
+    |   - rider_severe::3-disease-8 (Coverage, score=19, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑧항
+    |   - rider_severe::3-disease-1 (Coverage, score=13, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ①항
+    |   - rider_severe::3-disease-5to7 (Coverage, score=10, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑤~⑦항
+    |   - rider_severe::5-limit-1to5 (Limit, score=15) : 특별약관1 제5조(보험가입금액 한도 등) ①~⑤항
+    |   - rider_severe::4-disease-1-1to3 (Exclusion, score=13, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 1~3호
+    |   - rider_severe::4-disease-1-4to5 (Exclusion, score=13, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 4~5호
+    |   - rider_severe::4-disease-3-6 (Exclusion, score=13, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 6호
+    |   - rider_severe::4-disease-3-8 (Exclusion, score=13, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 8호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::def-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::2-def-severe-disease) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[03:27:08.490] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (3149ms, 상태=ActiveExploration, 시트항목 6개)
+    State: ActiveExploration
+    TotalTurnMs: 3149ms
+    FilledFields: 2
+    PendingFields: 2
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 1420ms
+    | 갑작스러운 증상으로 많이 놀라셨을 텐데, 지금은 좀 괜찮으신가요?  정확한 보장 가능 금액을 확인해 드리기 위해 두 가지만 더 여쭤볼게요.  1. 병원 영수증을 보셨을 때, 지불하신 비용이 '급여' 칸에 적혀 있나요, 아니면 '비급여' 칸에 적혀 있나요?  2. 혹시 이번 진료비를 산재보험이나 자동차보험으로 처리하셨나요, 아니면 본인이 직접 결제하셨나요?
+----------------------------------------------------------------
+[03:27:53.484] [Turn 4] [Input] UserInputReceived — 사용자 입력 수신 (43자, 상태: ActiveExploration -> ActiveExploration)
+    | 비급여였던것 같은데, 그리고 그냥 결제했는데 산재보험이나 자동차 보험으로 돼?
+[03:27:53.494] [Turn 4] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (2개 태그)
+    MergedContextGathering: false
+    LexicalTags: 비급여, 산재자보
+[03:27:53.495] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 26141
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[03:27:55.391] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1895ms, in=7943 / out=302)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1895ms
+    PromptTokens: 7943
+    CompletionTokens: 302
+    TotalTokens: 8245
+    RawChars: 806
+    ThinkingChars: 0
+[03:27:55.391] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 806자 -> 정제 794자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 가스 흡입으로 인한 어지러움과 구역감으로 병원을 방문하였으며, 진료비는 비급여 항목으로 본인이 직접 결제함. 산재보험/자동차보험 ...
+[03:27:55.391] [Turn 4] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 3개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 통원, 비급여, 산재자보
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[03:27:55.391] [Turn 4] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 12개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 통원, 계약특칙, 질병, 비급여, 산재자보
+    ActiveClauses: rider_severe::2-def-severe-disease(Definition:7), base::def-outpatient(Definition:6), base::def-admission(Definition:0), rider_severe::3-disease-2to4(Coverage:23,Pin), rider_severe::3-disease-8(Coverage:23,Pin), rider_severe::3-disease-1(Coverage:17,Pin), rider_severe::3-disease-5to7(Coverage:17,Pin), rider_severe::5-limit-1to5(Limit:19), rider_severe::4-disease-3-6(Exclusion:36,Pin), rider_severe::4-disease-1-1to3(Exclusion:17,Pin), rider_severe::4-disease-1-4to5(Exclusion:17,Pin), rider_severe::4-disease-3-8(Exclusion:17,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[03:27:55.392] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 39580
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[03:27:57.314] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1920ms, in=10782 / out=517)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1920ms
+    PromptTokens: 10782
+    CompletionTokens: 517
+    TotalTokens: 11299
+    RawChars: 985
+    ThinkingChars: 0
+[03:27:57.314] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 985자 -> 정제 973자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "rider_severe::2-def-severe-disease",     "...
+[03:27:57.314] [Turn 4] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_severe::2-def-severe-disease, rider_severe::3-disease-1, rider_severe::4-disease-3-6
+    DroppedClauseIds: (없음)
+[03:27:57.315] [Turn 4] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 4 / Pending 0 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unknown, rider_non_severe_non_covered=Unasked
+    | 시트 항목 (6개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 단순 내원 후 귀가한 통원 치료로 판단됨
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 가스 흡입으로 인한 급성 증상으로 내원하였으며, 산정특례 대상 중증질환(암, 뇌, 심장 등) 치료와 무관함
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 가스 흡입으로 인한 어지러움 및 구역감 증상으로 내원함
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 진료받은 것으로 파악됨
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 증상 발생 당일 병원 방문함
+    |   [Filled]        field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> 본인이 직접 결제하였으며, 산재보험 및 자동차보험 처리 여부에 대해 문의함
+    | 활성 조항 (12개, 논리 정렬 순):
+    |   - rider_severe::2-def-severe-disease (Definition, score=7, Link) : 특별약관1 제2조(용어의 정의) — 산정특례 대상 질환 및 치료
+    |   - base::def-outpatient (Definition, score=6, Link) : 보통약관 <붙임1> 용어의 정의 — 통원 및 처방조제
+    |   - base::def-admission (Definition, score=0, Link) : 보통약관 <붙임1> 용어의 정의 — 입원
+    |   - rider_severe::3-disease-2to4 (Coverage, score=23, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ②~④항
+    |   - rider_severe::3-disease-8 (Coverage, score=23, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑧항
+    |   - rider_severe::3-disease-1 (Coverage, score=17, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ①항
+    |   - rider_severe::3-disease-5to7 (Coverage, score=17, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑤~⑦항
+    |   - rider_severe::5-limit-1to5 (Limit, score=19) : 특별약관1 제5조(보험가입금액 한도 등) ①~⑤항
+    |   - rider_severe::4-disease-3-6 (Exclusion, score=36, Pin, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 6호
+    |   - rider_severe::4-disease-1-1to3 (Exclusion, score=17, Pin, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 1~3호
+    |   - rider_severe::4-disease-1-4to5 (Exclusion, score=17, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 4~5호
+    |   - rider_severe::4-disease-3-8 (Exclusion, score=17, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 8호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::def-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::2-def-severe-disease) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[03:27:57.315] [Turn 4] [Pipeline] TurnCompleted — 턴 완료 (3831ms, 상태=FinalBriefing, 시트항목 6개)
+    State: FinalBriefing
+    TotalTurnMs: 3831ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 1920ms
+    | ### [1. 약관 원문 기준 안내]  **1) 중증 비급여 특별약관1 기준** 말씀하신 '가스 흡입으로 인한 어지러움 및 구역감' 치료는 **약관 [특별약관1 제2조]상 '산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)'에 해당하지 않으므로**, 해당 특별약관을 통한 비급여 의료비 보상은 대상이 아닙니다.  **2) 산재보험 관련 안내** **약관 [특별약관1 제4조 ③항 6호]**에 따라 산재보험에서 보상받는 의료비는 보상하지 않는 사항으로 명시되어 있습니다. 다만, 산재보험...
+----------------------------------------------------------------
+[03:29:12.660] [Turn 5] [Input] UserInputReceived — 사용자 입력 수신 (16자, 상태: FinalBriefing -> ActiveExploration)
+    | 비중증 비급여 가입돼있는거같아
+[03:29:12.674] [Turn 5] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 비급여
+[03:29:12.674] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 28197
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[03:29:13.715] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (1040ms, in=8441 / out=207)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1040ms
+    PromptTokens: 8441
+    CompletionTokens: 207
+    TotalTokens: 8648
+    RawChars: 527
+    ThinkingChars: 0
+[03:29:13.715] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 527자 -> 정제 515자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 가스 흡입으로 인한 어지러움과 구역감으로 병원을 방문하여 비급여 진료비를 직접 결제하였으며, '비중증 비급여 실손의료비(특별약관2...
+[03:29:13.715] [Turn 5] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_non_severe_non_covered]=Subscribed)
+[03:29:13.715] [Turn 5] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 계약특칙
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[03:29:13.715] [Turn 5] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 12개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 통원, 계약특칙, 질병, 비급여, 산재자보
+    ActiveClauses: rider_severe::2-def-severe-disease(Definition:7), base::def-outpatient(Definition:6), base::def-admission(Definition:0), rider_severe::3-disease-2to4(Coverage:23,Pin), rider_severe::3-disease-8(Coverage:23,Pin), rider_severe::3-disease-1(Coverage:17,Pin), rider_severe::3-disease-5to7(Coverage:17,Pin), rider_severe::5-limit-1to5(Limit:19), rider_severe::4-disease-3-6(Exclusion:33,Pin), rider_severe::4-disease-1-1to3(Exclusion:17,Pin), rider_severe::4-disease-1-4to5(Exclusion:17,Pin), rider_severe::4-disease-3-8(Exclusion:17,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[03:29:13.716] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 41333
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[03:29:16.118] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (2397ms, in=11220 / out=588)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2397ms
+    PromptTokens: 11220
+    CompletionTokens: 588
+    TotalTokens: 11808
+    RawChars: 1171
+    ThinkingChars: 0
+[03:29:16.118] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1171자 -> 정제 1159자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "rider_severe_non_covered",       "status": "NotApplicable",       "recordedContent": "이용자가 비중증 비급여(특별약관2) 가입 상태...
+[03:29:16.118] [Turn 5] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_severe::2-def-severe-disease, rider_severe::3-disease-1, rider_severe::4-disease-3-6
+    DroppedClauseIds: (없음)
+[03:29:16.119] [Turn 5] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 4 / Pending 0 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unknown, rider_non_severe_non_covered=Subscribed
+    | 시트 항목 (6개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 단순 내원 후 귀가한 통원 치료로 판단됨
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 가스 흡입으로 인한 급성 증상으로 내원하였으며, 산정특례 대상 중증질환(암, 뇌, 심장 등) 치료와 무관함
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 가스 흡입으로 인한 어지러움 및 구역감 증상으로 내원함
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 진료받은 것으로 파악됨
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 증상 발생 당일 병원 방문함
+    |   [Filled]        field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> 본인이 직접 결제하였으며, 산재보험 및 자동차보험 처리 여부에 대해 문의함
+    | 활성 조항 (12개, 논리 정렬 순):
+    |   - rider_severe::2-def-severe-disease (Definition, score=7, Link) : 특별약관1 제2조(용어의 정의) — 산정특례 대상 질환 및 치료
+    |   - base::def-outpatient (Definition, score=6, Link) : 보통약관 <붙임1> 용어의 정의 — 통원 및 처방조제
+    |   - base::def-admission (Definition, score=0, Link) : 보통약관 <붙임1> 용어의 정의 — 입원
+    |   - rider_severe::3-disease-2to4 (Coverage, score=23, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ②~④항
+    |   - rider_severe::3-disease-8 (Coverage, score=23, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑧항
+    |   - rider_severe::3-disease-1 (Coverage, score=17, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ①항
+    |   - rider_severe::3-disease-5to7 (Coverage, score=17, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑤~⑦항
+    |   - rider_severe::5-limit-1to5 (Limit, score=19) : 특별약관1 제5조(보험가입금액 한도 등) ①~⑤항
+    |   - rider_severe::4-disease-3-6 (Exclusion, score=33, Pin, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 6호
+    |   - rider_severe::4-disease-1-1to3 (Exclusion, score=17, Pin, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 1~3호
+    |   - rider_severe::4-disease-1-4to5 (Exclusion, score=17, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 4~5호
+    |   - rider_severe::4-disease-3-8 (Exclusion, score=17, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 8호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::def-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::2-def-severe-disease) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[03:29:16.119] [Turn 5] [Pipeline] TurnCompleted — 턴 완료 (3459ms, 상태=FinalBriefing, 시트항목 6개)
+    State: FinalBriefing
+    TotalTurnMs: 3459ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2397ms
+    | ### [1. 약관 원문 기준 안내]  **1) 중증 비급여(특별약관1) 기준** 말씀하신 '가스 흡입으로 인한 어지러움 및 구역감' 치료는 **약관 [특별약관1 제2조]상 '산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)'에 해당하지 않습니다.** 따라서 중증 비급여 실손의료비(특별약관1)를 통해서는 보상 대상에 해당하지 않습니다.  **2) 산재보험 관련 안내** **약관 [특별약관1 제4조 ③항 6호]**에 따라 산재보험에서 보상받는 의료비는 보상하지 않는 사항으로 명시되어...
+----------------------------------------------------------------
+[03:31:20.500] [Turn 6] [Input] UserInputReceived — 사용자 입력 수신 (123자, 상태: FinalBriefing -> ActiveExploration)
+    | '실제 본인 부담 의료비'**에 대해서는 약관의 보상 기준에 따라 청구가 가능합 니다. 현재 본인이 직접 결제하셨으므로 이 부분은 해당 사항이 없습니다. 라고 했잖아 그게 해당사항이 없다는게**2) 산재보험 관련 안내**
+[03:31:20.511] [Turn 6] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 산재자보
+[03:31:20.512] [Turn 6] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 12
+    RequireJsonObject: true
+    PayloadBytes: 30017
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[03:31:22.390] [Turn 6] [LLM] LlmResponseReceived — API 응답 수신 (1877ms, in=8901 / out=296)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1877ms
+    PromptTokens: 8901
+    CompletionTokens: 296
+    TotalTokens: 9197
+    RawChars: 731
+    ThinkingChars: 0
+[03:31:22.390] [Turn 6] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 731자 -> 정제 719자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 방문에 따른 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 가스 흡입으로 인한 어지러움과 구역감으로 병원을 방문하여 비급여 진료비를 직접 결제하였으며, '비중증 비급여 실손의료비(특별약관2...
+[03:31:22.390] [Turn 6] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 2개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 계약특칙, 산재자보
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[03:31:22.390] [Turn 6] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 12개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 통원, 계약특칙, 질병, 비급여, 산재자보
+    ActiveClauses: base::def-outpatient(Definition:6), rider_severe::2-def-severe-disease(Definition:4), base::def-admission(Definition:0), rider_severe::3-disease-2to4(Coverage:20,Pin), rider_severe::3-disease-8(Coverage:20,Pin), rider_severe::3-disease-1(Coverage:14,Pin), rider_severe::3-disease-5to7(Coverage:14,Pin), rider_severe::5-limit-1to5(Limit:16), rider_severe::4-disease-3-6(Exclusion:33,Pin), rider_severe::4-disease-1-1to3(Exclusion:14,Pin), rider_severe::4-disease-1-4to5(Exclusion:14,Pin), rider_severe::4-disease-3-8(Exclusion:14,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[03:31:22.391] [Turn 6] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 12
+    RequireJsonObject: true
+    PayloadBytes: 43354
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[03:31:25.156] [Turn 6] [LLM] LlmResponseReceived — API 응답 수신 (2762ms, in=11717 / out=576)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2762ms
+    PromptTokens: 11717
+    CompletionTokens: 576
+    TotalTokens: 12293
+    RawChars: 1088
+    ThinkingChars: 0
+[03:31:25.156] [Turn 6] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1088자 -> 정제 1076자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "rider_severe::4-disease-3-6",     "rider_s...
+[03:31:25.157] [Turn 6] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_severe::4-disease-3-6, rider_severe::2-def-severe-disease, rider_severe::3-disease-1
+    DroppedClauseIds: (없음)
+[03:31:25.158] [Turn 6] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 4 / Pending 0 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unknown, rider_non_severe_non_covered=Subscribed
+    | 시트 항목 (6개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 단순 내원 후 귀가한 통원 치료로 판단됨
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 가스 흡입으로 인한 급성 증상으로 내원하였으며, 산정특례 대상 중증질환(암, 뇌, 심장 등) 치료와 무관함
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 가스 흡입으로 인한 어지러움 및 구역감 증상으로 내원함
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 진료받은 것으로 파악됨
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 증상 발생 당일 병원 방문함
+    |   [Filled]        field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> 본인이 직접 결제하였으며, 산재보험 및 자동차보험 처리 여부에 대해 문의함. 산재보험 면책 관련 안내 내용에 대해 재확인 요청 중임
+    | 활성 조항 (12개, 논리 정렬 순):
+    |   - base::def-outpatient (Definition, score=6, Link) : 보통약관 <붙임1> 용어의 정의 — 통원 및 처방조제
+    |   - rider_severe::2-def-severe-disease (Definition, score=4, Link) : 특별약관1 제2조(용어의 정의) — 산정특례 대상 질환 및 치료
+    |   - base::def-admission (Definition, score=0, Link) : 보통약관 <붙임1> 용어의 정의 — 입원
+    |   - rider_severe::3-disease-2to4 (Coverage, score=20, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ②~④항
+    |   - rider_severe::3-disease-8 (Coverage, score=20, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑧항
+    |   - rider_severe::3-disease-1 (Coverage, score=14, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ①항
+    |   - rider_severe::3-disease-5to7 (Coverage, score=14, Pin) : 특별약관1 제3조(보장종목별 보상내용) (2)질병비급여 ⑤~⑦항
+    |   - rider_severe::5-limit-1to5 (Limit, score=16) : 특별약관1 제5조(보험가입금액 한도 등) ①~⑤항
+    |   - rider_severe::4-disease-3-6 (Exclusion, score=33, Pin, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 6호
+    |   - rider_severe::4-disease-1-1to3 (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 1~3호
+    |   - rider_severe::4-disease-1-4to5 (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ①항 4~5호
+    |   - rider_severe::4-disease-3-8 (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 특별약관1 제4조(보상하지 않는 사항) (2)질병비급여 ③항 8호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::def-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::2-def-severe-disease) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[03:31:25.158] [Turn 6] [Pipeline] TurnCompleted — 턴 완료 (4657ms, 상태=FinalBriefing, 시트항목 6개)
+    State: FinalBriefing
+    TotalTurnMs: 4657ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2762ms
+    | ### [1. 약관 원문 기준 안내]  **1) 산재보험 관련 안내 (문의하신 내용)** **약관 [특별약관1 제4조 ③항 6호]**에서는 '산재보험에서 보상받는 의료비'는 보상하지 않는다고 명시하고 있습니다. 즉, 산재보험(근로복지공단)에서 병원비를 대신 내준 경우에는 실손보험에서 중복으로 받을 수 없다는 뜻입니다.  하지만 고객님께서는 **'본인이 직접 결제'**하셨으므로, 산재보험으로부터 보상받은 금액이 없는 상태입니다. 따라서 **'산재보험 보상으로 인해 보험금이 지급되지 않는 면책 상황'...

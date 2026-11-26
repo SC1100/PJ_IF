@@ -1,0 +1,15 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-11-27 03:22:36)
+  Text Log     : D:\PJ_IF\logs\20261127-03-22-36.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261127-03-22-36.jsonl
+================================================================
+[03:22:36.485] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    ReadableLog: D:\PJ_IF\logs\20261127-03-22-36.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261127-03-22-36.jsonl

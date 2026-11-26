@@ -1,0 +1,17 @@
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\appsettings.json
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\InterFacer.Cli.exe
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\InterFacer.Cli.deps.json
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\InterFacer.Cli.runtimeconfig.json
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\InterFacer.Cli.dll
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\InterFacer.Core.dll
+D:\PJ_IF\runtime\src\InterFacer.Cli\bin\Release\net8.0\win-x64\InterFacer.Infrastructure.dll
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.csproj.AssemblyReference.cache
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.GeneratedMSBuildEditorConfig.editorconfig
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.AssemblyInfoInputs.cache
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.AssemblyInfo.cs
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.csproj.CoreCompileInputs.cache
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFac.C9FF6DB8.Up2Date
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.dll
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\refint\InterFacer.Cli.dll
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\InterFacer.Cli.genruntimeconfig.cache
+D:\PJ_IF\runtime\src\InterFacer.Cli\obj\Release\net8.0\win-x64\ref\InterFacer.Cli.dll

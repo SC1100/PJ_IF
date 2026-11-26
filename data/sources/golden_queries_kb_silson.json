@@ -1,0 +1,182 @@
+{
+  "suiteName": "KB개인실손 특별약관1 — 3-Layer 순수 책갈피 & 면책 범위(exclusionScope) & 최소 시트 조립 테스트셋",
+  "maxActiveClauses": 8,
+  "queries": [
+    {
+      "caseId": "GQ-01_영양수액_허가사항예외",
+      "userUtterance": "암 환자이고 병원에서 치료 중 비급여로 영양수액을 맞았는데 실손 청구 가능한가요?",
+      "simulatedStage1SemanticTags": ["치료목적경계", "질병"],
+      "expectedClauseIds": [
+        "rider_severe::4-disease-3-2",
+        "rider_severe::2-def-3major-injection",
+        "rider_severe::3-3major-2",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": ["issue_nutrient_offlabel_purpose"]
+    },
+    {
+      "caseId": "GQ-02_항암주사_L3정밀우선순위",
+      "userUtterance": "산정특례 등록된 암 치료 때문에 병원에서 비급여 항암주사를 맞았어요.",
+      "simulatedStage1SemanticTags": [],
+      "expectedClauseIds": [
+        "rider_severe::3-3major-2",
+        "rider_severe::2-def-3major-injection",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": ["영양비타민호르몬"],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": ["issue_nutrient_offlabel_purpose"]
+    },
+    {
+      "caseId": "GQ-03_건보미적용_법령인용케이스",
+      "userUtterance": "중증난치병 치료를 받았는데 건강보험미적용(일반수가)으로 비급여 의료비를 냈어요.",
+      "simulatedStage1SemanticTags": ["질병"],
+      "expectedClauseIds": [
+        "rider_severe::3-disease-8",
+        "rider_severe::3-disease-1",
+        "rider_severe::5-limit-1to5"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-04_치질_L1미지정_유동진입",
+      "userUtterance": "중증환자인데 항문외과에서 치질(K60.2) 비급여 치료를 받았습니다.",
+      "simulatedStage1SemanticTags": [],
+      "expectedClauseIds": [
+        "rider_severe::4-disease-2-7",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-05_건강검진_이상소견_단서보호",
+      "userUtterance": "본인 희망으로 종합검진 받다가 이상소견이 나와서 추가 조직검사 비급여 비용이 나왔어요.",
+      "simulatedStage1SemanticTags": ["치료목적경계"],
+      "expectedClauseIds": [
+        "rider_severe::4-common-3-checkup",
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-severe-disease"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": ["issue_checkup_abnormal_followup"]
+    },
+    {
+      "caseId": "GQ-06_수면무호흡_G473_코드선매칭",
+      "userUtterance": "코골이가 심해서 검사했더니 진단서에 G47.3 수면무호흡증이 나왔어요.",
+      "simulatedStage1SemanticTags": ["비급여"],
+      "expectedClauseIds": [
+        "rider_severe::4-common-1-sleep",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": ["issue_snoring_vs_sleep_apnea"]
+    },
+    {
+      "caseId": "GQ-07_유방암_유방재건술_예외보상",
+      "userUtterance": "유방암 절제 수술 후에 유방재건 수술을 비급여로 받았는데 성형이라 안 되나요?",
+      "simulatedStage1SemanticTags": ["치료목적경계"],
+      "expectedClauseIds": [
+        "rider_severe::4-common-2-plastic-breast",
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-severe-disease"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": ["issue_cosmetic_vs_functional"]
+    },
+    {
+      "caseId": "GQ-08_간병비_서류비_세부항목한정면책",
+      "userUtterance": "암으로 입원하면서 쓴 간병인 비용이랑 진단서 발급비 청구 되나요?",
+      "simulatedStage1SemanticTags": ["비급여"],
+      "expectedClauseIds": [
+        "rider_severe::4-disease-3-5"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-09_응급실_비응급관리료_세부항목한정면책",
+      "userUtterance": "암 치료 중 밤에 응급실에 갔는데 응급환자 아니라고 비급여가 나왔어요.",
+      "simulatedStage1SemanticTags": [],
+      "expectedClauseIds": [
+        "rider_severe::4-disease-3-9",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": ["issue_emergency_status"]
+    },
+    {
+      "caseId": "GQ-10_1글자경계검증_해외병원_전체방문면책",
+      "userUtterance": "혹시 해외병원에서 암 치료 받은 비급여 약관 내용도 청구 가능한가요?",
+      "simulatedStage1SemanticTags": [],
+      "expectedClauseIds": [
+        "rider_severe::4-disease-3-8",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": ["외과처치", "약제투여"],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-11_비전문가단일명사_영상만언급",
+      "userUtterance": "병원 가서 영상만 찍었는데 비급여가 나왔어요.",
+      "simulatedStage1SemanticTags": [],
+      "expectedClauseIds": [
+        "rider_severe::2-def-3major-mri-room",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": ["MRI영상"],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-12_비전문가단일명사_혹_살점_조직",
+      "userUtterance": "검진 갔더니 대장에 작은 혹이 있고 살점 조직도 좀 봤대요.",
+      "simulatedStage1SemanticTags": ["비급여"],
+      "expectedClauseIds": [
+        "rider_severe::4-common-3-checkup",
+        "rider_severe::3-disease-1"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": ["issue_checkup_abnormal_followup"]
+    },
+    {
+      "caseId": "GQ-13_비전문가단일명사_주사_약_L1진입",
+      "userUtterance": "병원에서 주사 맞고 약을 타왔는데 실손 청구 되나요?",
+      "simulatedStage1SemanticTags": [],
+      "expectedClauseIds": [
+        "base::def-outpatient",
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-3major-injection",
+        "rider_severe::4-disease-3-2"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    }
+  ]
+}

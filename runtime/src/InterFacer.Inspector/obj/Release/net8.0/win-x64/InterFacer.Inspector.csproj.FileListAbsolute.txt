@@ -1,0 +1,15 @@
+D:\PJ_IF\runtime\src\InterFacer.Inspector\bin\Release\net8.0\win-x64\InterFacer.Inspector.exe
+D:\PJ_IF\runtime\src\InterFacer.Inspector\bin\Release\net8.0\win-x64\InterFacer.Inspector.deps.json
+D:\PJ_IF\runtime\src\InterFacer.Inspector\bin\Release\net8.0\win-x64\InterFacer.Inspector.runtimeconfig.json
+D:\PJ_IF\runtime\src\InterFacer.Inspector\bin\Release\net8.0\win-x64\InterFacer.Inspector.dll
+D:\PJ_IF\runtime\src\InterFacer.Inspector\bin\Release\net8.0\win-x64\InterFacer.Core.dll
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.csproj.AssemblyReference.cache
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.GeneratedMSBuildEditorConfig.editorconfig
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.AssemblyInfoInputs.cache
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.AssemblyInfo.cs
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.csproj.CoreCompileInputs.cache
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFac.3FF2EBB4.Up2Date
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.dll
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\refint\InterFacer.Inspector.dll
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\InterFacer.Inspector.genruntimeconfig.cache
+D:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Release\net8.0\win-x64\ref\InterFacer.Inspector.dll

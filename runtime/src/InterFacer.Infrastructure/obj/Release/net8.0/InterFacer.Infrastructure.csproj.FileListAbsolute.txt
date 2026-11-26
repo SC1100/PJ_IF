@@ -1,0 +1,12 @@
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Release\net8.0\InterFacer.Infrastructure.deps.json
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Release\net8.0\InterFacer.Infrastructure.dll
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Release\net8.0\InterFacer.Core.dll
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.csproj.AssemblyReference.cache
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.AssemblyInfoInputs.cache
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.AssemblyInfo.cs
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.csproj.CoreCompileInputs.cache
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFac.9329118F.Up2Date
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.dll
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\refint\InterFacer.Infrastructure.dll
+D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\ref\InterFacer.Infrastructure.dll
