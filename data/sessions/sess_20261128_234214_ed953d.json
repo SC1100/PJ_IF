@@ -1,0 +1,470 @@
+{
+  "sessionId": "sess_20261128_234214_ed953d",
+  "state": "FinalBriefing",
+  "createdAt": "2026-11-28T23:42:14.4671134+09:00",
+  "updatedAt": "2026-11-28T23:48:02.4798702+09:00",
+  "userGoal": "병원 진료 후 보험금 청구 가능 여부 확인",
+  "situationSummary": "이용자가 목디스크 진단 및 입원 치료, 비급여 물리치료를 받은 상황이며, 중증 비급여 실손의료비 특별약관 가입 여부에 대해 '모르겠다'고 답변함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Unknown",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    }
+  },
+  "activatedTags": [
+    "통원",
+    "검사촬영",
+    "질병",
+    "입원",
+    "도수충격파증식",
+    "재활물리치료",
+    "비급여",
+    "비중증",
+    "치과한방",
+    "계약특칙",
+    "산정특례중증"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-musculo",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-musculo",
+    "rider_severe::art2-severe-disease",
+    "base::att1-admission",
+    "rider_severe::art3-3major-1",
+    "rider_severe::art3-3major-4to6",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_severe::art3-disease-2to4",
+    "base::art3-disease-1",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_severe::art3-injury-3to5",
+    "base::art3-injury-1",
+    "rider_non_severe::art3-disease-5",
+    "rider_severe::art3-disease-8",
+    "base::art3-disease-3to5",
+    "rider_non_severe::art3-injury-6",
+    "rider_severe::art3-3major-7",
+    "rider_severe::art3-3major-8",
+    "base::art3-injury-4to6",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-disease-6",
+    "rider_severe::art3-disease-1",
+    "rider_severe::art3-disease-5to7",
+    "rider_severe::art3-disease-9",
+    "base::art3-disease-2",
+    "rider_non_severe::art3-injury-1",
+    "rider_severe::art3-injury-6to7",
+    "base::art3-injury-3",
+    "base::art3-disease-6to8",
+    "base::art3-disease-9",
+    "base::art3-injury-7to8",
+    "rider_severe::art5",
+    "rider_non_severe::art4-disease-3-17",
+    "rider_non_severe::art4-disease-3-18",
+    "rider_non_severe::art4-injury-3-16",
+    "rider_non_severe::art4-injury-3-17",
+    "rider_non_severe::art4-mri-4-17",
+    "rider_non_severe::art4-mri-4-18",
+    "rider_non_severe::art4-disease-1-4",
+    "rider_non_severe::art4-disease-1-5",
+    "rider_non_severe::art4-disease-3-5",
+    "rider_severe::art4-disease-1-5",
+    "rider_severe::art4-disease-3-5",
+    "rider_non_severe::art4-common-3-da",
+    "base::art4-disease-1-5",
+    "base::art4-disease-3-7",
+    "base::art4-injury-3-5"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "base::art3-disease-3to5",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "병원에 입원하여 치료를 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-6to7",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-9",
+        "rider_non_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-injury-3to5",
+        "base::art4-disease-3-7",
+        "base::art4-injury-3-5",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-3major-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "병원 영수증상 비용이 비급여 항목에 적혀 있었음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-injury-1",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-6to7",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료를 받았으므로 외래 통원 항목은 해당 없음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-musculo",
+        "rider_severe::art2-musculo",
+        "rider_severe::art3-3major-4to6",
+        "rider_severe::art3-3major-1",
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18",
+        "rider_non_severe::art4-injury-3-16",
+        "rider_non_severe::art4-injury-3-17",
+        "rider_non_severe::art4-mri-4-17",
+        "rider_non_severe::art4-mri-4-18"
+      ],
+      "status": "Filled",
+      "recordedContent": "도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-3major-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "목디스크 진단을 받았으며, 이용자가 중증질환 해당 여부를 질문함. 이는 약관상 정의된 산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)에 해당하지 않는 비중증 질환임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-6",
+        "rider_severe::art3-disease-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술이나 장기이식 등의 처치에 대한 언급이 없으며, 일반적인 물리치료와 검사 위주의 진료임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_institution_and_special_exclusion",
+      "title": "방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-3-5",
+        "rider_severe::art4-disease-3-5",
+        "base::art4-disease-1-5",
+        "rider_non_severe::art4-disease-1-5",
+        "rider_severe::art4-disease-1-5",
+        "rider_non_severe::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "대학병원이 아닌 척추/신경외과 방문하였으며, 한방병원은 아님.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증, 세부산정내역서 및 응급실 진료기록부"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-3-da"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 특별약관이 가입되어 있을 것으로 추정하며, 중증 비급여 실손의료비 특별약관 가입 여부는 알지 못함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::art3-3major-7",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "나 병원 다녀왔어",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:42:26.7421462+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "병원에 다녀오셨군요. 고생 많으셨습니다. 정확한 보장 내용과 청구 가능 여부를 확인해 드리기 위해, 현재 가입하고 계신 보험 상품명을 알려주시겠어요? (예: KB개인실손의료비보험 등)",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:42:26.7421462+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "맞아 그거였을ㅇ거야",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:42:46.6521502+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "네, 확인 감사합니다. 정확한 보장 가능 여부를 확인해 드리기 위해 몇 가지만 여쭤볼게요.\n\n먼저, 어떤 증상이나 진단으로 병원에 다녀오셨나요? 그리고 입원해서 치료를 받으셨는지, 아니면 외래 진료만 받으셨는지 알려주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:42:46.6521502+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "나 목디스크였나 팔에 힘이 안들어가서 병원갔더니 목디스크같다며 검사해보자더라고 그래서 검사했더니 목디스크래",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:43:26.2080882+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "목디스크 진단을 받으셨군요. 팔에 힘이 안 들어가셔서 많이 불편하셨을 것 같습니다.\n\n정확한 보상 범위를 확인하기 위해 두 가지만 더 여쭤볼게요. 이번에 병원에서 입원해서 치료를 받으셨나요, 아니면 외래 진료만 받으셨나요? 그리고 혹시 도수치료나 체외충격파 같은 물리치료도 함께 받으셨는지 궁금합니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1"
+      ],
+      "timestamp": "2026-11-28T23:43:26.2080882+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "외래 진료가 뭔데? 병원에 입원은 했는데, 그리고 도수치료나 체외충격파가 뭔지 잘 몰라 등쪽에 뭔가 따뜻한걸로 찌릿거리는 것 같은 기구 써서 찜질같은거 하긴 했는데",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:44:36.229633+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "외래 진료는 입원하지 않고 병원을 방문해서 진료만 받고 돌아오시는 것을 말해요. 이미 입원해서 치료받으셨다고 하니 외래 부분은 신경 쓰지 않으셔도 됩니다!\n\n물리치료에 대해서도 자세히 알려주셔서 감사합니다. 말씀하신 찜질이나 전기 자극 치료는 일반적인 물리치료에 해당하여 보장 가능성이 높습니다.\n\n마지막으로 정확한 보상 금액을 확인하기 위해 두 가지만 더 여쭤볼게요.\n\n1. 혹시 이번 치료가 암이나 희귀질환처럼 국가에서 지원하는 '산정특례' 대상 질환으로 치료받으신 건가요?\n2. 병원 영수증을 보셨을 때, 내신 비용이 '급여' 칸에 적혀 있었나요, 아니면 '비급여' 칸에 적혀 있었나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:44:36.229633+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "user",
+      "content": "아까 말하지 않았나? 목디스크라고, 그리고 비급여쪽에 적혀있던데",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:45:15.6092279+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "assistant",
+      "content": "네, 목디스크라고 말씀하신 점 다시 한번 확인했습니다! 제가 꼼꼼히 챙기려다 보니 다시 여쭤보게 되었네요. 죄송합니다.\n\n이제 거의 다 확인되었습니다. 마지막으로 두 가지만 더 여쭤볼게요.\n\n1. 혹시 이번에 방문하신 병원이 대학병원 같은 큰 병원이었나요? 아니면 일반 정형외과나 한방병원 같은 곳이었나요?\n2. 가입하신 보험 중에 '비급여 특별약관'이라는 것이 따로 있는지 혹시 알고 계신가요? (잘 모르셔도 괜찮습니다. 보험증권이나 앱에서 확인 가능하세요!)",
+      "citedClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ],
+      "timestamp": "2026-11-28T23:45:15.6092279+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "user",
+      "content": "대학병원은 아니었어 척추? 신경외과 쪽이었어 한방은 아니고 특별약관 아마 있었을거야",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:46:11.3597839+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "assistant",
+      "content": "상세히 알려주셔서 감사합니다. 이제 거의 모든 확인이 끝났습니다!\n\n마지막으로 한 가지만 더 여쭤볼게요. 가입하신 보험 중에 '중증 비급여 실손의료비(특별약관1)'라는 항목도 함께 가입되어 있으신가요? \n\n이 부분은 잘 모르셔도 괜찮습니다. 보험증권이나 보험사 앱에서 확인하실 수 있으며, 정확히 모르신다면 '모른다'고 말씀해 주세요. 바로 분석 결과 안내해 드리겠습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:46:11.3597839+09:00"
+    },
+    {
+      "turn": 7,
+      "role": "user",
+      "content": "그런데 목디스크가 중증질환인가?",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:47:24.5224983+09:00"
+    },
+    {
+      "turn": 7,
+      "role": "assistant",
+      "content": "",
+      "citedClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ],
+      "timestamp": "2026-11-28T23:47:24.5224983+09:00"
+    },
+    {
+      "turn": 8,
+      "role": "user",
+      "content": "대답은?",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:47:41.8226532+09:00"
+    },
+    {
+      "turn": 8,
+      "role": "assistant",
+      "content": "궁금하셨죠! 결론부터 말씀드리면, 목디스크는 보험 약관에서 말하는 '중증질환(산정특례 대상 질환)'에 해당하지 않습니다.\n\n약관에서 말하는 중증질환은 암, 뇌혈관질환, 심장질환, 희귀질환처럼 국가에서 의료비 지원을 해주는 아주 특별한 경우만을 의미해요. 그래서 고객님의 목디스크 치료비는 '중증 비급여'가 아니라 '비중증 비급여' 항목으로 보상 범위가 결정됩니다.\n\n이제 마지막으로 하나만 더 확인하면 분석이 끝납니다. 아까 여쭤봤던 '중증 비급여 실손의료비(특별약관1)'라는 항목에 가입되어 있으신지 혹시 확인이 가능하실까요? 잘 모르시겠다면 그냥 '모른다'고 편하게 말씀해 주세요!",
+      "citedClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ],
+      "timestamp": "2026-11-28T23:47:41.8226532+09:00"
+    },
+    {
+      "turn": 9,
+      "role": "user",
+      "content": "모르겠어",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-28T23:48:02.4798517+09:00"
+    },
+    {
+      "turn": 9,
+      "role": "assistant",
+      "content": "### [1. 약관 원문 기준 안내]\n\n**결론부터 말씀드리면, 고객님이 받으신 목디스크 치료비는 약관상 '비중증 비급여' 항목으로 보상 대상에 포함됩니다.**\n\n- **질환 분류**: 말씀하신 목디스크는 약관 [특별약관1/2 제2조]에서 정의하는 '산정특례 대상 질환(암, 뇌혈관, 심장, 희귀질환 등 나라에서 지정한 중증질환)'에 해당하지 않습니다. 따라서 중증 비급여가 아닌 **'비중증 비급여(특별약관2)'** 기준에 따라 보상이 진행됩니다.\n- **비급여 치료비**: 영수증상 비급여 항목에 적힌 비용은 약관 [특별약관2 제3조]에 따라 본인이 실제로 부담한 금액에서 공제금액을 뺀 금액을 보상받으실 수 있습니다.\n- **입원 치료비**: 병원에 입원하여 치료를 받으셨으므로, 약관 [보통약관 <붙임1>]의 입원 정의(의사 인정 하에 6시간 이상 체류 및 관리)를 충족한다면 입원 의료비로 청구가 가능합니다.\n- **물리치료**: 등 부위에 받으신 온열 및 전기 자극 치료는 일반적인 물리치료에 해당하며, 이는 약관상 보상 가능한 범위에 포함됩니다.\n\n### [2. 추가 확인이 필요한 사항]\n\n**'중증 비급여 실손의료비(특별약관1)' 가입 여부에 따라 보상 비율이 달라질 수 있습니다.**\n\n- **특별약관1에 가입된 경우**: 산정특례 대상 질환이 아니므로, 해당 특약의 '3대 비급여' 보장 내용은 적용되지 않지만, 다른 질병 비급여 항목의 보상 비율(70% 등)이 적용될 수 있습니다.\n- **특별약관2(비중증)만 가입된 경우**: 약관 [특별약관2 제3조]에 따라 입원 비급여 의료비의 50% 등을 보상받게 됩니다.\n\n정확한 보상 금액은 가입하신 담보 구성에 따라 차이가 있으므로, **보험증권이나 보험사 앱**을 통해 '특별약관1(중증)' 가입 여부를 최종 확인해 보시길 권장합니다.\n\n### [3. 실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사 시에는 기억보다 **객관적인 의료 기록**이 중요합니다. 청구 전 아래 서류를 점검해 보세요.\n\n- **입원 적정성 확인**: 단순히 병실에 머문 것이 아니라, 의사의 관찰과 관리가 필요했다는 점이 중요합니다. **[입퇴원확인서]**와 함께 입원 중 어떤 처치를 받았는지 기록된 **[간호기록지]**나 **[입원경과기록지]**를 함께 준비하시면 심사가 더 원활합니다.\n- **상세 비용 확인**: 비급여 항목 중 정확히 어떤 치료를 받았는지 확인하기 위해 **[진료비 세부산정내역서]**를 반드시 제출하시기 바랍니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "base::att1-admission"
+      ],
+      "timestamp": "2026-11-28T23:48:02.4798517+09:00"
+    }
+  ]
+}

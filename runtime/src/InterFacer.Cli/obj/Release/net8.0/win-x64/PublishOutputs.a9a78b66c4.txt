@@ -1,0 +1,2 @@
+d:\PJ_IF\runtime\dist\appsettings.json
+d:\PJ_IF\runtime\dist\InterFacer.Cli.exe

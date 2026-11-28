@@ -1,0 +1,233 @@
+{
+  "_comment": "insurance_mini 전용 정규화 규칙. 핵심 포인트: 1) 정밀 괄호 마스킹으로 예방접종(... 예방주사 제외) 키워드 보존, 2) 단일 문자열 ScopeInferenceRule을 통한 부정 접두사 무충돌 분기, 3) 특약 내 sameScopeOnly: true로 특약 간 링크 오염 차단.",
+  "domainId": "insurance_mini",
+  "version": "1.1.0",
+  "articleInclusionPolicy": {
+    "domainCompilationPurpose": "실손의료보험 청구·보상 판별 미니 검증 세트: 보장 요건, 공제·한도, 면책·예외 단서 및 용어 정의 데이터만 컴파일한다.",
+    "applyOnlyTo": "ArticleClausesOnly",
+    "nonArticlePolicyNote": "의학용어 순화표(purifiedTermPairs) 및 <붙임1> 용어의 정의 등 비조문 정의 영역은 선별 배제 없이 수록한다.",
+    "includeArticleCategories": [
+      "보장종목별 보상내용, 공제금액 및 보험가입금액 한도 조문",
+      "보상하지 않는 사항(면책), 예외 보상 단서 및 특약 라우팅 조문",
+      "준용 규정 및 필수 추가약관 면책 조문"
+    ],
+    "skipArticleCategories": [
+      "보험료 납입·연체·해지·환급·파산 등 일반 계약유지 행정 조문",
+      "관할법원·개인정보보호·예금자보호·비급여 공개제도 안내 등 비청구 일반 조문"
+    ]
+  },
+  "provisoDetection": {
+    "exceptionMarkers": [
+      "다만,",
+      "다만 ",
+      "(단,",
+      "(다만,",
+      "보상합니다)",
+      "치료 목적으로 보아 보상",
+      "경우는 제외)",
+      "제외)",
+      "제외합니다)"
+    ]
+  },
+  "exclusionScopeDetection": {
+    "itemSpecificMarkers": [
+      "관련하여 소요된 비용",
+      "간병비",
+      "치료행위에 수반된 일체의 의료비"
+    ]
+  },
+  "textMaskingForTagScan": {
+    "ignoredParentheticalPatterns": [
+      "\\([^)]*제외합니다\\)",
+      "\\([^)]*비급여[^)]*제외[^)]*\\)"
+    ]
+  },
+  "scopeStructuralInference": [
+    {
+      "matchInScopeOrParent": "(급여 실손",
+      "matchInCoverageItem": null,
+      "onlyForRoles": [
+        "Coverage",
+        "Limit"
+      ],
+      "addTag": "급여"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "상해급여",
+      "onlyForRoles": [],
+      "addTag": "급여"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "질병급여",
+      "onlyForRoles": [],
+      "addTag": "급여"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "상해",
+      "onlyForRoles": [],
+      "addTag": "상해"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "질병",
+      "onlyForRoles": [],
+      "addTag": "질병"
+    },
+    {
+      "matchInScopeOrParent": "(중증 비급여",
+      "matchInCoverageItem": null,
+      "onlyForRoles": [
+        "Definition",
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
+      "addTag": "중증"
+    },
+    {
+      "matchInScopeOrParent": "(비중증 비급여",
+      "matchInCoverageItem": null,
+      "onlyForRoles": [
+        "Definition",
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
+      "addTag": "비중증"
+    },
+    {
+      "matchInScopeOrParent": "비급여 실손의료비)",
+      "matchInCoverageItem": null,
+      "onlyForRoles": [
+        "Definition",
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
+      "addTag": "비급여"
+    }
+  ],
+  "autoLinkingRules": [
+    {
+      "_comment": "보통약관 <붙임1> [입원] 공통 정의 참조만 sameScopeOnly: false 허용",
+      "ruleId": "link_to_base_admission_definition",
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "입원(입원실료",
+        "입원실료",
+        "자의적으로 입원"
+      ],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[입원]",
+      "sameScopeOnly": false
+    },
+    {
+      "_comment": "특약 내부 정의 참조는 반드시 sameScopeOnly: true로 격리하여 특약2가 특약1 조항을 끌어오지 않도록 방어",
+      "ruleId": "link_rehab_to_scope_musculo_definition",
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "근골격계 이학요법치료",
+        "근골격계이학요법치료"
+      ],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[근골격계 이학요법치료]",
+      "sameScopeOnly": true
+    },
+    {
+      "ruleId": "link_nutrient_or_3major_to_scope_injection_definition",
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "영양제, 비타민제",
+        "주사치료를 받아"
+      ],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[주사료]",
+      "sameScopeOnly": true
+    },
+    {
+      "ruleId": "link_base_coverage_to_scope_limit",
+      "whenClauseRoleIn": [
+        "Coverage"
+      ],
+      "whenTextContainsAny": [
+        "제5조(보험가입금액 한도 등)"
+      ],
+      "targetClauseRole": "Limit",
+      "targetTextMustContain": null,
+      "sameScopeOnly": true
+    }
+  ],
+  "statuteExtraction": {
+    "validTitleIndicators": [
+      "법$",
+      "법률$",
+      "시행령$",
+      "시행규칙$",
+      "규칙$",
+      "고시",
+      "기준",
+      "규정$",
+      "목록표",
+      "상대가치점수"
+    ],
+    "ignoredBracketTitles": [
+      "근골격계 이학요법치료·체외충격파치료",
+      "피보험자 본인의 가족관계등록상 또는 주민등록상에 기재된 배우자"
+    ],
+    "categoryRules": [
+      { "pattern": "시행령$", "category": "시행령" },
+      { "pattern": "시행규칙$|규칙$", "category": "시행규칙" },
+      { "pattern": "고시|기준|규정$|목록표|상대가치점수", "category": "고시_기준" },
+      { "pattern": "법$|법률$", "category": "법률" }
+    ],
+    "lawSlugMap": {
+      "국민건강보험법": "nhis_act",
+      "국민건강보험법 시행규칙": "nhis_enf_rule",
+      "국민건강보험 요양급여의 기준에 관한 규칙": "nhis_care_rule",
+      "의료급여법": "medical_aid_act",
+      "의료급여법 시행령": "medical_aid_decree",
+      "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수": "nhis_benefit_schedule",
+      "민법": "civil_act",
+      "상법": "commercial_act",
+      "국가유공자 등 예우 및 지원에 관한 법률": "national_merit_act",
+      "독립유공자 예우에 관한 법률": "independence_merit_act",
+      "의료법": "medical_service_act",
+      "약사법": "pharmaceutical_affairs_act",
+      "의약품등 분류번호에 관한 규정": "drug_class_reg"
+    }
+  },
+  "scoring": {
+    "layer1Weight": 6,
+    "layer2Weight": 4,
+    "layer3Weight": 16,
+    "lexicalMatchBoost": 3,
+    "minActivationScore": 6,
+    "capLayer1WhenLayer3Unmatched": true,
+    "defaultMaxActiveClauses": 24,
+    "sampleKeywordsPerMenuItem": 8
+  },
+  "singleCharKoreanParticles": [
+    "이", "가", "을", "를", "은", "는", "도", "만", "에", "에서",
+    "으로", "로", "과", "와", "이라", "랑", "이나", "부터", "까지",
+    "조차", "마저", "뿐", "의", "들"
+  ],
+  "llmAnnotator": {
+    "enabled": false,
+    "baseUrl": "",
+    "modelName": "",
+    "promptPath": "",
+    "timeoutSeconds": 60
+  }
+}

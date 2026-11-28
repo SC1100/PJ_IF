@@ -13,3 +13,4 @@ d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infra
 d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\refint\InterFacer.Infrastructure.dll
 d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.pdb
 d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\ref\InterFacer.Infrastructure.dll
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Debug\net8.0\InterFacer.Infrastructure.sourcelink.json

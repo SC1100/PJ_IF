@@ -17,3 +17,4 @@ d:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Debug\net8.0\refint\InterFacer.Ins
 d:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Debug\net8.0\InterFacer.Inspector.pdb
 d:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Debug\net8.0\InterFacer.Inspector.genruntimeconfig.cache
 d:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Debug\net8.0\ref\InterFacer.Inspector.dll
+d:\PJ_IF\runtime\src\InterFacer.Inspector\obj\Debug\net8.0\InterFacer.Inspector.sourcelink.json

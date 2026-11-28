@@ -1,0 +1,62 @@
+{
+  "_comment": "대화 중 되묻기 대신 상담 시트 detectedIssues에 조용히 마킹(Silent Flagging)되어 최종 브리핑 서류 가이던스로 출력되는 쟁점 템플릿.",
+  "domainId": "insurance_mini",
+  "version": "1.0.0",
+  "description": "다중 스코프 실손 미니 예시용 실무 경계 쟁점 플레이북 (3종)",
+  "playbooks": [
+    {
+      "issuePatternId": "issue_nutrient_offlabel_purpose",
+      "title": "영양제·비타민제 식약처 허가사항 및 복합 투여 경계",
+      "triggerClauseRoles": [
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "약제처방"
+      ],
+      "triggerTextKeywords": [
+        "영양제, 비타민제"
+      ],
+      "contestedIssueSummary": "영양제·비타민제는 원칙적 면책이나 약사법령상 허가사항(효능·효과·용법·용량)대로 질병 치료에 단독 또는 적법 병용 투여된 경우 예외 보상되므로, 혼합 투여 약제 중 미허가 약제 포함 여부가 핵심 심사 기준이 됩니다.",
+      "documentCheckPoints": [
+        "진료비 세부내역서상 투여 약제 정식 명칭 및 코드",
+        "의사 소견서상 대상 질환 및 식약처 허가 효능 부합 여부"
+      ]
+    },
+    {
+      "issuePatternId": "issue_rehab_10sessions_improvement",
+      "title": "도수·체외충격파 10회 초과 시 객관적 병변 호전 입증 경계",
+      "triggerClauseRoles": [
+        "Coverage"
+      ],
+      "triggerAnyTags": [
+        "근골격계도수체외충격파"
+      ],
+      "triggerTextKeywords": [
+        "최초 10회 보장하고"
+      ],
+      "contestedIssueSummary": "특별약관1 3대비급여 도수·체외충격파치료는 최초 10회 이후 이학적 검사(ROM·MMT 등)나 초음파 검사로 체절기능부전 등의 객관적 증상 개선이 확인된 경우에 한해 10회 단위로 연간 50회까지 보상됩니다.",
+      "documentCheckPoints": [
+        "10회 단위 전후 관절가동범위(ROM)·근력검사(MMT)·초음파 등 객관적 평가 기록지",
+        "산정특례 대상 질환과의 직접적 치료 인과관계 소견"
+      ]
+    },
+    {
+      "issuePatternId": "issue_sleep_apnea_g473",
+      "title": "단순 코골음 면책 vs 수면무호흡증(G47.3) 예외 보상 경계",
+      "triggerClauseRoles": [
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "수면무호흡코골이"
+      ],
+      "triggerTextKeywords": [
+        "G47.3"
+      ],
+      "contestedIssueSummary": "단순 코골음 비급여 치료는 보상 제외 대상이나, 수면다원검사 등을 통해 한국표준질병사인분류상 수면무호흡증(G47.3)으로 진단된 치료는 약관 단서에 따라 보상 대상에 해당합니다.",
+      "documentCheckPoints": [
+        "진단서상 질병분류기호 G47.3 명시 여부",
+        "수면다원검사 결과지"
+      ]
+    }
+  ]
+}

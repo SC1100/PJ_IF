@@ -28,6 +28,7 @@ public sealed class DiagnosticSinkTests
                 Enabled = true,
                 LogDirectory = "logs",
                 JsonlSubDirectory = "jsonl",
+                SheetLogSubDirectory = "sheet",
                 MaxRetainedLogFiles = 20,
                 LogFullLlmPayloads = true
             };
@@ -40,6 +41,8 @@ public sealed class DiagnosticSinkTests
             Assert.Equal("jsonl", Path.GetFileName(Path.GetDirectoryName(sink.JsonlFilePath)));
             Assert.Equal("20261127-09-05-42.log", Path.GetFileName(sink.ReadableLogFilePath));
             Assert.Equal("logs", Path.GetFileName(Path.GetDirectoryName(sink.ReadableLogFilePath)));
+            Assert.Equal("20261127-09-05-42.log", Path.GetFileName(sink.SheetLogFilePath));
+            Assert.Equal("sheet", Path.GetFileName(Path.GetDirectoryName(sink.SheetLogFilePath)));
 
             sink.Emit(new DiagnosticEvent
             {
@@ -52,6 +55,18 @@ public sealed class DiagnosticSinkTests
                 Summary = "사용자 입력 수신",
                 DetailText = "실손 보험 수액 청구 되나요?",
                 RawPayloadJson = "{\"raw\":true}"
+            });
+
+            sink.Emit(new DiagnosticEvent
+            {
+                Timestamp = fixedTime,
+                SessionId = "sess_test",
+                TurnNumber = 1,
+                Stage = "SheetMirror",
+                EventType = JsonlDiagnosticSink.SheetMirrorEventType,
+                Severity = DiagnosticSeverity.Info,
+                Summary = "사용자 입력: 실손 보험 수액 청구 되나요?",
+                DetailText = "================ 현재 상담 시트 요약 ================\n  현재 상태 : <ContextGathering>"
             });
 
             // 싱크가 아직 열려 있는 상태에서 Inspector처럼 FileShare.ReadWrite로 즉시 실시간 읽기 가능해야 함
@@ -69,18 +84,31 @@ public sealed class DiagnosticSinkTests
                 readableContent = sr.ReadToEnd();
             }
 
+            string sheetContent;
+            using (var fs = new FileStream(sink.SheetLogFilePath!, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            using (var sr = new StreamReader(fs, Encoding.UTF8))
+            {
+                sheetContent = sr.ReadToEnd();
+            }
+
             Assert.Contains("UserInputReceived", jsonlContent, StringComparison.Ordinal);
             Assert.Contains("실손 보험 수액 청구 되나요?", jsonlContent, StringComparison.Ordinal);
             Assert.Contains("\\\"raw\\\":true", jsonlContent, StringComparison.Ordinal);
+            Assert.Contains(JsonlDiagnosticSink.SheetMirrorEventType, jsonlContent, StringComparison.Ordinal);
 
             Assert.Contains("UserInputReceived", readableContent, StringComparison.Ordinal);
             Assert.Contains("실손 보험 수액 청구 되나요?", readableContent, StringComparison.Ordinal);
             Assert.DoesNotContain("\"raw\":true", readableContent, StringComparison.Ordinal);
+            Assert.DoesNotContain("현재 상담 시트 요약", readableContent, StringComparison.Ordinal);
+
+            Assert.Contains("[Turn 1] 사용자 입력: 실손 보험 수액 청구 되나요?", sheetContent, StringComparison.Ordinal);
+            Assert.Contains("현재 상태 : <ContextGathering>", sheetContent, StringComparison.Ordinal);
 
             // 동일 초에 두 번째 싱크가 생성되면 -2 접미사로 충돌 회피
             using var secondSink = new JsonlDiagnosticSink(settings, resolver, fixedTime);
             Assert.Equal("20261127-09-05-42-2.jsonl", Path.GetFileName(secondSink.JsonlFilePath));
             Assert.Equal("20261127-09-05-42-2.log", Path.GetFileName(secondSink.ReadableLogFilePath));
+            Assert.Equal("20261127-09-05-42-2.log", Path.GetFileName(secondSink.SheetLogFilePath));
         }
         finally
         {
@@ -130,14 +158,22 @@ public sealed class DiagnosticSinkTests
                 .OrderBy(n => n, StringComparer.Ordinal)
                 .ToList();
 
+            var sheetFiles = Directory.GetFiles(Path.Combine(tempRoot, "logs", "sheet"), "*.log")
+                .Select(Path.GetFileName)
+                .OrderBy(n => n, StringComparer.Ordinal)
+                .ToList();
+
             Assert.Equal(20, logFiles.Count);
             Assert.Equal(20, jsonlFiles.Count);
+            Assert.Equal(20, sheetFiles.Count);
 
             // 가장 오래된 0~2초 파일 3개가 제거되고 3~22초 파일 20개가 남아야 함
             Assert.Equal("20261127-01-00-03.log", logFiles.First());
             Assert.Equal("20261127-01-00-22.log", logFiles.Last());
             Assert.Equal("20261127-01-00-03.jsonl", jsonlFiles.First());
             Assert.Equal("20261127-01-00-22.jsonl", jsonlFiles.Last());
+            Assert.Equal("20261127-01-00-03.log", sheetFiles.First());
+            Assert.Equal("20261127-01-00-22.log", sheetFiles.Last());
         }
         finally
         {
@@ -211,6 +247,7 @@ public sealed class DiagnosticSinkTests
 
             Assert.Null(sink.JsonlFilePath);
             Assert.Null(sink.ReadableLogFilePath);
+            Assert.Null(sink.SheetLogFilePath);
             Assert.False(Directory.Exists(Path.Combine(tempRoot, "logs")));
         }
         finally
@@ -298,6 +335,7 @@ public sealed class DiagnosticSinkTests
     {
         public string? JsonlFilePath => null;
         public string? ReadableLogFilePath => null;
+        public string? SheetLogFilePath => null;
         public bool LogFullLlmPayloads => true;
         public void Emit(DiagnosticEvent diagnosticEvent) => target.Add(diagnosticEvent);
     }

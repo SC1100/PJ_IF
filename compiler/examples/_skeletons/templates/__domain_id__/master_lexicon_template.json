@@ -1,0 +1,48 @@
+{
+  "_comment": "신규 도메인 어휘 사전 스켈레톤. 주의(B05): 컴파일러의 policySignals 스캔은 단순 부분문자열(Contains) 매칭이므로, 부정 접두사('비'/'미') 어구에 포함되는 짧은 단어는 policySignals에 넣지 말고 scopeStructuralInference를 활용하십시오.",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "__DOMAIN_LEXICON_DESCRIPTION__",
+  "entries": [
+    {
+      "tagId": "__L1_PRIMARY_TAG__",
+      "policySignals": [
+        "__EXACT_CONTRACT_SIGNAL_PHRASE__"
+      ],
+      "everydayTerms": [
+        "__USER_SINGLE_NOUN_1__",
+        "__USER_SINGLE_NOUN_2__"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "계약특칙",
+      "policySignals": [
+        "준용합니다"
+      ],
+      "everydayTerms": [
+        "한도",
+        "특약"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "__L2_CONDITION_TAG__",
+      "policySignals": [],
+      "everydayTerms": [
+        "__CONDITION_EVERYDAY_TERM__"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "__L3_SPECIFIC_TAG__",
+      "policySignals": [
+        "__SPECIFIC_CLAUSE_SIGNAL__"
+      ],
+      "everydayTerms": [
+        "__SPECIFIC_EVERYDAY_TERM__"
+      ],
+      "codePatterns": []
+    }
+  ]
+}

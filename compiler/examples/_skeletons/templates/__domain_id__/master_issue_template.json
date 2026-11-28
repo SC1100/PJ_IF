@@ -1,0 +1,26 @@
+{
+  "_comment": "신규 도메인 실무 경계 쟁점 플레이북 스켈레톤 (대화 중 되묻기 대신 시트 detectedIssues에 조용히 마킹 후 최종 브리핑 서류 안내로 연결).",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "__DOMAIN_ISSUE_TEMPLATE_DESCRIPTION__",
+  "playbooks": [
+    {
+      "issuePatternId": "issue___BOUNDARY_CASE__",
+      "title": "__ISSUE_TITLE__",
+      "triggerClauseRoles": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "__L3_SPECIFIC_TAG__"
+      ],
+      "triggerTextKeywords": [
+        "__CONTESTED_TEXT_MARKER__"
+      ],
+      "contestedIssueSummary": "__NEUTRAL_OPERATIONAL_BOUNDARY_SUMMARY__",
+      "documentCheckPoints": [
+        "__DOCUMENT_TO_CHECK_1__"
+      ]
+    }
+  ]
+}

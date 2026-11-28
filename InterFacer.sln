@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterFacer.Normalizer", "src\InterFacer.Normalizer\InterFacer.Normalizer.csproj", "{8B6F2C4A-9D1E-4F3B-A5C7-1E2D3F4A5B6C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterFacer.Normalizer", "compiler\src\InterFacer.Normalizer\InterFacer.Normalizer.csproj", "{8B6F2C4A-9D1E-4F3B-A5C7-1E2D3F4A5B6C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterFacer.Core", "runtime\src\InterFacer.Core\InterFacer.Core.csproj", "{4539CA65-D82E-4E7E-BB8C-D26CFC4EE3B6}"
 EndProject

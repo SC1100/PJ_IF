@@ -28,7 +28,8 @@ public sealed class TurnOrchestratorE2ETests
         {
             Engine = new EngineSettings
             {
-                MaxActiveClauses = 8,
+                MaxActiveClauses = 24,
+                MaxActivatedClausesHardCap = 48,
                 EnableLazyVersionResolution = true,
                 EnableLazyRiderResolution = true,
                 EnableShortCircuitExclusion = true,
@@ -101,7 +102,7 @@ public sealed class TurnOrchestratorE2ETests
                     },
                     ExcludesEntireGoal = false,
                     NextAction = Stage2NextActions.AskQuestion,
-                    CitedClauseIds = new List<string> { "rider_severe::4-common-3-checkup" },
+                    CitedClauseIds = new List<string> { "rider_severe::art4-common-3-ga" },
                     ResponseMessage = "중증 비급여 실손의료비 특약에 가입되어 계신지 아실까요?"
                 },
                 _ => throw new InvalidOperationException($"Unexpected role: {req.StageRole}")
@@ -126,7 +127,7 @@ public sealed class TurnOrchestratorE2ETests
             Assert.Contains("대장에 작은 혹", stage1Req.Messages.Last().Content, StringComparison.Ordinal);
             Assert.Contains("KB실손이요", stage1Req.Messages.Last().Content, StringComparison.Ordinal);
 
-            Assert.Contains("rider_severe::4-common-3-checkup", orchestrator.CurrentSheet.ActivatedClauseIds);
+            Assert.Contains("rider_severe::art4-common-3-ga", orchestrator.CurrentSheet.ActivatedClauseIds);
             Assert.Contains(orchestrator.CurrentSheet.DetectedIssues, i => i.IssueId == "issue_checkup_abnormal_followup");
         }
         finally
@@ -175,7 +176,7 @@ public sealed class TurnOrchestratorE2ETests
                                 Status = "Filled",
                                 RecordedContent = "입원 기간 간병인 비용 및 진단서 발급비 단독 청구 문의",
                                 TriggersExclusion = true,
-                                TriggeredExclusionClauseIds = new List<string> { "rider_severe::4-disease-3-5" }
+                                TriggeredExclusionClauseIds = new List<string> { "rider_severe::art4-disease-3-5" }
                             }
                         },
                         ExcludesEntireGoal = true,
@@ -189,7 +190,7 @@ public sealed class TurnOrchestratorE2ETests
                 return new Stage2ReasonerResponseDto
                 {
                     NextAction = Stage2NextActions.FinalBriefing,
-                    CitedClauseIds = new List<string> { "rider_severe::4-disease-3-5", "fake::hallucinated-999" },
+                    CitedClauseIds = new List<string> { "rider_severe::art4-disease-3-5", "fake::hallucinated-999" },
                     ResponseMessage = "### [1. 약관 원문 기준 안내]\n말씀하신 간병비와 진단서 등 제증명료는 약관 제4조(보상하지 않는 사항)상 보상 제외 사유로 명시되어 있습니다."
                 };
             }
@@ -212,7 +213,7 @@ public sealed class TurnOrchestratorE2ETests
 
             // ResponseGuardrail: DB 원문 스트링 직접 결합 + 면책 고지 결합 + 이어하기 안내 + 환각 ID 제거 검증
             Assert.Contains("[근거 약관 원문", turn1.AssistantMessage, StringComparison.Ordinal);
-            Assert.Contains("rider_severe::4-disease-3-5", turn1.AssistantMessage, StringComparison.Ordinal);
+            Assert.Contains("rider_severe::art4-disease-3-5", turn1.AssistantMessage, StringComparison.Ordinal);
             Assert.DoesNotContain("fake::hallucinated-999", turn1.AssistantMessage, StringComparison.Ordinal);
             Assert.Contains("간병비", turn1.AssistantMessage, StringComparison.Ordinal);
             Assert.Contains("[안내 및 면책 고지]", turn1.AssistantMessage, StringComparison.Ordinal);
@@ -222,7 +223,7 @@ public sealed class TurnOrchestratorE2ETests
             Assert.NotNull(saved);
             var assistantMsg = saved!.Messages.Last(m => m.Role == "assistant");
             Assert.DoesNotContain("[근거 약관 원문", assistantMsg.Content, StringComparison.Ordinal);
-            Assert.Equal(new[] { "rider_severe::4-disease-3-5" }, assistantMsg.CitedClauseIds);
+            Assert.Equal(new[] { "rider_severe::art4-disease-3-5" }, assistantMsg.CitedClauseIds);
         }
         finally
         {
@@ -283,7 +284,7 @@ public sealed class TurnOrchestratorE2ETests
                     },
                     ExcludesEntireGoal = false,
                     NextAction = Stage2NextActions.AskQuestion,
-                    CitedClauseIds = new List<string> { "rider_severe::3-disease-1" },
+                    CitedClauseIds = new List<string> { "rider_severe::art3-disease-1" },
                     ResponseMessage = "이번에 진료를 받으신 증상이나 진단명이 무엇이었는지 말씀해 주시겠어요?"
                 };
             }
@@ -341,12 +342,20 @@ public sealed class TurnOrchestratorE2ETests
                     };
                 }
 
-                // 2턴: 나머지 항목들에 대해 "모르겠어요" 및 기본 정보 입력 (느슨한 책갈피로 추가된 무관 항목은 NotApplicable 마감)
+                // 2턴: 나머지 항목들에 대해 "모르겠어요" 및 기본 정보 입력 (느슨한 책갈피로 추가된 무관 항목·타 선택특약 마감)
                 return new Stage1AnalyzerResponseDto
                 {
                     DetectedGoalSummary = "암 치료 중 영양수액 청구 여부",
                     SituationSummary = "영수증 급여구분과 식약처 허가 치료목적 처방 여부는 아직 미확인",
                     SelectedTagIds = new List<string> { "영양비타민호르몬" },
+                    DetectedContractClues = new Stage1ContractCluesDto
+                    {
+                        RiderUpdates = new List<Stage1RiderUpdateDto>
+                        {
+                            new() { ScopeId = "rider_non_severe_non_covered", State = "NotSubscribed" },
+                            new() { ScopeId = "rider_nhis_non_subscriber", State = "NotSubscribed" }
+                        }
+                    },
                     FieldUpdates = new List<Stage1FieldUpdateDto>
                     {
                         new() { FieldId = "field_treatment_context", Status = "Filled", RecordedContent = "암 치료 중 내원" },
@@ -358,7 +367,8 @@ public sealed class TurnOrchestratorE2ETests
                         new() { FieldId = "field_surgical_functional_purpose", Status = "NotApplicable", RecordedContent = "수술·성형 해당 없음" },
                         new() { FieldId = "field_specific_disease_kcd_exception", Status = "NotApplicable", RecordedContent = "특정 면책 질환 해당 없음" },
                         new() { FieldId = "field_institution_and_special_exclusion", Status = "NotApplicable", RecordedContent = "국내 일반 의료기관 진료" },
-                        new() { FieldId = "field_rehab_musculoskeletal", Status = "NotApplicable", RecordedContent = "도수·재활치료 해당 없음" }
+                        new() { FieldId = "field_rehab_musculoskeletal", Status = "NotApplicable", RecordedContent = "도수·재활치료 해당 없음" },
+                        new() { FieldId = "field_contract_scope_or_special_exclusion", Status = "NotApplicable", RecordedContent = "특수 면책 해당 없음" }
                     }
                 };
             }
@@ -381,12 +391,12 @@ public sealed class TurnOrchestratorE2ETests
                                 Status = "Filled",
                                 RecordedContent = "비타민 영양수액 투여",
                                 TriggersExclusion = true,
-                                TriggeredExclusionClauseIds = new List<string> { "rider_severe::4-disease-3-2" }
+                                TriggeredExclusionClauseIds = new List<string> { "rider_severe::art4-disease-3-2" }
                             }
                         },
                         ExcludesEntireGoal = true,
                         NextAction = Stage2NextActions.ReadyForBriefing,
-                        CitedClauseIds = new List<string> { "rider_severe::4-disease-3-2" },
+                        CitedClauseIds = new List<string> { "rider_severe::art4-disease-3-2" },
                         ResponseMessage = string.Empty
                     };
                 }
@@ -397,7 +407,7 @@ public sealed class TurnOrchestratorE2ETests
                     return new Stage2ReasonerResponseDto
                     {
                         NextAction = Stage2NextActions.AskQuestion,
-                        CitedClauseIds = new List<string> { "rider_severe::4-disease-3-2" },
+                        CitedClauseIds = new List<string> { "rider_severe::art4-disease-3-2" },
                         ResponseMessage = "영수증상 비급여 항목인지, 그리고 산정특례 암 치료가 현재 진행 중이신지 알려주실 수 있을까요?"
                     };
                 }
@@ -406,7 +416,7 @@ public sealed class TurnOrchestratorE2ETests
                 return new Stage2ReasonerResponseDto
                 {
                     NextAction = Stage2NextActions.FinalBriefing,
-                    CitedClauseIds = new List<string> { "rider_severe::4-disease-3-2", "rider_severe::3-disease-1" },
+                    CitedClauseIds = new List<string> { "rider_severe::art4-disease-3-2", "rider_severe::art3-disease-1" },
                     ResponseMessage = "### [1. 약관 원문 기준 안내]\n약관상 영양수액은 원칙적 제외이나 질병 치료 목적의 허가사항 투여 예외가 명시되어 있습니다.\n### [2. 추가 확인이 필요한 사항]\n미확인된 급여/비급여 구분을 영수증에서 확인해 주세요."
                 };
             }
@@ -509,7 +519,7 @@ public sealed class TurnOrchestratorE2ETests
                 return new Stage2ReasonerResponseDto
                 {
                     NextAction = Stage2NextActions.FinalBriefing,
-                    CitedClauseIds = new List<string> { "rider_severe::4-common-1-sleep", "rider_severe::3-disease-1" },
+                    CitedClauseIds = new List<string> { "rider_severe::art4-common-1-ra", "rider_severe::art3-disease-1" },
                     ResponseMessage = "### [1. 약관 원문 기준 안내]\n확인해 주신 수면무호흡증(G47.3)은 약관 제4조 단서상 보상 대상으로 명시되어 있습니다."
                 };
             }
@@ -528,12 +538,14 @@ public sealed class TurnOrchestratorE2ETests
             var kbContract = policyRepo.GetContract("kb_insurer::kb_personal_silson")!;
             ContractCatalogMatcher.InitializeContractContext(initialSheet, kbContract);
             initialSheet.ContractContext.RiderStates["rider_severe_non_covered"] = RiderSubscriptionState.Subscribed;
+            initialSheet.ContractContext.RiderStates["rider_non_severe_non_covered"] = RiderSubscriptionState.NotSubscribed;
+            initialSheet.ContractContext.RiderStates["rider_nhis_non_subscriber"] = RiderSubscriptionState.NotSubscribed;
             initialSheet.ActivatedTags.AddRange(new[] { "수면무호흡코골이", "비급여" });
             initialSheet.Fields.Add(new SheetField
             {
                 FieldId = "field_specific_disease_kcd_exception",
                 Title = "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
-                SourceClauseIds = new List<string> { "rider_severe::4-common-1-sleep" },
+                SourceClauseIds = new List<string> { "rider_severe::art4-common-1-ra" },
                 Status = SheetFieldStatus.Unknown,
                 RecordedContent = "진단서 미확인"
             });
@@ -541,7 +553,7 @@ public sealed class TurnOrchestratorE2ETests
             {
                 FieldId = "field_treatment_context",
                 Title = "진단·증상 및 내원 치료 경위",
-                SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+                SourceClauseIds = new List<string> { "rider_severe::art3-disease-1" },
                 Status = SheetFieldStatus.Filled,
                 RecordedContent = "수면 검사 및 외래 진료"
             });
@@ -549,7 +561,7 @@ public sealed class TurnOrchestratorE2ETests
             {
                 FieldId = "field_cost_category",
                 Title = "진료비 급여/비급여 구분",
-                SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+                SourceClauseIds = new List<string> { "rider_severe::art3-disease-1" },
                 Status = SheetFieldStatus.Filled,
                 RecordedContent = "비급여"
             });
@@ -557,7 +569,7 @@ public sealed class TurnOrchestratorE2ETests
             {
                 FieldId = "field_severe_disease_status",
                 Title = "산정특례 중증질환 해당 여부",
-                SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+                SourceClauseIds = new List<string> { "rider_severe::art3-disease-1" },
                 Status = SheetFieldStatus.Filled,
                 RecordedContent = "해당 확인됨"
             });
@@ -565,7 +577,7 @@ public sealed class TurnOrchestratorE2ETests
             {
                 FieldId = "field_admission_stay_details",
                 Title = "입원 체류 시간",
-                SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+                SourceClauseIds = new List<string> { "rider_severe::art3-disease-1" },
                 Status = SheetFieldStatus.NotApplicable,
                 RecordedContent = "통원"
             });
@@ -573,7 +585,7 @@ public sealed class TurnOrchestratorE2ETests
             {
                 FieldId = "field_outpatient_visit_prescription",
                 Title = "외래 통원 내역",
-                SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+                SourceClauseIds = new List<string> { "rider_severe::art3-disease-1" },
                 Status = SheetFieldStatus.Filled,
                 RecordedContent = "외래 방문"
             });
@@ -592,7 +604,7 @@ public sealed class TurnOrchestratorE2ETests
             Assert.Equal(SheetFieldStatus.Filled, kcdField.Status);
             Assert.Contains("G47.3", kcdField.RecordedContent!, StringComparison.Ordinal);
             Assert.Contains("보상 대상으로 명시되어 있습니다", resumedTurn.AssistantMessage, StringComparison.Ordinal);
-            Assert.Contains("rider_severe::4-common-1-sleep", resumedTurn.AssistantMessage, StringComparison.Ordinal);
+            Assert.Contains("rider_severe::art4-common-1-ra", resumedTurn.AssistantMessage, StringComparison.Ordinal);
             Assert.Contains("[안내 및 면책 고지]", resumedTurn.AssistantMessage, StringComparison.Ordinal);
         }
         finally
@@ -659,7 +671,7 @@ public sealed class TurnOrchestratorE2ETests
                     },
                     ExcludesEntireGoal = false,
                     NextAction = Stage2NextActions.AskQuestion,
-                    CitedClauseIds = new List<string> { "rider_severe::4-disease-3-2" },
+                    CitedClauseIds = new List<string> { "rider_severe::art4-disease-3-2" },
                     ResponseMessage = "중증 비급여 실손의료비 특약에 가입되어 계신가요?"
                 },
                 _ => throw new InvalidOperationException($"Unexpected role: {req.StageRole}")
@@ -713,7 +725,7 @@ public sealed class TurnOrchestratorE2ETests
             Assert.Contains("[Filled]", logText, StringComparison.Ordinal);
             Assert.Contains("field_medication_injection_purpose", logText, StringComparison.Ordinal);
             Assert.Contains("암 치료 보조 비타민 영양수액 투여", logText, StringComparison.Ordinal);
-            Assert.Contains("rider_severe::4-disease-3-2", logText, StringComparison.Ordinal);
+            Assert.Contains("rider_severe::art4-disease-3-2", logText, StringComparison.Ordinal);
             Assert.Contains("issue_nutrient_offlabel_purpose", logText, StringComparison.Ordinal);
         }
         finally
@@ -801,7 +813,7 @@ public sealed class TurnOrchestratorE2ETests
                 return new Stage2ReasonerResponseDto
                 {
                     NextAction = Stage2NextActions.AskQuestion,
-                    CitedClauseIds = new List<string> { "rider_severe::4-disease-3-6" },
+                    CitedClauseIds = new List<string> { "rider_severe::art4-disease-3-6" },
                     ResponseMessage = "업무 중 발생한 사고로 산재보험 처리를 받으셨거나 받을 예정이신가요?"
                 };
             }
@@ -827,8 +839,313 @@ public sealed class TurnOrchestratorE2ETests
             // Turn 4: 업무 중 가스 흡입 -> 더 이상 Stage 0에 갇히지 않고 본 2-Stage로 산재/보장 조항 ON + 질문 생성
             var t4 = await orchestrator.ProcessTurnAsync("일하다가 어떤 가스를 들이마셨나봐 어지럽고 구역감에 병원에 갔어");
             Assert.Equal("ActiveExploration", t4.StateLabel);
-            Assert.Contains("rider_severe::4-disease-3-6", orchestrator.CurrentSheet.ActivatedClauseIds);
+            Assert.Contains("rider_severe::art4-disease-3-6", orchestrator.CurrentSheet.ActivatedClauseIds);
             Assert.Contains("산재보험", t4.AssistantMessage, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// Diagnostics.TurnSummaryMaxChars 설정 검증:
+    /// - 0(기본값): 280자를 초과하는 여러 줄 응답도 줄바꿈을 보존한 전문 그대로 TurnCompleted 및 .log에 기록
+    /// - 양수(예: 40): 지정된 길이로 미리보기 요약("...") 처리
+    /// </summary>
+    [Fact]
+    public async Task TurnCompletedDiagnostic_RespectsTurnSummaryMaxChars_ZeroPreservesFullTextAndPositiveTruncates()
+    {
+        var longMultiLineResponse =
+            "### [1. 약관 원문 기준 안내]\n" +
+            "이번 진료비를 본인이 직접 결제하셨기 때문에 산재보험 중복 제한 규정에는 걸리지 않습니다.\n" +
+            new string('가', 260) + "\n" +
+            "TAIL_MARKER_PRESERVED_IN_FULL_LOG";
+
+        async Task<(string LogText, string? TurnCompletedDetail)> RunWithMaxCharsAsync(int maxChars)
+        {
+            var tempDir = Path.Combine(Path.GetTempPath(), $"interfacer_logmax_{Guid.NewGuid():N}");
+            Directory.CreateDirectory(tempDir);
+            try
+            {
+                var settings = new InterFacerSettings
+                {
+                    Engine = new EngineSettings
+                    {
+                        Stage2PromptsDirectory = "data/prompts/stage2",
+                        DisclaimerPath = "data/prompts/disclaimer.txt"
+                    },
+                    Storage = new StorageSettings
+                    {
+                        TemplatesRootPath = "data/templates",
+                        PoliciesRootPath = "data/policies",
+                        SessionsRootPath = Path.Combine(tempDir, "sessions")
+                    },
+                    Diagnostics = new DiagnosticsSettings
+                    {
+                        Enabled = true,
+                        LaunchInspectorWindow = false,
+                        LogDirectory = Path.Combine(tempDir, "logs"),
+                        JsonlSubDirectory = "jsonl",
+                        MaxRetainedLogFiles = 20,
+                        LogFullLlmPayloads = true,
+                        TurnSummaryMaxChars = maxChars
+                    }
+                };
+
+                var mockLlm = new ScriptedLlmClient(req => new Stage0ContextResponseDto
+                {
+                    DetectedGoalSummary = "로그 전문 보존 검증",
+                    SituationSummary = "테스트 상황",
+                    ResponseMessage = longMultiLineResponse
+                });
+
+                using var sink = new JsonlDiagnosticSink(settings.Diagnostics, _resolver);
+                var promptProvider = new FilePromptProvider(_resolver);
+                var orchestrator = new TurnOrchestrator(
+                    mockLlm,
+                    new JsonPolicyRepository(settings.Storage, _resolver),
+                    new JsonSessionRepository(settings.Storage, _resolver),
+                    new ContractCatalogMatcher(),
+                    new PromptBlockComposer(promptProvider, settings),
+                    new ResponseGuardrail(promptProvider, settings),
+                    settings,
+                    sink);
+
+                await orchestrator.ProcessTurnAsync("병원 다녀왔어요");
+
+                string logText;
+                using (var fs = new FileStream(sink.ReadableLogFilePath!, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                using (var sr = new StreamReader(fs))
+                {
+                    logText = await sr.ReadToEndAsync();
+                }
+
+                string jsonlText;
+                using (var fs = new FileStream(sink.JsonlFilePath!, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                using (var sr = new StreamReader(fs))
+                {
+                    jsonlText = await sr.ReadToEndAsync();
+                }
+
+                var turnCompletedLine = jsonlText
+                    .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+                    .Last(line => line.Contains("\"EventType\":\"TurnCompleted\"", StringComparison.Ordinal));
+                using var doc = JsonDocument.Parse(turnCompletedLine);
+                var detailText = doc.RootElement.TryGetProperty("DetailText", out var prop) ? prop.GetString() : null;
+
+                return (logText, detailText);
+            }
+            finally
+            {
+                Directory.Delete(tempDir, recursive: true);
+            }
+        }
+
+        // 1) TurnSummaryMaxChars = 0 -> 줄바꿈 포함 전문 보존
+        var (fullLog, fullDetail) = await RunWithMaxCharsAsync(0);
+        Assert.NotNull(fullDetail);
+        Assert.Contains("TAIL_MARKER_PRESERVED_IN_FULL_LOG", fullDetail!, StringComparison.Ordinal);
+        Assert.Contains('\n', fullDetail!);
+        Assert.Contains("| TAIL_MARKER_PRESERVED_IN_FULL_LOG", fullLog, StringComparison.Ordinal);
+
+        // 2) TurnSummaryMaxChars = 40 -> 40자 + "..." 요약
+        var (truncatedLog, truncatedDetail) = await RunWithMaxCharsAsync(40);
+        Assert.NotNull(truncatedDetail);
+        Assert.EndsWith("...", truncatedDetail!, StringComparison.Ordinal);
+        Assert.Equal(43, truncatedDetail!.Length);
+        Assert.DoesNotContain("TAIL_MARKER_PRESERVED_IN_FULL_LOG", truncatedLog, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// 단일 소스 시트 미러링 + 턴별 &lt; &gt; 변동 표시 + logs/sheet/*.log 실시간 누적 기록 검증:
+    /// - 초기 시트는 &lt; &gt; 표시 없이 기록
+    /// - 턴 1(Stage 0): 변동된 상태/목적/상황만 &lt; &gt;로 표시되며 RenderSheetSummary() 원문이 logs/sheet/*.log에 그대로 기록
+    /// - 턴 2(계약 확정 + 시트 조립): 신규 태그·신규 항목·신규 내용에 &lt; &gt; 표시
+    /// - 턴 3(기존 항목 갱신): 직전 턴에 이미 있던 항목/태그에는 &lt; &gt;가 사라지고, 이번 턴에 바뀐 특약·상태·내용만 &lt; &gt; 표시
+    /// - ResetSession(/new): &lt; &gt; 표시 초기화 및 새 시트 기록
+    /// </summary>
+    [Fact]
+    public async Task SheetMirror_UsesRenderSheetSummary_HighlightsPerTurnChangesWithAngleBrackets_AndAppendsToSheetLog()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"interfacer_sheet_mirror_{Guid.NewGuid():N}");
+        Directory.CreateDirectory(tempDir);
+
+        try
+        {
+            var settings = new InterFacerSettings
+            {
+                Engine = new EngineSettings
+                {
+                    MaxActiveClauses = 8,
+                    Stage2PromptsDirectory = "data/prompts/stage2",
+                    DisclaimerPath = "data/prompts/disclaimer.txt"
+                },
+                Storage = new StorageSettings
+                {
+                    TemplatesRootPath = "data/templates",
+                    PoliciesRootPath = "data/policies",
+                    SessionsRootPath = Path.Combine(tempDir, "sessions")
+                },
+                Diagnostics = new DiagnosticsSettings
+                {
+                    Enabled = true,
+                    LaunchInspectorWindow = false,
+                    LaunchSheetWindow = false,
+                    LogDirectory = Path.Combine(tempDir, "logs"),
+                    JsonlSubDirectory = "jsonl",
+                    SheetLogSubDirectory = "sheet",
+                    MaxRetainedLogFiles = 20,
+                    LogFullLlmPayloads = true
+                }
+            };
+
+            var stage1Calls = 0;
+            var mockLlm = new ScriptedLlmClient(req =>
+            {
+                if (req.StageRole == LlmStageRole.Stage0Context)
+                {
+                    return new Stage0ContextResponseDto
+                    {
+                        DetectedGoalSummary = "병원 방문 청구 가능 여부 확인",
+                        SituationSummary = "이용자가 병원에 다녀옴",
+                        ResponseMessage = "가입하신 보험 상품명을 알려주시겠어요?"
+                    };
+                }
+
+                if (req.StageRole == LlmStageRole.Stage1Analyzer)
+                {
+                    stage1Calls++;
+                    if (stage1Calls == 1)
+                    {
+                        return new Stage1AnalyzerResponseDto
+                        {
+                            DetectedGoalSummary = "병원 방문 청구 가능 여부 확인",
+                            SituationSummary = "KB실손 가입, 암 치료 중 비급여 영양수액 투여",
+                            SelectedTagIds = new List<string> { "영양비타민호르몬", "비급여" }
+                        };
+                    }
+
+                    return new Stage1AnalyzerResponseDto
+                    {
+                        DetectedGoalSummary = "병원 방문 청구 가능 여부 확인",
+                        SituationSummary = "KB실손 가입, 암 치료 중 비급여 영양수액 투여, 중증 비급여 특약 가입 확인",
+                        SelectedTagIds = new List<string> { "산정특례중증" },
+                        DetectedContractClues = new Stage1ContractCluesDto
+                        {
+                            RiderUpdates = new List<Stage1RiderUpdateDto>
+                            {
+                                new() { ScopeId = "rider_severe_non_covered", State = "Subscribed" }
+                            }
+                        },
+                        FieldUpdates = new List<Stage1FieldUpdateDto>
+                        {
+                            new()
+                            {
+                                FieldId = "field_cost_category",
+                                Status = "Filled",
+                                RecordedContent = "비급여 항목으로 본인 직접 결제"
+                            }
+                        }
+                    };
+                }
+
+                if (req.StageRole == LlmStageRole.Stage2Reasoner)
+                {
+                    return new Stage2ReasonerResponseDto
+                    {
+                        NewFieldUpdates = stage1Calls == 1
+                            ? new List<Stage2FieldUpdateDto>
+                            {
+                                new()
+                                {
+                                    FieldId = "field_medication_injection_purpose",
+                                    Status = "Filled",
+                                    RecordedContent = "암 치료 보조 비타민 수액"
+                                }
+                            }
+                            : new List<Stage2FieldUpdateDto>(),
+                        NextAction = Stage2NextActions.AskQuestion,
+                        ResponseMessage = "추가로 확인이 필요합니다."
+                    };
+                }
+
+                throw new InvalidOperationException($"Unexpected role: {req.StageRole}");
+            });
+
+            var fixedTime = new DateTimeOffset(2026, 11, 27, 20, 15, 0, TimeSpan.FromHours(9));
+            using var sink = new JsonlDiagnosticSink(settings.Diagnostics, _resolver, fixedTime);
+
+            var promptProvider = new FilePromptProvider(_resolver);
+            var orchestrator = new TurnOrchestrator(
+                mockLlm,
+                new JsonPolicyRepository(settings.Storage, _resolver),
+                new JsonSessionRepository(settings.Storage, _resolver),
+                new ContractCatalogMatcher(),
+                new PromptBlockComposer(promptProvider, settings),
+                new ResponseGuardrail(promptProvider, settings),
+                settings,
+                sink);
+
+            // 0) 초기 미러
+            orchestrator.EmitInitialSheetMirror();
+            var initialSummary = orchestrator.RenderSheetSummary();
+            Assert.Contains("현재 상태 : Opening", initialSummary, StringComparison.Ordinal);
+            Assert.DoesNotContain("<Opening>", initialSummary, StringComparison.Ordinal);
+
+            // 1) Turn 1 (Stage 0)
+            await orchestrator.ProcessTurnAsync("병원 다녀왔어");
+            var turn1Summary = orchestrator.RenderSheetSummary();
+            Assert.Contains("현재 상태 : <ContextGathering>", turn1Summary, StringComparison.Ordinal);
+            Assert.Contains("상담 목적 : <병원 방문 청구 가능 여부 확인>", turn1Summary, StringComparison.Ordinal);
+            Assert.Contains("상황 요약 : <이용자가 병원에 다녀옴>", turn1Summary, StringComparison.Ordinal);
+
+            // 2) Turn 2 (계약 확정 + 신규 시트 조립)
+            await orchestrator.ProcessTurnAsync("KB실손이고 비급여 영양수액 맞았어");
+            var turn2Summary = orchestrator.RenderSheetSummary();
+            Assert.Contains("현재 상태 : <ActiveExploration>", turn2Summary, StringComparison.Ordinal);
+            Assert.Contains("상담 목적 : 병원 방문 청구 가능 여부 확인", turn2Summary, StringComparison.Ordinal); // 턴 1과 동일하므로 < > 없음
+            Assert.Contains("<영양비타민호르몬>", turn2Summary, StringComparison.Ordinal);
+            Assert.Contains("<[Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>", turn2Summary, StringComparison.Ordinal);
+            Assert.Contains("내용: <암 치료 보조 비타민 수액>", turn2Summary, StringComparison.Ordinal);
+
+            // 3) Turn 3 (기존 항목 상태/내용 갱신 + 특약 갱신)
+            await orchestrator.ProcessTurnAsync("중증 비급여 특약 가입돼 있고 비급여 직접 결제했어");
+            var turn3Summary = orchestrator.RenderSheetSummary();
+            Assert.Contains("현재 상태 : ActiveExploration", turn3Summary, StringComparison.Ordinal); // 변동 없음
+            Assert.Contains("<rider_severe_non_covered=Subscribed>", turn3Summary, StringComparison.Ordinal);
+            Assert.Contains("영양비타민호르몬", turn3Summary, StringComparison.Ordinal);
+            Assert.DoesNotContain("<영양비타민호르몬>", turn3Summary, StringComparison.Ordinal); // 이전 턴 태그는 < > 해제
+            Assert.Contains("<산정특례중증>", turn3Summary, StringComparison.Ordinal); // 이번 턴 신규 태그만 < >
+            Assert.Contains("- <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)", turn3Summary, StringComparison.Ordinal);
+            Assert.Contains("내용: <비급여 항목으로 본인 직접 결제>", turn3Summary, StringComparison.Ordinal);
+            Assert.Contains("내용: 암 치료 보조 비타민 수액", turn3Summary, StringComparison.Ordinal); // 변동 없는 기존 내용은 < > 해제
+
+            // 4) /new 초기화
+            orchestrator.ResetSession();
+            var resetSummary = orchestrator.RenderSheetSummary();
+            Assert.Contains("현재 상태 : Opening", resetSummary, StringComparison.Ordinal);
+            Assert.DoesNotContain("<Opening>", resetSummary, StringComparison.Ordinal);
+
+            // logs/sheet/20261127-20-15-00.log 에 모든 스냅샷이 RenderSheetSummary() 원문 그대로 실시간 누적 기록되었는지 검증
+            Assert.Equal("20261127-20-15-00.log", Path.GetFileName(sink.SheetLogFilePath));
+            Assert.Equal("sheet", Path.GetFileName(Path.GetDirectoryName(sink.SheetLogFilePath)));
+
+            string sheetLogText;
+            using (var fs = new FileStream(sink.SheetLogFilePath!, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            using (var sr = new StreamReader(fs, System.Text.Encoding.UTF8))
+            {
+                sheetLogText = await sr.ReadToEndAsync();
+            }
+
+            Assert.Contains("세션 시작 (초기 상태)", sheetLogText, StringComparison.Ordinal);
+            Assert.Contains("[Turn 1] 사용자 입력: 병원 다녀왔어", sheetLogText, StringComparison.Ordinal);
+            Assert.Contains("[Turn 2] 사용자 입력: KB실손이고 비급여 영양수액 맞았어", sheetLogText, StringComparison.Ordinal);
+            Assert.Contains("[Turn 3] 사용자 입력: 중증 비급여 특약 가입돼 있고 비급여 직접 결제했어", sheetLogText, StringComparison.Ordinal);
+            Assert.Contains("새 상담 세션 초기화 (/new)", sheetLogText, StringComparison.Ordinal);
+            Assert.Contains(turn1Summary, sheetLogText, StringComparison.Ordinal);
+            Assert.Contains(turn2Summary, sheetLogText, StringComparison.Ordinal);
+            Assert.Contains(turn3Summary, sheetLogText, StringComparison.Ordinal);
         }
         finally
         {

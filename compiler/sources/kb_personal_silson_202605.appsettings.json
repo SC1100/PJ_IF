@@ -1,0 +1,12 @@
+{
+  "Normalizer": {
+    "DomainId": "insurance",
+    "TemplatesRootPath": "data/templates",
+    "PoliciesRootPath": "data/policies",
+    "SourceFilePath": "compiler/sources/kb_personal_silson_202605_source.json",
+    "GoldenQueriesFilePath": "compiler/sources/golden_queries_kb_silson.json",
+    "LexiconCandidatesOutputPath": "compiler/candidates/insurance/lexicon_candidates.json",
+    "StatuteCandidatesOutputPath": "compiler/candidates/insurance/statute_candidates.json",
+    "ValidationReportOutputPath": "data/policies/kb_insurer/kb_personal_silson/versions/2026-05/validation_report.json"
+  }
+}

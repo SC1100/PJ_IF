@@ -1,0 +1,39 @@
+{
+  "contractGroupId": "kb_insurer::kb_personal_silson",
+  "domainId": "insurance",
+  "displayName": "KB개인실손의료비보험",
+  "aliases": [
+    "KB실손",
+    "KB개인실손",
+    "KB개인실손의료비보험"
+  ],
+  "scopes": [
+    {
+      "scopeId": "base",
+      "scopeType": "BaseContract",
+      "displayName": "KB개인실손의료비보험 보통약관 (급여 실손의료비)",
+      "isMandatory": true
+    },
+    {
+      "scopeId": "rider_severe_non_covered",
+      "scopeType": "Rider",
+      "displayName": "실손의료보험 특별약관1 (중증 비급여 실손의료비)",
+      "isMandatory": false
+    },
+    {
+      "scopeId": "rider_non_severe_non_covered",
+      "scopeType": "Rider",
+      "displayName": "실손의료보험 특별약관2 (비중증 비급여 실손의료비)",
+      "isMandatory": false
+    }
+  ],
+  "versions": [
+    {
+      "versionId": "2026-05",
+      "effectiveFrom": "2026-05-20",
+      "effectiveTo": null,
+      "previousVersionId": null
+    }
+  ],
+  "customTagExtensions": []
+}

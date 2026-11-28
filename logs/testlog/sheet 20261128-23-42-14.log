@@ -1,0 +1,306 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-28 23:42:14)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261128-23-42-14.log
+  Main Log     : D:\PJ_IF\logs\20261128-23-42-14.log
+================================================================
+
+[23:42:14.702] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:42:26.769] [Turn 1] 사용자 입력: 나 병원 다녀왔어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : <ContextGathering>
+  상담 목적 : <병원 진료 후 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 병원에 다녀왔음을 알리며 보험 관련 문의를 시작함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:42:46.659] [Turn 2] 사용자 입력: 맞아 그거였을ㅇ거야
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 병원에 다녀왔음을 알렸으며, KB개인실손의료비보험 가입 사실을 확인하였습니다.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <통원>
+  활성 조항 : <27개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (4개)]
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)>
+=====================================================
+
+[23:43:26.228] [Turn 3] 사용자 입력: 나 목디스크였나 팔에 힘이 안들어가서 병원갔더니 목디스크같다며 검사해보자더라고 그래서 검사했더니 목디스크래
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 팔의 근력 저하 증상으로 내원하여 검사 결과 '목디스크' 진단을 받았음을 확인하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, <검사촬영>, <질병>
+  활성 조항 : <41개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+  - <[Filled]> 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.>
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+[23:44:36.231] [Turn 4] 사용자 입력: 외래 진료가 뭔데? 병원에 입원은 했는데, 그리고 도수치료나 체외충격파가 뭔지 잘 몰라 등쪽에 뭔가 따뜻한걸...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 팔 근력 저하로 내원하여 목디스크 진단을 받았으며, 입원 치료를 진행함. 도수/충격파 치료 여부는 불분명하나 온열/전기치료로 추정되는 물리치료를 받은 사실이 확인됨.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 질병, <입원>, <도수충격파증식>, <재활물리치료>, <비급여>
+  활성 조항 : <48개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - <[Filled]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <병원에 입원하여 치료를 받음.>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - <[NotApplicable]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <입원 치료를 받았으므로 외래 통원 항목은 해당 없음.>
+  - <[Filled]> 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.>
+  - [Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+  - [Pending] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+[23:45:15.611] [Turn 5] 사용자 입력: 아까 말하지 않았나? 목디스크라고, 그리고 비급여쪽에 적혀있던데
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 팔 근력 저하로 내원하여 목디스크 진단을 받았으며, 입원 치료를 진행함. 온열/전기치료로 추정되는 물리치료를 받았으며, 진료비가 비급여 항목으로 발생한 사실이 확인됨.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 질병, 입원, 도수충격파증식, 재활물리치료, 비급여, <비중증>
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 병원에 입원하여 치료를 받음.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <병원 영수증상 비용이 비급여 항목에 적혀 있었음.>
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료를 받았으므로 외래 통원 항목은 해당 없음.
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.
+  - <[Filled]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <목디스크 진단을 받았으며, 이는 약관상 정의된 산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)에 해당하지 않음.>
+  - <[NotApplicable]> 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: <수술이나 장기이식 등의 처치에 대한 언급이 없으며, 일반적인 물리치료와 검사 위주의 진료임.>
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+[23:46:11.361] [Turn 6] 사용자 입력: 대학병원은 아니었어 척추? 신경외과 쪽이었어 한방은 아니고 특별약관 아마 있었을거야
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 팔 근력 저하로 내원하여 목디스크 진단을 받았으며, 입원 치료를 진행함. 온열/전기치료로 추정되는 물리치료를 받았으며, 진료비가 비급여 항목으로 발생한 사실이 확인됨. 방문 기관은 대학병원이 아닌 척추/신경외과이며 한방병원은 아님. 비급여 특별약관 가입 가능성을 언급함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 질병, 입원, 도수충격파증식, 재활물리치료, 비급여, 비중증, <치과한방>, <계약특칙>
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 병원에 입원하여 치료를 받음.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 병원 영수증상 비용이 비급여 항목에 적혀 있었음.
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료를 받았으므로 외래 통원 항목은 해당 없음.
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 목디스크 진단을 받았으며, 이는 약관상 정의된 산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)에 해당하지 않음.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 장기이식 등의 처치에 대한 언급이 없으며, 일반적인 물리치료와 검사 위주의 진료임.
+  - <[Filled]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <대학병원이 아닌 척추/신경외과 방문하였으며, 한방병원은 아님.>
+  - <[Filled]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <비급여 특별약관이 가입되어 있을 것으로 추정함.>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+[23:47:24.524] [Turn 7] 사용자 입력: 그런데 목디스크가 중증질환인가?
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 팔 근력 저하로 내원하여 목디스크 진단을 받았으며, 입원 치료를 진행함. 온열/전기치료로 추정되는 물리치료를 받았으며, 진료비가 비급여 항목으로 발생한 사실이 확인됨. 방문 기관은 대학병원이 아닌 척추/신경외과이며 한방병원은 아님. 비급여 특별약관 가입 가능성을 언급함. 현재 본인의 진단명(목디스크)이 중증질환에 해당하는지 궁금해함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 질병, 입원, 도수충격파증식, 재활물리치료, 비급여, 비중증, 치과한방, 계약특칙, <산정특례중증>
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 병원에 입원하여 치료를 받음.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 병원 영수증상 비용이 비급여 항목에 적혀 있었음.
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료를 받았으므로 외래 통원 항목은 해당 없음.
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <목디스크 진단을 받았으며, 이용자가 중증질환 해당 여부를 질문함. 이는 약관상 정의된 산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)에 해당하지 않는 비중증 질환임.>
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 장기이식 등의 처치에 대한 언급이 없으며, 일반적인 물리치료와 검사 위주의 진료임.
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 대학병원이 아닌 척추/신경외과 방문하였으며, 한방병원은 아님.
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 비급여 특별약관이 가입되어 있을 것으로 추정함.
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+[23:47:41.830] [Turn 8] 사용자 입력: 대답은?
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 목디스크 진단 및 입원 치료, 비급여 물리치료를 받은 상황에서 본인의 질환이 약관상 '중증질환'에 해당하는지 답변을 요청함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 질병, 입원, 도수충격파증식, 재활물리치료, 비급여, 비중증, 치과한방, 계약특칙, 산정특례중증
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 병원에 입원하여 치료를 받음.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 병원 영수증상 비용이 비급여 항목에 적혀 있었음.
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료를 받았으므로 외래 통원 항목은 해당 없음.
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 목디스크 진단을 받았으며, 이용자가 중증질환 해당 여부를 질문함. 이는 약관상 정의된 산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)에 해당하지 않는 비중증 질환임.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 장기이식 등의 처치에 대한 언급이 없으며, 일반적인 물리치료와 검사 위주의 진료임.
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 대학병원이 아닌 척추/신경외과 방문하였으며, 한방병원은 아님.
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 비급여 특별약관이 가입되어 있을 것으로 추정함.
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+[23:48:02.482] [Turn 9] 사용자 입력: 모르겠어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261128_234214_ed953d
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 목디스크 진단 및 입원 치료, 비급여 물리치료를 받은 상황이며, 중증 비급여 실손의료비 특별약관 가입 여부에 대해 '모르겠다'고 답변함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : <rider_severe_non_covered=Unknown>, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 질병, 입원, 도수충격파증식, 재활물리치료, 비급여, 비중증, 치과한방, 계약특칙, 산정특례중증
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 병원에 입원하여 치료를 받음.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 팔에 힘이 들어가지 않는 증상으로 내원하였으며, 검사 결과 목디스크 진단을 받음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 병원 영수증상 비용이 비급여 항목에 적혀 있었음.
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료를 받았으므로 외래 통원 항목은 해당 없음.
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료 및 체외충격파 여부는 알지 못하나, 등 부위에 온열 및 전기 자극으로 추정되는 물리치료(찜질 등)를 받음.
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 목디스크 진단을 받았으며, 이용자가 중증질환 해당 여부를 질문함. 이는 약관상 정의된 산정특례 대상 질환(암, 뇌혈관, 심장, 희귀, 중증난치질환 등)에 해당하지 않는 비중증 질환임.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 장기이식 등의 처치에 대한 언급이 없으며, 일반적인 물리치료와 검사 위주의 진료임.
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 대학병원이 아닌 척추/신경외과 방문하였으며, 한방병원은 아님.
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <비급여 특별약관이 가입되어 있을 것으로 추정하며, 중증 비급여 실손의료비 특별약관 가입 여부는 알지 못함.>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+
+================================================================
+[23:49:31.392] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

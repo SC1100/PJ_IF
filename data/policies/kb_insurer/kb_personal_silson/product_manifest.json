@@ -3,9 +3,11 @@
   "domainId": "insurance",
   "displayName": "KB개인실손의료비보험",
   "aliases": [
-    "KB실손",
     "KB개인실손",
-    "KB개인실손의료비보험"
+    "KB실손",
+    "KB 실손",
+    "KB개인실손의료비",
+    "KB실손의료보험"
   ],
   "scopes": [
     {
@@ -15,15 +17,45 @@
       "isMandatory": true
     },
     {
+      "scopeId": "addendum_y2k",
+      "scopeType": "Addendum",
+      "displayName": "날짜인식오류 보장제외 추가약관",
+      "isMandatory": true
+    },
+    {
       "scopeId": "rider_severe_non_covered",
       "scopeType": "Rider",
-      "displayName": "실손의료보험 특별약관1 (중증 비급여 실손의료비)",
+      "displayName": "실손의료보험 특별약관1(중증 비급여 실손의료비)",
       "isMandatory": false
     },
     {
       "scopeId": "rider_non_severe_non_covered",
       "scopeType": "Rider",
-      "displayName": "실손의료보험 특별약관2 (비중증 비급여 실손의료비)",
+      "displayName": "실손의료보험 특별약관2(비중증 비급여 실손의료비)",
+      "isMandatory": false
+    },
+    {
+      "scopeId": "rider_couple",
+      "scopeType": "EligibilityRider",
+      "displayName": "부부가입 특별약관",
+      "isMandatory": false
+    },
+    {
+      "scopeId": "rider_family",
+      "scopeType": "EligibilityRider",
+      "displayName": "가족가입 특별약관",
+      "isMandatory": false
+    },
+    {
+      "scopeId": "rider_family_ext",
+      "scopeType": "EligibilityRider",
+      "displayName": "가족확장 특별약관",
+      "isMandatory": false
+    },
+    {
+      "scopeId": "rider_nhis_non_subscriber",
+      "scopeType": "EligibilityRider",
+      "displayName": "국민건강보험 미가입자 특별약관",
       "isMandatory": false
     }
   ],

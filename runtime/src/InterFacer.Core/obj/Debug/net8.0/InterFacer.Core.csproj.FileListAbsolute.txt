@@ -10,3 +10,4 @@ d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\refint\InterFacer.Core.dll
 d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.pdb
 d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\ref\InterFacer.Core.dll
 d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFac.E4CD9D89.Up2Date
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Debug\net8.0\InterFacer.Core.sourcelink.json

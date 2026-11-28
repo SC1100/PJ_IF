@@ -1,0 +1,397 @@
+{
+  "versionId": "2026-05",
+  "clauseBookmarks": [
+    {
+      "clauseId": "base::att1-admission",
+      "tagLayers": {
+        "layer1": [
+          "입원"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::medical_service_act::art3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::art3-injury-1",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "수술시술",
+          "약제처방",
+          "계약특칙"
+        ],
+        "layer2": [
+          "급여",
+          "상해"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_treatment_context",
+        "field_medication_purpose"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "base::att1-admission",
+        "base::art5-1to3"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::national_merit_act::general",
+        "statute::independence_merit_act::general",
+        "statute::nhis_act::general",
+        "statute::medical_aid_act::general",
+        "statute::medical_service_act::art3-2_art3-3",
+        "statute::nhis_act::art42-1-4_art42-1-5",
+        "statute::nhis_act::art42-1-2_art42-1-3",
+        "statute::nhis_act::art42-2",
+        "statute::medical_service_act::art3-4_art3-3",
+        "statute::nhis_enf_rule::art16_tbl6",
+        "statute::medical_aid_decree::art13_tbl1",
+        "statute::civil_act::art768"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::art4-disease-3-6",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "급여",
+          "질병"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_admin_or_subitem_cost"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::art4bis-1",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_contract_scope_or_special_exclusion"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::art5-1to3",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "계약특칙"
+        ],
+        "layer2": [
+          "급여"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_act::general",
+        "statute::medical_aid_act::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "addendum_y2k::art1to2",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_contract_scope_or_special_exclusion"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art2-musculo",
+      "tagLayers": {
+        "layer1": [
+          "통원"
+        ],
+        "layer2": [
+          "중증",
+          "비급여"
+        ],
+        "layer3": [
+          "근골격계도수체외충격파"
+        ]
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_benefit_schedule::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art2-injection",
+      "tagLayers": {
+        "layer1": [
+          "약제처방"
+        ],
+        "layer2": [
+          "중증",
+          "비급여"
+        ],
+        "layer3": [
+          "비급여주사항암항생"
+        ]
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::drug_class_reg::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art2-2-junyong",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "중증",
+          "비급여"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art3-3major-1",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "약제처방",
+          "검사진단"
+        ],
+        "layer2": [
+          "중증",
+          "비급여"
+        ],
+        "layer3": [
+          "근골격계도수체외충격파",
+          "비급여주사항암항생"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_treatment_context",
+        "field_medication_purpose",
+        "field_rehab_musculoskeletal"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::art2-musculo",
+        "rider_severe::art2-injection"
+      ],
+      "issuePatternIds": [
+        "issue_rehab_10sessions_improvement"
+      ],
+      "statuteRefIds": [
+        "statute::national_merit_act::general",
+        "statute::independence_merit_act::general",
+        "statute::civil_act::art768",
+        "statute::medical_service_act::art3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art4-disease-3-2",
+      "tagLayers": {
+        "layer1": [
+          "약제처방"
+        ],
+        "layer2": [
+          "질병",
+          "중증",
+          "비급여"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_medication_purpose"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::art2-injection"
+      ],
+      "issuePatternIds": [
+        "issue_nutrient_offlabel_purpose"
+      ],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art4-common-1-sleep",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "중증",
+          "비급여"
+        ],
+        "layer3": [
+          "수면무호흡코골이"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_sleep_apnea_kcd"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "G47.3"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [
+        "issue_sleep_apnea_g473"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::art4-common-3-vaccine",
+      "tagLayers": {
+        "layer1": [
+          "약제처방"
+        ],
+        "layer2": [
+          "중증",
+          "비급여"
+        ],
+        "layer3": [
+          "예방접종백신"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_medication_purpose"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_non_severe::art4-disease-3-17",
+      "tagLayers": {
+        "layer1": [
+          "통원"
+        ],
+        "layer2": [
+          "질병",
+          "비중증",
+          "비급여"
+        ],
+        "layer3": [
+          "근골격계도수체외충격파"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_treatment_context",
+        "field_rehab_musculoskeletal"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    }
+  ],
+  "diffFromPrevious": []
+}

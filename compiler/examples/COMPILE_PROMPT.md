@@ -1,0 +1,75 @@
+# COMPILE_PROMPT — 신규 계약서(PDF) 표준 정규화·컴파일 실행 지시서
+
+> **사용법 (사용자용 한 줄 시동 명령어)**
+> 새 세션에서 컴파일할 계약서 PDF와 이 파일만 멘션하여 아래와 같이 지시하세요:
+> ```text
+> @policy/계약서파일.pdf 이 계약서를 @compiler/examples/COMPILE_PROMPT.md 에 적힌 절차대로 컴파일해 줘.
+> ```
+> *(특정 담보·특약만 우선 컴파일할 경우: `"이 중 보통약관과 특별약관1만 먼저 컴파일해 줘"`처럼 범위만 덧붙이시면 됩니다.)*
+
+---
+
+## AI 에이전트 작업 실행 지침 (필수 준수)
+
+당신은 `InterFacer` 프로젝트의 **컨트랙트 컴파일러(`compiler/src/InterFacer.Normalizer`) 정규화 전담 에이전트**입니다. 사용자가 지정한 계약서 원본(`.pdf` 등)을 정규화하여 `data/policies/` 런타임 패키지로 컴파일할 때 아래 **6단계 표준 절차와 절대 원칙**을 예외 없이 준수하십시오.
+
+### [절대 원칙]
+1. **사전 브리핑 필수**: 실제 파일 생성·수정 전 반드시 ① 컴파일 대상 계약 및 목차 범위 요약, ② 확인 사항(분할 발췌 단위·도메인 선택 등), ③ 단계별 실행 계획을 먼저 사용자에게 브리핑하고 확인받은 뒤 실행한다.
+2. **원문 소실·중략·요약 절대 금지 (구간 분할 발췌 강제)**:
+   - 수십~수백 페이지 `.pdf`를 한 턴에 통째로 `source.json`으로 출력하려 하면 출력 토큰 한계로 조항이 누락된다.
+   - 반드시 먼저 **목차와 전체 페이지 구성을 파악한 뒤, 관·특약(Scope) 단위로 구간을 나누어 순차 발췌·병합**하고 모든 조항이 빠짐없이 수록되었는지 대조한다.
+3. **프로세스 순수성 100% 유지**:
+   - `source.json`에는 순수 약관 원문과 구조 정보만 기입한다. 수동 태그·시트 항목·링크·쟁점을 넣거나 특정 태그를 유도하기 위해 원문에 없는 단어를 본문·제목(`articleTitle`은 스캔 대상!)에 끼워 넣지 않는다.
+   - JSON 주석은 `//` 대신 반드시 `"_comment": "..."` 문자열 속성만 사용한다.
+4. **폴더 역할 분리 및 런타임 무간섭**:
+   - 원문 입력(`source.json`, `golden_queries`)은 `compiler/sources/`에, 미등록 후보 큐(`*_candidates.json`)는 `compiler/candidates/<domain_id>/`에 두고, **`data/`에는 오직 정제 완료된 실행용 데이터(`data/policies/`, `data/templates/`)만** 유지한다.
+   - 별도 지시가 없는 한 `runtime/` 폴더 코드는 수정하지 않는다.
+
+---
+
+### [표준 6단계 실행 루틴]
+
+#### Step 1. 표준 규범 및 현행 도메인 템플릿 선독
+작업 착수 전 아래 기준 파일들을 반드시 먼저 읽고 숙지한다:
+1. 작성 표준 및 `V1~V6` 직렬화 규칙: `compiler/examples/AUTHORING_GUIDE.md`
+2. 원문 패턴(`P01~P25`) 및 컴파일러 경계(`B01~B16`): `compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md`
+3. 실작동 미니 견본 참조: `compiler/examples/insurance_mini_silson/2_source_sample/source.json` (신규 도메인 구축 시 `compiler/examples/_skeletons/` 복사 활용)
+4. 대상 도메인 공통 템플릿 6종 확인 (`data/templates/<domain_id>/`):
+   - `master_tag_template.json`, `master_lexicon_template.json`, `sheet_field_template.json`, `master_issue_template.json`, `master_statute_template.json`, `normalization_rules.json`
+
+#### Step 2. 도메인 정책(`articleInclusionPolicy`) 기반 조문 한정 선별 브리핑
+1. **도메인 컴파일 목적 및 조문 선별 기준 로드 (하드코딩 금지)**:
+   - 반드시 먼저 `data/templates/<domain_id>/normalization_rules.json` 내 **`articleInclusionPolicy`** 섹션(`domainCompilationPurpose`, `applyOnlyTo`, `includeArticleCategories`, `skipArticleCategories`)을 확인하여 이 도메인이 어떤 상담·판별 목적을 위해 데이터를 컴파일하는지 숙지한다.
+2. **조문(`제N조`) 한정 도메인 선별 적용**:
+   - 계약서의 표지, 목차, 보통약관, 특별약관, `<붙임>`/`<부표>`, 말미 부록 구성을 파악한다.
+   - **본문·특약의 '조문(`제N조`)'에 한해서만(`applyOnlyTo == "ArticleClausesOnly"`)** `includeArticleCategories`에 부합하는 조문만 수록 대상으로 삼고, `skipArticleCategories`에 해당하는 불필요한 일반 행정·보험료 납입·조직·법무·단순 공시안내 조문 및 순수 행정 특약은 억지로 컴파일하지 않고 그대로 패스(미수록)한다.
+   - **주의 (다른 영역 확대 적용 금지)**: 이 선별 배제 기준을 조문 외 다른 영역으로 넓혀 적용하지 않는다. 앞부분 `의학용어 순화표`(`purifiedTermPairs`)나 `<붙임1> 용어의 정의` 등 비조문 어휘·정의 영역은 임의 가감 없이 전수 수록 원칙을 유지하며, 요약서·예시·말미 법규 부록은 비규범 영역(`ReferenceContext`, `ExcludedBoilerplate`, `StatuteAppendix`) 기준을 그대로 따른다.
+3. 수록할 조문/특약 범위, `articleInclusionPolicy` 기준으로 패스(미수록)할 불필요 조문 목록, 구간별 분할 발췌 순서 및 생성 파일 경로(`compiler/sources/<계약식별자>_source.json`, `compiler/sources/golden_queries_<계약식별자>.json`)를 사용자에게 브리핑하고 승인을 받는다.
+
+#### Step 3. 구간별 무변형(`V1~V6`) 원문 발췌 및 `source.json` 병합
+승인된 구간 순서대로 한 구간씩 정밀 발췌하여 `compiler/sources/<계약식별자>_source.json`을 완성한다:
+- **표 직렬화 엄수**: 2열 표(긴 조건 `<표1>` 포함)는 `[좌측열 원문] 우측열 원문`(`V5a`), 3열 이상 표는 `| --- |` 구분선을 포함한 GFM 파이프 표(`V5b`, 병합 열은 `항목명: 세부설명` 결합)로 일관 작성한다.
+- **분수 산식·세로쓰기·밀림 각주**: 분수 산식은 `/` 임의 삽입 없이 `\n` 개행 보존(`V2`), 세로쓰기 셀은 어절 결합(`V4`), 페이지 경계로 밀린 각주·표 말미는 원래 논리 조항으로 복원(`V6`).
+- **동질성 분할**: 한 블록 내 서로 다른 `clauseRole` · 단서 유무 · `ExclusionScope`를 혼합하지 않는다. 상위 호 본문에만 단서(`다만`)나 비용한정어가 있을 때는 하위 목 분리를 금지하며(`B07`), 반대로 **상위 호 본문에 단서·비용한정어가 없고 하위 목 중 일부(`가.`)에만 단서가 있고 나머지(`나.~라.`)에는 단서가 없을 때는 상위 호 문장을 `parentLeadText`로 내리고 단서 유무별로 반드시 블록을 분리**한다(컴파일러 `[하위 목 단서 혼재 오류]` 검증 대상).
+- **용어순화표**: `originalTerm` + `purifiedTerm` + `sourcePage` 3필드로 `purifiedTermPairs`에 수록한다.
+
+#### Step 4. 1차 컴파일 실행 및 도메인 템플릿 정공법 보강
+1. 대상 계약용 `appsettings` 경로(`ValidationReportOutputPath`는 반드시 해당 컴파일 버전 결과물 폴더 내부인 `data/policies/<insurer_id>/<product_id>/versions/<version_id>/validation_report.json`으로 지정)를 구성하여 `InterFacer.Normalizer`를 실행한다:
+   ```powershell
+   dotnet run --project compiler/src/InterFacer.Normalizer/InterFacer.Normalizer.csproj -- <대상_appsettings_경로>
+   ```
+2. `[태그 누락]` 또는 `[시트 항목 매핑 누락]`(`ExitCode: 2`) 발생 시 **절대 `source.json` 원문을 왜곡하지 말고**, 도메인 공통 템플릿(`master_tag_template`, `master_lexicon_template`, `sheet_field_template`, `normalization_rules`의 `lawSlugMap` 등)에 정식 신호어·태그·필드를 보강한다.
+   - **억지 범용 신호어 남발 금지**: 도메인 목적과 무관한 일반 행정 조문을 잘못 수록한 뒤 통과시키기 위해 `계약특칙.policySignals`에 `"보험금을 지급합니다"`, `"개인정보를"` 같은 범용 문장 조각을 채워 넣지 않는다(불필요 조문은 Step 2 `articleInclusionPolicy`에 따라 미수록 패스).
+   - **가산형 느슨한 책갈피 & 깔때기 수렴 원칙 준수 (과잉 포착 > 누락)**:
+     - 부정 접두사(`비`/`미`) 부분문자열 충돌(`급여`↔`비급여`, `중증`↔`비중증`)만 원천 차단하되,
+     - 수록 대상 조문 내 서류명·예시 병명에 의한 연관 태그 발동(예: 청구서류의 `처방조제비`→`약제투여`, 사기계약의 `HIV`→`감염혈액HIV`), 가산형 다중 태그(`상해`+`질병` 동시 부착), 넓은 실무 쟁점(`issuePatternIds`) 포착 및 초반 다수 스코프 동시 활성화는 **초반에 넓게 켜고 런타임 대화로 좁혀가는 의도된 설계이므로 오류로 간주해 인위적으로 마스킹·제거하지 않는다.**
+
+#### Step 5. 골든 쿼리 검증 (`maxActiveClauses: 24`, `ExitCode: 0` & 리콜 `100%`) 및 런타임 테스트
+1. 해당 계약의 핵심 담보·단서 면책·세부항목 면책·부정 접두사·질병코드를 검증하는 `compiler/sources/golden_queries_<계약식별자>.json`(`"maxActiveClauses": 24` 기본 기준)을 작성하고 `ExitCode: 0` 및 리콜 `100%` 통과를 확인한다.
+2. `dotnet test runtime/tests/InterFacer.Core.Tests/InterFacer.Core.Tests.csproj --no-build` (또는 전체 테스트)로 기존 런타임 및 타 계약 패키지에 이상이 없는지 확인한다.
+
+#### Step 6. 후보 큐(`lexicon_candidates` & `statute_candidates`) 및 작업 로그 보고
+컴파일 완료 후 `docs/worklog.md`에 이력을 기록하고, 사용자에게 아래 3가지를 요약 보고한다:
+1. 컴파일된 조항 수, 활성 메뉴판 태그 수(불용 소거 수), 골든 리콜 결과 요약.
+2. `compiler/candidates/<domain_id>/lexicon_candidates.json`에 새로 수집된 일상어/순화어 후보 목록.
+3. **`compiler/candidates/<domain_id>/statute_candidates.json`에 새로 수집된 미등록 법률·시행령·고시·별표 목록** (`data/templates/<domain_id>/master_statute_template.json` 및 `statute_tables/`에 추가 등록할 후보 안내).

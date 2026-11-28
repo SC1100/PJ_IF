@@ -3,7 +3,7 @@
 > **문서 성격**: 프로젝트 `InterFacer` (`PJ_IF`)의 **약관 정규화, 조항별 시트 항목 단일 매핑 및 계약 전용 메뉴판 컴파일 프로세스(`InterFacer.Normalizer`)**를 정의하는 핵심 설계서
 > **핵심 전제**: 개별 보험 데이터는 프로세스 검증을 위한 테스트 입력일 뿐이며, 본 설계의 본체는 **순수 약관 원문과 도메인 공통 템플릿(`data/templates/`)을 입력받아 `clauses.json`, `metadata.json`(`requiredFieldIds` 포함), `external_refs.json`, `active_menu.json`을 자동 생성·검증하는 프로세스 자체**에 있다.
 > **상위 및 연관 문서**: [WhitePaper.md](../WhitePaper.md) | [architecture.md](architecture.md)
-> **최종 개정일**: 2026-11-26
+> **최종 개정일**: 2026-11-28
 
 ---
 
@@ -62,21 +62,28 @@ flowchart TB
     end
 ```
 
-### 2.1 디렉토리 구조
+### 2.1 디렉토리 구조 (`compiler/` · `runtime/` · 순수 구동용 `data/` 분리)
 
 ```text
-data/
-├── prompts/
-│   ├── stage1_analyzer.md                  # 런타임 Stage 1 프롬프트 (active_menu.json 선택 강제 + 기존 시트 기입)
-│   └── normalizer_tagger.md                # 정규화 보조 태거 프롬프트 (마스터 태그·시트항목 템플릿 내 선택 강제)
-│
+compiler/                                   # [오프라인 컨트랙트 컴파일러 전용 공간]
+├── src/InterFacer.Normalizer/              # 6-Stage 약관 정규화 · 시트 매핑 · 메뉴판 컴파일러 C# 본체
+├── prompts/normalizer_tagger.md            # 정규화 보조 태거 프롬프트 (마스터 템플릿 내 닫힌 집합 선택 강제)
+├── sources/                                # 순수 약관 원문 입력(source.json) 및 리콜 테스트셋(golden_queries)
+├── candidates/<domain_id>/                 # 컴파일 시 자동 수집된 미등록 후보 큐 (lexicon_candidates / statute_candidates)
+└── examples/                               # 신규 계약·도메인 작성 정본(SSOT) 가이드 · 스켈레톤 · 시동 프롬프트(COMPILE_PROMPT.md)
+
+data/                                       # [실제 런타임 구동에 필요한 100% 정제 완료 데이터 전용 공간]
+├── prompts/                                # 런타임 상담 전용 프롬프트 (stage0, stage1, stage2/*, disclaimer.txt)
+├── sessions/                               # 런타임 상담 세션 기록
 ├── templates/                              # [정규화 기준 틀 + 실제 상담 런타임 공동 참조 템플릿]
 │   └── insurance/
 │       ├── master_tag_template.json        # 도메인 표준 3-Layer 태그 풀 (실손·치아·운전자·화재 등 포괄)
 │       ├── master_lexicon_template.json    # 원문 신호어(policySignals) + 단일명사 일상어 + KCD 코드 풀
 │       ├── sheet_field_template.json       # ★ 정규화된 개별 상담 시트 항목 풀 및 자동 매핑 규칙
 │       ├── master_issue_template.json      # 실무 심사 쟁점 본문·서류 체크포인트 템플릿
-│       └── normalization_rules.json        # 단서 판별, 법령 추출, 자동 링크, 1글자 조사 경계, 런타임 점수 규칙
+│       ├── master_statute_template.json    # ★ 도메인 공통 법령·시행령·고시 사전 (거대 명단 별표는 statute_tables/ 외장 연결)
+│       ├── statute_tables/                 # 수백 개 질환·시술 나열형 거대 별표 외장 데이터 (tableFilePath 연결)
+│       └── normalization_rules.json        # ★ 조문 한정 도메인 선별 정책(articleInclusionPolicy), 단서·법령·자동링크·24슬롯 점수 규칙
 │
 └── policies/                               # 프로세스가 계약 원문으로부터 자동 생성한 정규화 패키지
     └── <insurer_id>/
@@ -87,8 +94,19 @@ data/
                 └── <version_id>/
                     ├── clauses.json        # 100% 무변형 원문 + breadcrumb + parentLeadText
                     ├── metadata.json       # 조항별 3-Layer 태그·requiredFieldIds·exclusionMode·연관조항·쟁점·법령 포인터
-                    └── external_refs.json  # 약관 내 인용된 법령·시행령·시행규칙·고시 조문 목록
+                    ├── external_refs.json  # 약관 내 인용된 법령·시행령·시행규칙·고시 조문 목록
+                    └── validation_report.json # 해당 버전 컴파일 무결성·조문 선별 정책·리콜(24슬롯) 검증 증적
 ```
+
+### 2.2 표준 작성 예시 및 스켈레톤 세트 (`compiler/examples/`)
+
+실운영 데이터(`data/`)와 물리적으로 분리된 `compiler/examples/` 디렉토리에 신규 계약·도메인 작성의 단일 정본(SSOT) 가이드와 시동 프롬프트, 자급자족 미니 검증 세트를 유지한다.
+
+- [compiler/examples/COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md): 신규 계약서 PDF를 한 줄 지시로 구간 분할 발췌·컴파일·후보 보고까지 수행시키는 시동 모터 실행 지시서
+- [compiler/examples/README.md](../compiler/examples/README.md): 온보딩 순서, 런타임·실데이터 격리 원칙 및 원커맨드 검증 실행법
+- [compiler/examples/AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md): 원문 허용 변환 규칙(`V1~V6`), `zone`/`clauseRole` 결정 트리, 블록 동질성 분할 규칙, 제출 체크리스트 및 오답 반례 10종
+- [compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md](../compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md): 실제 112p 약관 원문 패턴(`P01~P25`) 및 현행 컴파일러 기술 경계(`B01~B16`) 대응 명세
+- `compiler/examples/_skeletons/` & `compiler/examples/insurance_mini_silson/`: 신규 도메인·계약 시작용 빈 골격(`__UPPER_SNAKE__`) 및 17블록 자급자족 실작동 미니 세트 (`0_raw_excerpt` → `1_templates_sample` → `2_source_sample` → `3_compiled_output_sample`)
 
 ---
 

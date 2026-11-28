@@ -1,0 +1,290 @@
+{
+  "domainId": "insurance",
+  "generatedAt": "2026-11-28T23:11:36+09:00",
+  "sourceContractGroupId": "kb_insurer::kb_personal_silson",
+  "sourceVersionId": "2026-05",
+  "candidates": [
+    {
+      "policyTerm": "경계성 종양",
+      "purifiedOrEverydayTerm": "경계성종양",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "상피내암",
+      "purifiedOrEverydayTerm": "제0기암",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "미세침흡인검사",
+      "purifiedOrEverydayTerm": "미세바늘흡인검사",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "담석증",
+      "purifiedOrEverydayTerm": "쓸개돌증",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "신부전증",
+      "purifiedOrEverydayTerm": "콩팥기능상실증",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "갑상선",
+      "purifiedOrEverydayTerm": "갑상샘",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "신증후군",
+      "purifiedOrEverydayTerm": "콩팥증후군",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "농양",
+      "purifiedOrEverydayTerm": "고름집",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "뇌전산화단층촬영",
+      "purifiedOrEverydayTerm": "CT",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "제대혈",
+      "purifiedOrEverydayTerm": "탯줄",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "구강",
+      "purifiedOrEverydayTerm": "입속",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "담낭증",
+      "purifiedOrEverydayTerm": "담남염",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "근",
+      "purifiedOrEverydayTerm": "근육",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "근염",
+      "purifiedOrEverydayTerm": "근육염",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "점액종",
+      "purifiedOrEverydayTerm": "점액낭종",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "폐색",
+      "purifiedOrEverydayTerm": "막힘",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "경피",
+      "purifiedOrEverydayTerm": "피부를 통한",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "비중격",
+      "purifiedOrEverydayTerm": "코중격",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "상악골",
+      "purifiedOrEverydayTerm": "위턱뼈",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "관혈수술",
+      "purifiedOrEverydayTerm": "수술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "만성부비강염",
+      "purifiedOrEverydayTerm": "만성코곁굴염",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "후두전적제술",
+      "purifiedOrEverydayTerm": "후두 전부절제술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "흉곽형수술",
+      "purifiedOrEverydayTerm": "가슴성형술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "심막",
+      "purifiedOrEverydayTerm": "심장막",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "비적제술",
+      "purifiedOrEverydayTerm": "비장절제술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "악하선(종양)",
+      "purifiedOrEverydayTerm": "턱밑샘(종양)",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "복막염",
+      "purifiedOrEverydayTerm": "배막염",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "자궁경관봉축술",
+      "purifiedOrEverydayTerm": "자궁목성형술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "질탈수술",
+      "purifiedOrEverydayTerm": "질처짐증수술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "형성술",
+      "purifiedOrEverydayTerm": "성형술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "흉막수술",
+      "purifiedOrEverydayTerm": "가슴막수술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "종격종양적출술",
+      "purifiedOrEverydayTerm": "종격동(세로칸)종양수술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "식도이단술",
+      "purifiedOrEverydayTerm": "식도절단술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "(장기이식에서)수용자",
+      "purifiedOrEverydayTerm": "(장기이식에서)받은 이",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "음낭수종",
+      "purifiedOrEverydayTerm": "물음낭증",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "자궁경관형성술",
+      "purifiedOrEverydayTerm": "자궁목성형술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "자궁경관봉축술",
+      "purifiedOrEverydayTerm": "자궁목봉합술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "자궁탈수술",
+      "purifiedOrEverydayTerm": "자궁탈출증수술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "두개",
+      "purifiedOrEverydayTerm": "머리뼈",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "척수경막",
+      "purifiedOrEverydayTerm": "척수경질막",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "누방비강문합술",
+      "purifiedOrEverydayTerm": "눌물주머니코안연결술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "안와",
+      "purifiedOrEverydayTerm": "안화",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "청신경종양",
+      "purifiedOrEverydayTerm": "속귀종양",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "승모판",
+      "purifiedOrEverydayTerm": "왼방실판막",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "누소관형성술",
+      "purifiedOrEverydayTerm": "눈물소관(눈물길)성형술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "초자체",
+      "purifiedOrEverydayTerm": "유리체(액)",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "홍제전후유착박리술",
+      "purifiedOrEverydayTerm": "홍채유리박리술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    }
+  ]
+}

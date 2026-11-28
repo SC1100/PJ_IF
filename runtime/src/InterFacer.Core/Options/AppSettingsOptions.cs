@@ -141,8 +141,8 @@ public sealed record ResolvedLlmProfile(
 public sealed class EngineSettings
 {
     public string Stage2PromptsDirectory { get; set; } = "data/prompts/stage2";
-    public int MaxActiveClauses { get; set; } = 8;
-    public int MaxActivatedClausesHardCap { get; set; } = 16;
+    public int MaxActiveClauses { get; set; } = 24;
+    public int MaxActivatedClausesHardCap { get; set; } = 48;
     public int MaxJsonRetryCount { get; set; } = 2;
     public int RecentHistoryWindowTurns { get; set; } = 6;
     public bool EnableLazyVersionResolution { get; set; } = true;
@@ -165,8 +165,11 @@ public sealed class DiagnosticsSettings
 {
     public bool Enabled { get; set; } = true;
     public bool LaunchInspectorWindow { get; set; } = true;
+    public bool LaunchSheetWindow { get; set; } = true;
     public string LogDirectory { get; set; } = "logs";
     public string JsonlSubDirectory { get; set; } = "jsonl";
+    public string SheetLogSubDirectory { get; set; } = "sheet";
     public int MaxRetainedLogFiles { get; set; } = 20;
     public bool LogFullLlmPayloads { get; set; } = true;
+    public int TurnSummaryMaxChars { get; set; } = 0;
 }

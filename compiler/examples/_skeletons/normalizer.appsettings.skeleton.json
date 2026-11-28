@@ -1,0 +1,13 @@
+{
+  "_comment": "격리 컴파일용 appsettings 스켈레톤. 주의: 1) DomainId는 source.json 및 템플릿 6종의 domainId와 100% 일치해야 합니다. 2) 후보 큐 2종(LexiconCandidatesOutputPath, StatuteCandidatesOutputPath)과 ValidationReportOutputPath 경로를 동기화하십시오.",
+  "Normalizer": {
+    "DomainId": "__DOMAIN_ID__",
+    "TemplatesRootPath": "__TEMPLATES_ROOT_PATH__",
+    "PoliciesRootPath": "__POLICIES_OUTPUT_ROOT_PATH__",
+    "SourceFilePath": "__SOURCE_JSON_FILE_PATH__",
+    "GoldenQueriesFilePath": "__GOLDEN_QUERIES_JSON_FILE_PATH__",
+    "LexiconCandidatesOutputPath": "__LEXICON_CANDIDATES_OUTPUT_FILE_PATH__",
+    "StatuteCandidatesOutputPath": "__STATUTE_CANDIDATES_OUTPUT_FILE_PATH__",
+    "ValidationReportOutputPath": "__POLICIES_OUTPUT_ROOT_PATH__/__INSURER_ID__/__PRODUCT_ID__/versions/__YYYY_MM__/validation_report.json"
+  }
+}

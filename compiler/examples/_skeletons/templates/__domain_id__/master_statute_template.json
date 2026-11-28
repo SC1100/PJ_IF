@@ -1,0 +1,31 @@
+{
+  "_comment": "신규 도메인 공통 법령·시행령·고시 사전 스켈레톤. 짧은 조문·별표는 contentText에 직접 기재(tableFilePath: null)하고, 수백 개 항목이 나열된 거대 별표만 statute_tables/*.json 상대 경로를 tableFilePath에 연결합니다.",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "__DOMAIN_STATUTE_DICTIONARY_DESCRIPTION__",
+  "entries": [
+    {
+      "statuteRefId": "statute::civil_act::art__N__",
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제__N__조"
+      ],
+      "contentText": "__VERBATIM_OR_CONCISE_PROVISION_SUMMARY__",
+      "checkPointNote": null,
+      "tableFilePath": null
+    },
+    {
+      "_comment": "거대 명단형 별표 외장 분리 예시 (실제 파일이 존재하고 statuteRefId가 일치해야 검증 통과)",
+      "statuteRefId": "statute::__LAW_SLUG__::tbl__M__",
+      "lawTitle": "__NOTICE_OR_DECREE_TITLE__",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표__M__"
+      ],
+      "contentText": "__HIGH_LEVEL_SCHEDULE_SUMMARY__",
+      "checkPointNote": "__VERIFICATION_DOCUMENT_NOTE__",
+      "tableFilePath": "statute_tables/__table_id__.skeleton.json"
+    }
+  ]
+}

@@ -102,3 +102,4 @@ d:\PJ_IF\runtime\tests\InterFacer.Core.Tests\obj\Debug\net8.0\refint\InterFacer.
 d:\PJ_IF\runtime\tests\InterFacer.Core.Tests\obj\Debug\net8.0\InterFacer.Core.Tests.pdb
 d:\PJ_IF\runtime\tests\InterFacer.Core.Tests\obj\Debug\net8.0\InterFacer.Core.Tests.genruntimeconfig.cache
 d:\PJ_IF\runtime\tests\InterFacer.Core.Tests\obj\Debug\net8.0\ref\InterFacer.Core.Tests.dll
+d:\PJ_IF\runtime\tests\InterFacer.Core.Tests\obj\Debug\net8.0\InterFacer.Core.Tests.sourcelink.json

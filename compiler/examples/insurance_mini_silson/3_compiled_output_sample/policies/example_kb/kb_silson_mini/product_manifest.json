@@ -1,0 +1,44 @@
+{
+  "contractGroupId": "example_kb::kb_silson_mini",
+  "domainId": "insurance_mini",
+  "displayName": "KB개인실손의료비보험 (표준예시 압축본)",
+  "aliases": [
+    "KB실손미니예시",
+    "4세대실손표준예시"
+  ],
+  "scopes": [
+    {
+      "scopeId": "base",
+      "scopeType": "BaseContract",
+      "displayName": "KB개인실손의료비보험 보통약관 (급여 실손의료비)",
+      "isMandatory": true
+    },
+    {
+      "scopeId": "addendum_y2k",
+      "scopeType": "Addendum",
+      "displayName": "날짜인식오류 보장제외 추가약관",
+      "isMandatory": true
+    },
+    {
+      "scopeId": "rider_severe",
+      "scopeType": "Rider",
+      "displayName": "실손의료보험 특별약관1(중증 비급여 실손의료비)",
+      "isMandatory": false
+    },
+    {
+      "scopeId": "rider_non_severe",
+      "scopeType": "Rider",
+      "displayName": "실손의료보험 특별약관2(비중증 비급여 실손의료비)",
+      "isMandatory": false
+    }
+  ],
+  "versions": [
+    {
+      "versionId": "2026-05",
+      "effectiveFrom": "2026-05-20",
+      "effectiveTo": null,
+      "previousVersionId": null
+    }
+  ],
+  "customTagExtensions": []
+}

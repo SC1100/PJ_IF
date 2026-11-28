@@ -1,0 +1,108 @@
+{
+  "_comment": "14개 규범 블록 중 모든 Coverage 및 Exclusion 조항이 최소 1개 이상의 시트 항목에 자동 매핑되도록 설계된 6종 시트 필드 템플릿.",
+  "domainId": "insurance_mini",
+  "version": "1.0.0",
+  "description": "다중 스코프 실손 미니 예시용 정규화 상담 시트 항목 템플릿 (6종)",
+  "fields": [
+    {
+      "fieldId": "field_treatment_context",
+      "title": "입원·통원 형태 및 급여·비급여 구분",
+      "writingGuide": "입원/통원 여부, 상해/질병 원인, 건강보험 급여/비급여 해당 여부를 사실대로 기록",
+      "questionHint": "병원에 입원하셨나요, 외래로 통원하셨나요? 진료비 영수증상 급여 항목인지 비급여 항목인지도 알려주세요.",
+      "defaultDocHint": "진료비 계산서·영수증 및 진료비 세부내역서",
+      "triggerClauseRoles": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "입원",
+        "통원"
+      ],
+      "triggerTextKeywords": []
+    },
+    {
+      "fieldId": "field_medication_purpose",
+      "title": "약제·주사·예방접종 투여 목적 및 식약처 허가 여부",
+      "writingGuide": "영양제·주사제·예방접종이 질병/상해 치료 목적으로 식약처 허가사항 범위 내 투여되었는지 기록",
+      "questionHint": "맞으신 주사나 예방접종이 단순 예방·보신 목적이 아니라 상처·질병 치료 목적으로 의사 처방하에 투여된 것인가요?",
+      "defaultDocHint": "진료확인서(소견서), 진료비 세부내역서(약제명·코드 확인)",
+      "triggerClauseRoles": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "약제처방"
+      ],
+      "triggerTextKeywords": [
+        "영양제",
+        "주사",
+        "예방접종",
+        "처방조제"
+      ]
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "근골격계 도수·체외충격파 누적 횟수 및 산정특례 여부",
+      "writingGuide": "산정특례 대상 질환 치료 목적 여부 및 연간 누적 횟수(10회 초과 시 객관적 호전 검사 유무) 기록",
+      "questionHint": "산정특례 대상 중증 질환 치료 목적으로 받으신 도수·체외충격파 치료인가요? 올해 몇 회째 받으셨는지도 알려주세요.",
+      "defaultDocHint": "산정특례 등록 확인 자료, 이학적·초음파 검사 결과지, 진료비 세부내역서",
+      "triggerClauseRoles": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "근골격계도수체외충격파"
+      ],
+      "triggerTextKeywords": []
+    },
+    {
+      "fieldId": "field_sleep_apnea_kcd",
+      "title": "단순 코골음 vs 수면무호흡증(G47.3) 진단 여부",
+      "writingGuide": "단순 코골음인지 수면다원검사 등을 통해 수면무호흡증(G47.3) 진단을 받았는지 기록",
+      "questionHint": "진단서나 의무기록상 단순 코골음인가요, 아니면 질병분류기호 G47.3(수면무호흡증) 진단을 받으셨나요?",
+      "defaultDocHint": "진단서(질병분류기호 G47.3 기재 여부), 수면다원검사 결과지",
+      "triggerClauseRoles": [
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "수면무호흡코골이"
+      ],
+      "triggerTextKeywords": []
+    },
+    {
+      "fieldId": "field_admin_or_subitem_cost",
+      "title": "간병비·제증명료 등 비진료 세부 비용 포함 여부",
+      "writingGuide": "청구하려는 금액 중 간병비·서류발급비 등 진료 외 부대비용이 포함되어 있는지 기록",
+      "questionHint": "문의하신 비용이 개인 간병비나 서류 발급비 같은 부대비용인가요, 아니면 병원 치료비 본체도 함께 있으신가요?",
+      "defaultDocHint": "진료비 계산서·영수증 및 간병비 영수증 구분 확인",
+      "triggerClauseRoles": [
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "계약특칙"
+      ],
+      "triggerTextKeywords": [
+        "간병비",
+        "증명료"
+      ]
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "비급여 특약 가입 구성 및 특수 면책 해당 여부",
+      "writingGuide": "기본형 단독 가입인지 비급여 특별약관(특약1·특약2) 가입 여부 및 전산 날짜인식오류 등 특수 사유 해당 여부 기록",
+      "questionHint": "가입하신 보험 증권에 비급여 실손 특별약관(중증/비중증)이 함께 포함되어 있는지 확인 가능하신가요?",
+      "defaultDocHint": "보험증권(가입 담보·특별약관 목록)",
+      "triggerClauseRoles": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "계약특칙"
+      ],
+      "triggerTextKeywords": [
+        "기본형 실손의료보험",
+        "달력날짜"
+      ]
+    }
+  ]
+}

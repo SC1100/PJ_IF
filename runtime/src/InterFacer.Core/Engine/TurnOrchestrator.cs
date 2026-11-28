@@ -34,6 +34,7 @@ public sealed class TurnOrchestrator : IChatSessionService
 
     private ConsultationSheet _sheet;
     private int _turnCounter;
+    private SheetTurnDiff? _lastTurnDiff;
 
     public ConsultationSheet CurrentSheet => _sheet;
     public string SessionId => _sheet.SessionId;
@@ -92,6 +93,7 @@ public sealed class TurnOrchestrator : IChatSessionService
         var trimmedInput = userMessage.Trim();
         var turnNumber = ++_turnCounter;
         var turnStopwatch = Stopwatch.StartNew();
+        var beforeTurnSnapshot = SheetTurnSnapshot.Capture(_sheet);
 
         var previousState = _sheet.State;
         var currentState = _stateMachine.OnUserMessageReceived(_sheet);
@@ -206,6 +208,8 @@ public sealed class TurnOrchestrator : IChatSessionService
                     await _sessionRepository.SaveAsync(_sheet, ct);
                     turnStopwatch.Stop();
 
+                    _lastTurnDiff = SheetTurnDiff.Compute(beforeTurnSnapshot, _sheet);
+                    EmitSheetMirrorDiagnostic(turnNumber, $"사용자 입력: {DiagnosticEventFormatter.TruncatePreview(trimmedInput, 60)}");
                     EmitTurnCompletedDiagnostic(turnNumber, turnStopwatch.ElapsedMilliseconds, stage0Raw, reply);
 
                     return new ChatTurnResponse
@@ -498,7 +502,9 @@ public sealed class TurnOrchestrator : IChatSessionService
         await _sessionRepository.SaveAsync(_sheet, ct);
         turnStopwatch.Stop();
 
+        _lastTurnDiff = SheetTurnDiff.Compute(beforeTurnSnapshot, _sheet);
         EmitSheetSnapshotDiagnostic(turnNumber, finalDirective);
+        EmitSheetMirrorDiagnostic(turnNumber, $"사용자 입력: {DiagnosticEventFormatter.TruncatePreview(trimmedInput, 60)}");
         EmitTurnCompletedDiagnostic(turnNumber, turnStopwatch.ElapsedMilliseconds, finalStage2Raw, rendered.StoredMessage);
 
         return new ChatTurnResponse
@@ -513,11 +519,18 @@ public sealed class TurnOrchestrator : IChatSessionService
         };
     }
 
+    public void EmitInitialSheetMirror()
+    {
+        _lastTurnDiff = null;
+        EmitSheetMirrorDiagnostic(turnNumber: null, "세션 시작 (초기 상태)");
+    }
+
     public void ResetSession()
     {
         var previousSessionId = _sheet.SessionId;
         _sheet = ConsultationSheet.CreateNew();
         _turnCounter = 0;
+        _lastTurnDiff = null;
 
         _diagnosticSink.Emit(new DiagnosticEvent
         {
@@ -532,6 +545,8 @@ public sealed class TurnOrchestrator : IChatSessionService
                 ["NewSessionId"] = _sheet.SessionId
             }
         });
+
+        EmitSheetMirrorDiagnostic(turnNumber: null, "새 상담 세션 초기화 (/new)");
     }
 
     public async Task<bool> ResumeSessionAsync(string sessionId, CancellationToken ct = default)
@@ -544,6 +559,7 @@ public sealed class TurnOrchestrator : IChatSessionService
 
         _sheet = loaded;
         _turnCounter = _sheet.Messages.Count > 0 ? _sheet.Messages.Max(m => m.Turn) : 0;
+        _lastTurnDiff = null;
 
         _diagnosticSink.Emit(new DiagnosticEvent
         {
@@ -560,6 +576,7 @@ public sealed class TurnOrchestrator : IChatSessionService
             }
         });
 
+        EmitSheetMirrorDiagnostic(turnNumber: null, $"저장 세션 복원 (/resume {_sheet.SessionId})");
         return true;
     }
 
@@ -568,23 +585,46 @@ public sealed class TurnOrchestrator : IChatSessionService
 
     public string RenderSheetSummary()
     {
+        var diff = _lastTurnDiff;
+        static string WrapIfChanged(string text, bool changed) => changed ? $"<{text}>" : text;
+
         var sb = new StringBuilder();
         sb.AppendLine("================ 현재 상담 시트 요약 ================");
         sb.AppendLine($"  세션 ID   : {_sheet.SessionId}");
-        sb.AppendLine($"  현재 상태 : {_sheet.State}");
-        sb.AppendLine($"  상담 목적 : {(string.IsNullOrWhiteSpace(_sheet.UserGoal) ? "(파악 중)" : _sheet.UserGoal)}");
-        sb.AppendLine($"  상황 요약 : {(string.IsNullOrWhiteSpace(_sheet.SituationSummary) ? "(파악 중)" : _sheet.SituationSummary)}");
-        sb.AppendLine($"  매칭 계약 : {_sheet.ContractContext.ContractGroupId ?? "(미확정)"} (버전: {_sheet.ContractContext.ActiveBaseVersionId ?? "-"}, 상태: {_sheet.ContractContext.VersionResolutionState})");
+        sb.AppendLine($"  현재 상태 : {WrapIfChanged(_sheet.State.ToString(), diff?.StateChanged == true)}");
+
+        var goalText = string.IsNullOrWhiteSpace(_sheet.UserGoal) ? "(파악 중)" : _sheet.UserGoal;
+        sb.AppendLine($"  상담 목적 : {WrapIfChanged(goalText, diff?.UserGoalChanged == true)}");
+
+        var situationText = string.IsNullOrWhiteSpace(_sheet.SituationSummary) ? "(파악 중)" : _sheet.SituationSummary;
+        sb.AppendLine($"  상황 요약 : {WrapIfChanged(situationText, diff?.SituationSummaryChanged == true)}");
+
+        var contractText = $"{_sheet.ContractContext.ContractGroupId ?? "(미확정)"} (버전: {_sheet.ContractContext.ActiveBaseVersionId ?? "-"}, 상태: {_sheet.ContractContext.VersionResolutionState})";
+        sb.AppendLine($"  매칭 계약 : {WrapIfChanged(contractText, diff?.ContractChanged == true)}");
 
         if (_sheet.ContractContext.RiderStates.Count > 0)
         {
-            var riders = string.Join(", ", _sheet.ContractContext.RiderStates.Select(kvp => $"{kvp.Key}={kvp.Value}"));
+            var riders = string.Join(", ", _sheet.ContractContext.RiderStates.Select(kvp =>
+            {
+                var entry = $"{kvp.Key}={kvp.Value}";
+                return WrapIfChanged(entry, diff?.ChangedRiderKeys.Contains(kvp.Key) == true);
+            }));
             sb.AppendLine($"  선택특약  : {riders}");
         }
 
-        sb.AppendLine($"  활성 태그 : {(_sheet.ActivatedTags.Count > 0 ? string.Join(", ", _sheet.ActivatedTags) : "(없음)")}");
-        sb.AppendLine($"  활성 조항 : {_sheet.ActivatedClauseIds.Count}개");
-        sb.AppendLine($"  단락 결격 : {(_sheet.ShortCircuitExcluded ? "확정" : (_sheet.ShortCircuitBlockedByProviso ? "단서 보호 차단" : "해당없음"))}");
+        var tagsText = _sheet.ActivatedTags.Count > 0
+            ? string.Join(", ", _sheet.ActivatedTags.Select(t => WrapIfChanged(t, diff?.AddedTags.Contains(t) == true)))
+            : "(없음)";
+        sb.AppendLine($"  활성 태그 : {tagsText}");
+
+        var clauseCountText = $"{_sheet.ActivatedClauseIds.Count}개";
+        sb.AppendLine($"  활성 조항 : {WrapIfChanged(clauseCountText, diff?.ActivatedClauseCountChanged == true)}");
+
+        var shortCircuitText = _sheet.ShortCircuitExcluded
+            ? "확정"
+            : (_sheet.ShortCircuitBlockedByProviso ? "단서 보호 차단" : "해당없음");
+        sb.AppendLine($"  단락 결격 : {WrapIfChanged(shortCircuitText, diff?.ShortCircuitChanged == true)}");
+
         sb.AppendLine();
         sb.AppendLine($"[상담 시트 항목 ({_sheet.Fields.Count}개)]");
         if (_sheet.Fields.Count == 0)
@@ -595,16 +635,31 @@ public sealed class TurnOrchestrator : IChatSessionService
         {
             foreach (var f in _sheet.Fields)
             {
-                var exclusionTag = f.TriggersExclusion ? " [면책감지]" : string.Empty;
-                sb.AppendLine($"  - [{f.Status}] {f.Title} ({f.FieldId}){exclusionTag}");
+                var isNewField = diff?.AddedFieldIds.Contains(f.FieldId) == true;
+                if (isNewField)
+                {
+                    var exclusionTag = f.TriggersExclusion ? " [면책감지]" : string.Empty;
+                    sb.AppendLine($"  - <[{f.Status}] {f.Title} ({f.FieldId}){exclusionTag}>");
+                }
+                else
+                {
+                    var statusPart = WrapIfChanged($"[{f.Status}]", diff?.StatusChangedFieldIds.Contains(f.FieldId) == true);
+                    var exclusionPart = f.TriggersExclusion
+                        ? " " + WrapIfChanged("[면책감지]", diff?.ExclusionChangedFieldIds.Contains(f.FieldId) == true)
+                        : string.Empty;
+                    sb.AppendLine($"  - {statusPart} {f.Title} ({f.FieldId}){exclusionPart}");
+                }
+
                 if (!string.IsNullOrWhiteSpace(f.RecordedContent))
                 {
-                    sb.AppendLine($"      내용: {f.RecordedContent}");
+                    var contentChanged = isNewField || diff?.ContentChangedFieldIds.Contains(f.FieldId) == true;
+                    sb.AppendLine($"      내용: {WrapIfChanged(f.RecordedContent, contentChanged)}");
                 }
 
                 if (!string.IsNullOrWhiteSpace(f.ConflictingContent))
                 {
-                    sb.AppendLine($"      충돌: {f.ConflictingContent}");
+                    var conflictChanged = isNewField || diff?.ConflictChangedFieldIds.Contains(f.FieldId) == true;
+                    sb.AppendLine($"      충돌: {WrapIfChanged(f.ConflictingContent, conflictChanged)}");
                 }
             }
         }
@@ -615,7 +670,8 @@ public sealed class TurnOrchestrator : IChatSessionService
             sb.AppendLine($"[포착된 실무 쟁점 ({_sheet.DetectedIssues.Count}개)]");
             foreach (var issue in _sheet.DetectedIssues)
             {
-                sb.AppendLine($"  - {issue.Title} ({issue.IssueId} <- {issue.SourceClauseId})");
+                var issueLine = $"{issue.Title} ({issue.IssueId} <- {issue.SourceClauseId})";
+                sb.AppendLine($"  - {WrapIfChanged(issueLine, diff?.AddedIssueIds.Contains(issue.IssueId) == true)}");
             }
         }
 
@@ -1069,8 +1125,27 @@ public sealed class TurnOrchestrator : IChatSessionService
         });
     }
 
+    private void EmitSheetMirrorDiagnostic(int? turnNumber, string summary)
+    {
+        _diagnosticSink.Emit(new DiagnosticEvent
+        {
+            SessionId = _sheet.SessionId,
+            TurnNumber = turnNumber,
+            Stage = "SheetMirror",
+            EventType = "SheetMirrorUpdated",
+            Severity = DiagnosticSeverity.Info,
+            Summary = summary,
+            DetailText = RenderSheetSummary()
+        });
+    }
+
     private void EmitTurnCompletedDiagnostic(int turnNumber, long elapsedMs, LlmCompletionResult lastRaw, string storedSummary)
     {
+        var maxSummaryChars = _settings.Diagnostics.TurnSummaryMaxChars;
+        var detailText = maxSummaryChars > 0
+            ? DiagnosticEventFormatter.TruncatePreview(storedSummary, maxSummaryChars)
+            : (storedSummary ?? string.Empty).Trim();
+
         _diagnosticSink.Emit(new DiagnosticEvent
         {
             SessionId = _sheet.SessionId,
@@ -1090,7 +1165,139 @@ public sealed class TurnOrchestrator : IChatSessionService
                 ["ConflictFields"] = _sheet.Fields.Count(f => f.Status == SheetFieldStatus.Conflict).ToString(),
                 ["LastLlmElapsedMs"] = $"{lastRaw.ElapsedMs}ms"
             },
-            DetailText = DiagnosticEventFormatter.TruncatePreview(storedSummary, 280)
+            DetailText = detailText
         });
+    }
+
+    private sealed record FieldSnapshotEntry(
+        SheetFieldStatus Status,
+        string? RecordedContent,
+        string? ConflictingContent,
+        bool TriggersExclusion);
+
+    private sealed class SheetTurnSnapshot
+    {
+        public required SessionPhase State { get; init; }
+        public required string UserGoal { get; init; }
+        public required string SituationSummary { get; init; }
+        public required string ContractSignature { get; init; }
+        public required Dictionary<string, RiderSubscriptionState> RiderStates { get; init; }
+        public required HashSet<string> ActivatedTags { get; init; }
+        public required int ActivatedClauseCount { get; init; }
+        public required string ShortCircuitLabel { get; init; }
+        public required Dictionary<string, FieldSnapshotEntry> FieldsById { get; init; }
+        public required HashSet<string> IssueIds { get; init; }
+
+        public static SheetTurnSnapshot Capture(ConsultationSheet sheet)
+        {
+            return new SheetTurnSnapshot
+            {
+                State = sheet.State,
+                UserGoal = sheet.UserGoal ?? string.Empty,
+                SituationSummary = sheet.SituationSummary ?? string.Empty,
+                ContractSignature = BuildContractSignature(sheet),
+                RiderStates = new Dictionary<string, RiderSubscriptionState>(sheet.ContractContext.RiderStates, StringComparer.Ordinal),
+                ActivatedTags = new HashSet<string>(sheet.ActivatedTags, StringComparer.Ordinal),
+                ActivatedClauseCount = sheet.ActivatedClauseIds.Count,
+                ShortCircuitLabel = BuildShortCircuitLabel(sheet),
+                FieldsById = sheet.Fields.ToDictionary(
+                    f => f.FieldId,
+                    f => new FieldSnapshotEntry(f.Status, f.RecordedContent, f.ConflictingContent, f.TriggersExclusion),
+                    StringComparer.Ordinal),
+                IssueIds = new HashSet<string>(sheet.DetectedIssues.Select(i => i.IssueId), StringComparer.Ordinal)
+            };
+        }
+
+        public static string BuildContractSignature(ConsultationSheet sheet)
+            => $"{sheet.ContractContext.ContractGroupId ?? string.Empty}|{sheet.ContractContext.ActiveBaseVersionId ?? string.Empty}|{sheet.ContractContext.VersionResolutionState}";
+
+        public static string BuildShortCircuitLabel(ConsultationSheet sheet)
+            => sheet.ShortCircuitExcluded ? "확정" : (sheet.ShortCircuitBlockedByProviso ? "단서 보호 차단" : "해당없음");
+    }
+
+    private sealed class SheetTurnDiff
+    {
+        public bool StateChanged { get; init; }
+        public bool UserGoalChanged { get; init; }
+        public bool SituationSummaryChanged { get; init; }
+        public bool ContractChanged { get; init; }
+        public bool ActivatedClauseCountChanged { get; init; }
+        public bool ShortCircuitChanged { get; init; }
+        public HashSet<string> ChangedRiderKeys { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> AddedTags { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> AddedFieldIds { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> StatusChangedFieldIds { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> ExclusionChangedFieldIds { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> ContentChangedFieldIds { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> ConflictChangedFieldIds { get; } = new(StringComparer.Ordinal);
+        public HashSet<string> AddedIssueIds { get; } = new(StringComparer.Ordinal);
+
+        public static SheetTurnDiff Compute(SheetTurnSnapshot before, ConsultationSheet after)
+        {
+            var diff = new SheetTurnDiff
+            {
+                StateChanged = before.State != after.State,
+                UserGoalChanged = !string.Equals(before.UserGoal, after.UserGoal ?? string.Empty, StringComparison.Ordinal),
+                SituationSummaryChanged = !string.Equals(before.SituationSummary, after.SituationSummary ?? string.Empty, StringComparison.Ordinal),
+                ContractChanged = !string.Equals(before.ContractSignature, SheetTurnSnapshot.BuildContractSignature(after), StringComparison.Ordinal),
+                ActivatedClauseCountChanged = before.ActivatedClauseCount != after.ActivatedClauseIds.Count,
+                ShortCircuitChanged = !string.Equals(before.ShortCircuitLabel, SheetTurnSnapshot.BuildShortCircuitLabel(after), StringComparison.Ordinal)
+            };
+
+            foreach (var kvp in after.ContractContext.RiderStates)
+            {
+                if (!before.RiderStates.TryGetValue(kvp.Key, out var prev) || prev != kvp.Value)
+                {
+                    diff.ChangedRiderKeys.Add(kvp.Key);
+                }
+            }
+
+            foreach (var tag in after.ActivatedTags)
+            {
+                if (!before.ActivatedTags.Contains(tag))
+                {
+                    diff.AddedTags.Add(tag);
+                }
+            }
+
+            foreach (var field in after.Fields)
+            {
+                if (!before.FieldsById.TryGetValue(field.FieldId, out var prev))
+                {
+                    diff.AddedFieldIds.Add(field.FieldId);
+                    continue;
+                }
+
+                if (prev.Status != field.Status)
+                {
+                    diff.StatusChangedFieldIds.Add(field.FieldId);
+                }
+
+                if (prev.TriggersExclusion != field.TriggersExclusion && field.TriggersExclusion)
+                {
+                    diff.ExclusionChangedFieldIds.Add(field.FieldId);
+                }
+
+                if (!string.Equals(prev.RecordedContent ?? string.Empty, field.RecordedContent ?? string.Empty, StringComparison.Ordinal))
+                {
+                    diff.ContentChangedFieldIds.Add(field.FieldId);
+                }
+
+                if (!string.Equals(prev.ConflictingContent ?? string.Empty, field.ConflictingContent ?? string.Empty, StringComparison.Ordinal))
+                {
+                    diff.ConflictChangedFieldIds.Add(field.FieldId);
+                }
+            }
+
+            foreach (var issue in after.DetectedIssues)
+            {
+                if (!before.IssueIds.Contains(issue.IssueId))
+                {
+                    diff.AddedIssueIds.Add(issue.IssueId);
+                }
+            }
+
+            return diff;
+        }
     }
 }

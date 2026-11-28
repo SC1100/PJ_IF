@@ -1,0 +1,248 @@
+{
+  "_comment": "부정 접두사('비'/'미') 부분문자열 오염을 원천 차단하기 위해 급여·상해·질병·중증·비중증의 policySignals는 빈 배열([])로 비우고 scopeStructuralInference로만 추론합니다. 또한 V5b 파이프 표 매칭을 위해 대괄호 없는 신호어를 병행 등록합니다.",
+  "domainId": "insurance_mini",
+  "version": "1.0.0",
+  "description": "다중 스코프 실손 미니 예시용 어휘 사전 (컴파일 신호어 + 런타임 단일명사 + KCD 코드)",
+  "entries": [
+    {
+      "tagId": "입원",
+      "policySignals": [
+        "[입원]",
+        "입원실료",
+        "입원과 통원",
+        "입원 또는 통원"
+      ],
+      "everydayTerms": [
+        "입원",
+        "병실",
+        "입원비"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "통원",
+      "policySignals": [
+        "통원(",
+        "통원 1회당",
+        "입원과 통원",
+        "입원 또는 통원"
+      ],
+      "everydayTerms": [
+        "통원",
+        "외래",
+        "통원치료"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "수술시술",
+      "policySignals": [
+        "입원수술비",
+        "외래수술비"
+      ],
+      "everydayTerms": [
+        "수술",
+        "시술"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "약제처방",
+      "policySignals": [
+        "처방조제비",
+        "처방･조제",
+        "주사료",
+        "주사치료",
+        "영양제, 비타민제",
+        "예방접종",
+        "파상풍 혈청주사"
+      ],
+      "everydayTerms": [
+        "약값",
+        "처방",
+        "주사",
+        "수액",
+        "영양제",
+        "비타민"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "검사진단",
+      "policySignals": [
+        "자기공명영상진단",
+        "이학적 검사"
+      ],
+      "everydayTerms": [
+        "검사",
+        "MRI",
+        "초음파"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "계약특칙",
+      "policySignals": [
+        "간병비",
+        "기본형 실손의료보험에서 보상하지 않습니다",
+        "정확한 달력날짜로 인식",
+        "준용합니다",
+        "보험가입금액"
+      ],
+      "everydayTerms": [
+        "간병비",
+        "기본형",
+        "한도",
+        "특약"
+      ],
+      "codePatterns": []
+    },
+    {
+      "_comment": "B05 방어: '급여의료비'를 넣으면 '비급여의료비'에 오매칭되므로 policySignals를 비우고 scopeStructuralInference로만 추론",
+      "tagId": "급여",
+      "policySignals": [],
+      "everydayTerms": [
+        "급여",
+        "건강보험",
+        "본인부담금"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "비급여",
+      "policySignals": [
+        "비급여"
+      ],
+      "everydayTerms": [
+        "비급여",
+        "실비비급여"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "상해",
+      "policySignals": [],
+      "everydayTerms": [
+        "상해",
+        "다쳐",
+        "넘어져",
+        "골절"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "질병",
+      "policySignals": [],
+      "everydayTerms": [
+        "질병",
+        "폐렴",
+        "디스크",
+        "허리디스크"
+      ],
+      "codePatterns": []
+    },
+    {
+      "_comment": "B05 방어: '산정특례 대상 질환' 본문 신호어는 특약2 제2·3조에 오매칭되므로 policySignals를 비우고 '(중증 비급여' 스코프 추론 전담",
+      "tagId": "중증",
+      "policySignals": [],
+      "everydayTerms": [
+        "중증",
+        "산정특례",
+        "암환자"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "비중증",
+      "policySignals": [],
+      "everydayTerms": [
+        "비중증",
+        "일반실손"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "근골격계도수체외충격파",
+      "policySignals": [
+        "근골격계 이학요법치료",
+        "근골격계이학요법치료",
+        "체외충격파치료",
+        "도수치료"
+      ],
+      "everydayTerms": [
+        "도수치료",
+        "도수",
+        "체외충격파",
+        "증식치료"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "비급여주사항암항생",
+      "policySignals": [
+        "[주사료]",
+        "[항암제]",
+        "주사치료를 받아 본인이 실제로 부담한 비급여의료비"
+      ],
+      "everydayTerms": [
+        "항암제",
+        "항암주사",
+        "비급여주사"
+      ],
+      "codePatterns": []
+    },
+    {
+      "_comment": "1글자 한국어 단일명사 '잠' 포함 — singleCharKoreanParticles 경계로 '잠실' 등 복합명사 오탐 차단 검증",
+      "tagId": "수면무호흡코골이",
+      "policySignals": [
+        "코골음",
+        "수면무호흡증"
+      ],
+      "everydayTerms": [
+        "코골이",
+        "수면무호흡",
+        "수면무호흡증",
+        "잠"
+      ],
+      "codePatterns": [
+        "G47.3"
+      ]
+    },
+    {
+      "tagId": "예방접종백신",
+      "policySignals": [
+        "예방접종",
+        "파상풍 혈청주사"
+      ],
+      "everydayTerms": [
+        "예방접종",
+        "예방주사",
+        "파상풍",
+        "백신"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "치아보철임플란트",
+      "policySignals": [
+        "임플란트 보철치료"
+      ],
+      "everydayTerms": [
+        "임플란트",
+        "크라운"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "운전자형사합의",
+      "policySignals": [
+        "교통사고처리지원금"
+      ],
+      "everydayTerms": [
+        "형사합의금",
+        "운전자벌금"
+      ],
+      "codePatterns": []
+    }
+  ]
+}

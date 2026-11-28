@@ -1,0 +1,89 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-11-27 16:45:48)
+  Text Log     : D:\PJ_IF\logs\20261127-16-45-48.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261127-16-45-48.jsonl
+================================================================
+[16:45:49.288] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    ReadableLog: D:\PJ_IF\logs\20261127-16-45-48.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261127-16-45-48.jsonl
+----------------------------------------------------------------
+[16:46:03.244] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (9자, 상태: Opening -> ContextGathering)
+    | 나 오늘 밥먹었어
+[16:46:03.264] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[16:46:03.290] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 4092
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[16:46:04.223] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (925ms, in=983 / out=99)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 925ms
+    PromptTokens: 983
+    CompletionTokens: 99
+    TotalTokens: 1082
+    RawChars: 255
+    ThinkingChars: 0
+[16:46:04.223] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 255자 -> 정제 243자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "일상 대화",   "situationSummary": "이용자가 식사 사실을 언급함",   "mentionedProductName": null,   "confirmedContractGroupId": null,   "responseMess...
+[16:46:04.276] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1031ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1031ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 925ms
+    | 식사 맛있게 하셨나요? 😊 혹시 가입하신 보험금 청구 관련해서 궁금하시거나 확인이 필요한 내용이 있으시다면 편하게 말씀해 주세요!
+----------------------------------------------------------------
+[16:46:15.772] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (8자, 상태: ContextGathering -> ContextGathering)
+    | 다른이야기 하자
+[16:46:15.772] [Turn 2] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[16:46:15.773] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 4418
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[16:46:16.672] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (898ms, in=1048 / out=120)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 898ms
+    PromptTokens: 1048
+    CompletionTokens: 120
+    TotalTokens: 1168
+    RawChars: 307
+    ThinkingChars: 0
+[16:46:16.672] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 307자 -> 정제 295자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "일상 대화 및 주제 전환",   "situationSummary": "이용자가 식사 이야기를 마친 후 다른 이야기를 나누고 싶어 함",   "mentionedProductName": null,   "confirmedContractGrou...
+[16:46:16.674] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (901ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 901ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 898ms
+    | 네, 좋아요! 어떤 이야기를 나눠볼까요? 혹시 가입하신 보험 상품에 대해 궁금한 점이 있으시거나, 청구 가능 여부를 확인하고 싶은 상황이 있으시다면 언제든 말씀해 주세요. 😊

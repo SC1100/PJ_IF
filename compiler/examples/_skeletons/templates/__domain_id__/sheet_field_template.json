@@ -1,0 +1,24 @@
+{
+  "_comment": "신규 도메인 상담 시트 항목 템플릿 스켈레톤. 모든 Coverage 및 Exclusion 조항은 최소 1개 이상의 필드에 매핑되어야 합니다. triggerClauseRoles / triggerAnyTags / triggerTextKeywords 중 비어 있지 않은 조건들의 교집합(AND)으로 매칭됩니다.",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "__DOMAIN_SHEET_FIELD_TEMPLATE_DESCRIPTION__",
+  "fields": [
+    {
+      "fieldId": "field___PRIMARY_FACT__",
+      "title": "__SHEET_FIELD_TITLE__",
+      "writingGuide": "__STAGE1_STAGE2_FACT_RECORDING_GUIDE__",
+      "questionHint": "__COLLOQUIAL_QUESTIONIZE_HINT__",
+      "defaultDocHint": "__REFERENCE_DOCUMENT_CHECK_HINT__",
+      "triggerClauseRoles": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "triggerAnyTags": [
+        "__L1_PRIMARY_TAG__",
+        "계약특칙"
+      ],
+      "triggerTextKeywords": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "골든 쿼리 스위트 스켈레톤. 주의: 1) 모든 쿼리는 최소 1개의 Coverage 또는 Exclusion 조항이 활성화되어 assembledSheetFieldIds > 0 이어야 통과합니다. 2) 면책 모드/범위 검증 시 반드시 대상 면책 조항 ID를 expectedClauseIds에 함께 넣으십시오.",
+  "suiteName": "__SUITE_NAME__",
+  "maxActiveClauses": 24,
+  "queries": [
+    {
+      "_comment": "기본 보장 조항 리콜 및 부정 접두사 방어 검증 케이스 틀",
+      "caseId": "GQ-01",
+      "userUtterance": "__REALISTIC_COLLOQUIAL_USER_UTTERANCE__",
+      "simulatedStage1SemanticTags": [
+        "__STAGE1_TAG_1__"
+      ],
+      "expectedClauseIds": [
+        "base::art1-cov-1"
+      ],
+      "expectedForbiddenTags": [],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    }
+  ]
+}

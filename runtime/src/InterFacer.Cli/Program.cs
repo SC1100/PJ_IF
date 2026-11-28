@@ -16,6 +16,8 @@ namespace InterFacer.Cli;
 
 internal static class Program
 {
+    private static readonly string ResponseDivider = new('─', 20);
+
     private static async Task<int> Main(string[] args)
     {
         ConfigureConsoleEncoding();
@@ -67,6 +69,7 @@ internal static class Program
 
         var loadedContracts = policyRepository.GetAllContracts();
         var inspectorLaunched = TryLaunchInspectorWindow(loaded.Settings.Diagnostics, diagnosticSink, pathResolver);
+        var sheetWindowLaunched = TryLaunchSheetMirrorWindow(loaded.Settings.Diagnostics, diagnosticSink, pathResolver);
 
         diagnosticSink.Emit(new DiagnosticEvent
         {
@@ -86,14 +89,17 @@ internal static class Program
                     ? string.Join(", ", loadedContracts.Select(c => c.Manifest.DisplayName))
                     : "(없음)",
                 ["InspectorWindow"] = inspectorLaunched ? "자동 실행됨" : "미실행",
+                ["SheetWindow"] = sheetWindowLaunched ? "자동 실행됨" : "미실행",
                 ["ReadableLog"] = diagnosticSink.ReadableLogFilePath ?? "(비활성)",
-                ["JsonlStream"] = diagnosticSink.JsonlFilePath ?? "(비활성)"
+                ["JsonlStream"] = diagnosticSink.JsonlFilePath ?? "(비활성)",
+                ["SheetLog"] = diagnosticSink.SheetLogFilePath ?? "(비활성)"
             }
         });
 
-        PrintBanner(loaded, pathResolver, orchestrator, loadedContracts.Count, diagnosticSink, inspectorLaunched);
-        Console.WriteLine($"InterFacer> {orchestrator.GetOpeningMessage()}");
-        Console.WriteLine();
+        orchestrator.EmitInitialSheetMirror();
+
+        PrintBanner(loaded, pathResolver, orchestrator, loadedContracts.Count, diagnosticSink, inspectorLaunched, sheetWindowLaunched);
+        WriteAssistantReply(orchestrator.GetOpeningMessage(), leadingBlankLine: false);
 
         try
         {
@@ -115,7 +121,7 @@ internal static class Program
                 if (trimmed.Equals("/exit", StringComparison.OrdinalIgnoreCase) ||
                     trimmed.Equals("/quit", StringComparison.OrdinalIgnoreCase))
                 {
-                    Console.WriteLine("InterFacer> 상담을 종료합니다.");
+                    WriteAssistantReply("상담을 종료합니다.");
                     break;
                 }
 
@@ -129,9 +135,9 @@ internal static class Program
                     trimmed.Equals("/clear", StringComparison.OrdinalIgnoreCase))
                 {
                     orchestrator.ResetSession();
-                    Console.WriteLine($"[새 상담 시작] 세션 ID: {orchestrator.SessionId}");
-                    Console.WriteLine($"InterFacer> {orchestrator.GetOpeningMessage()}");
                     Console.WriteLine();
+                    Console.WriteLine($"[새 상담 시작] 세션 ID: {orchestrator.SessionId}");
+                    WriteAssistantReply(orchestrator.GetOpeningMessage(), leadingBlankLine: false);
                     continue;
                 }
 
@@ -172,8 +178,7 @@ internal static class Program
 
                     Console.WriteLine($"[세션 이어하기 완료] {orchestrator.SessionId} [{orchestrator.StateLabel}]");
                     Console.WriteLine(orchestrator.RenderSheetSummary());
-                    Console.WriteLine("InterFacer> 추가로 확인하신 내용이나 변경 사항을 이어서 입력해 주세요.");
-                    Console.WriteLine();
+                    WriteAssistantReply("추가로 확인하신 내용이나 변경 사항을 이어서 입력해 주세요.");
                     continue;
                 }
 
@@ -189,12 +194,12 @@ internal static class Program
 
                 try
                 {
+                    Console.WriteLine();
                     var turnResponse = await RunWithDynamicSpinnerAsync(
                         "상담 내용 처리 중",
                         (progress, ct) => orchestrator.ProcessTurnAsync(trimmed, progress, ct));
 
-                    Console.WriteLine($"InterFacer> {turnResponse.AssistantMessage}");
-                    Console.WriteLine();
+                    WriteAssistantReply(turnResponse.AssistantMessage, leadingBlankLine: false);
                 }
                 catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException or FileNotFoundException or LlmStructuredOutputException)
                 {
@@ -226,6 +231,21 @@ internal static class Program
         }
 
         return 0;
+    }
+
+    private static void WriteAssistantReply(string message, bool leadingBlankLine = true)
+    {
+        if (leadingBlankLine)
+        {
+            Console.WriteLine();
+        }
+
+        Console.WriteLine(ResponseDivider);
+        Console.WriteLine();
+        Console.WriteLine($"InterFacer> {message}");
+        Console.WriteLine();
+        Console.WriteLine(ResponseDivider);
+        Console.WriteLine();
     }
 
     private static async Task PrintSavedSessionsAsync(TurnOrchestrator orchestrator)
@@ -382,6 +402,53 @@ internal static class Program
         }
     }
 
+    private static bool TryLaunchSheetMirrorWindow(
+        DiagnosticsSettings diagnostics,
+        IDiagnosticSink diagnosticSink,
+        WorkspacePathResolver pathResolver)
+    {
+        if (!diagnostics.Enabled ||
+            !diagnostics.LaunchSheetWindow ||
+            Console.IsOutputRedirected ||
+            string.IsNullOrWhiteSpace(diagnosticSink.JsonlFilePath))
+        {
+            return false;
+        }
+
+        var inspectorExePath = ResolveInspectorExecutablePath(pathResolver);
+        if (string.IsNullOrWhiteSpace(inspectorExePath))
+        {
+            return false;
+        }
+
+        try
+        {
+            var argsBuilder = new StringBuilder();
+            argsBuilder.Append($"--mode sheet --file \"{diagnosticSink.JsonlFilePath}\"");
+            if (!string.IsNullOrWhiteSpace(diagnosticSink.SheetLogFilePath))
+            {
+                argsBuilder.Append($" --sheet-log \"{diagnosticSink.SheetLogFilePath}\"");
+            }
+
+            argsBuilder.Append($" --parent-pid {Environment.ProcessId}");
+
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = inspectorExePath,
+                Arguments = argsBuilder.ToString(),
+                UseShellExecute = true,
+                WorkingDirectory = Path.GetDirectoryName(inspectorExePath) ?? pathResolver.WorkspaceRoot
+            };
+
+            Process.Start(startInfo);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private static string? ResolveInspectorExecutablePath(WorkspacePathResolver pathResolver)
     {
         var candidates = new[]
@@ -460,7 +527,8 @@ internal static class Program
         IChatSessionService sessionService,
         int contractCount,
         IDiagnosticSink diagnosticSink,
-        bool inspectorLaunched)
+        bool inspectorLaunched,
+        bool sheetWindowLaunched)
     {
         var profile = loaded.Settings.Llm.Default;
         Console.WriteLine("============================================================");
@@ -479,7 +547,13 @@ internal static class Program
         if (!string.IsNullOrWhiteSpace(diagnosticSink.ReadableLogFilePath))
         {
             Console.WriteLine($"  Log File  : {diagnosticSink.ReadableLogFilePath}");
+            if (!string.IsNullOrWhiteSpace(diagnosticSink.SheetLogFilePath))
+            {
+                Console.WriteLine($"  Sheet Log : {diagnosticSink.SheetLogFilePath}");
+            }
+
             Console.WriteLine($"  Inspector : {(inspectorLaunched ? "별도 창 자동 실행됨" : "비활성 / 로그 파일만 기록")}");
+            Console.WriteLine($"  Sheet Win : {(sheetWindowLaunched ? "실시간 미러링 창 자동 실행됨" : "비활성 / 시트 로그 파일만 기록")}");
         }
 
         Console.WriteLine("  Commands  : /sheet, /sessions, /resume <id>, /new, /help, /exit");

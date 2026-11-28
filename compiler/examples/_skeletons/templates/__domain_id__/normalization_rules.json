@@ -1,0 +1,109 @@
+{
+  "_comment": "신규 도메인 정규화 프로세스 규칙 스켈레톤. 주의: 1) ScopeInferenceRule의 matchInScopeOrParent 및 matchInCoverageItem은 배열이 아닌 단일 문자열(string?)입니다. 2) 특약 간 오염 방지를 위해 autoLinkingRules는 공통 정의 참조 외에는 sameScopeOnly: true를 권장합니다.",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "articleInclusionPolicy": {
+    "domainCompilationPurpose": "__DOMAIN_COMPILATION_PURPOSE_DESCRIPTION__",
+    "applyOnlyTo": "ArticleClausesOnly",
+    "nonArticlePolicyNote": "용어순화표(purifiedTermPairs), <붙임> 용어의 정의 등 비조문 정의·어휘 영역에는 선별 배제를 적용하지 않고 전수 수록한다.",
+    "includeArticleCategories": [
+      "__INCLUDE_ARTICLE_CATEGORY_1__",
+      "__INCLUDE_ARTICLE_CATEGORY_2__"
+    ],
+    "skipArticleCategories": [
+      "__SKIP_UNNECESSARY_ADMIN_ARTICLE_CATEGORY_1__",
+      "__SKIP_UNNECESSARY_ADMIN_ARTICLE_CATEGORY_2__"
+    ]
+  },
+  "provisoDetection": {
+    "exceptionMarkers": [
+      "다만,",
+      "단,",
+      "제외)",
+      "제외합니다)",
+      "보상합니다)"
+    ]
+  },
+  "exclusionScopeDetection": {
+    "itemSpecificMarkers": [
+      "소요된 비용"
+    ]
+  },
+  "textMaskingForTagScan": {
+    "ignoredParentheticalPatterns": [
+      "\\([^)]*제외합니다\\)"
+    ]
+  },
+  "scopeStructuralInference": [
+    {
+      "matchInScopeOrParent": "__UNIQUE_SCOPE_MARKER__",
+      "matchInCoverageItem": null,
+      "onlyForRoles": [
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
+      "addTag": "__L2_CONDITION_TAG__"
+    }
+  ],
+  "autoLinkingRules": [
+    {
+      "ruleId": "link_to_term_definition",
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "__TERM_TRIGGER_PHRASE__"
+      ],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[__TERM_KEY__]",
+      "sameScopeOnly": true
+    }
+  ],
+  "statuteExtraction": {
+    "validTitleIndicators": [
+      "법$",
+      "법률$",
+      "시행령$",
+      "시행규칙$",
+      "규칙$",
+      "고시",
+      "기준",
+      "규정$"
+    ],
+    "ignoredBracketTitles": [],
+    "categoryRules": [
+      { "pattern": "시행령$", "category": "시행령" },
+      { "pattern": "시행규칙$|규칙$", "category": "시행규칙" },
+      { "pattern": "고시|기준|규정$", "category": "고시_기준" },
+      { "pattern": "법$|법률$", "category": "법률" }
+    ],
+    "lawSlugMap": {
+      "민법": "civil_act",
+      "상법": "commercial_act"
+    }
+  },
+  "scoring": {
+    "layer1Weight": 6,
+    "layer2Weight": 4,
+    "layer3Weight": 16,
+    "lexicalMatchBoost": 3,
+    "minActivationScore": 6,
+    "capLayer1WhenLayer3Unmatched": true,
+    "defaultMaxActiveClauses": 24,
+    "sampleKeywordsPerMenuItem": 8
+  },
+  "singleCharKoreanParticles": [
+    "이", "가", "을", "를", "은", "는", "도", "만", "에", "에서",
+    "으로", "로", "과", "와", "이라", "랑", "이나", "부터", "까지",
+    "조차", "마저", "뿐", "의", "들"
+  ],
+  "llmAnnotator": {
+    "enabled": false,
+    "baseUrl": "",
+    "modelName": "",
+    "promptPath": "",
+    "timeoutSeconds": 60
+  }
+}

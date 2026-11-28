@@ -1,0 +1,26 @@
+{
+  "domainId": "insurance_mini",
+  "generatedAt": "2026-11-28T23:11:38+09:00",
+  "sourceContractGroupId": "example_kb::kb_silson_mini",
+  "sourceVersionId": "2026-05",
+  "candidates": [
+    {
+      "policyTerm": "비적제술",
+      "purifiedOrEverydayTerm": "비장절제술",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "담석증",
+      "purifiedOrEverydayTerm": "쓸개돌증",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    },
+    {
+      "policyTerm": "결석",
+      "purifiedOrEverydayTerm": "돌",
+      "sourcePage": 9,
+      "reviewStatus": "PendingTemplateMerge"
+    }
+  ]
+}

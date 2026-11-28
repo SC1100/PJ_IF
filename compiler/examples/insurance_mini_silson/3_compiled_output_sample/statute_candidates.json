@@ -1,0 +1,201 @@
+{
+  "domainId": "insurance_mini",
+  "generatedAt": "2026-11-28T23:11:38+09:00",
+  "sourceContractGroupId": "example_kb::kb_silson_mini",
+  "sourceVersionId": "2026-05",
+  "candidates": [
+    {
+      "statuteRefId": "statute::nhis_benefit_schedule::general",
+      "lawTitle": "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-musculo"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::national_merit_act::general",
+      "lawTitle": "국가유공자 등 예우 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「국가유공자 등 예우 및 지원에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "rider_severe::art3-3major-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::general",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「국민건강보험법」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art5-1to3"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-2_art42-1-3",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항제2호",
+        "제42조제1항제3호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제2호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-4_art42-1-5",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항제4호",
+        "제42조제1항제5호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제4호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-2",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제2항"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조 제2항"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::independence_merit_act::general",
+      "lawTitle": "독립유공자 예우에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「독립유공자 예우에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "rider_severe::art3-3major-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::civil_act::art768",
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제768조"
+      ],
+      "rawCitations": [
+        "민법 제768조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "rider_severe::art3-3major-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::general",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「의료급여법」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art5-1to3"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_aid_decree::art13_tbl1",
+      "lawTitle": "의료급여법 시행령",
+      "lawCategory": "시행령",
+      "provisions": [
+        "제13조",
+        "별표1"
+      ],
+      "rawCitations": [
+        "「의료급여법 시행령」 제13조 및 별표1"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-4_art3-3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조의4",
+        "제3조의3"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조의4"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-2_art3-3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조제2항",
+        "제3조의3"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조 제2항"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::drug_class_reg::general",
+      "lawTitle": "의약품등 분류번호에 관한 규정",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「의약품등 분류번호에 관한 규정」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-injection"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    }
+  ]
+}

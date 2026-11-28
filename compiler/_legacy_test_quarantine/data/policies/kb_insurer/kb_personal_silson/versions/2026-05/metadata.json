@@ -1,0 +1,1222 @@
+{
+  "versionId": "2026-05",
+  "clauseBookmarks": [
+    {
+      "clauseId": "base::def-admission",
+      "tagLayers": {
+        "layer1": [
+          "입원"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_admission_stay_details"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [
+        "issue_voluntary_admission"
+      ],
+      "statuteRefIds": [
+        "statute::medical_service_act::art3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::def-outpatient",
+      "tagLayers": {
+        "layer1": [
+          "통원",
+          "약제투여"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_act::art42-1-3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::2-def-severe-disease",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "산정특례중증"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_severe_disease_status"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [
+        "issue_severe_disease_causality"
+      ],
+      "statuteRefIds": [
+        "statute::copay_special_criteria::art4_to_art5-3",
+        "statute::copay_special_criteria::art4_tbl3_art5_tbl4_tbl4-2_art5-2_tbl5"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::2-def-3major-musculo",
+      "tagLayers": {
+        "layer1": [
+          "재활물리치료"
+        ],
+        "layer2": [
+          "비급여"
+        ],
+        "layer3": [
+          "도수충격파증식"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_rehab_musculoskeletal"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_benefit_schedule::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::2-def-3major-injection",
+      "tagLayers": {
+        "layer1": [
+          "약제투여"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "항암항생희귀약제"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_medication_injection_purpose"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-3major-2"
+      ],
+      "issuePatternIds": [
+        "issue_nutrient_offlabel_purpose"
+      ],
+      "statuteRefIds": [
+        "statute::drug_class_reg::general",
+        "statute::orphan_drug_reg::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::2-def-3major-mri-room",
+      "tagLayers": {
+        "layer1": [
+          "검사촬영",
+          "입원"
+        ],
+        "layer2": [
+          "비급여"
+        ],
+        "layer3": [
+          "MRI영상",
+          "상급병실"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_admission_stay_details",
+        "field_exam_imaging_checkup"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_benefit_schedule::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::3-disease-1",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "약제투여",
+          "외과처치",
+          "검사촬영",
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "질병",
+          "건보미적용감면",
+          "한도공제연장"
+        ],
+        "layer3": [
+          "상급병실"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_treatment_context",
+        "field_cost_category",
+        "field_severe_disease_status",
+        "field_admission_stay_details",
+        "field_outpatient_visit_prescription"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::5-limit-1to5",
+        "rider_severe::2-def-severe-disease"
+      ],
+      "issuePatternIds": [
+        "issue_severe_disease_causality"
+      ],
+      "statuteRefIds": [
+        "statute::national_merit_act::general",
+        "statute::independence_merit_act::general",
+        "statute::nhis_act::art42-1",
+        "statute::civil_act::art768"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::3-disease-2to4",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "질병",
+          "한도공제연장"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_cost_category",
+        "field_admission_stay_details",
+        "field_outpatient_visit_prescription"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_severe_disease_causality"
+      ],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::3-disease-5to7",
+      "tagLayers": {
+        "layer1": [
+          "통원"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "질병",
+          "한도공제연장"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_outpatient_visit_prescription"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1",
+        "base::def-outpatient"
+      ],
+      "issuePatternIds": [
+        "issue_severe_disease_causality"
+      ],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::3-disease-8",
+      "tagLayers": {
+        "layer1": [
+          "통원",
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "질병",
+          "건보미적용감면"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_cost_category"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::5-limit-1to5",
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_severe_disease_causality"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_act::art5_art53_art54",
+        "statute::medical_aid_act::art4_art15_art17",
+        "statute::nhis_care_rule::general",
+        "statute::national_merit_act::general",
+        "statute::independence_merit_act::general",
+        "statute::civil_act::art768"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::3-disease-9",
+      "tagLayers": {
+        "layer1": [
+          "외과처치",
+          "검사촬영"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "질병"
+        ],
+        "layer3": [
+          "장기이식"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_treatment_context",
+        "field_cost_category",
+        "field_surgical_functional_purpose"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_severe_disease_causality"
+      ],
+      "statuteRefIds": [
+        "statute::organ_transplant_act::art4",
+        "statute::organ_transplant_act::art42"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::3-3major-2",
+      "tagLayers": {
+        "layer1": [
+          "약제투여"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "질병"
+        ],
+        "layer3": [
+          "항암항생희귀약제"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_cost_category",
+        "field_medication_injection_purpose"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-3major-injection"
+      ],
+      "issuePatternIds": [
+        "issue_severe_disease_causality",
+        "issue_nutrient_offlabel_purpose"
+      ],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-1-1to3",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "고의자의입원"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_institution_and_special_exclusion"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-1-4to5",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "고의자의입원"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_admission_stay_details",
+        "field_institution_and_special_exclusion"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "base::def-admission"
+      ],
+      "issuePatternIds": [
+        "issue_voluntary_admission"
+      ],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-2-1",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "정신질환"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "F04-F99"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-2-2to3",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "임신출산불임"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "N96-N98",
+        "O00-O99"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-2-4",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "선천성뇌질환"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "Q00-Q04"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-2-5to6",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "비만요실금"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "E66",
+        "N39.3",
+        "N39.4",
+        "R32"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-2-7",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "직장항문"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "K60-K62",
+        "K64"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-1",
+      "tagLayers": {
+        "layer1": [
+          "치과한방"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "K00-K08"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_dental_oriental_doctor_scope"
+      ],
+      "statuteRefIds": [
+        "statute::medical_service_act::art2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-2",
+      "tagLayers": {
+        "layer1": [
+          "약제투여"
+        ],
+        "layer2": [
+          "비급여",
+          "질병",
+          "치료목적경계"
+        ],
+        "layer3": [
+          "영양비타민호르몬"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_medication_injection_purpose"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-3major-injection",
+        "rider_severe::3-3major-2"
+      ],
+      "issuePatternIds": [
+        "issue_nutrient_offlabel_purpose"
+      ],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-3",
+      "tagLayers": {
+        "layer1": [
+          "약제투여"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "영양비타민호르몬"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_medication_injection_purpose"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::2-def-severe-disease"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-4",
+      "tagLayers": {
+        "layer1": [
+          "치료재료보조기",
+          "외과처치"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "인공장기이식"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_surgical_functional_purpose"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-5",
+      "tagLayers": {
+        "layer1": [
+          "검사촬영",
+          "부대비진료비용"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_institution_and_special_exclusion"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-6",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "산재자보"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_institution_and_special_exclusion"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-7",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "감염혈액HIV"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::medical_service_act::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-8",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "해외병원"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_institution_and_special_exclusion"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_act::art42"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-9",
+      "tagLayers": {
+        "layer1": [
+          "응급진료"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_institution_and_special_exclusion"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "ItemSpecific",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_emergency_status"
+      ],
+      "statuteRefIds": [
+        "statute::emergency_medical_act::art26",
+        "statute::emergency_medical_rule::general",
+        "statute::medical_service_act::art3-4"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-disease-3-10to12",
+      "tagLayers": {
+        "layer1": [
+          "외과처치"
+        ],
+        "layer2": [
+          "비급여",
+          "질병"
+        ],
+        "layer3": [
+          "신의료첨단재생"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_surgical_functional_purpose"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhta_safety_notice::tbl1",
+        "statute::nhta_deferral_notice::tbl",
+        "statute::nhta_safety_notice::tbl2",
+        "statute::nhta_safety_notice::tbl3",
+        "statute::advanced_regen_bio_act::art12-2",
+        "statute::nhta_evaluation_rule::general",
+        "statute::health_tech_promotion_act::art4ch"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-1-skin-nevus",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "치료목적경계"
+        ],
+        "layer3": [
+          "피부탈모모반"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "Q82.5"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_cosmetic_vs_functional"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-1-sleep",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "치료목적경계",
+          "질병"
+        ],
+        "layer3": [
+          "수면무호흡코골이"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [
+        "G47.3"
+      ],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [
+        "issue_snoring_vs_sleep_apnea"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-1-others",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "비급여",
+          "치료목적경계"
+        ],
+        "layer3": [
+          "시력교정안과",
+          "단순피로비뇨성장"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_surgical_functional_purpose",
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-2-plastic-breast",
+      "tagLayers": {
+        "layer1": [
+          "외과처치"
+        ],
+        "layer2": [
+          "비급여",
+          "산정특례중증",
+          "치료목적경계",
+          "외모미용목적"
+        ],
+        "layer3": [
+          "유방재건성형"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_surgical_functional_purpose"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-severe-disease"
+      ],
+      "issuePatternIds": [
+        "issue_cosmetic_vs_functional"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-2-vision",
+      "tagLayers": {
+        "layer1": [
+          "외과처치"
+        ],
+        "layer2": [
+          "비급여",
+          "치료목적경계",
+          "외모미용목적"
+        ],
+        "layer3": [
+          "시력교정안과"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_surgical_functional_purpose"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [
+        "issue_cosmetic_vs_functional"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-2-others",
+      "tagLayers": {
+        "layer1": [
+          "외과처치",
+          "치과한방"
+        ],
+        "layer2": [
+          "비급여",
+          "치료목적경계",
+          "외모미용목적"
+        ],
+        "layer3": [
+          "유방재건성형",
+          "단순피로비뇨성장"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_surgical_functional_purpose",
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [
+        "issue_cosmetic_vs_functional"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-3-checkup",
+      "tagLayers": {
+        "layer1": [
+          "검사촬영"
+        ],
+        "layer2": [
+          "비급여",
+          "예방검진목적"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_exam_imaging_checkup"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::2-def-severe-disease"
+      ],
+      "issuePatternIds": [
+        "issue_checkup_abnormal_followup"
+      ],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-3-vaccine",
+      "tagLayers": {
+        "layer1": [
+          "검사촬영"
+        ],
+        "layer2": [
+          "비급여",
+          "예방검진목적"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_exam_imaging_checkup"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-4-infertility-paternity",
+      "tagLayers": {
+        "layer1": [
+          "외과처치",
+          "검사촬영"
+        ],
+        "layer2": [
+          "비급여"
+        ],
+        "layer3": [
+          "임신출산불임",
+          "단순피로비뇨성장"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::4-common-4-abortion",
+      "tagLayers": {
+        "layer1": [
+          "외과처치"
+        ],
+        "layer2": [
+          "비급여"
+        ],
+        "layer3": [
+          "임신출산불임"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_specific_disease_kcd_exception"
+      ],
+      "exclusionMode": "ConditionalWithException",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [
+        "rider_severe::3-disease-1"
+      ],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_care_rule::art9-1_tbl2"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_severe::5-limit-1to5",
+      "tagLayers": {
+        "layer1": [
+          "입원",
+          "통원",
+          "계약특칙"
+        ],
+        "layer2": [
+          "비급여",
+          "한도공제연장"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
+      "clauseSpecificNote": null
+    }
+  ],
+  "diffFromPrevious": []
+}

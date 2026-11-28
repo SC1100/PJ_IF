@@ -1,0 +1,102 @@
+{
+  "domainId": "insurance",
+  "version": "1.0.0",
+  "description": "보험 도메인 전 계약이 statuteRefIds 포인터로 공동 참조하는 단일 법령·시행령·시행규칙·고시 사전. 일반 조문과 짧은 별표는 contentText에 직접 수록하고, 수백 개 질환·시술이 나열된 거대 명단형 별표만 statute_tables/*.json 외장 파일(tableFilePath)로 분리 연결한다.",
+  "entries": [
+    {
+      "statuteRefId": "statute::medical_service_act::art2",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조"
+      ],
+      "contentText": "제2조(의료인) 이 법에서 '의료인'이란 보건복지부장관의 면허를 받은 의사·치과의사·한의사·조산사 및 간호사를 말한다.",
+      "checkPointNote": "한방치료 면책 단서 등에서 '한의사를 제외한 의사' 여부를 판별할 때 참조",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조"
+      ],
+      "contentText": "제3조(의료기관) 의료기관은 의원급 의료기관(의원, 치과의원, 한의원), 조산원, 병원급 의료기관(병원, 치과병원, 한방병원, 요양병원, 정신병원, 종합병원)으로 구분한다.",
+      "checkPointNote": "노인요양원·치매요양원·사회복지시설 등은 의료법상 의료기관에 해당하지 않음",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-4",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조의4"
+      ],
+      "contentText": "제3조의4(상급종합병원 지정) 보건복지부장관은 종합병원 중 중증질환에 대하여 난이도가 높은 의료행위를 전문적으로 하는 종합병원을 상급종합병원으로 지정할 수 있다.",
+      "checkPointNote": "비응급환자의 상급종합병원 응급실 이용 시 응급의료관리료 면책 및 통원 공제금액 구간 판별 기준",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조"
+      ],
+      "contentText": "제42조(요양기관) 요양급여는 의료법에 따라 개설된 의료기관, 약사법에 따라 등록된 약국, 한국희귀·필수의약품센터, 보건소·보건의료원·보건지소, 보건진료소(요양기관)에서 행한다.",
+      "checkPointNote": "국내 요양기관이 아닌 해외 소재 의료기관 진료비는 실손 보상 대상에서 제외됨",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::art9-1_tbl2",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제9조제1항",
+        "별표2"
+      ],
+      "contentText": "제9조제1항 및 [별표2] 비급여대상: 1. 업무 또는 일상생활에 지장이 없는 질환(단순 피로·권태, 주근깨·점·사마귀·여드름·노화성 탈모, 발기부전·불감증, 단순 코골음 등), 2. 신체의 필수 기능개선 목적이 아닌 진료(미용 성형·시력교정술·치과교정 등), 3. 질병·부상의 진료를 직접목적으로 하지 않는 예방진료(건강검진·예방접종 등), 4. 보험급여 시책상 비급여로 정한 행위·약제·치료재료.",
+      "checkPointNote": "약관 공통 면책 조항의 모법 기준으로 세부 예외 단서(수면무호흡증 G47.3, 치료목적 파상풍 주사 등)는 약관 본문 단서를 우선 확인",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::civil_act::art768",
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제768조"
+      ],
+      "contentText": "제768조(혈족의 정의) 자기의 직계존속과 직계비속을 직계혈족이라 하고 자기의 형제자매와 형제자매의 직계비속, 직계존속의 형제자매 및 그 형제자매의 직계비속을 방계혈족이라 한다.",
+      "checkPointNote": "의료비 감면액이 본인·배우자·직계혈족·형제자매의 근로소득에 포함된 경우 감면 전 의료비 기준 산정 시 참조",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::emergency_medical_act::art26",
+      "lawTitle": "응급의료에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제26조"
+      ],
+      "contentText": "제26조(권역응급의료센터의 지정) 보건복지부장관은 중증응급환자 중심의 진료와 재난 대비·대응 등을 위하여 종합병원 중에서 권역응급의료센터를 지정할 수 있다.",
+      "checkPointNote": "비응급환자가 권역응급의료센터 이용 시 응급의료관리료 세부항목 면책 해당 여부 판별 기준",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art4_tbl3_art5_tbl4_tbl4-2_art5-2_tbl5",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제4조",
+        "별표3",
+        "제5조",
+        "별표4",
+        "별표4의2",
+        "제5조의2",
+        "별표5"
+      ],
+      "contentText": "보건복지부 고시 산정특례 대상 질환 기준: 제4조([별표3] 암·뇌혈관·심장·중증화상·중증외상), 제5조([별표4] 희귀질환 및 [별표4의2] 중증난치질환), 제5조의2([별표5] 결핵·잠복결핵). 방대한 세부 질환·상병코드 명단은 외장 별표 파일로 관리한다.",
+      "checkPointNote": "실무에서는 진료비 영수증·산정특례 등록 확인서(V코드) 등록 여부 및 외장 별표 상병코드로 대조",
+      "tableFilePath": "statute_tables/copay_special_tbl4_rare_sample.json"
+    }
+  ]
+}

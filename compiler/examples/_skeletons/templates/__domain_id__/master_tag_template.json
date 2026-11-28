@@ -1,0 +1,51 @@
+{
+  "_comment": "신규 도메인 3-Layer 마스터 태그 템플릿 스켈레톤. 주의(B06): 현행 컴파일러는 Limit 조항에 Layer 1 태그가 없을 때 '계약특칙'을 자동 주입하므로 Layer 1에 '계약특칙' 태그를 반드시 유지하십시오.",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "__DOMAIN_TAG_TEMPLATE_DESCRIPTION__",
+  "layers": [
+    {
+      "layer": 1,
+      "name": "EntryAxis",
+      "displayName": "대분류 진입층 (행위·상황·계약특칙)"
+    },
+    {
+      "layer": 2,
+      "name": "StructuralCondition",
+      "displayName": "구조·조건 분기층 (적용범위·원인·상태)"
+    },
+    {
+      "layer": 3,
+      "name": "SpecificRule",
+      "displayName": "세부 특칙층 (고변별력 세부 쟁점)"
+    }
+  ],
+  "tags": [
+    {
+      "tagId": "__L1_PRIMARY_TAG__",
+      "layer": 1,
+      "implies": [],
+      "description": "__L1_PRIMARY_TAG_DESCRIPTION__"
+    },
+    {
+      "tagId": "계약특칙",
+      "layer": 1,
+      "implies": [],
+      "description": "한도·준용·기본 적용범위·특수 비용 등 계약 구조 및 특칙 전반"
+    },
+    {
+      "tagId": "__L2_CONDITION_TAG__",
+      "layer": 2,
+      "implies": [],
+      "description": "__L2_CONDITION_TAG_DESCRIPTION__"
+    },
+    {
+      "tagId": "__L3_SPECIFIC_TAG__",
+      "layer": 3,
+      "implies": [
+        "__L1_PRIMARY_TAG__"
+      ],
+      "description": "__L3_SPECIFIC_TAG_DESCRIPTION__"
+    }
+  ]
+}

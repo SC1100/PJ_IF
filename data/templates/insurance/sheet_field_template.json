@@ -1,7 +1,7 @@
 {
   "domainId": "insurance",
-  "version": "1.0.0",
-  "description": "정규화 시 조항별 requiredFieldIds 단일 매핑 기준이자, 실제 상담 런타임에 C# SheetComposer가 참조하여 목적별 최소 상담 시트를 조립하는 표준 개별 항목 템플릿 풀",
+  "version": "1.1.0",
+  "description": "정규화 시 조항별 requiredFieldIds 단일 매핑 기준이자, 실제 상담 런타임에 C# SheetComposer가 참조하여 목적별 최소 상담 시트를 조립하는 표준 개별 항목 템플릿 풀 (전역 특칙/위험활동/포괄면책 필드 보강)",
   "fields": [
     {
       "fieldId": "field_treatment_context",
@@ -10,18 +10,18 @@
       "questionHint": "어떤 증상이나 진단으로 병원에서 진료를 받으셨는지 일상 경험 사실 확인",
       "defaultDocHint": "진단서, 진료확인서 또는 초진차트",
       "triggerClauseRoles": ["Coverage"],
-      "triggerAnyTags": ["질병", "상해"],
-      "triggerTextKeywords": ["회사는 피보험자가"]
+      "triggerAnyTags": ["질병", "상해", "급여", "비급여"],
+      "triggerTextKeywords": ["회사는 피보험자가", "피보험자가", "제1항의 상해에는", "하나의 상해", "하나의 질병"]
     },
     {
       "fieldId": "field_cost_category",
       "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
-      "writingGuide": "지불한 의료비가 국민건강보험 급여인지 비급여인지, 건강보험 미적용(일반수가) 또는 법령·기관 의료비 감면 대상인지 파악된 내용을 구체적으로 기입",
+      "writingGuide": "지불한 의료비가 국민건강보험 급여인지 비급여인지, 건강보험 미적용(일반수가)·본인부담상한제 환급·전액본인부담 또는 법령·기관 의료비 감면 대상인지 파악된 내용을 구체적으로 기입",
       "questionHint": "병원 영수증에 해당 비용이 급여 칸에 적혀 있는지 비급여 칸에 적혀 있는지 및 건강보험 적용 여부 확인",
       "defaultDocHint": "진료비 계산서·영수증의 급여 및 비급여 항목란",
-      "triggerClauseRoles": ["Coverage"],
-      "triggerAnyTags": ["급여", "비급여", "건보미적용감면"],
-      "triggerTextKeywords": ["보상합니다"]
+      "triggerClauseRoles": ["Coverage", "Exclusion"],
+      "triggerAnyTags": ["급여", "비급여", "건보미적용감면", "한도공제연장"],
+      "triggerTextKeywords": ["보상합니다", "보상하여 드립니다", "사전 또는 사후 환급이 가능한 금액", "전액본인부담)인 의료비"]
     },
     {
       "fieldId": "field_severe_disease_status",
@@ -51,7 +51,7 @@
       "defaultDocHint": "외래 진료비 영수증 및 약국 약제비 영수증",
       "triggerClauseRoles": ["Coverage"],
       "triggerAnyTags": ["통원"],
-      "triggerTextKeywords": ["통원(외래", "계속 중인 통원", "같은 날 외래"]
+      "triggerTextKeywords": ["통원(외래", "계속 중인 통원", "같은 날 외래", "2회 이상 통원치료"]
     },
     {
       "fieldId": "field_medication_injection_purpose",
@@ -112,6 +112,27 @@
       "triggerClauseRoles": ["Definition", "Coverage", "Exclusion"],
       "triggerAnyTags": ["도수충격파증식"],
       "triggerTextKeywords": []
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "writingGuide": "기본형 단독 가입인지 비급여 특별약관(특약1·특약2) 가입 여부, 직업·직무·동호회 위험활동(전문등반·모터보트·선박탑승), 전쟁·날짜인식오류, 기타 일상생활 무지장·외모개선·예방진료·타법령 비급여 해당 여부를 서술 기입",
+      "questionHint": "가입하신 비급여 특약 구성이나 사고 발생 경위(동호회·직무 활동 여부 등)를 확인해 주실 수 있나요?",
+      "defaultDocHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료",
+      "triggerClauseRoles": ["Exclusion"],
+      "triggerAnyTags": ["계약특칙", "치료목적경계", "외모미용목적", "예방검진목적", "비급여"],
+      "triggerTextKeywords": [
+        "기본형 실손의료보험",
+        "정확한 달력날짜",
+        "전쟁, 외국의 무력행사",
+        "전문등반",
+        "모터보트",
+        "선박에 탑승",
+        "그 밖에 일상생활에 지장이 없는",
+        "그 밖에 외모개선 목적의",
+        "그 밖에 예방진료로서",
+        "타 법령에 근거하여"
+      ]
     }
   ]
 }

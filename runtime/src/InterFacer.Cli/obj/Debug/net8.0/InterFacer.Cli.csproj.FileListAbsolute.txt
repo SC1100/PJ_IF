@@ -20,3 +20,4 @@ d:\PJ_IF\runtime\src\InterFacer.Cli\obj\Debug\net8.0\refint\InterFacer.Cli.dll
 d:\PJ_IF\runtime\src\InterFacer.Cli\obj\Debug\net8.0\InterFacer.Cli.pdb
 d:\PJ_IF\runtime\src\InterFacer.Cli\obj\Debug\net8.0\InterFacer.Cli.genruntimeconfig.cache
 d:\PJ_IF\runtime\src\InterFacer.Cli\obj\Debug\net8.0\ref\InterFacer.Cli.dll
+d:\PJ_IF\runtime\src\InterFacer.Cli\obj\Debug\net8.0\InterFacer.Cli.sourcelink.json

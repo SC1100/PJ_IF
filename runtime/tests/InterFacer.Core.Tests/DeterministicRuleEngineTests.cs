@@ -28,12 +28,12 @@ public sealed class DeterministicRuleEngineTests
     [Fact]
     public void RealGoldenQueries_All13Cases_PassRecallSheetCompositionIssueFlaggingAndLogicalOrdering()
     {
-        var goldenPath = _resolver.ResolvePath("data/sources/golden_queries_kb_silson.json");
+        var goldenPath = _resolver.ResolvePath("compiler/sources/golden_queries_kb_silson.json");
         var suite = JsonSerializer.Deserialize<GoldenSuiteDto>(
             File.ReadAllText(goldenPath),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
 
-        Assert.Equal(13, suite.Queries.Count);
+        Assert.Equal(19, suite.Queries.Count);
 
         var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
         var activationEngine = new ClauseActivationEngine();
@@ -147,7 +147,7 @@ public sealed class DeterministicRuleEngineTests
             _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
             engineSettings, Array.Empty<string>(), Array.Empty<string>());
 
-        var nutrientClause = turn2Act.ActiveClauses.FirstOrDefault(c => c.Clause.ClauseId == "rider_severe::4-disease-3-2");
+        var nutrientClause = turn2Act.ActiveClauses.FirstOrDefault(c => c.Clause.ClauseId == "rider_severe::art4-disease-3-2");
         Assert.NotNull(nutrientClause);
         Assert.True(nutrientClause!.IsStickyPinned);
 
@@ -158,7 +158,7 @@ public sealed class DeterministicRuleEngineTests
         var existingAdmissionField = sheet.Fields.FirstOrDefault(f => f.FieldId == "field_admission_stay_details");
         if (existingAdmissionField is not null)
         {
-            existingAdmissionField.SourceClauseIds.Add("base::def-admission");
+            existingAdmissionField.SourceClauseIds.Add("base::att1-admission");
         }
         else
         {
@@ -166,7 +166,7 @@ public sealed class DeterministicRuleEngineTests
             {
                 FieldId = "field_admission_stay_details",
                 Title = "입원 체류 시간·치료 경위 및 병실 등급",
-                SourceClauseIds = new List<string> { "base::def-admission" },
+                SourceClauseIds = new List<string> { "base::att1-admission" },
                 Status = SheetFieldStatus.Pending
             });
         }
@@ -224,7 +224,7 @@ public sealed class DeterministicRuleEngineTests
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "영양수액 투여",
                         TriggersExclusion = true,
-                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-2" }
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::art4-disease-3-2" }
                     }
                 }
             });
@@ -258,7 +258,7 @@ public sealed class DeterministicRuleEngineTests
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "미국 현지 해외병원에서 진료받음",
                         TriggersExclusion = true,
-                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-8" }
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::art4-disease-3-8" }
                     },
                     new SheetFieldUpdateInput
                     {
@@ -272,7 +272,7 @@ public sealed class DeterministicRuleEngineTests
         Assert.True(dirEncounter.ShortCircuitExcluded);
         Assert.Equal(TurnActionMode.FinalBriefing, dirEncounter.ActionMode);
         Assert.Empty(dirEncounter.DecisiveUnknownFieldIds); // 확정 결격 시 Unknown 헛수고 확인 요청 생략
-        Assert.Contains("rider_severe::4-disease-3-8", dirEncounter.ShortCircuitClauseIds);
+        Assert.Contains("rider_severe::art4-disease-3-8", dirEncounter.ShortCircuitClauseIds);
 
         // Case C: StrictShortCircuit + ItemSpecific (간병비 4-disease-3-5)
         // C-1) 복합 청구(입원 치료비 + 간병비, ExcludesEntireGoal == false) -> 단락 종료 차단!
@@ -300,7 +300,7 @@ public sealed class DeterministicRuleEngineTests
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "입원 기간 간병인 비용 발생",
                         TriggersExclusion = true,
-                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-5" }
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::art4-disease-3-5" }
                     }
                 }
             });
@@ -348,7 +348,7 @@ public sealed class DeterministicRuleEngineTests
                     new()
                     {
                         DiffId = "diff_202605_manual_therapy",
-                        ChangedClauseIds = new List<string> { "rider_severe::2-def-3major-musculo" },
+                        ChangedClauseIds = new List<string> { "rider_severe::art2-musculo" },
                         AffectedTags = new List<string> { "도수충격파증식" },
                         BoundaryDate = "2026-05-20",
                         PreviousVersionId = "2021-07",
@@ -391,8 +391,8 @@ public sealed class DeterministicRuleEngineTests
         sheet.ActivatedTags = new List<string> { "입원" };
         var defOnlyClause = new ActiveClauseContext
         {
-            Clause = _kbVersion.ClausesById["rider_severe::2-def-severe-disease"],
-            Bookmark = _kbVersion.BookmarksById["rider_severe::2-def-severe-disease"]
+            Clause = _kbVersion.ClausesById["rider_severe::art2-severe-disease"],
+            Bookmark = _kbVersion.BookmarksById["rider_severe::art2-severe-disease"]
         };
 
         var scanDefOnly = scanner.Scan(multiVersionContract, sheet, new[] { defOnlyClause }, engineSettings);
@@ -403,8 +403,8 @@ public sealed class DeterministicRuleEngineTests
         sheet.ActivatedTags = new List<string> { "도수충격파증식" };
         var covClause = new ActiveClauseContext
         {
-            Clause = _kbVersion.ClausesById["rider_severe::3-disease-1"],
-            Bookmark = _kbVersion.BookmarksById["rider_severe::3-disease-1"]
+            Clause = _kbVersion.ClausesById["rider_severe::art3-disease-1"],
+            Bookmark = _kbVersion.BookmarksById["rider_severe::art3-disease-1"]
         };
 
         var scanConflict = scanner.Scan(multiVersionContract, sheet, new[] { covClause }, engineSettings);
@@ -424,8 +424,8 @@ public sealed class DeterministicRuleEngineTests
 
         var foreignClause = new ActiveClauseContext
         {
-            Clause = _kbVersion.ClausesById["rider_severe::4-disease-3-8"],
-            Bookmark = _kbVersion.BookmarksById["rider_severe::4-disease-3-8"]
+            Clause = _kbVersion.ClausesById["rider_severe::art4-disease-3-8"],
+            Bookmark = _kbVersion.BookmarksById["rider_severe::art4-disease-3-8"]
         };
 
         var sheet = ConsultationSheet.CreateNew("sess_conflict");
@@ -433,7 +433,7 @@ public sealed class DeterministicRuleEngineTests
         {
             FieldId = "field_institution_and_special_exclusion",
             Title = "방문 의료기관 성격",
-            SourceClauseIds = new List<string> { "rider_severe::4-disease-3-8" },
+            SourceClauseIds = new List<string> { "rider_severe::art4-disease-3-8" },
             Status = SheetFieldStatus.Filled,
             RecordedContent = "국내 대학병원에서 진료받음"
         });
@@ -441,7 +441,7 @@ public sealed class DeterministicRuleEngineTests
         {
             FieldId = "field_cost_category",
             Title = "급여/비급여 구분",
-            SourceClauseIds = new List<string> { "rider_severe::3-disease-1" },
+            SourceClauseIds = new List<string> { "rider_severe::art3-disease-1" },
             Status = SheetFieldStatus.Unknown,
             RecordedContent = "영수증 미확인"
         });
@@ -485,7 +485,7 @@ public sealed class DeterministicRuleEngineTests
                         Status = SheetFieldStatus.Conflict,
                         ConflictingContent = "사실 해외 출장 중 일본 병원에서 진료받음",
                         TriggersExclusion = true,
-                        TriggeredExclusionClauseIds = new[] { "rider_severe::4-disease-3-8" }
+                        TriggeredExclusionClauseIds = new[] { "rider_severe::art4-disease-3-8" }
                     }
                 }
             });

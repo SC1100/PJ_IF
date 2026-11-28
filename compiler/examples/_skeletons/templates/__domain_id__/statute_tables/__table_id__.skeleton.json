@@ -1,0 +1,13 @@
+{
+  "_comment": "거대 명단형 별표 외장 파일 스켈레톤. 상단 statuteRefId는 master_statute_template.json 항목의 statuteRefId와 정확히 일치해야 합니다.",
+  "statuteRefId": "statute::__LAW_SLUG__::tbl__M__",
+  "tableTitle": "__OFFICIAL_SCHEDULE_TABLE_TITLE__",
+  "effectiveBasisNote": "__AMENDMENT_OR_EFFECTIVE_DATE_NOTE__",
+  "items": [
+    {
+      "code": "__ITEM_CODE_OR_NULL__",
+      "name": "__LISTED_DISEASE_OR_ITEM_NAME__",
+      "detailNote": "__CRITERIA_DETAIL_OR_NULL__"
+    }
+  ]
+}

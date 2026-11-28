@@ -1,0 +1,594 @@
+{
+  "versionId": "2026-05",
+  "totalDistinctLaws": 19,
+  "totalCitationEntries": 30,
+  "lawSummary": [
+    {
+      "lawTitle": "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "국가유공자 등 예우 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [
+        "제9조제1항",
+        "별표2"
+      ],
+      "citingClauseCount": 11
+    },
+    {
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제42조",
+        "제42조제1항",
+        "제42조제1항제3호",
+        "제5조",
+        "제53조",
+        "제54조"
+      ],
+      "citingClauseCount": 4
+    },
+    {
+      "lawTitle": "독립유공자 예우에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제768조"
+      ],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "보건의료기술 진흥법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제4장"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [
+        "제4조",
+        "별표3",
+        "제5조",
+        "별표4",
+        "별표4의2",
+        "제5조의2",
+        "별표5",
+        "제4조부터제5조의3까지"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [
+        "별표1",
+        "별표2",
+        "별표3"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "응급의료에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제26조"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "응급의료에 관한 법률 시행규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제4조",
+        "제15조",
+        "제17조"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제2조",
+        "제3조",
+        "제3조의4"
+      ],
+      "citingClauseCount": 4
+    },
+    {
+      "lawTitle": "의약품등 분류번호에 관한 규정",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제42조",
+        "제4조"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제12조의2"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "평가 유예 신의료기술 고시",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [
+        "별표"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "희귀의약품 지정에 관한 규정",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    }
+  ],
+  "statuteReferences": [
+    {
+      "statuteRefId": "statute::nhis_benefit_schedule::general",
+      "lawTitle": "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」",
+        "「건강보험 행위 급여ㆍ비급여 목록표 및 급여 상대가치점수」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::2-def-3major-musculo",
+        "rider_severe::2-def-3major-mri-room"
+      ]
+    },
+    {
+      "statuteRefId": "statute::national_merit_act::general",
+      "lawTitle": "국가유공자 등 예우 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「국가유공자 등 예우 및 지원에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::3-disease-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::general",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [],
+      "rawCitations": [
+        "「국민건강보험 요양급여의 기준에 관한 규칙」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::art9-1_tbl2",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제9조제1항",
+        "별표2"
+      ],
+      "rawCitations": [
+        "「국민건강보험 요양급여의 기준에 관한 규칙」 제9조제1항([별표2] 비급여대상)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-common-1-skin-nevus",
+        "rider_severe::4-common-1-sleep",
+        "rider_severe::4-common-1-others",
+        "rider_severe::4-common-2-plastic-breast",
+        "rider_severe::4-common-2-vision",
+        "rider_severe::4-common-2-others",
+        "rider_severe::4-common-3-checkup",
+        "rider_severe::4-common-3-vaccine",
+        "rider_severe::4-common-4-infertility-paternity",
+        "rider_severe::4-common-4-abortion"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-3",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항제3호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조 제1항 제3호"
+      ],
+      "citedByClauseIds": [
+        "base::def-outpatient"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art5_art53_art54",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제5조",
+        "제53조",
+        "제54조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제5조, 제53조, 제54조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::independence_merit_act::general",
+      "lawTitle": "독립유공자 예우에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「독립유공자 예우에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::3-disease-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::civil_act::art768",
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제768조"
+      ],
+      "rawCitations": [
+        "민법 제768조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-1",
+        "rider_severe::3-disease-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::health_tech_promotion_act::art4ch",
+      "lawTitle": "보건의료기술 진흥법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4장"
+      ],
+      "rawCitations": [
+        "「보건의료기술 진흥법」 제4장 및"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art4_tbl3_art5_tbl4_tbl4-2_art5-2_tbl5",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제4조",
+        "별표3",
+        "제5조",
+        "별표4",
+        "별표4의2",
+        "제5조의2",
+        "별표5"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준」 제4조([별표3]중증질환자 산정특례 대상), 제5조([별표4]희귀질환자 산정특례 대상), 제5조([별표4의2]중증난치질환자 산정특례 대상), 제5조의2([별표5]결핵질환의 적용 범위)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::2-def-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art4_to_art5-3",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제4조부터제5조의3까지"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준(보건복지부 고시)」 제4조부터 제5조의3까지"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::2-def-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_safety_notice::tbl1",
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표1"
+      ],
+      "rawCitations": [
+        "「신의료기술의 안전성·유효성 평가결과 고시」 [별표1]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_safety_notice::tbl2",
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표2"
+      ],
+      "rawCitations": [
+        "「신의료기술의 안전성·유효성 평가결과 고시」 [별표2]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_safety_notice::tbl3",
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표3"
+      ],
+      "rawCitations": [
+        "「신의료기술의 안전성·유효성 평가결과 고시」 [별표3]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_evaluation_rule::general",
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [],
+      "rawCitations": [
+        "「신의료기술평가에 관한 규칙」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::emergency_medical_act::art26",
+      "lawTitle": "응급의료에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제26조"
+      ],
+      "rawCitations": [
+        "「응급의료에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::emergency_medical_rule::general",
+      "lawTitle": "응급의료에 관한 법률 시행규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [],
+      "rawCitations": [
+        "동법 시행규칙"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::art4_art15_art17",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4조",
+        "제15조",
+        "제17조"
+      ],
+      "rawCitations": [
+        "「의료급여법」 제4조, 제15조, 제17조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::general",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「의료법」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art2",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조"
+      ],
+      "rawCitations": [
+        "「의료법」 제2조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조"
+      ],
+      "citedByClauseIds": [
+        "base::def-admission"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-4",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조의4"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조의4"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::drug_class_reg::general",
+      "lawTitle": "의약품등 분류번호에 관한 규정",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「의약품등 분류번호에 관한 규정」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::2-def-3major-injection"
+      ]
+    },
+    {
+      "statuteRefId": "statute::organ_transplant_act::art42",
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조"
+      ],
+      "rawCitations": [
+        "｢장기등 이식에 관한 법률｣ 제42조 및"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::organ_transplant_act::art4",
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4조"
+      ],
+      "rawCitations": [
+        "｢장기등 이식에 관한 법률｣ 제4조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::3-disease-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::advanced_regen_bio_act::art12-2",
+      "lawTitle": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제12조의2"
+      ],
+      "rawCitations": [
+        "「첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률」 제12조의2"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_deferral_notice::tbl",
+      "lawTitle": "평가 유예 신의료기술 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표"
+      ],
+      "rawCitations": [
+        "「평가 유예 신의료기술 고시」 [별표]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::4-disease-3-10to12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::orphan_drug_reg::general",
+      "lawTitle": "희귀의약품 지정에 관한 규정",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「희귀의약품 지정에 관한 규정」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::2-def-3major-injection"
+      ]
+    }
+  ]
+}

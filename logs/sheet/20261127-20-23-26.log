@@ -1,0 +1,190 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-27 20:23:26)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261127-20-23-26.log
+  Main Log     : D:\PJ_IF\logs\20261127-20-23-26.log
+================================================================
+
+[20:23:27.142] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[20:23:53.649] [Turn 1] 사용자 입력: 오늘 병원 다녀왔어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : <ContextGathering>
+  상담 목적 : <병원 방문에 따른 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 오늘 병원에 방문하였으며, 이에 대한 보험 혜택이나 청구 가능성을 확인하고자 함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[20:24:33.733] [Turn 2] 사용자 입력: 그 보험 맞을거야 오늘 잠깐 입원했다 왔거든
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <병원 방문 및 입원에 따른 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 오늘 병원에 방문하여 잠시 입원하였으며, KB개인실손의료비보험을 통해 청구가 가능한지 확인하고자 함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>
+  활성 태그 : <입원>, <통원>
+  활성 조항 : <9개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - <[Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <오늘 병원에 방문하여 잠시 입원 치료를 받았음>
+  - <[Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::def-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::2-def-severe-disease)>
+=====================================================
+
+[20:25:02.325] [Turn 3] 사용자 입력: 가입돼있어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 방문 및 입원에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 오늘 병원에 방문하여 잠시 입원하였으며, KB개인실손의료비보험 가입자로서 '중증 비급여 실손의료비' 특약에 가입되어 있음을 확인함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : <rider_severe_non_covered=Subscribed>, rider_non_severe_non_covered=Unasked
+  활성 태그 : 입원, 통원, <계약특칙>
+  활성 조항 : <10개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 오늘 병원에 방문하여 잠시 입원 치료를 받았음
+  - [Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+  - <[Unknown]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <산정특례 대상 질환 여부에 대해 명확히 답변하지 않았거나 확인이 필요함>
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - [Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::def-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::2-def-severe-disease)
+=====================================================
+
+[20:26:04.206] [Turn 4] 사용자 입력: 심혈관쪽이었는데 심근 뭐더라 오늘 일단 진료만 받고 왔거든 심장쪽이 압박감이라고 해야하나 그런게 있어서
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 방문 및 입원에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 심장 쪽 압박감 증상으로 내원하여 심혈관 관련 진료를 받았으며, 오늘 진료를 마친 상태임. KB개인실손의료비보험 및 중증 비급여 특약 가입자임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Unasked
+  활성 태그 : 입원, 통원, 계약특칙, <산정특례중증>, <질병>
+  활성 조항 : <12개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 오늘 병원에 방문하여 잠시 입원 치료를 받았음
+  - [Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+  - <[Filled]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <심혈관(심근 관련) 질환으로 진료받아 산정특례 중증질환 가능성이 높음>
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <오늘 일단 진료를 받고 온 상태임>
+  - <[Filled]> 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <심장 쪽 압박감 증상으로 내원하여 심혈관 관련 진료를 받음>
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::def-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::2-def-severe-disease)
+=====================================================
+
+[20:27:13.010] [Turn 5] 사용자 입력: mri였나? mra가 뭔지는 잘 모르겠는데 통같은거 들어가서 받았는데 엑스레이도 찍었어, 급여쪽도 있고 비급...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 방문 및 입원에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 심장 쪽 압박감 증상으로 내원하여 심혈관 관련 진료를 받았으며, MRI(추정) 및 엑스레이 촬영을 진행함. 비용은 급여와 비급여 항목이 모두 발생한 상태임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Unasked
+  활성 태그 : 입원, 통원, 계약특칙, 산정특례중증, 질병, <검사촬영>, <비급여>, <MRI영상>
+  활성 조항 : <14개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 오늘 병원에 방문하여 잠시 입원 치료를 받았음
+  - <[Filled]> 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: <통에 들어가는 방식의 영상 촬영(MRI 추정) 및 엑스레이 촬영을 진행함>
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 심혈관(심근 관련) 질환으로 진료받아 산정특례 중증질환 가능성이 높음
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <진료비 중 급여 항목과 비급여 항목이 모두 포함되어 있음>
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 오늘 일단 진료를 받고 온 상태임
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 심장 쪽 압박감 증상으로 내원하여 심혈관 관련 진료를 받음
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <단순 진료 및 영상 검사(MRI, 엑스레이)만 진행하였으며, 수술, 시술 또는 장기 이식 등의 처치는 없었음>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::def-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::2-def-severe-disease)
+=====================================================
+
+[20:27:40.560] [Turn 6] 사용자 입력: 아니 일단 내돈으로 낸건데
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261127_202326_014289
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 병원 방문 및 입원에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 심장 쪽 압박감 증상으로 내원하여 심혈관 관련 진료를 받았으며, MRI(추정) 및 엑스레이 촬영을 진행함. 비용은 급여와 비급여 항목이 모두 발생하였으며, 본인이 직접 비용을 지불함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Unasked
+  활성 태그 : 입원, 통원, 계약특칙, 산정특례중증, 질병, 검사촬영, 비급여, MRI영상, <산재자보>
+  활성 조항 : 14개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 오늘 병원에 방문하여 잠시 입원 치료를 받았음
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 통에 들어가는 방식의 영상 촬영(MRI 추정) 및 엑스레이 촬영을 진행함
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 심혈관(심근 관련) 질환으로 진료받아 산정특례 중증질환 가능성이 높음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비 중 급여 항목과 비급여 항목이 모두 포함되어 있음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 오늘 일단 진료를 받고 온 상태임
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 심장 쪽 압박감 증상으로 내원하여 심혈관 관련 진료를 받음
+  - <[Filled]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <산재보험이나 자동차보험 처리가 아닌 본인 직접 비용 지불 건임>
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 진료 및 영상 검사(MRI, 엑스레이)만 진행하였으며, 수술, 시술 또는 장기 이식 등의 처치는 없었음
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::def-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::2-def-severe-disease)
+=====================================================
+

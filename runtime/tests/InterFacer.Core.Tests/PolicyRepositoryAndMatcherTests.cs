@@ -17,7 +17,7 @@ public sealed class PolicyRepositoryAndMatcherTests
         var repo = new JsonPolicyRepository(new StorageSettings(), resolver);
 
         var templates = repo.GetDomainTemplates("insurance");
-        Assert.Equal(11, templates.SheetFieldsById.Count);
+        Assert.Equal(12, templates.SheetFieldsById.Count);
         Assert.Equal(8, templates.IssuePlaybooksById.Count);
         Assert.Equal(6, templates.NormalizationRules.Scoring.Layer1Weight);
         Assert.Equal(16, templates.NormalizationRules.Scoring.Layer3Weight);
@@ -28,21 +28,21 @@ public sealed class PolicyRepositoryAndMatcherTests
         var contract = repo.GetContract("kb_insurer::kb_personal_silson");
         Assert.NotNull(contract);
         Assert.Equal("KB개인실손의료비보험", contract!.Manifest.DisplayName);
-        Assert.Equal(41, contract.ActiveMenu.MenuItems.Count);
+        Assert.Equal(44, contract.ActiveMenu.MenuItems.Count);
 
         var version = repo.ResolveVersion("kb_insurer::kb_personal_silson");
         Assert.NotNull(version);
         Assert.Equal("2026-05", version!.VersionInfo.VersionId);
-        Assert.Equal(40, version.ClausesById.Count);
-        Assert.Equal(40, version.BookmarksById.Count);
+        Assert.Equal(349, version.ClausesById.Count);
+        Assert.Equal(349, version.BookmarksById.Count);
         Assert.NotNull(version.ExternalReferences);
         Assert.True(version.ExternalReferences!.TotalDistinctLaws > 0);
 
-        // Q2 확정 exclusionScope 카운트 검증 (EncounterWide 22, ItemSpecific 5, None 13)
+        // 정식 컴파일 패키지 exclusionScope 카운트 검증 (EncounterWide 185, ItemSpecific 64, None 100)
         var bookmarks = version.MetadataDocument.ClauseBookmarks;
-        Assert.Equal(22, bookmarks.Count(b => b.EffectiveExclusionScope == ExclusionScopes.EncounterWide));
-        Assert.Equal(5, bookmarks.Count(b => b.EffectiveExclusionScope == ExclusionScopes.ItemSpecific));
-        Assert.Equal(13, bookmarks.Count(b => b.EffectiveExclusionScope == ExclusionScopes.None));
+        Assert.Equal(185, bookmarks.Count(b => b.EffectiveExclusionScope == ExclusionScopes.EncounterWide));
+        Assert.Equal(64, bookmarks.Count(b => b.EffectiveExclusionScope == ExclusionScopes.ItemSpecific));
+        Assert.Equal(100, bookmarks.Count(b => b.EffectiveExclusionScope == ExclusionScopes.None));
     }
 
     [Fact]
@@ -146,7 +146,7 @@ public sealed class PolicyRepositoryAndMatcherTests
             {
                 FieldId = "field_medication_injection_purpose",
                 Title = "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
-                SourceClauseIds = new List<string> { "rider_severe::4-disease-3-2" },
+                SourceClauseIds = new List<string> { "rider_severe::art4-disease-3-2" },
                 Status = SheetFieldStatus.Filled,
                 RecordedContent = "항암 치료 보조 목적의 비타민 수액",
                 TriggersExclusion = false

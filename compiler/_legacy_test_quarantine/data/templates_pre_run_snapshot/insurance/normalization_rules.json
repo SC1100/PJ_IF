@@ -1,0 +1,176 @@
+{
+  "domainId": "insurance",
+  "version": "3.0.0",
+  "description": "정규화기(InterFacer.Normalizer)가 하드코딩 없이 주입받아 원문으로부터 태그·링크·법령색인·메뉴판을 자동 생성하는 프로세스 규칙",
+  "provisoDetection": {
+    "exceptionMarkers": [
+      "다만,",
+      "다만 ",
+      "(단,",
+      "(다만,",
+      "제외하고 보상",
+      "경우에는 보상",
+      "경우는 보상",
+      "보상합니다)",
+      "치료 목적으로 보아 보상",
+      "경우는 제외)",
+      "경우에는 제3조"
+    ]
+  },
+  "exclusionScopeDetection": {
+    "itemSpecificMarkers": [
+      "관련하여 소요된 비용",
+      "진료 재료의 구입 및 대체 비용",
+      "진료와 무관한 각종 비용",
+      "간병비",
+      "응급의료관리료"
+    ]
+  },
+  "textMaskingForTagScan": {
+    "ignoredParentheticalPatterns": [
+      "\\([^)]*제외합니다\\)",
+      "\\([^)]*제외\\)"
+    ]
+  },
+  "scopeStructuralInference": [
+    { "matchInScopeOrParent": "비급여", "addTag": "비급여" },
+    { "matchInScopeOrParent": "중증 비급여", "onlyForRoles": ["Coverage"], "addTag": "산정특례중증" },
+    { "matchInCoverageItem": "질병", "addTag": "질병" },
+    { "matchInCoverageItem": "상해", "addTag": "상해" }
+  ],
+  "autoLinkingRules": [
+    {
+      "ruleId": "link_to_scope_limit",
+      "whenTextContainsAny": ["제5조(보험가입금액 한도 등)", "제5조에서 정한", "연간 보험가입금액의 한도"],
+      "targetClauseRole": "Limit",
+      "sameScopeOnly": true
+    },
+    {
+      "ruleId": "link_conditional_exclusion_to_base_coverage",
+      "whenClauseRoleIn": ["Exclusion", "Coverage"],
+      "whenTextContainsAny": ["보상합니다", "경우는 제외)", "제1항, 제3항 및 제4항을 적용", "제1항부터 제8항에 따라 보상", "제1항의 보상금액에 따라", "(2)질병비급여에서 보상"],
+      "targetClauseRole": "Coverage",
+      "targetTextMustContain": "① 회사는 피보험자가 질병으로",
+      "sameScopeOnly": true
+    },
+    {
+      "ruleId": "link_proctology_or_emergency_to_base_coverage",
+      "whenTextContainsAny": ["직장 또는 항문 질환", "응급의료관리료"],
+      "targetClauseRole": "Coverage",
+      "targetTextMustContain": "① 회사는 피보험자가 질병으로",
+      "sameScopeOnly": true
+    },
+    {
+      "ruleId": "link_to_severe_disease_definition",
+      "whenTextContainsAny": ["산정특례 대상 질환", "유방암 환자", "건강검진센터 등에서 발생한 추가 의료비용", "호르몬 투여"],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[산정특례 대상 질환]",
+      "sameScopeOnly": false
+    },
+    {
+      "ruleId": "link_to_injection_definition_and_cross_rule",
+      "whenTextContainsAny": ["영양제, 비타민제", "비급여 주사료는"],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[주사료]",
+      "sameScopeOnly": false
+    },
+    {
+      "ruleId": "link_injection_cross_coverage",
+      "whenTextContainsAny": ["영양제, 비타민제", "[주사료]"],
+      "targetClauseRole": "Coverage",
+      "targetTextMustContain": "비급여 주사료는",
+      "sameScopeOnly": false
+    },
+    {
+      "ruleId": "link_to_admission_definition",
+      "whenTextContainsAny": ["자의적으로 입원"],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[입원]",
+      "sameScopeOnly": false
+    },
+    {
+      "ruleId": "link_to_outpatient_definition",
+      "whenTextContainsAny": ["같은 날 외래 및 처방을 함께 받은 경우"],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[통원]",
+      "sameScopeOnly": false
+    }
+  ],
+  "statuteExtraction": {
+    "validTitleIndicators": [
+      "법$",
+      "법률$",
+      "시행령$",
+      "시행규칙$",
+      "규칙$",
+      "고시",
+      "기준",
+      "규정$",
+      "목록표",
+      "상대가치점수"
+    ],
+    "ignoredBracketTitles": [
+      "근골격계 이학요법치료·체외충격파치료",
+      "피보험자 본인의 가족관계등록상 또는 주민등록상에 기재된 배우자",
+      "본인",
+      "배우자",
+      "보통약관 또는 특약",
+      "분쟁의 조정"
+    ],
+    "categoryRules": [
+      { "pattern": "시행령$", "category": "시행령" },
+      { "pattern": "시행규칙$|규칙$", "category": "시행규칙" },
+      { "pattern": "고시|기준|규정$|목록표|상대가치점수", "category": "고시_기준" },
+      { "pattern": "법$|법률$", "category": "법률" }
+    ],
+    "lawSlugMap": {
+      "국민건강보험법": "nhis_act",
+      "국민건강보험법 시행령": "nhis_decree",
+      "국민건강보험법 시행규칙": "nhis_enf_rule",
+      "국민건강보험 요양급여의 기준에 관한 규칙": "nhis_care_rule",
+      "국민건강보험 요양급여 기준에 관한 규칙": "nhis_care_rule",
+      "의료급여법": "medical_aid_act",
+      "의료급여법 시행령": "medical_aid_decree",
+      "본인일부부담금 산정특례에 관한 기준": "copay_special_criteria",
+      "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수": "nhis_benefit_schedule",
+      "건강보험 행위 급여ㆍ비급여 목록표 및 급여 상대가치점수": "nhis_benefit_schedule",
+      "민법": "civil_act",
+      "국가유공자 등 예우 및 지원에 관한 법률": "national_merit_act",
+      "독립유공자 예우에 관한 법률": "independence_merit_act",
+      "장기등 이식에 관한 법률": "organ_transplant_act",
+      "의료법": "medical_service_act",
+      "약사법": "pharmaceutical_affairs_act",
+      "응급의료에 관한 법률": "emergency_medical_act",
+      "응급의료에 관한 법률 시행규칙": "emergency_medical_rule",
+      "신의료기술의 안전성·유효성 평가결과 고시": "nhta_safety_notice",
+      "평가 유예 신의료기술 고시": "nhta_deferral_notice",
+      "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률": "advanced_regen_bio_act",
+      "신의료기술평가에 관한 규칙": "nhta_evaluation_rule",
+      "보건의료기술 진흥법": "health_tech_promotion_act",
+      "의약품등 분류번호에 관한 규정": "drug_class_reg",
+      "희귀의약품 지정에 관한 규정": "orphan_drug_reg"
+    }
+  },
+  "scoring": {
+    "layer1Weight": 6,
+    "layer2Weight": 4,
+    "layer3Weight": 16,
+    "lexicalMatchBoost": 3,
+    "minActivationScore": 6,
+    "capLayer1WhenLayer3Unmatched": true,
+    "defaultMaxActiveClauses": 8,
+    "sampleKeywordsPerMenuItem": 8
+  },
+  "singleCharKoreanParticles": [
+    "이", "가", "을", "를", "은", "는", "도", "만", "에", "에서",
+    "으로", "로", "과", "와", "이라", "랑", "이나", "부터", "까지",
+    "조차", "마저", "뿐", "의", "들"
+  ],
+  "llmAnnotator": {
+    "enabled": false,
+    "baseUrl": "http://localhost:11434/v1",
+    "modelName": "gemma4:26b",
+    "promptPath": "compiler/prompts/normalizer_tagger.md",
+    "timeoutSeconds": 60
+  }
+}

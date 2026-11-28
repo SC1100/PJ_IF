@@ -387,3 +387,272 @@
 - [stage0_context_gathering.md](../data/prompts/stage0_context_gathering.md), [PipelineDtoModels.cs](../runtime/src/InterFacer.Core/Models/PipelineDtoModels.cs), [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): `confirmedContractGroupId` 추가 및 DB 화이트리스트 검증 후 동일 턴 `ActiveExploration` 즉시 전환 구현, Stage 0의 헛된 대기 멘트("잠시만 기다려 주세요") 금지.
 - [SheetRuleEvaluator.cs](../runtime/src/InterFacer.Core/Engine/SheetRuleEvaluator.cs), [mode_questionize.md](../data/prompts/stage2/mode_questionize.md): `activeClauses.Count == 0 || sheet.Fields.Count == 0`일 때 `FinalBriefing` 진입 차단 및 `AskQuestion` 유지 가드 추가.
 - [TurnOrchestratorE2ETests.cs](../runtime/tests/InterFacer.Core.Tests/TurnOrchestratorE2ETests.cs): 실제 대화 흐름 재현 회귀 테스트 추가 및 `runtime/dist/` 재배포.
+
+
+---
+
+## 2026-11-27 — 비전문가 일상어 가독성(이중부정·지시어 방지) 프롬프트 개선 및 `.log` 응답 전문 설정화
+
+### 작업 배경 (`logs/jsonl/20261127-03-25-57.jsonl`)
+1. 실사용 상담 로그 Turn 5에서 산재보험 면책 조항(`rider_severe::4-disease-3-6`) 안내 시 *"보상하지 않는 사항으로 명시되어 있습니다. 다만 실제 본인 부담 의료비는 청구가 가능합니다. 현재 본인이 직접 결제하셨으므로 이 부분은 해당 사항이 없습니다."*처럼 **이중부정 + 단서 문장 직후 모호한 지시어(`"이 부분"`)**가 결합되어 비전문가 이용자가 정반대로 오해할 수 있는 표현이 생성됨.
+2. 일반 텍스트 로그(`.log`)의 `TurnCompleted` 응답이 `TurnOrchestrator.cs` 내 `280`자 하드코딩으로 잘려 프롬프트 품질 검수가 불편함.
+
+### 수정 내역
+1. **Stage 2 프롬프트 일상어·오해 방지 규칙 강화**:
+   - [00_common_rules.md](../data/prompts/stage2/00_common_rules.md): 모든 Stage 2 모드 공통으로 비전문가 일상어 우선, 이중부정 및 모호한 지시어 금지 원칙 추가.
+   - [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md): 이중부정 금지, `"이 부분"`/`"해당 사항"` 등 모호한 지시어 금지 및 구체적 주어 명시, 결론 먼저(두괄식) → 약관 근거 순서, 전문 용어 일상어 풀이 병기, 무관한 면책 조항 억지 나열 금지 원칙 및 실제 사례 기반 `❌ 금지 vs ✅ 권장` Few-shot 예시 추가.
+2. **`.log` 응답 전문 기록 설정화 (하드코딩 제거)**:
+   - [AppSettingsOptions.cs](../runtime/src/InterFacer.Core/Options/AppSettingsOptions.cs): `DiagnosticsSettings.TurnSummaryMaxChars` 속성 추가(기본값 `0` = 줄바꿈 유지 전문 출력, 양수 지정 시 해당 길이 미리보기).
+   - [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): `EmitTurnCompletedDiagnostic()`의 280자 하드코딩을 `_settings.Diagnostics.TurnSummaryMaxChars` 참조로 전환.
+   - [appsettings.json](../runtime/src/InterFacer.Cli/appsettings.json): `Diagnostics.TurnSummaryMaxChars: 0` 추가(사용자 `Llm.Default` 설정 무수정 보존).
+
+### 검증 결과
+- **전체 솔루션 빌드 (`dotnet build InterFacer.sln`)**: 6개 프로젝트 **경고 0개, 오류 0개**.
+- **전체 자동 테스트 (`dotnet test InterFacer.sln`)**: **43/43 통과 (100%, 743 ms)** (`TurnCompletedDiagnostic_RespectsTurnSummaryMaxChars_ZeroPreservesFullTextAndPositiveTruncates` 신규 테스트 포함).
+- **단일 파일 재배포**: `runtime/publish.ps1`로 `runtime/dist/InterFacer.Cli.exe`, `runtime/dist/InterFacer.Inspector.exe`, `runtime/dist/appsettings.json` 갱신 완료.
+
+
+---
+
+## 2026-11-27 — CLI 채팅 화면 AI 응답 위아래 구분선 적용 및 여백 다듬기
+
+### 작업 내용
+- [Program.cs](../runtime/src/InterFacer.Cli/Program.cs): 사용자 입력(`You>`)과 AI 응답(`InterFacer>`) 사이의 시각적 구분을 명확히 하기 위해 전용 헬퍼 `WriteAssistantReply()`를 추가하고, 단색 유지 + 얇은 실선 `─` 20개(`────────────────────`) 위아래 구분선 및 구분선-본문 사이 빈 줄 1칸 여백을 오프닝, 일반 턴 응답, `/new`, `/resume`, `/exit` 출력에 일괄 적용.
+
+### 검증 결과
+- `dotnet build InterFacer.sln`: 6개 프로젝트 **경고 0개, 오류 0개**.
+- `dotnet test InterFacer.sln`: **43/43 통과 (785 ms)**.
+- `runtime/dist/InterFacer.Cli.exe` 단일 파일 재배포 완료.
+
+
+---
+
+## 2026-11-27 — 단일 소스 실시간 시트 미러링 창(`--mode sheet`), 턴별 `< >` 변동 표시 및 `logs/sheet/` 누적 로그 구현
+
+### 작업 내용
+- 기존 CLI `/sheet` 명령을 유지하면서, `/sheet`가 호출하는 `TurnOrchestrator.RenderSheetSummary()` 단일 메서드를 그대로 재사용해 실시간 시트 미러링 창과 `logs/sheet/yyyyMMdd-HH-mm-ss.log` 누적 로그를 연동(추후 시트 형식 변경 시 `RenderSheetSummary()` 한 곳만 수정하면 3곳 동시 반영).
+- 매 턴 직전 스냅샷 대비 이번 턴에 새로 추가되거나 변동된 항목(상태·목적·상황·계약·선택특약·신규 태그·활성 조항 수·단락 결격·신규/변경 시트 항목 및 내용·신규 쟁점)을 `< >`로 감싸 표시하도록 `RenderSheetSummary()` 확장.
+
+### 주요 수정 내역
+1. **외부 설정 및 인터페이스 (`AppSettingsOptions.cs`, `appsettings.json`, `IDiagnosticSink.cs`)**:
+   - `DiagnosticsSettings.LaunchSheetWindow`(기본값 `true`), `DiagnosticsSettings.SheetLogSubDirectory`(기본값 `"sheet"`) 추가(하드코딩 배제, 기존 `Llm.Default` 설정 보존).
+   - `IDiagnosticSink.SheetLogFilePath` 추가.
+2. **단일 소스 미러링 및 턴별 `< >` Diff (`TurnOrchestrator.cs`)**:
+   - `SheetTurnSnapshot` / `SheetTurnDiff`로 턴 전후 변경점을 산출하고 `RenderSheetSummary()`가 직접 `< >` 표시를 렌더링.
+   - 세션 시작(`EmitInitialSheetMirror()`), Stage 0 턴, 본 파이프라인 턴, `/new`, `/resume` 시점마다 `RenderSheetSummary()` 원문을 `SheetMirrorUpdated` 이벤트로 발행.
+3. **실시간 시트 로그 저장 (`JsonlDiagnosticSink.cs`)**:
+   - `logs/*.log`, `logs/jsonl/*.jsonl`, `logs/sheet/*.log` 3개 파일이 동일 타임스탬프(`yyyyMMdd-HH-mm-ss`)를 공유하고 각 폴더별 최대 20개 롤링 자동 정리 적용.
+   - `SheetMirrorUpdated` 수신 시 `logs/sheet/yyyyMMdd-HH-mm-ss.log`에 턴 번호·시각 헤더와 `RenderSheetSummary()` 원문을 실시간 누적 기록(`AutoFlush` + `FileShare.ReadWrite`), 메인 `logs/*.log` 중복 출력 방지.
+4. **단색 시트 미러링 창 및 CLI 자동 실행 (`InterFacer.Inspector/Program.cs`, `InterFacer.Cli/Program.cs`)**:
+   - `InterFacer.Inspector.exe --mode sheet` 추가: `SheetMirrorUpdated` 수신 시 화면을 지우고 최신 `RenderSheetSummary()` 원문을 단색으로 제자리 미러링(기본 로그 모드에서는 중복 표시 생략, CLI 종료 시 최종 시트 유지).
+   - `InterFacer.Cli` 실행 시 `LaunchSheetWindow == true`면 미러링 창 자동 실행 및 초기 시트 즉시 발행.
+
+### 검증 결과
+- **전체 솔루션 빌드 (`dotnet build InterFacer.sln`)**: 6개 프로젝트 **경고 0개, 오류 0개**.
+- **전체 자동 테스트 (`dotnet test InterFacer.sln`)**: **44/44 통과 (100%, 575 ms)** (`logs/sheet/*.log` 동일 타임스탬프·20개 롤링 정리·`RenderSheetSummary()` 턴별 `< >` 변동 표시 및 실시간 누적 검증 포함).
+- **단일 파일 재배포**: `runtime/dist/InterFacer.Cli.exe`, `runtime/dist/InterFacer.Inspector.exe`, `runtime/dist/appsettings.json` 갱신 완료.
+
+
+---
+
+## 2026-11-28 — Swarm 다중 검증 기반 `data/examples/` 표준 예시·스켈레톤 세트 구축 및 컴파일러 경계 명세화
+
+### 작업 배경 및 방법론
+- 향후 다수 계약(100p+ 복합 약관) 및 타 도메인 확장, 다중 AI 세션 협업 시 스키마·직렬화 일관성을 보장하기 위해 런타임 스캔 루트(`data/templates/`, `data/policies/`)와 물리적으로 완전 격리된 **`data/examples/` 표준 예시·스켈레톤 세트**를 구축.
+- 코디네이터(`Carbon High`) + 독립 설계 워커(`architect`, `Neon XHigh`) + 맥락 미보유 블라인드 시뮬레이션 워커(`simulator`, `Neon High`)의 2단계 Swarm 검증을 통해 미개척 112p 약관 7개 구간 시뮬레이션 결함 17건(`BUG-01~09`, `AMB-01~08`)을 사전 차단하고 `FINAL APPROVED` 규격을 확정.
+
+### 주요 생성 및 업데이트 내역 (`data/examples/` 총 31개 파일)
+1. **규범 문서 3종**:
+   - [README.md](../data/examples/README.md): 5분 온보딩 순서, 런타임·실데이터 격리 경고, 레거시 초기 파일 모방 금지 선언 및 원커맨드 실행법.
+   - [AUTHORING_GUIDE.md](../data/examples/AUTHORING_GUIDE.md): 원문 허용 변환 화이트리스트(`V1~V6`: 2열 `[키] 값` vs 3열+ GFM 파이프 표 `V5b-colspan`, 분수 산식 `\n` 보존, 세로쓰기 복원), `zone`/`clauseRole` 결정 트리, 블록 동질성 분할 규칙, 제출 전 체크리스트 및 오답 반례 10종.
+   - [PATTERN_AND_BOUNDARY_SPEC.md](../data/examples/PATTERN_AND_BOUNDARY_SPEC.md): 112p 약관 실전 원문 패턴 25종(`P01~P25`) 및 현행 `InterFacer.Normalizer` 기술 경계 16종(`B01~B16`) 대응 지침·컴파일러 고도화 백로그.
+2. **신규 계약·도메인 착수용 빈 골격 (`data/examples/_skeletons/`)**:
+   - `source.skeleton.json`, `golden_queries.skeleton.json`, `normalizer.appsettings.skeleton.json` 및 `templates/__domain_id__/` 5종 템플릿 골격(`__UPPER_SNAKE__` 플레이스홀더, JSON 기본 파서 검증 통과).
+3. **112p 실전 약관 발췌 자급자족 미니 세트 (`data/examples/insurance_mini_silson/`)**:
+   - `0_raw_excerpt/`: `raw_excerpt.txt`(PDF 추출 원본) 및 `trace_map.md`(비연속 페이지 결합·`V1~V6` 적용 추적표).
+   - `1_templates_sample/insurance_mini/`: 18개 태그(16활성 + 불용 더미 2종 자동 제거), 부정 접두사 오염 0% 구조(`급여`/`중증`/`비중증` `policySignals: []` + 단일 문자열 `ScopeInferenceRule`), 6종 시트 필드, 3종 쟁점, 정밀 괄호 마스킹 규칙.
+   - `2_source_sample/` → `3_compiled_output_sample/`: 4개 스코프(`base`, `addendum_y2k`, `rider_severe`, `rider_non_severe`) 정예 17블록(규범 14 + 노이즈 3 + 순화어 3쌍)과 골든 쿼리 10건 및 CLI 자동 생성 스냅샷(`RUN_LOG.txt` 포함).
+   - `non_insurance_canary/README.md`: 컴파일러 보험 하드코딩(`B06`) 외부화 이후 2단계 비보험 표준약관 확장 명세.
+4. **설계 문서 동기화**: [policy_normalization.md](policy_normalization.md)(2.2절) 및 [reminder.md](reminder.md) 갱신.
+
+### 검증 결과
+- **미니 예시 격리 컴파일 (`dotnet run --project src/InterFacer.Normalizer -- data/examples/insurance_mini_silson/normalizer.appsettings.json`)**: **`ExitCode: 0`**
+  - 원문 무변형 `14/14` 일치 (비규범 노이즈 `3개` 자동 배제), 마스터 `18종` → 계약 메뉴판 `16종` 컴파일 및 불용 더미 `2종` 자동 소거, 화이트리스트 가드레일 `PASS`, 골든 쿼리 **`10/10 (100%)` 통과**.
+- **실운영 데이터 및 런타임 비간섭 검증**: `data/templates/insurance/` 및 `data/policies/` 타임스탬프 변경 `0건`, 런타임 자동 테스트(`InterFacer.Core.Tests`) **`44/44 (100%)` 통과**.
+
+
+---
+
+## 2026-11-28 — 시동 모터 프롬프트(`COMPILE_PROMPT.md`) 및 도메인 공통 법령·외장 별표 사전(`master_statute_template.json` & `statute_candidates.json`) 구축
+
+### 작업 배경 및 목적
+1. 새 세션에서 계약서 PDF와 프롬프트 파일 1개만 지정해 구간 분할 발췌(원문 소실 방지)·컴파일·검증·후보 보고까지 일괄 수행시킬 수 있는 시동 모터 지시서 구축.
+2. 다수 보험 약관에서 반복 인용되는 법률·보건복지부 시행령·고시 설명을 계약마다 중복 작성하지 않고 도메인별 단일 사전(`master_statute_template.json`)으로 공동 참조하되, 수백 개 질환·시술이 나열된 거대 별표만 외장 파일(`statute_tables/*.json`)로 분리 연결하고 미등록 인용은 후보 큐(`statute_candidates.json`)로 자동 추출.
+
+### 주요 구현 내역
+1. **컨트랙트 컴파일러 확장 (`src/InterFacer.Normalizer/`)**:
+   - `NormalizerOptions.cs` & `appsettings.json`: `StatuteCandidatesOutputPath` 외부 설정 추가.
+   - `DomainModels.cs` & `PolicyPackageModels.cs`: `MasterStatuteTemplateDocument`(`contentText` + 선택적 `tableFilePath`), 외장 명단형 `StatuteTableDocument`, 후보 큐 `StatuteCandidatesDocument` 추가.
+   - `StatuteCitationExtractor.cs`: `제16조 및 별표6`, `[별표]` 등 후속 별표 체인 추출 정규식 보강 및 미등록 인용 후보 자동 수집(`CollectNewStatuteCandidates`) 구현.
+   - `PolicyPackageValidator.cs`: 법령 사전 ID 중복 검사, 외장 `tableFilePath` 파일 실존·스키마·ID 일치 무결성 검사 및 `StatuteDictionaryCoverage` 리포트 집계 추가.
+2. **시동 모터 지시서 및 실운영·예시 템플릿 반영**:
+   - 시동 모터 프롬프트 신설: [COMPILE_PROMPT.md](../data/examples/COMPILE_PROMPT.md).
+   - 실운영 보험 법령 사전 시드 생성: [master_statute_template.json](../data/templates/insurance/master_statute_template.json) 및 외장 별표 샘플 [copay_special_tbl4_rare_sample.json](../data/templates/insurance/statute_tables/copay_special_tbl4_rare_sample.json), 자동 후보 큐 [statute_candidates.json](../data/templates/insurance/statute_candidates.json).
+   - `data/examples/` 내 `_skeletons/` 및 `insurance_mini_silson/`(`제16조 및 별표6` 외장 별표 연결 포함) 동기화.
+
+### 검증 결과
+- **컴파일러 빌드**: 경고 0개, 오류 0개.
+- **실운영 `kb_personal_silson` 재컴파일**: `ExitCode: 0`, 원문 무변형 `40/40`, 외장 별표 검증 `PASS`, 인용 `30건` 중 사전 매칭 `8건` / 미등록 후보 `22건` 분리, 골든 쿼리 **`13/13 (100%)` 통과**.
+- **미니 예시 `insurance_mini_silson` 재컴파일**: `ExitCode: 0`, `제16조 및 별표6` 추출 및 외장 별표 검증 `PASS`, 골든 쿼리 **`10/10 (100%)` 통과**.
+- **스켈레톤 파싱 및 런타임 테스트**: 스켈레톤 JSON `10/10` 유효, `InterFacer.Core.Tests` **`44/44 (100%, 518 ms)` 통과**.
+
+
+---
+
+## 2026-11-28 — `compiler/` · `runtime/` · 순수 구동용 `data/` 3축 디렉토리 구조 재정렬 완료
+
+### 작업 배경 및 이유
+- 루트 `src/`에 `InterFacer.Normalizer`가 단독 배치되어 `runtime/`과 대칭이 맞지 않고, `data/` 내부에 실제 런타임 구동 데이터와 컴파일러 전용 자산(`examples/`, `sources/`, `normalizer_tagger.md`, `*_candidates.json`)이 혼재되어 있던 구조를 명확히 분리.
+
+### 주요 변경 내역
+1. **`compiler/` 전용 루트 통합 및 빈 `src/` 제거**:
+   - `src/InterFacer.Normalizer/` → `compiler/src/InterFacer.Normalizer/` ([InterFacer.sln](../InterFacer.sln) 프로젝트 경로 갱신)
+   - `data/examples/` → `compiler/examples/` ([COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md) 포함)
+   - `data/sources/` → `compiler/sources/` ([DeterministicRuleEngineTests.cs](../runtime/tests/InterFacer.Core.Tests/DeterministicRuleEngineTests.cs) 참조 경로 1줄 동기화)
+   - `data/prompts/normalizer_tagger.md` → `compiler/prompts/normalizer_tagger.md`
+   - `data/templates/insurance/*_candidates.json` → `compiler/candidates/insurance/`
+   - 루트 `policy/`(약관 PDF 원본 보관함)는 현행 루트 위치 유지.
+2. **`data/` 폴더 순수 런타임 데이터화**:
+   - `data/` 하위에는 실제 구동에 쓰이는 정제 완료 자산 4종(`policies/`, `templates/`, `prompts/`, `sessions/`)만 깔끔하게 유지.
+3. **설정 및 문서 전수 동기화**:
+   - 컴파일러 `appsettings.json`, 미니 예시 `normalizer.appsettings.json`, `normalization_rules.json`, [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md), [policy_normalization.md](policy_normalization.md), [implementation_roadmap.md](../implementation_roadmap.md), [reminder.md](reminder.md) 갱신.
+
+### 검증 결과
+- **구경로 잔재 전수 스캔**: 미갱신 잔존 경로 **`0건`**.
+- **컴파일러 빌드 및 양대 패키지 실행**: `InterFacer.Normalizer` 경고·오류 `0개`, 실운영(`13/13`) 및 미니 예시(`10/10`) 모두 `ExitCode: 0` 통과.
+- **런타임 테스트 재빌드 및 실행 (`InterFacer.Core.Tests`)**: **`44/44 (100%, 501 ms)` 통과**.
+
+
+---
+
+## 2026-11-28 — `20260520_KB개인실손의료비보험 약관.pdf` (112p) 전 규범 조항 표준 정규화·컴파일 완료
+
+### 작업 배경 및 원칙
+- [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md) 6단계 표준 절차와 [AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md)(`V1~V6`), [PATTERN_AND_BOUNDARY_SPEC.md](../compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md)(`P01~P25`, `B01~B16`)를 준수하여 112페이지 전체 약관을 8개 구간으로 분할 발췌·병합하고 런타임 패키지로 컴파일.
+- 순수 행정/납입/단체취급/세액공제/사망수익자 특약 12종(p.74~83, 87~88, 90~93)과 비규범 영역(`ReferenceContext`, `ExcludedBoilerplate`, `StatuteAppendix`)은 배제하고, 규범 8개 스코프(`base`, `addendum_y2k`, `rider_severe_non_covered`, `rider_non_severe_non_covered`, `rider_couple`, `rider_family`, `rider_family_ext`, `rider_nhis_non_subscriber`) 전 조항을 무변형 수록(68개 규범 페이지 전수 대조 누락 0건).
+
+### 주요 생성 및 수정 내역
+1. **원문 소스·골든 쿼리·설정 구성 (`compiler/`)**:
+   - [kb_personal_silson_202605_source.json](../compiler/sources/kb_personal_silson_202605_source.json): 규범·용어정의 **381개 블록** + 비규범 필터링 검증 노이즈 **7개 블록** + p.9 의학용어 순화표 **51쌍**(`purifiedTermPairs`, 중복 `담석증` 제거·`근/근염` 분리·원문 오타 `담남염`/`눌물`/`안화`/`홍제` 보존).
+   - [golden_queries_kb_silson.json](../compiler/sources/golden_queries_kb_silson.json): 기본형 급여·제4조의2 라우팅·특약1 중증(3대비급여 `V5b` 파이프 표·영양제 단서)·특약2 비중증(도수 면책 반전·MRI `V5b` 표)·괄호 역단서(`예방접종`)·세부항목 면책(`간병비`/`성장호르몬제`/`응급의료관리료`)·해외병원·KCD(`G47.3`, `F04~F99`, `O00~O99`) **18건** 검증 세트.
+   - [kb_personal_silson_202605.appsettings.json](../compiler/sources/kb_personal_silson_202605.appsettings.json) 생성 및 [appsettings.json](../compiler/src/InterFacer.Normalizer/appsettings.json) 경로 연결.
+2. **도메인 공통 템플릿 정공법 보강 (`data/templates/insurance/`)**:
+   - [normalization_rules.json](../data/templates/insurance/normalization_rules.json): `B05` 부정 접두사 충돌 방지 단일 문자열 `scopeStructuralInference` 분기(`(급여 실손`, `(중증 비급여`, `(비중증 비급여`), `B08` 정밀 괄호 마스킹 및 `"제외)"`/`"제외합니다)"` 단서 마커, `B09` 세부항목 한정 마커 보강(`"소요된 비용"`, `"치료행위에 수반된 일체의 의료비"`, `"사전 또는 사후 환급이 가능한 금액"`, `"전액본인부담)인 의료비"`), `B12` 특약 내부 `sameScopeOnly: true` 링크 격리, 신규 인용 법령 14종 `lawSlugMap` 영문 슬러그 등록.
+   - [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json): `급여`/`질병`/`산정특례중증`/`비중증` `policySignals: []` 처리 및 `비중증` 엔트리 추가, `V5b` 파이프 표 비대괄호 신호어·신의료/첨단재생·보통약관 전 관 계약특칙 신호어 보강, `MRI영상`의 특약2 `(4)공통 주)` 오매칭 차단.
+   - [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json): 전역 특칙·위험활동·포괄 비급여 면책용 12번째 표준 시트 필드(`field_contract_scope_or_special_exclusion`) 추가 및 기존 필드 트리거 정교화.
+3. **컴파일 산출물 및 후보 큐 자동 생성**:
+   - 런타임 패키지: `data/policies/kb_insurer/kb_personal_silson/` (`product_manifest.json`, `active_menu.json`, `versions/2026-05/{clauses,metadata,external_refs,validation_report}.json`).
+   - 미등록 후보 큐: [lexicon_candidates.json](../compiler/candidates/insurance/lexicon_candidates.json) (`47건`), [statute_candidates.json](../compiler/candidates/insurance/statute_candidates.json) (`70건`).
+
+### 검증 결과
+- **컨트랙트 컴파일러 실행 (전용 & 기본 `appsettings.json`)**: **`ExitCode: 0`**, 오류 `0건`.
+  - 원문 무변형 `381/381` (비규범 제외 `7개`), 마스터 `47종` → 활성 메뉴판 `44종` (`L1:11, L2:11, L3:22`, 불용 `3종` 소거: `치아보철임플란트`, `운전자형사합의`, `화재누수배상`).
+  - `ExclusionMode`: 단서보호형 `79개` / 절대면책 `167개`, `ExclusionScope`: 전체면책 `182개` / 세부항목한정 `64개`.
+  - 메타데이터 교차 오염 감사: `B05` 부정 접두사 오염 `0건`, 한글 법령 슬러그 `0건`, 특약 간 교차 링크 `0건`.
+  - 골든 쿼리 리콜: **`18/18 (100%)` 통과**.
+- **미니 예시 격리 컴파일 (`insurance_mini_silson`)**: **`ExitCode: 0` (`10/10`, 회귀 없음)**.
+- **런타임 테스트 (`InterFacer.Core.Tests`, `runtime/` 무수정 원칙 준수)**: `32/44 통과`, `12건 실패` — 실패 12건은 모두 기존 초기 40조항 프로토타입의 고정 수치(`11개 시트필드`, `40개 조항`, `13개 골든쿼리`) 및 구 `clauseId`(`rider_severe::4-disease-3-2` 등)를 하드코딩 단언한 테스트로 확인됨.
+
+
+---
+
+## 2026-11-28 — 클린룸(`fresh` 워커) 전수 컴파일 코디네이터 심층 감사·사유 질의 및 디버그 보고서 작성
+
+### 작업 내용
+1. **구버전 40조항 프로토타입 산출물 완전 격리 보관**:
+   - 시뮬레이션 중 에어갭 격리했던 기존 40조항 테스트 산출물 일체(`source`, `golden_queries`, `policies/kb_insurer`, `candidates`, 실행 전 템플릿 스냅샷)를 삭제 없이 [compiler/_legacy_test_quarantine/](../compiler/_legacy_test_quarantine/README.md)에 보존.
+2. **워커 결과물 무수정 전수 감사 및 중립 사유 질의**:
+   - `worker-1`(`Gemini 4 Neon XHigh`, `fresh`)이 생성한 381개 규범 조항 및 수정 템플릿을 1바이트도 손대지 않은 채 112페이지 원문 전체와 1:1 대조하고, 의문 지점 7건에 대해 워커의 작성 기준·사유를 질의하여 기록.
+   - 감사 전문 및 개선 안건 정리: [COMPILATION_AUDIT_REPORT.md](../compiler/COMPILATION_AUDIT_REPORT.md).
+3. **런타임 테스트(`InterFacer.Core.Tests`) 구형 ID·스냅샷 기대값 동기화 및 381조항 경합 실증**:
+   - [PolicyRepositoryAndMatcherTests.cs](../runtime/tests/InterFacer.Core.Tests/PolicyRepositoryAndMatcherTests.cs), [DeterministicRuleEngineTests.cs](../runtime/tests/InterFacer.Core.Tests/DeterministicRuleEngineTests.cs), [TurnOrchestratorE2ETests.cs](../runtime/tests/InterFacer.Core.Tests/TurnOrchestratorE2ETests.cs)의 구형 조항 ID(`4-disease-3-2` → `art4-disease-3-2` 등) 및 스냅샷 수치를 동기화한 결과 **`40/44 통과`**(리포지토리·결정론 엔진·18개 골든 쿼리 전수 통과), 실전 대화 E2E **`4건 실패`**를 통해 381조항 다중 스코프 환경의 `MaxActiveClauses: 8` 슬롯 경합 및 미응답 병렬 특약 블로킹 현상을 재현 가능한 상태로 확보.
+
+
+---
+
+## 2026-11-28 — 감사 보고서 이슈 1~4 협의 반영: 조문 한정 도메인 선별(346조항) 및 활성 슬롯 24개 상향 (`44/44 PASS`)
+
+### 반영 내용
+1. **조문(`제N조`) 한정 도메인 적합성 선별 프로세스 도입**:
+   - [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md)(Step 2) 및 [AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md)(3.1절)에 컴파일러의 도메인 상담 목적을 주지시키고, **본문·특약의 '조문'에 한해서만** 도메인 판별에 불필요한 일반 행정·보험료 납입·파산·관할법원·개인정보보호·예금자보호·공시안내 조문을 미수록(패스) 처리하는 기준 추가(`purifiedTermPairs`·`<붙임1>` 등 비조문 정의 영역은 전수 수록 유지).
+   - [kb_personal_silson_202605_source.json](../compiler/sources/kb_personal_silson_202605_source.json)에서 순수 행정·납입 조문 35건을 정리(`381` → **`346개` 규범 조항**)하고 [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json)에서 해당 행정 조문 전용 채움 신호어 29개 제거(`제7조 청구서류`·`제15조 사기계약 HIV` 태깅, `항암항생희귀약제.implies`, `DetectedIssues`는 설계 철학에 따라 원형 보존).
+2. **활성 조항 슬롯 `MaxActiveClauses: 8 → 24` 상향 (`MaxActivatedClausesHardCap: 16 → 48`)**:
+   - [AppSettingsOptions.cs](../runtime/src/InterFacer.Core/Options/AppSettingsOptions.cs), [appsettings.json](../runtime/src/InterFacer.Cli/appsettings.json), `runtime/dist/appsettings.json`, [normalization_rules.json](../data/templates/insurance/normalization_rules.json), [golden_queries_kb_silson.json](../compiler/sources/golden_queries_kb_silson.json) 및 `_skeletons/` 기본값을 `24` 슬롯으로 일괄 상향.
+
+### 검증 결과
+- **컴파일러 실행**: `kb_personal_silson`(`346/346`, 골든 `18/18 PASS`, 법령 후보 큐 `70→61건`으로 무관 금융행정 법령 자연 감소) 및 `insurance_mini_silson`(`10/10 PASS`) 모두 `ExitCode: 0`.
+- **런타임 자동 테스트 (`InterFacer.Core.Tests`)**: **`44 / 44 전원 통과 (100%, 888 ms)`** — 슬롯 24개 상향만으로 앞서 8슬롯 커트라인에 걸려 탈락했던 `Scenario2`(간병비 단락 종료) 및 `Scenario3`(`[주사료]` 부정 발화) 경합이 태그 계층 변경 없이 즉시 해소됨을 실증 확인.
+
+
+---
+
+## 2026-11-28 — 컴파일 프로세스 자체에 조문 한정 도메인 선별 정책(`articleInclusionPolicy`) · 가산형 책갈피 철학 · 24슬롯 표준 정식 내재화
+
+### 작업 배경 및 목적
+- 개별 계약 산출물(`kb_personal_silson`)만 수작업 보정하는 데 그치지 않고, **향후 어떤 신규 계약서 PDF를 컴파일하더라도 동일한 선별·태깅·슬롯 기준이 프로세스 자체에 의해 작동·검증**되도록 컴파일러 C# 코드, 도메인 규칙 데이터, 스켈레톤, 시동 프롬프트 및 작성 가이드 전반에 정식 반영.
+
+### 주요 반영 내역
+1. **컨트랙트 컴파일러 C# 고도화 (`compiler/src/InterFacer.Normalizer/`)**:
+   - [NormalizerOptions.cs](../compiler/src/InterFacer.Normalizer/Options/NormalizerOptions.cs): `NormalizationRulesConfig`에 `ArticleInclusionPolicyConfig`(`domainCompilationPurpose`, `applyOnlyTo: "ArticleClausesOnly"`, `nonArticlePolicyNote`, `includeArticleCategories`, `skipArticleCategories`) 정식 추가 및 `ScoringConfig.DefaultMaxActiveClauses` 코드 기본값을 `8 → 24`로 변경.
+   - [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): 도메인 `articleInclusionPolicy` 필수 설정 및 `applyOnlyTo == "ArticleClausesOnly"` 무결성 검증 추가, `validation_report.json` 내 `ArticleInclusionPolicy` 요약 자동 출력 반영.
+   - [RecallSimulator.cs](../compiler/src/InterFacer.Normalizer/Validation/RecallSimulator.cs): 동점 조항 타이브레이커(`.ThenBy(ClauseId)`)를 런타임 `ClauseActivationEngine`과 100% 동일하게 정합화.
+2. **도메인 규칙 데이터 · 스켈레톤 · 미니 예시 전수 동기화**:
+   - [normalization_rules.json](../data/templates/insurance/normalization_rules.json), [_skeletons/.../normalization_rules.json](../compiler/examples/_skeletons/templates/__domain_id__/normalization_rules.json), [insurance_mini/.../normalization_rules.json](../compiler/examples/insurance_mini_silson/1_templates_sample/insurance_mini/normalization_rules.json)에 `articleInclusionPolicy` 및 `24슬롯` 표준 반영.
+   - 실운영 [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json) 전수 정합성 점검을 통해 `[주사료]` 정의에 오매칭되던 포괄 `"따릅니다"`와 범용 `"보험금을 지급합니다"`를 `"준용규정"`·`"보통약관을 따릅니다"`·`"특별약관을 따릅니다"`·`"보험금의 지급절차"`로 정밀 교정.
+3. **시동 프롬프트 및 작성·경계 문서 표준화 (`compiler/examples/`, `docs/`)**:
+   - [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md), [AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md)(오답 반례 #11·#12 포함), [PATTERN_AND_BOUNDARY_SPEC.md](../compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md), [policy_normalization.md](policy_normalization.md)에 `articleInclusionPolicy` 데이터 기반 조문 선별 절차, 가산형 느슨한 책갈피 & 깔때기 수렴 철학(예시 병명·서류명 연관 발동 및 다중 태그 유지, 억지 범용 신호어 남발 금지), `24슬롯` 기본 기준 반영.
+
+### 검증 결과
+- **컴파일러 빌드**: 경고 0개, 오류 0개.
+- **실운영(`kb_personal_silson`) 및 미니 예시(`insurance_mini_silson`) 컴파일**: 모두 **`ExitCode: 0`** (`ArticleInclusionPolicy` 검증 `PASS`, 골든 `18/18` 및 `10/10` 리콜 `100%`), 스켈레톤 JSON `10/10` 파싱 유효.
+- **런타임 테스트 (`InterFacer.Core.Tests`)**: **`44 / 44 전원 통과`**.
+
+
+---
+
+## 2026-11-28 — Stage 2 질문 우선순위 개편: 보장 가부·면책 사실 최우선 확인 → 보장 비율·액수·특약·가입시기 후순위 (`mode_questionize.md`)
+
+### 수정 배경 및 내역
+- 기존 [mode_questionize.md](../data/prompts/stage2/mode_questionize.md)의 3단계 질문 순서가 `① 가입시기 → ② 선택특약 → ③ 시트 Pending 사실` 순으로 되어 있어, 애초에 보장 대상인지(또는 면책인지) 파악하기도 전에 특약·비율·액수 관련 조건부터 묻게 되는 흐름 개선.
+- **1순위**: 보장 가부 및 면책·예외 여부를 가르는 핵심 진료·증상·치료목적·의료기관 사실(`Pending` 항목) 최우선 질문(면책 확정 시 불필요한 비율·특약 질문 없이 즉시 종료).
+- **2순위**: 보장 가능성이 열려 있는 상태에서 급여/비급여 비용 구분, 건보 적용·감면 비율, 병실·통원 산정 기준 및 선택특약(`requireRiderResolution`)·가입시기(`requireVersionResolution`) 확인.
+- 검증: `InterFacer.Core.Tests` **`44 / 44 전원 통과`**.
+
+
+---
+
+## 2026-11-28 — 감사 보고서 이슈 5 완결: 하위 목 단서 혼재 컴파일 검증기 탑재 및 신의료기술 면책 조항(`가목` vs `나~라목`) 분리
+
+### 작업 배경 및 목적
+- 상위 호 본문에 단서나 비용한정어가 없는데 단서가 있는 하위 목(`가.` — 경미 변경 예외)과 단서가 없는 하위 목(`나.~라.` — 평가유예·제한적·혁신의료기술)을 한 블록으로 묶을 경우, 무단서 목 사안에서도 C# 단서 보호 가드가 발동해 즉시 단락 종료(`StrictShortCircuit`)를 막고 무관한 시트 빈칸 질문을 반복하게 되는 현상 차단.
+
+### 주요 반영 내역
+1. **컴파일 프로세스 내재화 (`compiler/`)**:
+   - [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): 면책 조항 내 상위 리드문에 단서·비용한정어가 없는 상태에서 단서 보유 목과 무단서 목이 함께 묶여 있으면 `[하위 목 단서 혼재 오류]`(`ExitCode: 2`)로 자동 차단하는 정적 검증 규칙 추가(분할 전 소스에서 3건 정확히 검출 확인, 상위 호 단서 조항인 `2호 영양제`는 정상 통과).
+   - [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md)(Step 3) 및 [AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md)(4.1절 예 2 및 오답 반례 #13)에 분리 기준 명문화.
+2. **현행 컴파일 데이터 분리 및 골든 검증 보강**:
+   - [kb_personal_silson_202605_source.json](../compiler/sources/kb_personal_silson_202605_source.json): 특약1의 신의료기술 면책 3건(`art4-injury-3-9`, `art4-disease-3-10`, `art4-3major-4-10`)의 상위 호 본문을 `parentLeadText`로 내리고 각각 `-ga`(`ConditionalWithException`)와 `-na-to-ra`(`StrictShortCircuit`)로 분리(`346 → 349개` 규범 조항, `StrictShortCircuit: 167 → 170개`).
+   - [golden_queries_kb_silson.json](../compiler/sources/golden_queries_kb_silson.json): `GQ-19`(제한적 의료기술 고시 위반 → `-na-to-ra` 활성화 및 `StrictShortCircuit` 검증) 추가(`19/19 PASS`).
+
+### 검증 결과
+- **컴파일러 실행**: `kb_personal_silson`(`349/349`, 골든 **`19/19 (100%)`**) 및 `insurance_mini_silson`(`10/10 (100%)`) 모두 **`ExitCode: 0`**.
+- **런타임 테스트 (`InterFacer.Core.Tests`)**: **`44 / 44 전원 통과`**.
+
+
+---
+
+## 2026-11-29 — 프로젝트 전체 폴더·파일 도식화 및 역할 주석 안내서(`PROJECT_STRUCTURE.md`) 생성
+
+### 작업 내용
+- 프로젝트 규모 확장에 따라 전체 구성을 한눈에 참조할 수 있도록 루트 경로에 [PROJECT_STRUCTURE.md](../PROJECT_STRUCTURE.md) 생성.
+- 상단 4대 핵심 축(`policy/` → `compiler/` → `data/` → `runtime/`) 데이터 흐름 요약과 함께, 전체 폴더·구조 파일 트리에 역할 및 수록 내용 주석을 상세 정리(`logs/`, `data/sessions/` 등 누적 기록용 파일은 폴더 단위로 요약).

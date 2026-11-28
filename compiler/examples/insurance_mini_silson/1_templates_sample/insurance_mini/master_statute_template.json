@@ -1,0 +1,44 @@
+{
+  "_comment": "insurance_mini 공통 법령·별표 사전 샘플. 일반 조문 인라인 수록(tableFilePath: null) + 거대 별표 외장 연결(tableFilePath) + 미등록 법령의 statute_candidates.json 자동 큐잉을 동시에 시연합니다.",
+  "domainId": "insurance_mini",
+  "version": "1.0.0",
+  "description": "다중 스코프 실손 미니 예시용 공통 법령·시행령·고시 사전",
+  "entries": [
+    {
+      "statuteRefId": "statute::medical_service_act::art3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조"
+      ],
+      "contentText": "제3조(의료기관) 의원급(의원·치과의원·한의원), 조산원, 병원급(병원·치과병원·한방병원·요양병원·정신병원·종합병원)의 구분 기준.",
+      "checkPointNote": "노인요양원·복지시설 등 비의료기관 여부 판별 시 참조",
+      "tableFilePath": null
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::art9-1_tbl2",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제9조제1항",
+        "별표2"
+      ],
+      "contentText": "제9조제1항 및 [별표2] 비급여대상: 일상생활에 지장이 없는 질환, 필수 기능개선 목적이 아닌 미용·성형, 질병 치료 직접목적이 아닌 예방진료 등 비급여 대상 기준.",
+      "checkPointNote": "약관 (4)공통 면책 조항의 법령 근거",
+      "tableFilePath": null
+    },
+    {
+      "_comment": "'제16조 및 별표6' 정규식 추출 보강 검증 및 외장 별표 파일(statute_tables/) 연결 검증 항목",
+      "statuteRefId": "statute::nhis_enf_rule::art16_tbl6",
+      "lawTitle": "국민건강보험법 시행규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제16조",
+        "별표6"
+      ],
+      "contentText": "제16조 및 [별표6] 요양급여비용의 본인부담률이 100분의 100(전액본인부담)인 항목 및 부담률 기준. 세부 항목 목록은 외장 별표 파일 참조.",
+      "checkPointNote": "통원 급여 본인부담률 계산식 제외 대상 및 전액본인부담 항목 확인 기준",
+      "tableFilePath": "statute_tables/nhis_enf_rule_tbl6_full_copay.json"
+    }
+  ]
+}

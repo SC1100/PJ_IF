@@ -8,7 +8,7 @@
 ## 0. 전 단계 공통 절대 불변 규칙 (Global Invariants)
 
 1. **기존 모듈 비간섭 (Zero Side-Effects)**
-   - `src/InterFacer.Normalizer/` 하위 코드는 단 한 줄도 수정하지 않는다. 정규화기와 런타임은 `data/templates/<domain>/` 및 `data/policies/<insurer>/<product>/`의 JSON 스키마 계약을 매개로 느슨하게 결합한다.
+   - `compiler/src/InterFacer.Normalizer/` 하위 코드는 단 한 줄도 수정하지 않는다. 정규화기와 런타임은 `data/templates/<domain>/` 및 `data/policies/<insurer>/<product>/`의 JSON 스키마 계약을 매개로 느슨하게 결합한다.
    - 루트의 `Orchestrate.md`는 사용자의 세션 간 공유 게시판이므로 절대 수정·삭제하지 않는다.
 2. **하드코딩 완전 배제 (Strict External Configuration)**
    - `src/InterFacer.Cli/appsettings.json`의 `Llm.Default.BaseUrl`, `Llm.Default.ApiKey`, `Llm.Default.ModelName`은 **반드시 빈 문자열(`""`)로 비워둔다** (모델명·URL·API 키 사전 기입 금지, 사용자가 직접 입력).

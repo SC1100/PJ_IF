@@ -1,0 +1,93 @@
+{
+  "_comment": "신규 계약 원문 입력 스켈레톤. 모든 __UPPER_SNAKE__ 플레이스홀더를 실제 값으로 치환한 뒤 '__' 문자열이 남아 있지 않은지 검색 확인하십시오. JSON 내 // 주석은 파싱 실패하므로 설명은 반드시 _comment 키만 사용합니다.",
+  "insurerId": "__INSURER_ID__",
+  "productId": "__PRODUCT_ID__",
+  "contractGroupId": "__INSURER_ID__::__PRODUCT_ID__",
+  "domainId": "__DOMAIN_ID__",
+  "displayName": "__OFFICIAL_CONTRACT_DISPLAY_NAME__",
+  "aliases": [
+    "__COLLOQUIAL_ALIAS_1__",
+    "__COLLOQUIAL_ALIAS_2__"
+  ],
+  "versionId": "__YYYY_MM__",
+  "effectiveFrom": "__YYYY-MM-DD__",
+  "effectiveTo": null,
+  "previousVersionId": null,
+  "scopes": [
+    {
+      "_comment": "필수 기본계약 스코프(isMandatory: true). displayName에는 scopeStructuralInference가 참조할 약관 공식 표기 문구를 포함하십시오.",
+      "scopeId": "base",
+      "scopeType": "BaseContract",
+      "displayName": "__BASE_SCOPE_DISPLAY_NAME__",
+      "isMandatory": true
+    },
+    {
+      "_comment": "선택 가입 담보 특약(isMandatory: false). 런타임에 지연 확인 질문을 유발하므로 세액공제·자동납입 등 순수 행정 특약은 등록하지 마십시오.",
+      "scopeId": "rider_sample",
+      "scopeType": "Rider",
+      "displayName": "__RIDER_SCOPE_DISPLAY_NAME__",
+      "isMandatory": false
+    }
+  ],
+  "purifiedTermPairs": [
+    {
+      "_comment": "필드명 주의: sourceTerm이 아니라 반드시 originalTerm, purifiedTerm, sourcePage(물리 페이지 정수) 3개 키를 사용해야 합니다.",
+      "originalTerm": "__ORIGINAL_DIFFICULT_TERM__",
+      "purifiedTerm": "__PURIFIED_EVERYDAY_TERM__",
+      "sourcePage": 1
+    }
+  ],
+  "blocks": [
+    {
+      "_comment": "통과 zone은 대소문자 정확 일치 'NormativeContract' 또는 'GlossaryAndSynonym'만 인정됩니다. isAlwaysOn은 슬롯 잠식 방지를 위해 false를 기본으로 합니다.",
+      "clauseId": "base::def-sample-1",
+      "zone": "GlossaryAndSynonym",
+      "scopeId": "base",
+      "coverageItem": "",
+      "clauseRole": "Definition",
+      "articleTitle": "__VERBATIM_ARTICLE_TITLE__",
+      "hierarchyPath": [
+        "__BASE_SCOPE_DISPLAY_NAME__",
+        "__ARTICLE_OR_ATTACHMENT_TITLE__"
+      ],
+      "parentLeadText": null,
+      "verbatimText": "[__TERM_KEY__] __VERBATIM_DEFINITION_TEXT__",
+      "sourcePage": 1,
+      "isAlwaysOn": false
+    },
+    {
+      "_comment": "Coverage 및 Exclusion 역할은 컴파일 결과 최소 1개 이상의 태그와 1개 이상의 requiredFieldIds가 매핑되어야 무결성 검증(exit 0)을 통과합니다.",
+      "clauseId": "base::art1-cov-1",
+      "zone": "NormativeContract",
+      "scopeId": "base",
+      "coverageItem": "__COVERAGE_ITEM_OR_EMPTY__",
+      "clauseRole": "Coverage",
+      "articleTitle": "__VERBATIM_ARTICLE_TITLE__",
+      "hierarchyPath": [
+        "__BASE_SCOPE_DISPLAY_NAME__",
+        "__SECTION_TITLE__",
+        "__ARTICLE_TITLE__"
+      ],
+      "parentLeadText": "__VERBATIM_PARENT_LEAD_CHAIN_OR_NULL__",
+      "verbatimText": "__VERBATIM_CLAUSE_TEXT_WITH_V1_TO_V6_RULES_ONLY__",
+      "sourcePage": 2,
+      "isAlwaysOn": false
+    },
+    {
+      "_comment": "비규범 영역 배제 예시: ReferenceContext / ExcludedBoilerplate / StatuteAppendix 중 선택하면 Stage N1에서 안전하게 필터링됩니다.",
+      "clauseId": "noise::boilerplate-sample",
+      "zone": "ExcludedBoilerplate",
+      "scopeId": "base",
+      "coverageItem": "",
+      "clauseRole": "Procedure",
+      "articleTitle": "__NON_NORMATIVE_TITLE__",
+      "hierarchyPath": [
+        "__NON_NORMATIVE_SECTION__"
+      ],
+      "parentLeadText": null,
+      "verbatimText": "__RAW_BOILERPLATE_TEXT__",
+      "sourcePage": 3,
+      "isAlwaysOn": false
+    }
+  ]
+}

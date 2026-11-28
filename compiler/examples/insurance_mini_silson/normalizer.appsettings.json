@@ -1,0 +1,13 @@
+{
+  "_comment": "insurance_mini_silson 자급자족 격리 설정. 실운영 data/templates 및 data/policies를 일절 읽거나 수정하지 않고 compiler/examples 내부에서만 완결 실행됩니다.",
+  "Normalizer": {
+    "DomainId": "insurance_mini",
+    "TemplatesRootPath": "compiler/examples/insurance_mini_silson/1_templates_sample",
+    "PoliciesRootPath": "compiler/examples/insurance_mini_silson/3_compiled_output_sample/policies",
+    "SourceFilePath": "compiler/examples/insurance_mini_silson/2_source_sample/source.json",
+    "GoldenQueriesFilePath": "compiler/examples/insurance_mini_silson/2_source_sample/golden_queries.json",
+    "LexiconCandidatesOutputPath": "compiler/examples/insurance_mini_silson/3_compiled_output_sample/lexicon_candidates.json",
+    "StatuteCandidatesOutputPath": "compiler/examples/insurance_mini_silson/3_compiled_output_sample/statute_candidates.json",
+    "ValidationReportOutputPath": "compiler/examples/insurance_mini_silson/3_compiled_output_sample/policies/example_kb/kb_silson_mini/versions/2026-05/validation_report.json"
+  }
+}

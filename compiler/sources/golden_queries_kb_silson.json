@@ -1,0 +1,392 @@
+{
+  "_comment": "KB개인실손의료비보험(2026-05) 전 규범 381개 조항 대상 핵심 담보·단서면책·세부항목면책·부정접두사·KCD 질병코드 18건 골든 리콜 검증 세트",
+  "suiteName": "KB개인실손의료비보험 2026-05 전 조항 리콜 & 최소시트 검증 (19건)",
+  "maxActiveClauses": 24,
+  "queries": [
+    {
+      "caseId": "GQ-01",
+      "userUtterance": "넘어져서 골절 상해로 병원에 입원했는데 급여 치료비 실손 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "입원",
+        "급여",
+        "상해"
+      ],
+      "expectedClauseIds": [
+        "base::art3-injury-1",
+        "base::art5",
+        "base::att1-admission"
+      ],
+      "expectedForbiddenTags": [
+        "비급여",
+        "치아보철임플란트"
+      ],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-02",
+      "userUtterance": "질병으로 병원에 입원했는데 건강보험적용 급여 본인부담금 보장되나요?",
+      "simulatedStage1SemanticTags": [
+        "입원",
+        "급여",
+        "질병"
+      ],
+      "expectedClauseIds": [
+        "base::art3-disease-1",
+        "base::art5"
+      ],
+      "expectedForbiddenTags": [
+        "비급여",
+        "운전자형사합의"
+      ],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-03",
+      "userUtterance": "비급여 의료비는 기본형 계약에서 보상받을 수 있나요?",
+      "simulatedStage1SemanticTags": [
+        "비급여",
+        "계약특칙"
+      ],
+      "expectedClauseIds": [
+        "base::art4bis"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-04",
+      "userUtterance": "암 환자이고 산정특례 질병 치료 중 비급여로 영양수액을 맞았는데 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "약제투여",
+        "비급여",
+        "질병",
+        "산정특례중증",
+        "영양비타민호르몬"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-disease-3-2",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art2-injection"
+      ],
+      "expectedForbiddenTags": [
+        "급여",
+        "비중증"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": [
+        "issue_nutrient_offlabel_purpose"
+      ]
+    },
+    {
+      "caseId": "GQ-05",
+      "userUtterance": "암 산정특례 치료 중 비급여 도수치료와 체외충격파를 받았는데 보장되나요?",
+      "simulatedStage1SemanticTags": [
+        "재활물리치료",
+        "비급여",
+        "산정특례중증",
+        "도수충격파증식"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art2-musculo"
+      ],
+      "expectedForbiddenTags": [
+        "급여",
+        "비중증"
+      ],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-06",
+      "userUtterance": "비중증 일반 질병으로 비급여 도수치료를 받았는데 실손 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "재활물리치료",
+        "비급여",
+        "질병",
+        "비중증",
+        "도수충격파증식"
+      ],
+      "expectedClauseIds": [
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art2-musculo"
+      ],
+      "expectedForbiddenTags": [
+        "급여",
+        "산정특례중증"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-07",
+      "userUtterance": "비중증 일반질환으로 병원에서 비급여 MRI 촬영을 했는데 보장한도가 어떻게 되나요?",
+      "simulatedStage1SemanticTags": [
+        "검사촬영",
+        "비급여",
+        "비중증",
+        "MRI영상"
+      ],
+      "expectedClauseIds": [
+        "rider_non_severe::art3-mri-1"
+      ],
+      "expectedForbiddenTags": [
+        "급여",
+        "산정특례중증"
+      ],
+      "expectedExclusionModeForTopExclusion": null,
+      "expectedExclusionScopeForTopExclusion": null,
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-08",
+      "userUtterance": "암 산정특례 환자가 비급여로 진단코드 G47.3 수면무호흡증 치료를 받았는데 코골이 면책인가요?",
+      "simulatedStage1SemanticTags": [
+        "비급여",
+        "산정특례중증",
+        "수면무호흡코골이"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-common-1-ra",
+        "rider_severe::art3-disease-1"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": [
+        "issue_snoring_vs_sleep_apnea"
+      ]
+    },
+    {
+      "caseId": "GQ-09",
+      "userUtterance": "산정특례 중증 환자가 비급여로 파상풍 예방주사를 맞았는데 예방접종 면책인가요?",
+      "simulatedStage1SemanticTags": [
+        "약제투여",
+        "비급여",
+        "산정특례중증",
+        "예방검진목적"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-common-3-na"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-10",
+      "userUtterance": "산정특례 환자가 건강검진 중 이상소견이 나와 비급여 추가 조직검사를 받았습니다.",
+      "simulatedStage1SemanticTags": [
+        "검사촬영",
+        "비급여",
+        "산정특례중증",
+        "예방검진목적"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-common-3-ga"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": [
+        "issue_checkup_abnormal_followup"
+      ]
+    },
+    {
+      "caseId": "GQ-11",
+      "userUtterance": "질병으로 급여 입원 중 고용한 간병인 간병비도 청구 가능한가요?",
+      "simulatedStage1SemanticTags": [
+        "부대비진료비용",
+        "급여",
+        "질병"
+      ],
+      "expectedClauseIds": [
+        "base::art4-disease-3-6"
+      ],
+      "expectedForbiddenTags": [
+        "비급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-12",
+      "userUtterance": "질병 급여 치료 중 성장호르몬제 투여 비용이 나왔는데 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "약제투여",
+        "급여",
+        "질병",
+        "영양비타민호르몬"
+      ],
+      "expectedClauseIds": [
+        "base::art4-disease-3-3"
+      ],
+      "expectedForbiddenTags": [
+        "비급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-13",
+      "userUtterance": "해외병원에서 암 산정특례 질병 비급여 치료를 받았는데 실손 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "계약특칙",
+        "비급여",
+        "질병",
+        "산정특례중증",
+        "해외병원"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-disease-3-8"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-14",
+      "userUtterance": "암 산정특례 질병으로 한방병원에서 비급여 한방 치료를 받았는데 의사 진료면 보상되나요?",
+      "simulatedStage1SemanticTags": [
+        "치과한방",
+        "비급여",
+        "질병",
+        "산정특례중증"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-disease-3-1"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": [
+        "issue_dental_oriental_doctor_scope"
+      ]
+    },
+    {
+      "caseId": "GQ-15",
+      "userUtterance": "유방암 산정특례 환자가 비급여로 유방재건술 성형수술을 받았는데 보상되나요?",
+      "simulatedStage1SemanticTags": [
+        "외과처치",
+        "비급여",
+        "산정특례중증",
+        "유방재건성형"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-common-2-ga"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": [
+        "issue_cosmetic_vs_functional"
+      ]
+    },
+    {
+      "caseId": "GQ-16",
+      "userUtterance": "암 산정특례 질병으로 상급종합병원 응급실에 방문해서 비급여 응급의료관리료가 나왔어요.",
+      "simulatedStage1SemanticTags": [
+        "응급진료",
+        "비급여",
+        "질병",
+        "산정특례중증"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-disease-3-9"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "ItemSpecific",
+      "expectedIssuePatternIds": [
+        "issue_emergency_status"
+      ]
+    },
+    {
+      "caseId": "GQ-17",
+      "userUtterance": "우울증으로 정신건강의학과 급여 통원 치료를 받았는데 질병 급여 실손 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "통원",
+        "급여",
+        "질병",
+        "정신질환"
+      ],
+      "expectedClauseIds": [
+        "base::art4-disease-2-1"
+      ],
+      "expectedForbiddenTags": [
+        "비급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-18",
+      "userUtterance": "임신 출산 제왕절개로 질병 급여 입원 치료를 받았는데 실손 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "입원",
+        "급여",
+        "질병",
+        "임신출산불임"
+      ],
+      "expectedClauseIds": [
+        "base::art4-disease-2-3"
+      ],
+      "expectedForbiddenTags": [
+        "비급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-19",
+      "userUtterance": "암 산정특례 질병 치료로 고시 기준에 맞지 않게 비급여 제한적 의료기술 시술을 받았는데 보상되나요?",
+      "simulatedStage1SemanticTags": [
+        "외과처치",
+        "비급여",
+        "질병",
+        "산정특례중증",
+        "신의료첨단재생"
+      ],
+      "expectedClauseIds": [
+        "rider_severe::art4-disease-3-10-na-to-ra"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": []
+    }
+  ]
+}

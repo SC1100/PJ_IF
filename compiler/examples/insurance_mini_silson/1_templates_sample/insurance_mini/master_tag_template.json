@@ -1,0 +1,146 @@
+{
+  "_comment": "insurance_mini_silson 전용 3-Layer 마스터 태그 템플릿 (총 18종 = 활성 16종 + 불용 더미 2종 자동 가지치기 시연).",
+  "domainId": "insurance_mini",
+  "version": "1.0.0",
+  "description": "다중 스코프 실손 미니 예시용 3-Layer 순수 책갈피 태그 템플릿 (불용 태그 자동 소거 검증용 더미 2종 포함)",
+  "layers": [
+    {
+      "layer": 1,
+      "name": "CareAndRuleEntry",
+      "displayName": "대분류 진입층 (진료행위·계약특칙)"
+    },
+    {
+      "layer": 2,
+      "name": "ScopeAndCauseCondition",
+      "displayName": "구조·조건 분기층 (급여/비급여·상해/질병·중증/비중증)"
+    },
+    {
+      "layer": 3,
+      "name": "SpecificClauseBookmark",
+      "displayName": "세부 특칙층 (고변별력 세부 담보·면책 항목)"
+    }
+  ],
+  "tags": [
+    {
+      "tagId": "입원",
+      "layer": 1,
+      "implies": [],
+      "description": "병원 입실 체류 치료, 입원실료·입원제비용·상급병실 등 입원 전반"
+    },
+    {
+      "tagId": "통원",
+      "layer": 1,
+      "implies": [],
+      "description": "입원하지 않고 병원·의원 외래 방문 진료"
+    },
+    {
+      "tagId": "수술시술",
+      "layer": 1,
+      "implies": [],
+      "description": "입원수술비·외래수술비 등 수술 및 처치 행위"
+    },
+    {
+      "tagId": "약제처방",
+      "layer": 1,
+      "implies": [],
+      "description": "약국 처방조제, 주사료, 영양제·비타민제, 예방접종 등 약제 투여 전반"
+    },
+    {
+      "tagId": "검사진단",
+      "layer": 1,
+      "implies": [],
+      "description": "MRI·MRA 자기공명영상진단, 초음파·이학적 검사 등 검사 전반"
+    },
+    {
+      "tagId": "계약특칙",
+      "layer": 1,
+      "implies": [],
+      "description": "보험가입금액 한도, 용어 준용, 기본형/특약 적용범위, 부대비용·전산오류 등 계약 특칙 전반"
+    },
+    {
+      "tagId": "급여",
+      "layer": 2,
+      "implies": [],
+      "description": "국민건강보험 요양급여 또는 의료급여 적용 대상"
+    },
+    {
+      "tagId": "비급여",
+      "layer": 2,
+      "implies": [],
+      "description": "국민건강보험·의료급여 급여 제외 본인 전액부담 비급여 대상"
+    },
+    {
+      "tagId": "상해",
+      "layer": 2,
+      "implies": [],
+      "description": "급격하고 우연한 외래의 사고로 인한 손해"
+    },
+    {
+      "tagId": "질병",
+      "layer": 2,
+      "implies": [],
+      "description": "상해 이외의 신체 내부 질환으로 인한 손해"
+    },
+    {
+      "tagId": "중증",
+      "layer": 2,
+      "implies": [],
+      "description": "산정특례 대상 질환(암·뇌혈관·심장·희귀·중증난치 등) 관련 중증 스코프"
+    },
+    {
+      "tagId": "비중증",
+      "layer": 2,
+      "implies": [],
+      "description": "산정특례 대상 질환 외 일반 질환 관련 비중증 스코프"
+    },
+    {
+      "tagId": "근골격계도수체외충격파",
+      "layer": 3,
+      "implies": [
+        "통원"
+      ],
+      "description": "근골격계 이학요법치료(도수치료·증식치료·FIMS 등) 및 체외충격파치료"
+    },
+    {
+      "tagId": "비급여주사항암항생",
+      "layer": 3,
+      "implies": [
+        "약제처방",
+        "비급여"
+      ],
+      "description": "3대 비급여 주사료 및 항암제·항생제·희귀의약품 주사 정의·보장"
+    },
+    {
+      "tagId": "수면무호흡코골이",
+      "layer": 3,
+      "implies": [],
+      "description": "단순 코골음 면책 및 수면무호흡증(G47.3) 보상 단서"
+    },
+    {
+      "tagId": "예방접종백신",
+      "layer": 3,
+      "implies": [
+        "약제처방"
+      ],
+      "description": "예방접종 면책 및 파상풍 혈청주사 등 치료목적 예방주사 예외"
+    },
+    {
+      "_comment": "자동 가지치기(Pruning) 및 ActiveMenuWhitelistGuard 차단 검증용 불용 더미 태그 1",
+      "tagId": "치아보철임플란트",
+      "layer": 3,
+      "implies": [
+        "수술시술"
+      ],
+      "description": "치아보험 전용 임플란트·브릿지·크라운 보철 특칙 (실손 미니 예시 미사용)"
+    },
+    {
+      "_comment": "자동 가지치기(Pruning) 및 ActiveMenuWhitelistGuard 차단 검증용 불용 더미 태그 2",
+      "tagId": "운전자형사합의",
+      "layer": 3,
+      "implies": [
+        "계약특칙"
+      ],
+      "description": "운전자보험 전용 교통사고처리지원금·벌금 특칙 (실손 미니 예시 미사용)"
+    }
+  ]
+}
