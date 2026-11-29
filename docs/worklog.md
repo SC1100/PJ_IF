@@ -656,3 +656,20 @@
 ### 작업 내용
 - 프로젝트 규모 확장에 따라 전체 구성을 한눈에 참조할 수 있도록 루트 경로에 [PROJECT_STRUCTURE.md](../PROJECT_STRUCTURE.md) 생성.
 - 상단 4대 핵심 축(`policy/` → `compiler/` → `data/` → `runtime/`) 데이터 흐름 요약과 함께, 전체 폴더·구조 파일 트리에 역할 및 수록 내용 주석을 상세 정리(`logs/`, `data/sessions/` 등 누적 기록용 파일은 폴더 단위로 요약).
+
+
+---
+
+## 2026-11-29 — 입문자 눈높이 아키텍처·컨트랙트 컴파일러 해설 및 최신 실전 이슈 고민 가이드 세트(`docs/guide/`) 구축
+
+### 작업 배경 및 목적
+- 작업 휴식기 동안 프로젝트 맥락과 데이터 흐름을 쉽게 복기하고, 최근 실전 상담 테스트(`logs/testlog/20261128-23-42-14.log`)에서 확인된 구조적 유도 오류에 대한 설계 방향을 편하게 고민해 볼 수 있도록 기존 공학 설계서(`architecture.md`, `policy_normalization.md`)와 분리된 사용자 열람 전용 가이드 4종을 신설.
+
+### 생성 및 갱신 내역
+1. **신규 가이드 문서 4종 생성 (`docs/guide/`)**:
+   - [01_easy_architecture_and_runtime_flow.md](guide/01_easy_architecture_and_runtime_flow.md): C# 결정론 엔진과 LLM의 역할 분담 철학, 4대 디렉토리 구조 및 실시간 상담 1턴(`Stage 0 → 키워드 선매칭 → Stage 1 → C# 엔진 4단 콤보 → Stage 2 → 가드레일`) 데이터 흐름 해설.
+   - [02_contract_compiler_deep_dive.md](guide/02_contract_compiler_deep_dive.md): 112p 약관 PDF 원문(`source.json`)과 도메인 공통 템플릿 6종이 `InterFacer.Normalizer` 6단계(`N1~N6`)를 거쳐 실행용 JSON 패키지(`product_manifest`, `active_menu`, `clauses`, `metadata`, `external_refs`) 및 후보 큐로 정제되는 전 과정과 실제 JSON 대조 해설.
+   - [03_recent_issues_and_thinking_notes.md](guide/03_recent_issues_and_thinking_notes.md): 최근 목디스크 입원 상담 테스트의 '구조적 유도 오류(Induced Error)' 원인 도식화, 즉시 교정 대상(물리치료 4세대식 이분법 가이드·MRI 트리거 누락·`questionHint` 전문용어·Turn 7 무응답 버그) 및 4대 핵심 설계 고민 아젠다(`Sticky Pin` 공유 필드 핀 축소, 특약 전제조건 `prerequisiteFieldId` 데이터화, 제3조 입원/통원 블록 분리, 시트 항목 입도 균형)와 복귀 체크리스트 정리.
+   - [04_glossary_and_tuning_cheatsheet.md](guide/04_glossary_and_tuning_cheatsheet.md): 컴파일러·런타임 전용 용어 번역 사전 및 코드 수정 없이 열람·조정 가능한 프롬프트·템플릿·설정 파일 매핑 치트시트.
+2. **구조 안내서 동기화**:
+   - [PROJECT_STRUCTURE.md](../PROJECT_STRUCTURE.md) 내 `docs/guide/` 트리 및 역할 주석 반영 (기존 코드 및 런타임/컴파일러 자산 변경 `0건`).

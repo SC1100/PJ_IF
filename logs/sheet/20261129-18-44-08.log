@@ -1,0 +1,87 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-29 18:44:08)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261129-18-44-08.log
+  Main Log     : D:\PJ_IF\logs\20261129-18-44-08.log
+================================================================
+
+[18:44:10.968] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_184408_837e41
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[18:44:44.798] [Turn 1] 사용자 입력: 병원 다녀ㅘㅆ어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_184408_837e41
+  현재 상태 : <ContextGathering>
+  상담 목적 : <병원 진료 후 보험 청구 가능 여부 확인>
+  상황 요약 : <이용자가 병원에 다녀온 상황이며, 이에 따른 보험 혜택이나 청구 절차를 확인하고자 함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[18:45:04.483] [Turn 2] 사용자 입력: 그거 맞아
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_184408_837e41
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 병원 진료 후 보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 병원에 방문하여 진료를 받았으며, 가입 상품이 'KB개인실손의료비보험'임을 확인한 상태입니다.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <통원>
+  활성 조항 : <27개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (4개)]
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)>
+=====================================================
+
+[18:45:23.554] [Turn 3] 사용자 입력: 입원했어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_184408_837e41
+  현재 상태 : ActiveExploration
+  상담 목적 : 병원 진료 후 보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 KB개인실손의료비보험 가입자이며, 병원 방문 시 입원 치료를 받았음을 확인하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, <입원>
+  활성 조항 : <43개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - <[Filled]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <입원하여 치료를 받음>
+  - [Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - <[NotApplicable]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <입원 치료로 확인되어 단순 외래 통원 항목은 해당 없음>
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-3major-7)
+=====================================================
+

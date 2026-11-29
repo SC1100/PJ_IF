@@ -1,0 +1,100 @@
+{
+  "domainId": "insurance",
+  "version": "3.1.0",
+  "description": "정규화 시 조항별 issuePatternIds 부착 기준이자, 실제 상담 런타임에 업로드된 상태로 참조하여 무질문 경계 쟁점(detectedIssues) 및 서류 가이던스를 제공하는 도메인 공통 쟁점 템플릿",
+  "playbooks": [
+    {
+      "issuePatternId": "issue_severe_disease_causality",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "triggerAnyTags": ["산정특례중증"],
+      "triggerClauseRoles": ["Definition", "Coverage"],
+      "contestedIssueSummary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    },
+    {
+      "issuePatternId": "issue_voluntary_admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "triggerAnyTags": ["고의자의입원", "입원"],
+      "triggerTextKeywords": ["6시간 이상 체류", "자의적으로 입원"],
+      "triggerClauseRoles": ["Definition", "Exclusion"],
+      "contestedIssueSummary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issuePatternId": "issue_nutrient_offlabel_purpose",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "triggerAnyTags": ["영양비타민호르몬", "항암항생희귀약제"],
+      "triggerTextKeywords": ["영양제", "비급여 주사료", "[주사료]"],
+      "triggerClauseRoles": ["Definition", "Coverage", "Exclusion"],
+      "contestedIssueSummary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issuePatternId": "issue_dental_oriental_doctor_scope",
+      "title": "치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계",
+      "triggerAnyTags": ["치과한방"],
+      "triggerTextKeywords": ["한의사를 제외한"],
+      "triggerClauseRoles": ["Exclusion"],
+      "contestedIssueSummary": "치과치료(K00~K08) 및 한방치료 비급여는 원칙적으로 보상 제외되나, 한의사를 제외한 의료법상 '의사'의 의료행위로 발생한 비급여 의료비는 예외 보상 대상으로 명시되어 있어 진료의 면허 구분 및 항목 분리가 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(의과/치과/한방 진료과목 및 담당 의료인 구분)",
+        "진단서 또는 진료확인서"
+      ]
+    },
+    {
+      "issuePatternId": "issue_emergency_status",
+      "title": "상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계",
+      "triggerAnyTags": ["응급진료"],
+      "triggerClauseRoles": ["Exclusion"],
+      "contestedIssueSummary": "권역응급의료센터 또는 상급종합병원 응급실 이용 시 응급의료법상 '응급환자'에 해당하지 않는 경우 비급여 응급의료관리료가 보상 제외되므로 내원 당시 증상 및 응급 분류 기재가 중요합니다.",
+      "documentCheckPoints": [
+        "응급실 진료기록부(내원 경위, 생체징후 및 응급환자 분류 기재)",
+        "진료비 세부산정내역서(응급의료관리료 급여/비급여 산정 구분)"
+      ]
+    },
+    {
+      "issuePatternId": "issue_cosmetic_vs_functional",
+      "title": "외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계",
+      "triggerAnyTags": ["유방재건성형", "피부탈모모반", "시력교정안과"],
+      "triggerTextKeywords": ["외모개선", "유방재건술", "선천성 비신생물성모반"],
+      "triggerClauseRoles": ["Exclusion"],
+      "contestedIssueSummary": "성형·피부·시각계·턱얼굴·반흔·다리정맥류 관련 비급여 처치는 외모개선 목적일 때 면책되고 신체 필수 기능 개선 목적(또는 유방암 환자의 환측 유방재건술, 태아 가입 선천성 비신생물성모반 Q82.5 등)일 때만 보상되므로 의학적 기능 장해 입증이 핵심 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "의사 소견서 및 수술기록지(필수 기능 장해 정도 및 기능 개선 목적 명시)",
+        "진단서(정확한 한국표준질병사인분류 코드 기재)"
+      ]
+    },
+    {
+      "issuePatternId": "issue_checkup_abnormal_followup",
+      "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "triggerAnyTags": ["예방검진목적"],
+      "triggerTextKeywords": ["건강검진"],
+      "triggerClauseRoles": ["Exclusion"],
+      "contestedIssueSummary": "본인 희망에 의한 건강검진 기본 비용은 보상 제외되지만, 검진 결과 의사 이상 소견에 따라 건강검진센터 등에서 추가로 발생한 검사·처치(예: 용종 절제, 조직검사 등) 비용은 보상 대상으로 명시되어 있어 비용 항목 구분이 핵심입니다.",
+      "documentCheckPoints": [
+        "건강검진 결과통보서 또는 진료기록부(의사 이상 소견 기재 내역)",
+        "진료비 세부산정내역서(기본 검진비와 추가 처치·조직검사 비용의 분리 산정 내역)"
+      ]
+    },
+    {
+      "issuePatternId": "issue_snoring_vs_sleep_apnea",
+      "title": "단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계",
+      "triggerAnyTags": ["수면무호흡코골이"],
+      "triggerClauseRoles": ["Exclusion"],
+      "contestedIssueSummary": "단순 코골음 치료 비급여는 보상 제외이나 수면무호흡증(G47.3) 진단 치료는 보상 대상으로 명시되어 있어 객관적 검사 결과 및 진단 코드 기재 여부가 기준이 됩니다.",
+      "documentCheckPoints": [
+        "진단서(질병분류코드 G47.3 기재 여부)",
+        "수면다원검사 결과지 등 진단 근거 기록"
+      ]
+    }
+  ]
+}

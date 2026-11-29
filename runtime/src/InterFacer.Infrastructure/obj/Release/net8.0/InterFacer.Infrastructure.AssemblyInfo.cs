@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InterFacer.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+724a6c8bffbbf5f372a212f7cf4dbc976b2eb31a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+86ec4228c5e65b64decc36dfddb728bb51530034")]
 [assembly: System.Reflection.AssemblyProductAttribute("InterFacer.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InterFacer.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

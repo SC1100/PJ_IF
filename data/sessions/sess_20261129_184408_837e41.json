@@ -1,0 +1,325 @@
+{
+  "sessionId": "sess_20261129_184408_837e41",
+  "state": "ActiveExploration",
+  "createdAt": "2026-11-29T18:44:08.8649227+09:00",
+  "updatedAt": "2026-11-29T18:45:23.5526886+09:00",
+  "userGoal": "병원 진료 후 보험 청구 가능 여부 확인",
+  "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 병원 방문 시 입원 치료를 받았음을 확인하였습니다.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    }
+  },
+  "activatedTags": [
+    "통원",
+    "입원"
+  ],
+  "activatedClauseIds": [
+    "base::att1-admission",
+    "rider_non_severe::art2-cost-terms",
+    "rider_severe::art2-cost-terms",
+    "base::att1-outpatient",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-musculo",
+    "rider_severe::art2-severe-disease",
+    "base::art3-disease-1",
+    "base::art3-disease-3to5",
+    "base::art3-injury-1",
+    "base::art3-injury-4to6",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_severe::art3-disease-2to4",
+    "rider_severe::art3-injury-3to5",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-injury-1",
+    "rider_non_severe::art3-mri-3to5",
+    "rider_severe::art3-3major-4to6",
+    "rider_severe::art3-disease-1",
+    "rider_severe::art3-injury-1",
+    "base::art3-disease-2",
+    "base::art3-disease-6to8",
+    "base::art3-injury-3",
+    "base::art3-injury-7to8",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-injury-6",
+    "rider_severe::art3-3major-7",
+    "rider_severe::art3-3major-8",
+    "rider_severe::art3-disease-5to7",
+    "rider_severe::art3-disease-8",
+    "rider_severe::art3-injury-6to7",
+    "base::art5",
+    "rider_severe::art5",
+    "rider_non_severe::art5",
+    "base::art33",
+    "base::art4-disease-1-4",
+    "base::art4-injury-1-6",
+    "rider_non_severe::art4-disease-1-4",
+    "rider_non_severe::art4-injury-1-6",
+    "rider_severe::art4-disease-1-4",
+    "base::art4-disease-3-7",
+    "base::art4-injury-3-5"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "base::art3-disease-3to5",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-3to5",
+        "rider_non_severe::art2-cost-terms",
+        "rider_severe::art2-cost-terms",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_severe::art3-3major-4to6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "base::art4-disease-1-4",
+        "base::art4-injury-1-6",
+        "rider_non_severe::art4-disease-1-4",
+        "rider_non_severe::art4-injury-1-6",
+        "rider_severe::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "입원하여 치료를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-6to7",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-injury-3to5",
+        "base::art4-disease-3-7",
+        "base::art4-injury-3-5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-injury-1",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-6to7",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료로 확인되어 단순 외래 통원 항목은 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-musculo",
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-4to6"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_institution_and_special_exclusion",
+      "title": "방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-4",
+        "base::art4-injury-1-6",
+        "rider_non_severe::art4-disease-1-4",
+        "rider_non_severe::art4-injury-1-6",
+        "rider_severe::art4-disease-1-4"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증, 세부산정내역서 및 응급실 진료기록부"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::art3-3major-7",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "병원 다녀ㅘㅆ어",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-29T18:44:44.7773823+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "병원에 다녀오셨군요. 고생 많으셨습니다. 정확한 보장 내용과 청구 가능 여부를 확인해 드리기 위해, 현재 가입 중이신 보험 상품명을 알려주실 수 있을까요? (예: KB개인실손의료비보험 등)",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-29T18:44:44.7773823+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "그거 맞아",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-29T18:45:04.475114+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "네, 확인 감사합니다. 보장 가능 여부를 정확히 살펴보기 위해 먼저 몇 가지만 여쭤볼게요.\n\n어떤 증상이나 진단 때문에 병원에 다녀오셨나요? 그리고 입원해서 치료를 받으셨는지, 아니면 간단하게 통원으로 진료만 받으셨는지 알려주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-29T18:45:04.475114+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "입원했어",
+      "citedClauseIds": null,
+      "timestamp": "2026-11-29T18:45:23.5526547+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "입원 치료를 받으셨군요. 고생 많으셨습니다.\n\n정확한 보장 가능 여부를 확인하기 위해, 어떤 증상이나 진단 때문에 입원하셨는지, 그리고 병원에서 구체적으로 어떤 치료나 검사를 받으셨는지 알려주실 수 있을까요?",
+      "citedClauseIds": [
+        "base::att1-admission",
+        "base::art3-disease-1"
+      ],
+      "timestamp": "2026-11-29T18:45:23.5526547+09:00"
+    }
+  ]
+}

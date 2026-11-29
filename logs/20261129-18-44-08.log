@@ -1,0 +1,348 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-11-29 18:44:08)
+  Text Log     : D:\PJ_IF\logs\20261129-18-44-08.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261129-18-44-08.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261129-18-44-08.log
+================================================================
+[18:44:10.816] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    SheetWindow: 자동 실행됨
+    ReadableLog: D:\PJ_IF\logs\20261129-18-44-08.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261129-18-44-08.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261129-18-44-08.log
+----------------------------------------------------------------
+[18:44:43.718] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (8자, 상태: Opening -> ContextGathering)
+    | 병원 다녀ㅘㅆ어
+[18:44:43.736] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[18:44:43.876] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 4144
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[18:44:44.775] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (888ms, in=1002 / out=149)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 888ms
+    PromptTokens: 1002
+    CompletionTokens: 149
+    TotalTokens: 1151
+    RawChars: 336
+    ThinkingChars: 0
+[18:44:44.775] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 336자 -> 정제 324자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 진료 후 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 병원에 다녀온 상황이며, 이에 따른 보험 혜택이나 청구 절차를 확인하고자 함",   "mentionedProductName": null,   ...
+[18:44:44.799] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1081ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1081ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 888ms
+    | 병원에 다녀오셨군요. 고생 많으셨습니다. 정확한 보장 내용과 청구 가능 여부를 확인해 드리기 위해, 현재 가입 중이신 보험 상품명을 알려주실 수 있을까요? (예: KB개인실손의료비보험 등)
+----------------------------------------------------------------
+[18:45:00.884] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (5자, 상태: ContextGathering -> ContextGathering)
+    | 그거 맞아
+[18:45:00.885] [Turn 2] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[18:45:00.885] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 4640
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[18:45:01.533] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (647ms, in=1116 / out=105)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 647ms
+    PromptTokens: 1116
+    CompletionTokens: 105
+    TotalTokens: 1221
+    RawChars: 265
+    ThinkingChars: 0
+[18:45:01.533] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 265자 -> 정제 253자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 진료 후 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 병원에 다녀온 상황이며, 가입 보험 상품 확인 단계에서 긍정 응답을 함",   "mentionedProductName": "KB개인실손의료비보...
+[18:45:01.533] [Turn 2] [ContractMatch] ContractMatchEvaluated — Stage0 이용자 동의 계약 확정: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(DisplayName:kb_insurer::kb_personal_silson)
+[18:45:01.568] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (0개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: (없음)
+[18:45:01.793] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 25156
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[18:45:02.688] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (894ms, in=7771 / out=149)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 894ms
+    PromptTokens: 7771
+    CompletionTokens: 149
+    TotalTokens: 7920
+    RawChars: 385
+    ThinkingChars: 0
+[18:45:02.689] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 385자 -> 정제 373자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 진료 후 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 병원에 방문하여 진료를 받았으며, 가입 상품이 'KB개인실손의료비보험'임을 확인한 상태입니다.",   "selectedTagIds": [   ...
+[18:45:02.692] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 통원
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[18:45:02.707] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 27개 ON, 신규 시트항목 4개, Action=AskQuestion)
+    CumulativeTags: 통원
+    ActiveClauses: base::att1-outpatient(Definition:6), base::att1-admission(Definition:0), base::art3-disease-1(Coverage:6), base::art3-disease-2(Coverage:6), base::art3-disease-3to5(Coverage:6), base::art3-disease-6to8(Coverage:6), base::art3-injury-1(Coverage:6), base::art3-injury-3(Coverage:6), base::art3-injury-4to6(Coverage:6), base::art3-injury-7to8(Coverage:6), rider_non_severe::art3-disease-2to4(Coverage:6), rider_non_severe::art3-disease-5(Coverage:6), rider_non_severe::art3-injury-3to5(Coverage:6), rider_non_severe::art3-injury-6(Coverage:6), rider_severe::art3-3major-7(Coverage:6), rider_severe::art3-3major-8(Coverage:6), rider_severe::art3-disease-2to4(Coverage:6), rider_severe::art3-disease-5to7(Coverage:6), rider_severe::art3-disease-8(Coverage:6), rider_severe::art3-injury-3to5(Coverage:6), rider_severe::art3-injury-6to7(Coverage:6), base::art5(Limit:6), rider_non_severe::art5(Limit:6), rider_severe::art5(Limit:6), base::art33(Limit:0), base::art4-disease-3-7(Exclusion:6), base::art4-injury-3-5(Exclusion:6)
+    NewlyComposedFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription
+    PendingFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[18:45:03.011] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 75276
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[18:45:04.468] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1456ms, in=20699 / out=122)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1456ms
+    PromptTokens: 20699
+    CompletionTokens: 122
+    TotalTokens: 20821
+    RawChars: 281
+    ThinkingChars: 0
+[18:45:04.468] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 281자 -> 정제 269자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "AskQuestion",   "citedClauseIds": [],   "responseMessage": "네, 확인 감사합니다. 보장 가능 여부를 정확...
+[18:45:04.474] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[18:45:04.483] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 4개: Filled 0 / Pending 4 / Unknown 0 / N/A 0 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (4개):
+    |   [Pending]       field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> (미작성)
+    |   [Pending]       field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> (미작성)
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    | 활성 조항 (27개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=6) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=0, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::art3-disease-1 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-1 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-injury-7to8 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-3major-7 (Coverage, score=6) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=6) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_severe::art3-disease-8 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - rider_severe::art3-injury-3to5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-injury-6to7 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항~제7항
+    |   - base::art5 (Limit, score=6) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=6) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-disease-3-7 (Exclusion, score=6, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-3major-7) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[18:45:04.484] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (3593ms, 상태=ActiveExploration, 시트항목 4개)
+    State: ActiveExploration
+    TotalTurnMs: 3593ms
+    FilledFields: 0
+    PendingFields: 4
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1456ms
+    | 네, 확인 감사합니다. 보장 가능 여부를 정확히 살펴보기 위해 먼저 몇 가지만 여쭤볼게요.
+    | 
+    | 어떤 증상이나 진단 때문에 병원에 다녀오셨나요? 그리고 입원해서 치료를 받으셨는지, 아니면 간단하게 통원으로 진료만 받으셨는지 알려주세요.
+----------------------------------------------------------------
+[18:45:20.549] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (4자, 상태: ActiveExploration -> ActiveExploration)
+    | 입원했어
+[18:45:20.557] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 입원
+[18:45:20.559] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 26242
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[18:45:21.689] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1129ms, in=8060 / out=254)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1129ms
+    PromptTokens: 8060
+    CompletionTokens: 254
+    TotalTokens: 8314
+    RawChars: 728
+    ThinkingChars: 0
+[18:45:21.689] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 728자 -> 정제 716자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "병원 진료 후 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 병원 방문 시 입원 치료를 받았음을 확인하였습니다.",   "selectedTagIds": [     "입원...
+[18:45:21.690] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 입원
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[18:45:21.694] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 43개 ON, 신규 시트항목 3개, Action=AskQuestion)
+    CumulativeTags: 통원, 입원
+    ActiveClauses: base::att1-admission(Definition:9,Pin), rider_non_severe::art2-cost-terms(Definition:9), rider_severe::art2-cost-terms(Definition:9), base::att1-outpatient(Definition:6), rider_non_severe::art2-severe-disease(Definition:0), rider_severe::art2-musculo(Definition:0), rider_severe::art2-severe-disease(Definition:0), base::art3-disease-1(Coverage:15,Pin), base::art3-disease-3to5(Coverage:15,Pin), base::art3-injury-1(Coverage:15,Pin), base::art3-injury-4to6(Coverage:15,Pin), rider_non_severe::art3-disease-2to4(Coverage:15,Pin), rider_non_severe::art3-injury-3to5(Coverage:15,Pin), rider_severe::art3-disease-2to4(Coverage:15,Pin), rider_severe::art3-injury-3to5(Coverage:15,Pin), rider_non_severe::art3-disease-1(Coverage:9), rider_non_severe::art3-injury-1(Coverage:9), rider_non_severe::art3-mri-3to5(Coverage:9), rider_severe::art3-3major-4to6(Coverage:9), rider_severe::art3-disease-1(Coverage:9), rider_severe::art3-injury-1(Coverage:9), base::art3-disease-2(Coverage:6,Pin), base::art3-disease-6to8(Coverage:6,Pin), base::art3-injury-3(Coverage:6,Pin), base::art3-injury-7to8(Coverage:6,Pin), rider_non_severe::art3-disease-5(Coverage:6,Pin), rider_non_severe::art3-injury-6(Coverage:6,Pin), rider_severe::art3-3major-7(Coverage:6,Pin), rider_severe::art3-3major-8(Coverage:6,Pin), rider_severe::art3-disease-5to7(Coverage:6,Pin), rider_severe::art3-disease-8(Coverage:6,Pin), rider_severe::art3-injury-6to7(Coverage:6,Pin), base::art5(Limit:15), rider_severe::art5(Limit:15), rider_non_severe::art5(Limit:6), base::art33(Limit:0), base::art4-disease-1-4(Exclusion:9), base::art4-injury-1-6(Exclusion:9), rider_non_severe::art4-disease-1-4(Exclusion:9), rider_non_severe::art4-injury-1-6(Exclusion:9), rider_severe::art4-disease-1-4(Exclusion:9), base::art4-disease-3-7(Exclusion:6,Pin), base::art4-injury-3-5(Exclusion:6,Pin)
+    NewlyComposedFields: field_rehab_musculoskeletal, field_severe_disease_status, field_institution_and_special_exclusion
+    PendingFields: field_treatment_context, field_cost_category, field_rehab_musculoskeletal, field_severe_disease_status, field_institution_and_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[18:45:21.697] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 112390
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[18:45:23.551] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1837ms, in=31149 / out=208)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1837ms
+    PromptTokens: 31149
+    CompletionTokens: 208
+    TotalTokens: 31357
+    RawChars: 530
+    ThinkingChars: 0
+[18:45:23.551] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 530자 -> 정제 518자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_admission_stay_details",       "status": "Filled",       "recordedContent": "입원하여 치료를 받음",       "trigger...
+[18:45:23.552] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::att1-admission, base::art3-disease-1
+    DroppedClauseIds: (없음)
+[18:45:23.553] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 1 / Pending 5 / Unknown 0 / N/A 1 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하여 치료를 받음
+    |   [Pending]       field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> (미작성)
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인되어 단순 외래 통원 항목은 해당 없음
+    |   [Pending]       field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> (미작성)
+    |   [Pending]       field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> (미작성)
+    |   [Pending]       field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> (미작성)
+    | 활성 조항 (43개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=9, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-cost-terms (Definition, score=9) : 제2조(용어의 정의) 제1항 — 입원의료비·보장대상의료비·상급병실료 차액
+    |   - rider_severe::art2-cost-terms (Definition, score=9) : 제2조(용어의 정의) 제1항 — 입원의료비·보장대상의료비·상급병실료 차액
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-musculo (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 근골격계 이학요법치료·체외충격파치료
+    |   - rider_severe::art2-severe-disease (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-3to5 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-injury-1 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-injury-4to6 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-injury-3to5 (Coverage, score=15, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=9) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=9) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-mri-3to5 (Coverage, score=9) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제3항~제5항
+    |   - rider_severe::art3-3major-4to6 (Coverage, score=9) : 제3조(보장종목별 보상내용) (3)3대비급여 제4항~제6항
+    |   - rider_severe::art3-disease-1 (Coverage, score=9) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-injury-1 (Coverage, score=9) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-6to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-3 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-7to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-3major-7 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_severe::art3-disease-8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - rider_severe::art3-injury-6to7 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항~제7항
+    |   - base::art5 (Limit, score=15) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=15) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-disease-1-4 (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - base::art4-injury-1-6 (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제6호
+    |   - rider_non_severe::art4-disease-1-4 (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제1항 제4호
+    |   - rider_non_severe::art4-injury-1-6 (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제1항 제6호
+    |   - rider_severe::art4-disease-1-4 (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제1항 제4호
+    |   - base::art4-disease-3-7 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-3major-7) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[18:45:23.554] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (3004ms, 상태=ActiveExploration, 시트항목 7개)
+    State: ActiveExploration
+    TotalTurnMs: 3004ms
+    FilledFields: 1
+    PendingFields: 5
+    UnknownFields: 0
+    NotApplicableFields: 1
+    ConflictFields: 0
+    LastLlmElapsedMs: 1837ms
+    | 입원 치료를 받으셨군요. 고생 많으셨습니다.
+    | 
+    | 정확한 보장 가능 여부를 확인하기 위해, 어떤 증상이나 진단 때문에 입원하셨는지, 그리고 병원에서 구체적으로 어떤 치료나 검사를 받으셨는지 알려주실 수 있을까요?

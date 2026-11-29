@@ -1,0 +1,1458 @@
+{
+  "versionId": "2026-05",
+  "totalDistinctLaws": 30,
+  "totalCitationEntries": 68,
+  "lawSummary": [
+    {
+      "lawTitle": "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 4
+    },
+    {
+      "lawTitle": "관공서의 공휴일에 관한 규정",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "국가유공자 등 예우 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 16
+    },
+    {
+      "lawTitle": "국민건강보험 요양급여 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [
+        "별표2"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [
+        "제11조제1항",
+        "제13조제1항",
+        "제9조제1항",
+        "별표2"
+      ],
+      "citingClauseCount": 58
+    },
+    {
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제41조",
+        "제42조",
+        "제42조제1항",
+        "제42조제1항제2호",
+        "제42조제1항제3호",
+        "제42조제1항제4호",
+        "제42조제1항제5호",
+        "제42조제2항",
+        "제50조",
+        "제5조",
+        "제53조",
+        "제54조"
+      ],
+      "citingClauseCount": 39
+    },
+    {
+      "lawTitle": "국민건강보험법 시행규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [
+        "제16조",
+        "별표6"
+      ],
+      "citingClauseCount": 4
+    },
+    {
+      "lawTitle": "국민건강보험법 시행령",
+      "lawCategory": "시행령",
+      "allCitedProvisions": [
+        "별표3"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "독립유공자 예우에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 16
+    },
+    {
+      "lawTitle": "마약류 관리에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "모자보건법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제768조",
+        "제777조"
+      ],
+      "citingClauseCount": 17
+    },
+    {
+      "lawTitle": "보건의료기술 진흥법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제4장"
+      ],
+      "citingClauseCount": 6
+    },
+    {
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [
+        "제4조",
+        "별표3",
+        "제4조부터제5조의3까지",
+        "제5조",
+        "별표4",
+        "별표4의2",
+        "제5조의2",
+        "별표5",
+        "별표2"
+      ],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [
+        "별표1",
+        "별표2",
+        "별표3"
+      ],
+      "citingClauseCount": 6
+    },
+    {
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [
+        "제2조",
+        "제3조제13항제1호",
+        "제3조제13항제2호",
+        "제3조제13항제3호"
+      ],
+      "citingClauseCount": 18
+    },
+    {
+      "lawTitle": "약사법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제2조",
+        "제2조제3호"
+      ],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "응급의료에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제26조"
+      ],
+      "citingClauseCount": 6
+    },
+    {
+      "lawTitle": "응급의료에 관한 법률 시행규칙",
+      "lawCategory": "시행규칙",
+      "allCitedProvisions": [],
+      "citingClauseCount": 6
+    },
+    {
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제4조",
+        "제15조",
+        "제17조",
+        "제7조"
+      ],
+      "citingClauseCount": 21
+    },
+    {
+      "lawTitle": "의료급여법 시행령",
+      "lawCategory": "시행령",
+      "allCitedProvisions": [
+        "제13조",
+        "별표1"
+      ],
+      "citingClauseCount": 5
+    },
+    {
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제2조",
+        "제3조",
+        "제3조의4",
+        "제3조의3",
+        "제3조제2항",
+        "제53조"
+      ],
+      "citingClauseCount": 31
+    },
+    {
+      "lawTitle": "의약품등 분류번호에 관한 규정",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "임신출산 진료비 지급 등에 관한 기준",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    },
+    {
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제42조",
+        "제4조"
+      ],
+      "citingClauseCount": 9
+    },
+    {
+      "lawTitle": "전자서명법",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제2조제2호"
+      ],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [
+        "제12조의2",
+        "제2조"
+      ],
+      "citingClauseCount": 7
+    },
+    {
+      "lawTitle": "평가 유예 신의료기술 고시",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [
+        "별표"
+      ],
+      "citingClauseCount": 3
+    },
+    {
+      "lawTitle": "호스피스·완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률",
+      "lawCategory": "법률",
+      "allCitedProvisions": [],
+      "citingClauseCount": 1
+    },
+    {
+      "lawTitle": "희귀의약품 지정에 관한 규정",
+      "lawCategory": "고시_기준",
+      "allCitedProvisions": [],
+      "citingClauseCount": 2
+    }
+  ],
+  "statuteReferences": [
+    {
+      "statuteRefId": "statute::nhis_benefit_schedule::general",
+      "lawTitle": "건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」",
+        "「건강보험 행위 급여ㆍ비급여 목록표 및 급여 상대가치점수」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-musculo",
+        "rider_severe::art2-mri",
+        "rider_non_severe::art2-musculo",
+        "rider_non_severe::art2-mri"
+      ]
+    },
+    {
+      "statuteRefId": "statute::public_holidays_reg::general",
+      "lawTitle": "관공서의 공휴일에 관한 규정",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「관공서의 공휴일에 관한 규정」"
+      ],
+      "citedByClauseIds": [
+        "base::att1-contract-terms"
+      ]
+    },
+    {
+      "statuteRefId": "statute::national_merit_act::general",
+      "lawTitle": "국가유공자 등 예우 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「국가유공자 등 예우 및 지원에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::tbl2",
+      "lawTitle": "국민건강보험 요양급여 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "별표2"
+      ],
+      "rawCitations": [
+        "「국민건강보험 요양급여 기준에 관한 규칙」 별표2"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::general",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [],
+      "rawCitations": [
+        "「국민건강보험 요양급여의 기준에 관한 규칙」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::art11-1_art13-1",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제11조제1항",
+        "제13조제1항"
+      ],
+      "rawCitations": [
+        "「국민건강보험 요양급여의 기준에 관한 규칙」 제11조제1항 또는 제13조제1항"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-9",
+        "rider_non_severe::art4-disease-3-10",
+        "rider_non_severe::art4-mri-4-10",
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::art9-1_tbl2",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제9조제1항",
+        "별표2"
+      ],
+      "rawCitations": [
+        "「국민건강보험 요양급여의 기준에 관한 규칙」 제9조제1항([별표2] 비급여대상)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-common-1-ga",
+        "rider_severe::art4-common-1-na",
+        "rider_severe::art4-common-1-da",
+        "rider_severe::art4-common-1-ra",
+        "rider_severe::art4-common-1-ma",
+        "rider_severe::art4-common-1-ba",
+        "rider_severe::art4-common-1-sa",
+        "rider_severe::art4-common-2-ga",
+        "rider_severe::art4-common-2-na",
+        "rider_severe::art4-common-2-da",
+        "rider_severe::art4-common-2-ra",
+        "rider_severe::art4-common-2-ma",
+        "rider_severe::art4-common-2-ba",
+        "rider_severe::art4-common-2-sa",
+        "rider_severe::art4-common-2-ah",
+        "rider_severe::art4-common-2-ja",
+        "rider_severe::art4-common-3-ga",
+        "rider_severe::art4-common-3-na",
+        "rider_severe::art4-common-3-da",
+        "rider_severe::art4-common-4-ga",
+        "rider_severe::art4-common-4-na",
+        "rider_severe::art4-common-4-da",
+        "rider_severe::art4-common-4-ra",
+        "rider_non_severe::art4-common-1-ga",
+        "rider_non_severe::art4-common-1-na",
+        "rider_non_severe::art4-common-1-da",
+        "rider_non_severe::art4-common-1-ra",
+        "rider_non_severe::art4-common-1-ma",
+        "rider_non_severe::art4-common-1-ba",
+        "rider_non_severe::art4-common-1-sa",
+        "rider_non_severe::art4-common-2-ga",
+        "rider_non_severe::art4-common-2-na",
+        "rider_non_severe::art4-common-2-da",
+        "rider_non_severe::art4-common-2-ra",
+        "rider_non_severe::art4-common-2-ma",
+        "rider_non_severe::art4-common-2-ba",
+        "rider_non_severe::art4-common-2-sa",
+        "rider_non_severe::art4-common-2-ah",
+        "rider_non_severe::art4-common-2-ja",
+        "rider_non_severe::art4-common-3-ga",
+        "rider_non_severe::art4-common-3-na",
+        "rider_non_severe::art4-common-3-da",
+        "rider_non_severe::art4-common-4-ga",
+        "rider_non_severe::art4-common-4-na",
+        "rider_non_severe::art4-common-4-da",
+        "rider_non_severe::art4-common-4-ra",
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::general",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「국민건강보험법」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-summary",
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::art4-injury-1-4",
+        "base::art4-injury-3-1",
+        "base::art4-disease-2-1",
+        "base::art4-disease-2-3",
+        "base::art4-disease-3-1",
+        "base::art5",
+        "base::art8",
+        "base::att1-copay-cap",
+        "rider_severe::art1",
+        "rider_severe::art4-3major-3-7",
+        "rider_non_severe::art1",
+        "rider_non_severe::art4-mri-3-7",
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art41",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제41조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제41조"
+      ],
+      "citedByClauseIds": [
+        "base::att1-nhis-benefits"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-7",
+        "rider_severe::art4-disease-3-8",
+        "rider_severe::art4-3major-4-8",
+        "rider_non_severe::art4-injury-3-7",
+        "rider_non_severe::art4-disease-3-8",
+        "rider_non_severe::art4-mri-4-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-2_art42-1-3",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항제2호",
+        "제42조제1항제3호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제2호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-3",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항제3호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제3호",
+        "「국민건강보험법」 제42조 제1항 제3호"
+      ],
+      "citedByClauseIds": [
+        "base::att1-injury-and-providers",
+        "base::att1-outpatient"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-4_art42-1-5",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제1항제4호",
+        "제42조제1항제5호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제4호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::att1-injury-and-providers"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-2",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조제2항"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조 제2항"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art50",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제50조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제50조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-10",
+        "base::art3-disease-10"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art5_art53_art54",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제5조",
+        "제53조",
+        "제54조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제5조, 제53조, 제54조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_enf_rule::art16_tbl6",
+      "lawTitle": "국민건강보험법 시행규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제16조",
+        "별표6"
+      ],
+      "rawCitations": [
+        "「국민건강보험법 시행규칙」 제16조 및 별표6"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::art4-injury-3-5",
+        "base::art4-disease-3-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhis_decree::tbl3",
+      "lawTitle": "국민건강보험법 시행령",
+      "lawCategory": "시행령",
+      "provisions": [
+        "별표3"
+      ],
+      "rawCitations": [
+        "「국민건강보험법 시행령」 별표3"
+      ],
+      "citedByClauseIds": [
+        "base::att1-copay-cap"
+      ]
+    },
+    {
+      "statuteRefId": "statute::independence_merit_act::general",
+      "lawTitle": "독립유공자 예우에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「독립유공자 예우에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::narcotics_control_act::general",
+      "lawTitle": "마약류 관리에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「마약류 관리에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::mother_and_child_health_act::general",
+      "lawTitle": "모자보건법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "｢모자보건법｣"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-10",
+        "base::art3-disease-10"
+      ]
+    },
+    {
+      "statuteRefId": "statute::civil_act::art768",
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제768조"
+      ],
+      "rawCitations": [
+        "민법 제768조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::civil_act::art777",
+      "lawTitle": "민법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제777조"
+      ],
+      "rawCitations": [
+        "민법 제777조"
+      ],
+      "citedByClauseIds": [
+        "rider_family_ext::art1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::health_tech_promotion_act::art4ch",
+      "lawTitle": "보건의료기술 진흥법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4장"
+      ],
+      "rawCitations": [
+        "「보건의료기술 진흥법」 제4장 및"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-11",
+        "rider_severe::art4-disease-3-12",
+        "rider_severe::art4-3major-4-12",
+        "rider_non_severe::art4-injury-3-18",
+        "rider_non_severe::art4-disease-3-19",
+        "rider_non_severe::art4-mri-4-19"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art4",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제4조"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준」 제4조"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art4_tbl3",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제4조",
+        "별표3"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준」 제4조([별표3]중증질환자 산정특례 대상)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art4_to_art5-3",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제4조부터제5조의3까지"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준(보건복지부 고시)」 제4조부터 제5조의3까지"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art5_tbl4",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제5조",
+        "별표4"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준」 제5조([별표4]희귀질환자 산정특례 대상)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art5_tbl4-2",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제5조",
+        "별표4의2"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준」 제5조([별표4의2]중증난치질환자 산정특례 대상)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::copay_special_criteria::art5-2_tbl5_tbl2",
+      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "제5조의2",
+        "별표5",
+        "별표2"
+      ],
+      "rawCitations": [
+        "「본인일부부담금 산정특례에 관한 기준」 제5조의2([별표5]시행령 별표2 제3호 가목 3)"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art2-severe-disease"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_safety_notice::tbl1",
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표1"
+      ],
+      "rawCitations": [
+        "「신의료기술의 안전성·유효성 평가결과 고시」 [별표1]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-9-ga",
+        "rider_severe::art4-disease-3-10-ga",
+        "rider_severe::art4-3major-4-10-ga"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_safety_notice::tbl2",
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표2"
+      ],
+      "rawCitations": [
+        "「신의료기술의 안전성·유효성 평가결과 고시」 [별표2]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-9-na-to-ra",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_severe::art4-3major-4-10-na-to-ra"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_safety_notice::tbl3",
+      "lawTitle": "신의료기술의 안전성·유효성 평가결과 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표3"
+      ],
+      "rawCitations": [
+        "「신의료기술의 안전성·유효성 평가결과 고시」 [별표3]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-9-na-to-ra",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_severe::art4-3major-4-10-na-to-ra"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_evaluation_rule::general",
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [],
+      "rawCitations": [
+        "「신의료기술평가에 관한 규칙」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-11",
+        "rider_severe::art4-disease-3-12",
+        "rider_severe::art4-3major-4-12",
+        "rider_non_severe::art4-injury-3-18",
+        "rider_non_severe::art4-disease-3-19",
+        "rider_non_severe::art4-mri-4-19"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_evaluation_rule::art2",
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제2조"
+      ],
+      "rawCitations": [
+        "「신의료기술평가에 관한 규칙」 제2조"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-12",
+        "rider_non_severe::art4-disease-3-13",
+        "rider_non_severe::art4-mri-4-13"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_evaluation_rule::art3-13-1",
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제3조제13항제1호"
+      ],
+      "rawCitations": [
+        "「신의료기술평가에 관한 규칙」 제3조제13항제1호"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-9",
+        "rider_non_severe::art4-disease-3-10",
+        "rider_non_severe::art4-mri-4-10"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_evaluation_rule::art3-13-2",
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제3조제13항제2호"
+      ],
+      "rawCitations": [
+        "「신의료기술평가에 관한 규칙」 제3조제13항제2호"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-10",
+        "rider_non_severe::art4-disease-3-11",
+        "rider_non_severe::art4-mri-4-11"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_evaluation_rule::art3-13-3",
+      "lawTitle": "신의료기술평가에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제3조제13항제3호"
+      ],
+      "rawCitations": [
+        "「신의료기술평가에 관한 규칙」 제3조제13항제3호"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-11",
+        "rider_non_severe::art4-disease-3-12",
+        "rider_non_severe::art4-mri-4-12"
+      ]
+    },
+    {
+      "statuteRefId": "statute::pharmaceutical_affairs_act::general",
+      "lawTitle": "약사법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「약사법」"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::pharmaceutical_affairs_act::art2",
+      "lawTitle": "약사법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조"
+      ],
+      "rawCitations": [
+        "「약사법」 제2조"
+      ],
+      "citedByClauseIds": [
+        "base::att1-injury-and-providers"
+      ]
+    },
+    {
+      "statuteRefId": "statute::pharmaceutical_affairs_act::art2-3",
+      "lawTitle": "약사법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조제3호"
+      ],
+      "rawCitations": [
+        "「약사법」 제2조 제3호"
+      ],
+      "citedByClauseIds": [
+        "base::att1-injury-and-providers"
+      ]
+    },
+    {
+      "statuteRefId": "statute::emergency_medical_act::art26",
+      "lawTitle": "응급의료에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제26조"
+      ],
+      "rawCitations": [
+        "「응급의료에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-8",
+        "rider_severe::art4-disease-3-9",
+        "rider_severe::art4-3major-4-9",
+        "rider_non_severe::art4-injury-3-8",
+        "rider_non_severe::art4-disease-3-9",
+        "rider_non_severe::art4-mri-4-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::emergency_medical_rule::general",
+      "lawTitle": "응급의료에 관한 법률 시행규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [],
+      "rawCitations": [
+        "동법 시행규칙"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-8",
+        "rider_severe::art4-disease-3-9",
+        "rider_severe::art4-3major-4-9",
+        "rider_non_severe::art4-injury-3-8",
+        "rider_non_severe::art4-disease-3-9",
+        "rider_non_severe::art4-mri-4-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::general",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「의료급여법」"
+      ],
+      "citedByClauseIds": [
+        "base::art3-summary",
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::art4-injury-1-4",
+        "base::art4-injury-3-2",
+        "base::art4-disease-2-3",
+        "base::art4-disease-3-2",
+        "base::art5",
+        "base::art8",
+        "base::att1-copay-cap",
+        "rider_severe::art1",
+        "rider_non_severe::art1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::art4_art15_art17",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4조",
+        "제15조",
+        "제17조"
+      ],
+      "rawCitations": [
+        "「의료급여법」 제4조, 제15조, 제17조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::art7",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제7조"
+      ],
+      "rawCitations": [
+        "「의료급여법」 제7조"
+      ],
+      "citedByClauseIds": [
+        "base::att1-nhis-benefits"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_aid_decree::art13",
+      "lawTitle": "의료급여법 시행령",
+      "lawCategory": "시행령",
+      "provisions": [
+        "제13조"
+      ],
+      "rawCitations": [
+        "「의료급여법 시행령」 제13조"
+      ],
+      "citedByClauseIds": [
+        "base::att1-copay-cap"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_aid_decree::art13_tbl1",
+      "lawTitle": "의료급여법 시행령",
+      "lawCategory": "시행령",
+      "provisions": [
+        "제13조",
+        "별표1"
+      ],
+      "rawCitations": [
+        "「의료급여법 시행령」 제13조 및 별표1"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::art4-injury-3-5",
+        "base::art4-disease-3-7"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::general",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「의료법」"
+      ],
+      "citedByClauseIds": [
+        "base::art4-disease-3-5",
+        "rider_severe::art4-disease-3-7",
+        "rider_severe::art4-3major-4-7",
+        "rider_non_severe::art4-disease-3-7",
+        "rider_non_severe::art4-mri-4-7",
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art2",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조"
+      ],
+      "rawCitations": [
+        "「의료법」 제2조"
+      ],
+      "citedByClauseIds": [
+        "base::att1-injury-and-providers",
+        "rider_severe::art4-injury-3-1",
+        "rider_severe::art4-disease-3-1",
+        "rider_severe::art4-3major-4-1",
+        "rider_non_severe::art4-injury-3-1",
+        "rider_non_severe::art4-disease-3-1",
+        "rider_non_severe::art4-mri-4-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조",
+        "의료법 제3조"
+      ],
+      "citedByClauseIds": [
+        "base::art7",
+        "base::art8",
+        "base::art12",
+        "base::att1-injury-and-providers",
+        "base::att1-admission",
+        "rider_severe::art3-3major-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-4",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조의4"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조의4"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-8",
+        "rider_severe::art4-disease-3-9",
+        "rider_severe::art4-3major-4-9",
+        "rider_non_severe::art4-injury-3-8",
+        "rider_non_severe::art4-disease-3-9",
+        "rider_non_severe::art4-mri-4-9"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-4_art3-3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조의4",
+        "제3조의3"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조의4"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-2_art3-3",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조제2항",
+        "제3조의3"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조 제2항",
+        "「의료법」 제3조제2항"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1"
+      ]
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art53",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제53조"
+      ],
+      "rawCitations": [
+        "「의료법」 제53조"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-14",
+        "rider_non_severe::art4-disease-3-15",
+        "rider_non_severe::art4-mri-4-15"
+      ]
+    },
+    {
+      "statuteRefId": "statute::drug_class_reg::general",
+      "lawTitle": "의약품등 분류번호에 관한 규정",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「의약품등 분류번호에 관한 규정」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-injection",
+        "rider_non_severe::art2-injection"
+      ]
+    },
+    {
+      "statuteRefId": "statute::pregnancy_voucher_criteria::general",
+      "lawTitle": "임신출산 진료비 지급 등에 관한 기준",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「임신출산 진료비 지급 등에 관한 기준」"
+      ],
+      "citedByClauseIds": [
+        "base::art4-injury-1-4",
+        "base::art4-disease-2-3"
+      ]
+    },
+    {
+      "statuteRefId": "statute::organ_transplant_act::general",
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「장기등 이식에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::organ_transplant_act::art42",
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제42조"
+      ],
+      "rawCitations": [
+        "｢장기등 이식에 관한 법률｣ 제42조 및"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-9",
+        "base::art3-disease-9",
+        "rider_severe::art3-injury-9",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art3-3major-9",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::organ_transplant_act::art4",
+      "lawTitle": "장기등 이식에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4조"
+      ],
+      "rawCitations": [
+        "｢장기등 이식에 관한 법률｣ 제4조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-9",
+        "base::art3-disease-9",
+        "rider_severe::art3-injury-9",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art3-3major-9",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8"
+      ]
+    },
+    {
+      "statuteRefId": "statute::digital_signature_act::art2-2",
+      "lawTitle": "전자서명법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조제2호"
+      ],
+      "rawCitations": [
+        "「전자서명법」 제2조 제2호"
+      ],
+      "citedByClauseIds": [
+        "base::art14"
+      ]
+    },
+    {
+      "statuteRefId": "statute::advanced_regen_bio_act::general",
+      "lawTitle": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::advanced_regen_bio_act::art12-2",
+      "lawTitle": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제12조의2"
+      ],
+      "rawCitations": [
+        "「첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률」 제12조의2"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-10",
+        "rider_severe::art4-disease-3-11",
+        "rider_severe::art4-3major-4-11"
+      ]
+    },
+    {
+      "statuteRefId": "statute::advanced_regen_bio_act::art2",
+      "lawTitle": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [
+        "제2조"
+      ],
+      "rawCitations": [
+        "「첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률」 제2조"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-13",
+        "rider_non_severe::art4-disease-3-14",
+        "rider_non_severe::art4-mri-4-14"
+      ]
+    },
+    {
+      "statuteRefId": "statute::nhta_deferral_notice::tbl",
+      "lawTitle": "평가 유예 신의료기술 고시",
+      "lawCategory": "고시_기준",
+      "provisions": [
+        "별표"
+      ],
+      "rawCitations": [
+        "「평가 유예 신의료기술 고시」 [별표]"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art4-injury-3-9-na-to-ra",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_severe::art4-3major-4-10-na-to-ra"
+      ]
+    },
+    {
+      "statuteRefId": "statute::hospice_palliative_care_act::general",
+      "lawTitle": "호스피스·완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률",
+      "lawCategory": "법률",
+      "provisions": [],
+      "rawCitations": [
+        "「호스피스·완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률」"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-common-4-ma"
+      ]
+    },
+    {
+      "statuteRefId": "statute::orphan_drug_reg::general",
+      "lawTitle": "희귀의약품 지정에 관한 규정",
+      "lawCategory": "고시_기준",
+      "provisions": [],
+      "rawCitations": [
+        "「희귀의약품 지정에 관한 규정」"
+      ],
+      "citedByClauseIds": [
+        "rider_severe::art2-injection",
+        "rider_non_severe::art2-injection"
+      ]
+    }
+  ]
+}
