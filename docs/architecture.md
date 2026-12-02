@@ -476,32 +476,29 @@ sequenceDiagram
   - **C# 화이트리스트 & `implies` 자동 확장**: 메뉴판 밖의 임의 문자열은 폐기하고 유효 태그의 상위 함의(`implies`)를 합산한다.
 
 #### 2) 중간 단계 — C# 결정론적 엔진 (`DeterministicRuleEngine`, AI 호출 0회)
-1. **3-Layer 느슨한 책갈피 활성화 · Sticky 유지 · 논리 순서 정렬 (`ClauseActivationEngine`)**:
+1. **3-Layer 느슨한 책갈피 활성화 · 복구형 특약 전제조건 평가 · 깔때기형 Sticky 유지 · 논리 순서 정렬 (`ClauseActivationEngine` + `ScopePrerequisiteEvaluator`)**:
    - 업로드된 `normalization_rules.json`의 점수 가중치에 따라 `Layer 1 · 2 · 3` 일치 점수를 합산해 상위 `MaxActiveClauses` 조항 및 `isAlwaysOn`·`linkedClauseIds` 연관 조항을 ON 한다.
-   - **배타 속성 강제 소거 배제**: 긍정·부정 발화 구분 없이 매칭된 책갈피 조항들을 함께 켜두며, 특정 태그가 매칭됐다는 이유만으로 반대 속성 조항(예: `'비급여'` 단어 등장 시 `'급여'` 조항)을 임의 탈락시키지 않는다. (단, 이용자가 상담 시트에서 미가입(`NotSubscribed`)으로 확정한 특약 `scopeId`만 제외한다.)
-   - **Sticky 유지 (`Pending`/`Conflict` 원인 조항 고정)**: 이미 시트에 조립되어 아직 `Pending` 또는 `Conflict` 상태인 항목의 원인 조항(`sourceClauseIds`)은 이용자가 `"네"`, `"모르겠어요"`처럼 짧게 답하는 다음 턴에도 `MaxActiveClauses` 컷오프에 밀려 꺼지지 않도록 고정(Pin)한다.
+   - **배타 속성 강제 소거 배제 & 비파괴 특약 전제조건 동적 평가(`ScopePrerequisiteEvaluator`)**: 복합 청구(예: 급여+비급여 혼재, 입원+전후 통원 동시 발생)를 손실 없이 보존하기 위해 `입원↔통원`, `급여↔비급여` 등의 반대 축 강제 해제는 수행하지 않는다. 대신 `product_manifest.json`의 각 선택특약(`scopes[].prerequisites`)에 컴파일된 전제조건이 시트 확정 사실로 명백히 배제된 경우(예: `급여 단독` 확정 시 비급여 특약, `일반 질환` 확정으로 `field_severe_disease_status = NotApplicable` 시 중증 비급여 특약1)에는 시트의 `RiderStates` 원본(`Unasked` 등)을 절대 덮어쓰지 않고 해당 턴에만 일시 보류(Suppressed)하며, 추후 이용자가 번복(`Conflict`)하거나 비급여·중증 사실을 추가 언급하면 보류가 즉시 해제되어 조항과 가입 확인 질문이 자동 복구된다.
+   - **깔때기형 Sticky 유지 (`excludeFromStickyPin` 범용 공유 칸 제외)**: 실제 면책이 감지된 `triggeredExclusionClauseIds`와 개별 구체 쟁점 항목(`excludeFromStickyPin == false`)의 원인 조항은 다음 턴에도 꺼지지 않도록 고정(Pin)하되, 거의 모든 조항이 매달리는 범용 공유 항목(`field_treatment_context`, `field_cost_category`, `field_contract_scope_or_special_exclusion`)으로 인한 무차별 전 조항 고정은 배제하여 초반 큰 분기 질문 이후 무관 조항들이 자연 교체되도록 한다.
    - **약관 논리 순서 정렬 주입**: 프롬프트에 주입할 활성 조항 목록은 단순 점수순이 아니라 **`Definition(용어정의) → Coverage(보장) → Limit(한도) → Exclusion(면책·단서)`** 순으로 정렬해 LLM의 약관 독해 일관성을 확보한다.
-2. **조항 단일 매핑 기반 최소 상담 시트 조립 (`SheetComposer`)**:
-   - 현재 ON 된 약관 조항들의 `metadata.json` 내 **`requiredFieldIds` 합집합(`Distinct`)**을 구한다.
-   - 아직 상담 시트(`fields`)에 없는 항목 ID만 업로드된 `data/templates/<domain_id>/sheet_field_template.json`에서 가져와 시트에 동적으로 추가 조립한다. 이를 통해 **AI 없이 순수 C#만으로 일관된 규격의 '목적별 최소 상담 시트'가 자동 구성**된다.
+2. **핵심 토픽 조항 기반 최소 상담 시트 조립 (`SheetComposer`)**:
+   - 변두리(공통 `Layer 2` 태그만으로 슬롯 끝에 걸린 조항) 때문에 이용자가 언급한 적 없는 시트 빈칸(수술·보조기 등)이 폭발하는 현상을 막기 위해, `Layer 1` 또는 `Layer 3` 토픽 태그가 실제 매칭된 핵심 조항(및 `isAlwaysOn`·순수 정의 조항)들의 `requiredFieldIds` 합집합만으로 `sheet_field_template.json`에서 최소 상담 시트를 동적 조립한다.
 3. **가입시기(Diff) 및 특약(`Rider`) 지연 확인 스캔 (`VersionAndRiderScanner`)**:
-   - **가입시기 지연 확인**: `versionResolutionState == Unresolved`일 때 활성 태그/조항이 `VersionDiffIndex`와 겹치면 `RequireVersionResolution` 플래그와 정확한 `boundaryDate`를 올리고 시트에 가입시기 확인 항목을 추가한다. 겹치지 않으면 묻지 않는다.
-   - **특약 지연 확인**: 선택특약(`Rider`) 조항이 ON 되었고 상태가 `Unasked`일 때만 `RequireRiderResolution` 플래그를 올린다.
-4. **무질문 경계 쟁점 포착 (`Silent Issue Flagging`)**:
-   - 활성화된 조항에 `issuePatternIds`가 있으면 되묻는 질문 없이 업로드된 `master_issue_template.json`에서 쟁점 본문과 서류 체크포인트를 읽어 시트의 `detectedIssues`에 조용히 등록한다(백서 4.3절).
+   - **가입시기 지연 확인**: `versionResolutionState == Unresolved`일 때 활성 태그/조항이 `VersionDiffIndex`와 겹치면 `RequireVersionResolution` 플래그와 정확한 `boundaryDate`를 올린다(상대 시점 발화 `"작년"`, `"올해"` 등도 연도 구간 포함 여부를 안전하게 판별).
+   - **특약 지연 확인**: 전제조건이 유효한 선택특약(`Rider`)의 실질 판별 조항(`Coverage`/`Exclusion`/`Limit`)이 ON 되었고 상태가 `Unasked`일 때만 `RequireRiderResolution` 플래그를 올린다.
+4. **무질문 경계 쟁점 동적 동기화 (`Silent Issue Sync` — `governingFieldId` 연동)**:
+   - 활성화된 조항에 `issuePatternIds`가 있으면 되묻는 질문 없이 `master_issue_template.json`에서 쟁점 본문과 서류 체크포인트를 읽어 `detectedIssues`에 등록하되, 해당 쟁점의 지배 시트 항목(`governingFieldId`, 예: 입원 적정성 쟁점의 `field_admission_stay_details`)이 `NotApplicable`로 닫히거나 원인 조항이 전제조건 배제로 비활성화되면 무관 쟁점을 즉시 정리한다(재오픈 시 자동 복구).
 5. **모순 점검(`Conflict`), `Unknown` 즉시 패스 및 단서 보호형 결격 단락 평가 (`SheetRuleEvaluator`)**:
    - 기존 `Filled` 내용과 상충하는 발화는 덮어쓰지 않고 `Conflict`로 전환한다.
    - `"모름"` 응답은 중간 재요청 없이 즉시 `Unknown`으로 확정 기록한다.
    - 이미 `Filled`된 사실만으로 적용 대상 약관 전체에서 명백한 보상 제외 요건이 성립하면 `shortCircuitExcluded = true`로 즉시 `FinalBriefing`에 진입한다. 단, `exclusionMode == "ConditionalWithException"`(`"다만, ~는 보상"` 단서 포함) 조항은 예외 요건 항목까지 판별되기 전에는 조기 단락 평가를 발동하지 않는다.
 
-#### 3) Stage 2 — 조건부 규칙 블록 조립(`PromptBlockComposer`) 및 시트 완성·질문/브리핑 생성기
-- **규칙 블록 동적 조립 (`PromptBlockComposer`, 1 공통 + 3 행동 모드)**:
-  - 단일 거대 프롬프트 내 지시 간섭(예: 질문 턴에 성급히 판정을 섞거나 브리핑 끝에 질문을 덧붙이는 현상)과 토큰 낭비를 막기 위해, 외부 `data/prompts/stage2/`의 **`00_common_rules.md`(공통 베이스)** 뒤에 이번 턴 C# 엔진이 확정한 단일 행동 모드 파일 1개만 동적으로 결합해 호출한다:
-    - `mode_questionize.md`: 일반 빈칸 `Questionize` 탐색 및 가입시기/특약 지연 확인 질문 규칙 통합
-    - `mode_conflict.md`: 앞뒤 답변 정면 모순(`Conflict`) 사실 확인 전용 규칙
-    - `mode_final_briefing.md`: 원문 주어 3축 최종 브리핑 작성 전용 규칙 (질문 생성 지시 배제)
-  - 판정 기준인 `clauses.json` 원문 슬롯과 보조 실무 맥락인 `detectedIssues` 슬롯은 프롬프트 블록 레벨에서 물리적으로 분리해 주입한다.
-- **신규 조립 항목 기입 범위 잠금**: Stage 2는 이번 턴에 C# `SheetComposer`가 새로 조립한 항목 중 직전·과거 발화에 이미 답이 있는 항목을 `Filled`로 채우고, 문맥상 무관한 조항의 항목(예: *"주사는 안 맞고 약만 탔어요"*에서의 주사 세부 항목)은 질문 없이 `NotApplicable`(`해당없음`)로 닫는다 (Stage 1이 이미 판정한 기존 항목 상태는 임의로 덮어쓰지 않는다).
+#### 3) Stage 2 — 법령 사전 좌표 주입(`PromptBlockComposer`) · 면책 마킹 잠금 연동 및 무응답 방지 가드
+- **규칙 블록 동적 조립 및 외부 법령 사전 좌표 주입 (`PromptBlockComposer`, 1 공통 + 3 행동 모드 + `[REFERENCED_STATUTES]`)**:
+  - 외부 `data/prompts/stage2/`의 **`00_common_rules.md`(공통 베이스)** 뒤에 이번 턴 C# 엔진이 확정한 단일 행동 모드 파일(`mode_questionize.md` / `mode_conflict.md` / `mode_final_briefing.md`) 1개만 동적으로 결합해 호출한다.
+  - 판정 기준인 `[SOURCE_CLAUSES]`(`clauses.json`), 활성 조항들의 `statuteRefIds` 좌표를 `master_statute_template.json`에서 찾아 매칭한 인용 법령·시행령 해설 블록인 **`[REFERENCED_STATUTES]`**(예: `의료법 제2조`상 `'치과의사'`는 `'의사'`에 미포함), 그리고 보조 실무 맥락인 `[OPERATIONAL_CONTEXT_ISSUES]`(`detectedIssues`)를 물리적으로 분리해 주입한다.
+- **시트 작성 및 면책 마킹 범위(`editableFieldIds`)**: Stage 2는 현재 `Pending` 항목과 신규 조립 항목뿐 아니라 **이번 턴에 Stage 1이 방금 갱신한 항목(`Conflict` 제외)** 에 대해서도 `[SOURCE_CLAUSES]` 원문과 대조하여 `triggersExclusion = true` 및 `triggeredExclusionClauseIds`를 마킹할 수 있다. 이를 통해 2턴 이후 답변으로 밝혀진 면책 사안에서도 단락 평가와 시트 `[면책감지]` 표기가 누락 없이 작동한다.
+- **조기 브리핑 차단 시 무응답 데드락 원천 방지**: Stage 2가 성급히 `ReadyForBriefing`(`""`)을 반환했으나 C# 가드가 미해결 항목·특약 때문에 차단해 보정 재호출(`retryGuidance`)할 때는 `ReadyForBriefing` 및 빈 `responseMessage` 반환을 검증기에서 원천 거부하며, 최후 폴백 질문 생성기까지 이중 배치해 빈 문자열 출력 현상을 100% 차단한다.
 - **단번에 조건 충족·결격 확정 시 단일 턴 즉시 브리핑 전환 (`ReadyForBriefing`)**:
   - 이용자가 첫 발화에서 모든 필요 사실이나 절대 면책 사유(예: *"KB실손이고 암 입원 중 간병인 비용 청구 되나요?"*)를 한 번에 말한 경우, `mode_questionize`로 진입한 Stage 2가 신규 조립 항목들을 채우고 나면 더 물어볼 `Pending`이 0개가 되거나 명백한 결격이 확정될 수 있다.
   - 이때 Stage 2는 억지 질문을 지어내지 않고 `nextAction: "ReadyForBriefing"`을 반환하며, C# `TurnOrchestrator`가 이를 감지한 즉시 **같은 턴 안에서 `mode_final_briefing` 블록으로 전환 호출하여 원문 주어 3축 `FinalBriefing`을 곧바로 출력**한다.

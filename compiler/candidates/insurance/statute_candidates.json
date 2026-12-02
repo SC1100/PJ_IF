@@ -1,6 +1,6 @@
 {
   "domainId": "insurance",
-  "generatedAt": "2026-11-28T23:11:36+09:00",
+  "generatedAt": "2026-12-02T08:59:47+09:00",
   "sourceContractGroupId": "kb_insurer::kb_personal_silson",
   "sourceVersionId": "2026-05",
   "candidates": [
@@ -63,21 +63,6 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_care_rule::tbl2",
-      "lawTitle": "국민건강보험 요양급여 기준에 관한 규칙",
-      "lawCategory": "시행규칙",
-      "provisions": [
-        "별표2"
-      ],
-      "rawCitations": [
-        "「국민건강보험 요양급여 기준에 관한 규칙」 별표2"
-      ],
-      "citedByClauseIds": [
-        "rider_non_severe::art4-common-4-ma"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
       "statuteRefId": "statute::nhis_care_rule::general",
       "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
       "lawCategory": "시행규칙",
@@ -98,11 +83,28 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_care_rule::art11-1_art13-1",
+      "statuteRefId": "statute::nhis_care_rule::art11-1",
       "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
       "lawCategory": "시행규칙",
       "provisions": [
-        "제11조제1항",
+        "제11조제1항"
+      ],
+      "rawCitations": [
+        "「국민건강보험 요양급여의 기준에 관한 규칙」 제11조제1항 또는 제13조제1항"
+      ],
+      "citedByClauseIds": [
+        "rider_non_severe::art4-injury-3-9",
+        "rider_non_severe::art4-disease-3-10",
+        "rider_non_severe::art4-mri-4-10",
+        "rider_non_severe::art4-common-4-ma"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_care_rule::art13-1",
+      "lawTitle": "국민건강보험 요양급여의 기준에 관한 규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
         "제13조제1항"
       ],
       "rawCitations": [
@@ -178,12 +180,11 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_act::art42-1-2_art42-1-3",
+      "statuteRefId": "statute::nhis_act::art42-1-2",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
       "provisions": [
-        "제42조제1항제2호",
-        "제42조제1항제3호"
+        "제42조제1항제2호"
       ],
       "rawCitations": [
         "「국민건강보험법」 제42조제1항제2호"
@@ -202,21 +203,40 @@
         "제42조제1항제3호"
       ],
       "rawCitations": [
+        "「국민건강보험법」 제42조제1항제2호",
         "「국민건강보험법」 제42조제1항제3호",
         "「국민건강보험법」 제42조 제1항 제3호"
       ],
       "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
         "base::att1-injury-and-providers",
         "base::att1-outpatient"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_act::art42-1-4_art42-1-5",
+      "statuteRefId": "statute::nhis_act::art42-1-4",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
       "provisions": [
-        "제42조제1항제4호",
+        "제42조제1항제4호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제4호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::att1-injury-and-providers"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-5",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
         "제42조제1항제5호"
       ],
       "rawCitations": [
@@ -262,12 +282,32 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_act::art5_art53_art54",
+      "statuteRefId": "statute::nhis_act::art53",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
       "provisions": [
-        "제5조",
-        "제53조",
+        "제53조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제5조, 제53조, 제54조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art54",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
         "제54조"
       ],
       "rawCitations": [
@@ -286,12 +326,51 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_enf_rule::art16_tbl6",
+      "statuteRefId": "statute::nhis_act::art5",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제5조"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제5조, 제53조, 제54조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_enf_rule::tbl6",
       "lawTitle": "국민건강보험법 시행규칙",
       "lawCategory": "시행규칙",
       "provisions": [
-        "제16조",
         "별표6"
+      ],
+      "rawCitations": [
+        "「국민건강보험법 시행규칙」 제16조 및 별표6"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::art4-injury-3-5",
+        "base::art4-disease-3-7"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_enf_rule::art16",
+      "lawTitle": "국민건강보험법 시행규칙",
+      "lawCategory": "시행규칙",
+      "provisions": [
+        "제16조"
       ],
       "rawCitations": [
         "「국민건강보험법 시행규칙」 제16조 및 별표6"
@@ -410,39 +489,6 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::copay_special_criteria::art4",
-      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
-      "lawCategory": "고시_기준",
-      "provisions": [
-        "제4조"
-      ],
-      "rawCitations": [
-        "「본인일부부담금 산정특례에 관한 기준」 제4조"
-      ],
-      "citedByClauseIds": [
-        "rider_severe::art2-severe-disease",
-        "rider_non_severe::art2-severe-disease"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
-      "statuteRefId": "statute::copay_special_criteria::art4_tbl3",
-      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
-      "lawCategory": "고시_기준",
-      "provisions": [
-        "제4조",
-        "별표3"
-      ],
-      "rawCitations": [
-        "「본인일부부담금 산정특례에 관한 기준」 제4조([별표3]중증질환자 산정특례 대상)"
-      ],
-      "citedByClauseIds": [
-        "rider_severe::art2-severe-disease",
-        "rider_non_severe::art2-severe-disease"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
       "statuteRefId": "statute::copay_special_criteria::art4_to_art5-3",
       "lawTitle": "본인일부부담금 산정특례에 관한 기준",
       "lawCategory": "고시_기준",
@@ -451,58 +497,6 @@
       ],
       "rawCitations": [
         "「본인일부부담금 산정특례에 관한 기준(보건복지부 고시)」 제4조부터 제5조의3까지"
-      ],
-      "citedByClauseIds": [
-        "rider_severe::art2-severe-disease",
-        "rider_non_severe::art2-severe-disease"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
-      "statuteRefId": "statute::copay_special_criteria::art5_tbl4",
-      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
-      "lawCategory": "고시_기준",
-      "provisions": [
-        "제5조",
-        "별표4"
-      ],
-      "rawCitations": [
-        "「본인일부부담금 산정특례에 관한 기준」 제5조([별표4]희귀질환자 산정특례 대상)"
-      ],
-      "citedByClauseIds": [
-        "rider_severe::art2-severe-disease",
-        "rider_non_severe::art2-severe-disease"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
-      "statuteRefId": "statute::copay_special_criteria::art5_tbl4-2",
-      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
-      "lawCategory": "고시_기준",
-      "provisions": [
-        "제5조",
-        "별표4의2"
-      ],
-      "rawCitations": [
-        "「본인일부부담금 산정특례에 관한 기준」 제5조([별표4의2]중증난치질환자 산정특례 대상)"
-      ],
-      "citedByClauseIds": [
-        "rider_severe::art2-severe-disease",
-        "rider_non_severe::art2-severe-disease"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
-      "statuteRefId": "statute::copay_special_criteria::art5-2_tbl5_tbl2",
-      "lawTitle": "본인일부부담금 산정특례에 관한 기준",
-      "lawCategory": "고시_기준",
-      "provisions": [
-        "제5조의2",
-        "별표5",
-        "별표2"
-      ],
-      "rawCitations": [
-        "「본인일부부담금 산정특례에 관한 기준」 제5조의2([별표5]시행령 별표2 제3호 가목 3)"
       ],
       "citedByClauseIds": [
         "rider_severe::art2-severe-disease",
@@ -733,13 +727,55 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_aid_act::art4_art15_art17",
+      "statuteRefId": "statute::medical_aid_act::art15",
       "lawTitle": "의료급여법",
       "lawCategory": "법률",
       "provisions": [
-        "제4조",
-        "제15조",
+        "제15조"
+      ],
+      "rawCitations": [
+        "「의료급여법」 제4조, 제15조, 제17조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::art17",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [
         "제17조"
+      ],
+      "rawCitations": [
+        "「의료급여법」 제4조, 제15조, 제17조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-3",
+        "base::art3-disease-2",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-3major-8",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-7"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_aid_act::art4",
+      "lawTitle": "의료급여법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제4조"
       ],
       "rawCitations": [
         "「의료급여법」 제4조, 제15조, 제17조"
@@ -772,26 +808,10 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_aid_decree::art13",
+      "statuteRefId": "statute::medical_aid_decree::tbl1",
       "lawTitle": "의료급여법 시행령",
       "lawCategory": "시행령",
       "provisions": [
-        "제13조"
-      ],
-      "rawCitations": [
-        "「의료급여법 시행령」 제13조"
-      ],
-      "citedByClauseIds": [
-        "base::att1-copay-cap"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
-      "statuteRefId": "statute::medical_aid_decree::art13_tbl1",
-      "lawTitle": "의료급여법 시행령",
-      "lawCategory": "시행령",
-      "provisions": [
-        "제13조",
         "별표1"
       ],
       "rawCitations": [
@@ -802,6 +822,26 @@
         "base::art3-disease-1",
         "base::art4-injury-3-5",
         "base::art4-disease-3-7"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_aid_decree::art13",
+      "lawTitle": "의료급여법 시행령",
+      "lawCategory": "시행령",
+      "provisions": [
+        "제13조"
+      ],
+      "rawCitations": [
+        "「의료급여법 시행령」 제13조 및 별표1",
+        "「의료급여법 시행령」 제13조"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "base::art4-injury-3-5",
+        "base::art4-disease-3-7",
+        "base::att1-copay-cap"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -824,29 +864,31 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_service_act::art3-4_art3-3",
+      "statuteRefId": "statute::medical_service_act::art3-3",
       "lawTitle": "의료법",
       "lawCategory": "법률",
       "provisions": [
-        "제3조의4",
         "제3조의3"
       ],
       "rawCitations": [
-        "「의료법」 제3조의4"
+        "「의료법」 제3조 제2항",
+        "「의료법」 제3조의4",
+        "「의료법」 제3조제2항"
       ],
       "citedByClauseIds": [
         "base::art3-injury-1",
-        "base::art3-disease-1"
+        "base::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_service_act::art3-2_art3-3",
+      "statuteRefId": "statute::medical_service_act::art3-2",
       "lawTitle": "의료법",
       "lawCategory": "법률",
       "provisions": [
-        "제3조제2항",
-        "제3조의3"
+        "제3조제2항"
       ],
       "rawCitations": [
         "「의료법」 제3조 제2항",

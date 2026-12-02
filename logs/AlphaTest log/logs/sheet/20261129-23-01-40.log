@@ -1,0 +1,217 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-29 23:01:40)
+  Sheet Log    : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-23-01-40.log
+  Main Log     : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-23-01-40.log
+================================================================
+
+[23:01:40.523] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:01:53.127] [Turn 1] 사용자 입력: 치아진료
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : <ContextGathering>
+  상담 목적 : <치아 진료 관련 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 '치아진료'를 언급하며 관련 보장 내용을 확인하고자 함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:02:00.696] [Turn 2] 사용자 입력: 어금니 신경치료
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : ContextGathering
+  상담 목적 : <치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 어금니 신경치료를 받았으며, 이에 대한 보장 내용을 확인하고자 함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:02:05.794] [Turn 3] 사용자 입력: kb실손
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 KB개인실손의료비보험 가입자이며, 어금니 신경치료를 받은 것에 대해 보장 여부를 확인하고자 함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <치과한방>, <통원>
+  활성 조항 : <31개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (6개)]
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <신경치료 특성상 입원 없이 통원으로 진행됨>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <어금니 신경치료를 받음>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+
+[포착된 실무 쟁점 (3개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)>
+  - <치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)>
+=====================================================
+
+[23:02:18.807] [Turn 4] 사용자 입력: 비급여
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : ActiveExploration
+  상담 목적 : 치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 KB개인실손의료비보험 가입자이며, 어금니 신경치료를 받았고 해당 진료비가 비급여 항목임을 밝힘>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 치과한방, 통원, <비급여>
+  활성 조항 : <42개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 신경치료 특성상 입원 없이 통원으로 진행됨
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 어금니 신경치료를 받음
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <진료비가 비급여 항목임>
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - [Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+  - [Pending] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <치과 신경치료 건으로 근골격계 이학요법 치료와 무관함>
+
+[포착된 실무 쟁점 (3개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+
+[23:02:25.464] [Turn 5] 사용자 입력: 일반
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : ActiveExploration
+  상담 목적 : 치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 KB개인실손의료비보험 가입자이며, 어금니 신경치료를 받았고 해당 진료비가 비급여 항목임을 밝힘. 진료 기관은 일반 치과임을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 치과한방, 통원, 비급여
+  활성 조항 : 42개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 신경치료 특성상 입원 없이 통원으로 진행됨
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 어금니 신경치료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비가 비급여 항목임
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - <[NotApplicable]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <치아 신경치료 건으로 암, 뇌혈관, 심장질환 등 산정특례 대상 중증질환 치료와 무관함>
+  - <[Filled]> 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: <일반 치과에서 진료를 받음>
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+
+[포착된 실무 쟁점 (3개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+
+[23:02:35.115] [Turn 6] 사용자 입력: 진통제
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : ActiveExploration
+  상담 목적 : 치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 KB개인실손의료비보험 가입자이며, 일반 치과에서 어금니 신경치료를 받았고 진료비가 비급여 항목임을 밝힘. 추가로 진통제를 처방받았음을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 치과한방, 통원, 비급여, <약제투여>
+  활성 조항 : <44개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 신경치료 특성상 입원 없이 통원으로 진행됨
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 어금니 신경치료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비가 비급여 항목임
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <진통제를 처방받아 조제함>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 치아 신경치료 건으로 암, 뇌혈관, 심장질환 등 산정특례 대상 중증질환 치료와 무관함
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 일반 치과에서 진료를 받음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <치아 신경치료 및 약제 처방 건으로, 별도의 건강검진이나 예방접종 목적의 검사·영상촬영 내역 없음>
+
+[포착된 실무 쟁점 (3개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+
+[23:02:46.755] [Turn 7] 사용자 입력: 모름
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230140_c87bbe
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 KB개인실손의료비보험 가입자이며, 일반 치과에서 어금니 신경치료(비급여)를 받고 진통제를 처방받았음. 가입 중인 특별약관(중증/비중증 비급여 등) 여부에 대해서는 모른다고 답변함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : <rider_severe_non_covered=Unknown>, <rider_non_severe_non_covered=Unknown>, <rider_couple=Unknown>, <rider_family=Unknown>, <rider_family_ext=Unknown>, <rider_nhis_non_subscriber=Unknown>
+  활성 태그 : 치과한방, 통원, 비급여, 약제투여, <계약특칙>
+  활성 조항 : 44개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 신경치료 특성상 입원 없이 통원으로 진행됨
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 어금니 신경치료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비가 비급여 항목임
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 진통제를 처방받아 조제함
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 치아 신경치료 건으로 암, 뇌혈관, 심장질환 등 산정특례 대상 중증질환 치료와 무관함
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 일반 치과에서 진료를 받음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 치아 신경치료 및 약제 처방 건으로, 별도의 건강검진이나 예방접종 목적의 검사·영상촬영 내역 없음
+  - <[Unknown] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+      내용: <이용자가 비급여 특약 가입 여부를 모른다고 답변함>
+
+[포착된 실무 쟁점 (3개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+

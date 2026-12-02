@@ -160,9 +160,14 @@ public sealed class DomainTagAndIssueMapper : ITagAndIssueMapper
         scopesById.TryGetValue(clause.ScopeId, out var scopeDef);
         var scopeAndParentContext = $"{scopeDef?.DisplayName ?? string.Empty} {clause.ParentLeadText ?? string.Empty}";
 
-        // 1) 담보 스코프 및 상위 리드문 기반 구조적 책갈피 추론
+        // 1) 담보 스코프 및 상위 리드문 기반 구조적 책갈피 추론 (일반 규칙)
         foreach (var rule in _rulesConfig.ScopeStructuralInference)
         {
+            if (rule.OnlyWhenLayer3Empty)
+            {
+                continue;
+            }
+
             if (rule.OnlyForRoles.Count > 0 &&
                 !rule.OnlyForRoles.Contains(clause.ClauseRole, StringComparer.OrdinalIgnoreCase))
             {
@@ -206,6 +211,31 @@ public sealed class DomainTagAndIssueMapper : ITagAndIssueMapper
             if (tagDefs.ContainsKey(semTag))
             {
                 collected.Add(semTag);
+            }
+        }
+
+        // 3b) 세부 특칙(Layer 3) 미보유 조항 한정 구조적 추론 (예: 타 세부 질환·시술 L3 면책 조항의 범용 검사 태그 과점 방지)
+        var hasAnyLayer3 = collected.Any(t => tagDefs.TryGetValue(t, out var d) && d.Layer == 3);
+        if (!hasAnyLayer3)
+        {
+            foreach (var rule in _rulesConfig.ScopeStructuralInference.Where(r => r.OnlyWhenLayer3Empty))
+            {
+                if (rule.OnlyForRoles.Count > 0 &&
+                    !rule.OnlyForRoles.Contains(clause.ClauseRole, StringComparer.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var scopeMatched = !string.IsNullOrWhiteSpace(rule.MatchInScopeOrParent) &&
+                                   scopeAndParentContext.Contains(rule.MatchInScopeOrParent, StringComparison.OrdinalIgnoreCase);
+
+                var coverageMatched = !string.IsNullOrWhiteSpace(rule.MatchInCoverageItem) &&
+                                      clause.CoverageItem.Contains(rule.MatchInCoverageItem, StringComparison.OrdinalIgnoreCase);
+
+                if ((scopeMatched || coverageMatched) && !string.IsNullOrWhiteSpace(rule.AddTag))
+                {
+                    collected.Add(rule.AddTag);
+                }
             }
         }
 

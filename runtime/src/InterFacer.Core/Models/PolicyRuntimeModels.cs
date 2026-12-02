@@ -11,6 +11,7 @@ public sealed class DomainMasterTemplates
     public string DomainId { get; init; } = string.Empty;
     public SheetFieldTemplateDocument SheetFieldTemplate { get; init; } = new();
     public MasterIssueTemplateDocument MasterIssueTemplate { get; init; } = new();
+    public MasterStatuteTemplateDocument MasterStatuteTemplate { get; init; } = new();
     public NormalizationRulesDocument NormalizationRules { get; init; } = new();
 
     [JsonIgnore]
@@ -20,6 +21,49 @@ public sealed class DomainMasterTemplates
     [JsonIgnore]
     public IReadOnlyDictionary<string, IssuePlaybookTemplate> IssuePlaybooksById { get; init; } =
         new Dictionary<string, IssuePlaybookTemplate>(StringComparer.Ordinal);
+
+    [JsonIgnore]
+    public IReadOnlyDictionary<string, StatuteDictionaryEntry> StatuteEntriesById { get; init; } =
+        new Dictionary<string, StatuteDictionaryEntry>(StringComparer.Ordinal);
+}
+
+public sealed class MasterStatuteTemplateDocument
+{
+    [JsonPropertyName("domainId")]
+    public string DomainId { get; set; } = string.Empty;
+
+    [JsonPropertyName("version")]
+    public string Version { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("entries")]
+    public List<StatuteDictionaryEntry> Entries { get; set; } = new();
+}
+
+public sealed class StatuteDictionaryEntry
+{
+    [JsonPropertyName("statuteRefId")]
+    public string StatuteRefId { get; set; } = string.Empty;
+
+    [JsonPropertyName("lawTitle")]
+    public string LawTitle { get; set; } = string.Empty;
+
+    [JsonPropertyName("lawCategory")]
+    public string LawCategory { get; set; } = string.Empty;
+
+    [JsonPropertyName("provisions")]
+    public List<string> Provisions { get; set; } = new();
+
+    [JsonPropertyName("contentText")]
+    public string ContentText { get; set; } = string.Empty;
+
+    [JsonPropertyName("checkPointNote")]
+    public string? CheckPointNote { get; set; }
+
+    [JsonPropertyName("tableFilePath")]
+    public string? TableFilePath { get; set; }
 }
 
 public sealed class SheetFieldTemplateDocument
@@ -53,6 +97,9 @@ public sealed class SheetFieldTemplateItem
 
     [JsonPropertyName("defaultDocHint")]
     public string DefaultDocHint { get; set; } = string.Empty;
+
+    [JsonPropertyName("excludeFromStickyPin")]
+    public bool ExcludeFromStickyPin { get; set; }
 }
 
 public sealed class MasterIssueTemplateDocument
@@ -77,6 +124,9 @@ public sealed class IssuePlaybookTemplate
 
     [JsonPropertyName("title")]
     public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("governingFieldId")]
+    public string? GoverningFieldId { get; set; }
 
     [JsonPropertyName("contestedIssueSummary")]
     public string ContestedIssueSummary { get; set; } = string.Empty;
@@ -173,6 +223,30 @@ public sealed class PolicyScopeDefinition
 
     [JsonPropertyName("isMandatory")]
     public bool IsMandatory { get; set; }
+
+    [JsonPropertyName("prerequisites")]
+    public List<ScopePrerequisiteRule> Prerequisites { get; set; } = new();
+}
+
+public sealed class ScopePrerequisiteRule
+{
+    [JsonPropertyName("fieldId")]
+    public string FieldId { get; set; } = string.Empty;
+
+    [JsonPropertyName("suppressWhenFieldNotApplicable")]
+    public bool SuppressWhenFieldNotApplicable { get; set; }
+
+    [JsonPropertyName("suppressWhenFilledContainsAny")]
+    public List<string> SuppressWhenFilledContainsAny { get; set; } = new();
+
+    [JsonPropertyName("negatedPhrasesToStrip")]
+    public List<string> NegatedPhrasesToStrip { get; set; } = new();
+
+    [JsonPropertyName("keepActiveWhenFilledContainsAny")]
+    public List<string> KeepActiveWhenFilledContainsAny { get; set; } = new();
+
+    [JsonPropertyName("reopenWhenDirectTagIn")]
+    public List<string> ReopenWhenDirectTagIn { get; set; } = new();
 }
 
 public sealed class PolicyVersionEntry

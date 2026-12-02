@@ -64,6 +64,9 @@ public sealed class NormalizationRulesConfig
     [JsonPropertyName("scopeStructuralInference")]
     public List<ScopeInferenceRule> ScopeStructuralInference { get; set; } = new();
 
+    [JsonPropertyName("scopePrerequisiteInference")]
+    public List<ScopePrerequisiteInferenceRule> ScopePrerequisiteInference { get; set; } = new();
+
     [JsonPropertyName("autoLinkingRules")]
     public List<AutoLinkingRule> AutoLinkingRules { get; set; } = new();
 
@@ -109,8 +112,23 @@ public sealed class ScopeInferenceRule
     [JsonPropertyName("onlyForRoles")]
     public List<string> OnlyForRoles { get; set; } = new();
 
+    [JsonPropertyName("onlyWhenLayer3Empty")]
+    public bool OnlyWhenLayer3Empty { get; set; }
+
     [JsonPropertyName("addTag")]
     public string AddTag { get; set; } = string.Empty;
+}
+
+public sealed class ScopePrerequisiteInferenceRule
+{
+    [JsonPropertyName("matchInScopeDisplayName")]
+    public string MatchInScopeDisplayName { get; set; } = string.Empty;
+
+    [JsonPropertyName("onlyNonMandatory")]
+    public bool OnlyNonMandatory { get; set; } = true;
+
+    [JsonPropertyName("prerequisite")]
+    public Models.ScopePrerequisiteRule Prerequisite { get; set; } = new();
 }
 
 public sealed class AutoLinkingRule

@@ -81,10 +81,12 @@ public sealed class VersionAndRiderScanner
             }
         }
 
-        // 2) 선택특약(Rider) 지연 확인 스캔 (실질 판별 조항만 트리거)
+        // 2) 선택특약(Rider) 지연 확인 스캔 (실질 판별 조항만 트리거 + 전제조건 일시 보류 스코프 제외)
         var pendingRiderScopeIds = new List<string>();
         if (engineSettings.EnableLazyRiderResolution)
         {
+            var suppressedScopes = ScopePrerequisiteEvaluator.GetTemporarilySuppressedScopes(contract, sheet);
+
             foreach (var activeClause in activeClauses)
             {
                 if (!SubstantiveClauseRoles.Contains(activeClause.Clause.ClauseRole))
@@ -93,7 +95,9 @@ public sealed class VersionAndRiderScanner
                 }
 
                 var scopeId = activeClause.Clause.ScopeId;
-                if (!contract.ScopesById.TryGetValue(scopeId, out var scopeDef) || scopeDef.IsMandatory)
+                if (!contract.ScopesById.TryGetValue(scopeId, out var scopeDef) ||
+                    scopeDef.IsMandatory ||
+                    suppressedScopes.Contains(scopeId))
                 {
                     continue;
                 }

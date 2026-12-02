@@ -11,25 +11,91 @@
       "scopeId": "base",
       "scopeType": "BaseContract",
       "displayName": "KB개인실손의료비보험 보통약관 (급여 실손의료비)",
-      "isMandatory": true
+      "isMandatory": true,
+      "prerequisites": []
     },
     {
       "scopeId": "addendum_y2k",
       "scopeType": "Addendum",
       "displayName": "날짜인식오류 보장제외 추가약관",
-      "isMandatory": true
+      "isMandatory": true,
+      "prerequisites": []
     },
     {
       "scopeId": "rider_severe",
       "scopeType": "Rider",
       "displayName": "실손의료보험 특별약관1(중증 비급여 실손의료비)",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": [
+        {
+          "fieldId": "field_treatment_context",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "요양급여 대상",
+            "건강보험 급여",
+            "급여만",
+            "급여 단독",
+            "전액 급여",
+            "비급여 없음",
+            "비급여 해당 없음",
+            "비급여 발생 없음"
+          ],
+          "negatedPhrasesToStrip": [
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 해당 없음",
+            "비급여 발생 없음",
+            "비급여 아님",
+            "비급여가 아닌",
+            "비급여는 아니",
+            "비급여 제외"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "비급여"
+          ],
+          "reopenWhenDirectTagIn": [
+            "비급여"
+          ]
+        }
+      ]
     },
     {
       "scopeId": "rider_non_severe",
       "scopeType": "Rider",
       "displayName": "실손의료보험 특별약관2(비중증 비급여 실손의료비)",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": [
+        {
+          "fieldId": "field_treatment_context",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "요양급여 대상",
+            "건강보험 급여",
+            "급여만",
+            "급여 단독",
+            "전액 급여",
+            "비급여 없음",
+            "비급여 해당 없음",
+            "비급여 발생 없음"
+          ],
+          "negatedPhrasesToStrip": [
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 해당 없음",
+            "비급여 발생 없음",
+            "비급여 아님",
+            "비급여가 아닌",
+            "비급여는 아니",
+            "비급여 제외"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "비급여"
+          ],
+          "reopenWhenDirectTagIn": [
+            "비급여"
+          ]
+        }
+      ]
     }
   ],
   "versions": [

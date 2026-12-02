@@ -123,6 +123,9 @@ public sealed class ContractContext
     [JsonPropertyName("riderStates")]
     public Dictionary<string, RiderSubscriptionState> RiderStates { get; set; } =
         new(StringComparer.Ordinal);
+
+    [JsonPropertyName("lastAskedRiderScopeIds")]
+    public List<string> LastAskedRiderScopeIds { get; set; } = new();
 }
 
 public sealed class SheetField

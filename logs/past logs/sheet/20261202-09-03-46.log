@@ -1,0 +1,129 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-02 09:03:46)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261202-09-03-46.log
+  Main Log     : D:\PJ_IF\logs\20261202-09-03-46.log
+================================================================
+
+[09:03:46.683] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_090346_95d20d
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[09:04:31.554] [Turn 1] 사용자 입력: kb실손 가입했고 특약은 전부 뺀 기본형이야 어떤게 보장가능해/
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_090346_95d20d
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <KB개인실손의료비보험 기본형 가입 상태에서 보장 가능 범위 확인>
+  상황 요약 : <이용자가 KB개인실손의료비보험에 가입하였으며, 특약 없이 기본형으로 가입했다고 밝힘.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=NotSubscribed>, <rider_non_severe_non_covered=NotSubscribed>, <rider_couple=NotSubscribed>, <rider_family=NotSubscribed>, <rider_family_ext=NotSubscribed>, <rider_nhis_non_subscriber=NotSubscribed>
+  활성 태그 : <계약특칙>
+  활성 조항 : <25개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (5개)]
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+      내용: <이용자가 특약 없이 기본형으로만 가입했음을 명시함. 이에 따라 비급여 의료비를 보장하는 특별약관(중증/비중증 비급여)은 가입되지 않은 상태임.>
+
+[포착된 실무 쟁점 (1개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+=====================================================
+
+[09:05:33.482] [Turn 2] 사용자 입력: 얼마전에 자전거 타다가 다쳐서 병원에 갔고 진료받고 검사받고  치료정도만 받고 왔거든
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_090346_95d20d
+  현재 상태 : ActiveExploration
+  상담 목적 : KB개인실손의료비보험 기본형 가입 상태에서 보장 가능 범위 확인
+  상황 요약 : <이용자가 자전거 사고로 인해 병원을 방문하여 진료, 검사 및 치료를 받은 상황임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=NotSubscribed, rider_non_severe_non_covered=NotSubscribed, rider_couple=NotSubscribed, rider_family=NotSubscribed, rider_family_ext=NotSubscribed, rider_nhis_non_subscriber=NotSubscribed
+  활성 태그 : 계약특칙, <검사촬영>, <통원>, <상해>
+  활성 조항 : <26개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - <[Filled]> 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <자전거 사고로 인해 병원을 방문하여 진료, 검사 및 치료를 받음.>
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <입원 없이 외래 방문하여 진료, 검사, 치료를 받고 귀가함.>
+  - <[NotApplicable]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <입원 없이 진료 및 치료만 받고 온 통원 상황임.>
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 이용자가 특약 없이 기본형으로만 가입했음을 명시함. 이에 따라 비급여 의료비를 보장하는 특별약관(중증/비중증 비급여)은 가입되지 않은 상태임.
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <단순 진료, 검사, 치료만 받은 상황으로 장기 이식 등 특수 수술 내역 없음.>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+=====================================================
+
+[09:06:03.549] [Turn 3] 사용자 입력: 급여였어,감면은 건강보험으로 받은 것 같던데
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_090346_95d20d
+  현재 상태 : ActiveExploration
+  상담 목적 : KB개인실손의료비보험 기본형 가입 상태에서 보장 가능 범위 확인
+  상황 요약 : <이용자가 자전거 사고로 통원 치료를 받았으며, 발생 비용이 '급여' 항목이었고 건강보험 혜택(감면)을 적용받았음을 확인한 상황임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=NotSubscribed, rider_non_severe_non_covered=NotSubscribed, rider_couple=NotSubscribed, rider_family=NotSubscribed, rider_family_ext=NotSubscribed, rider_nhis_non_subscriber=NotSubscribed
+  활성 태그 : 계약특칙, 검사촬영, 통원, 상해, <급여>, <건보미적용감면>
+  활성 조항 : <25개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 자전거 사고로 인해 병원을 방문하여 진료, 검사 및 치료를 받음.
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <진료비는 급여 항목이며, 국민건강보험 적용을 통해 본인부담금을 감면받은 상태임.>
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래 방문하여 진료, 검사, 치료를 받고 귀가함.
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원 없이 진료 및 치료만 받고 온 통원 상황임.
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 이용자가 특약 없이 기본형으로만 가입했음을 명시함. 이에 따라 비급여 의료비를 보장하는 특별약관(중증/비중증 비급여)은 가입되지 않은 상태임.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 진료, 검사, 치료만 받은 상황으로 장기 이식 등 특수 수술 내역 없음.
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+=====================================================
+
+[09:06:17.860] [Turn 4] 사용자 입력: 아니 전부 내가 부담
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_090346_95d20d
+  현재 상태 : <FinalBriefing>
+  상담 목적 : KB개인실손의료비보험 기본형 가입 상태에서 보장 가능 범위 확인
+  상황 요약 : <이용자가 자전거 사고로 통원 치료를 받았으며, 발생 비용이 '급여' 항목이었고 건강보험 혜택을 적용받았으며, 자동차보험이나 산재보험 처리 없이 전액 본인이 부담했음을 확인한 상황임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=NotSubscribed, rider_non_severe_non_covered=NotSubscribed, rider_couple=NotSubscribed, rider_family=NotSubscribed, rider_family_ext=NotSubscribed, rider_nhis_non_subscriber=NotSubscribed
+  활성 태그 : 계약특칙, 검사촬영, 통원, 상해, 급여, 건보미적용감면
+  활성 조항 : 25개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 자전거 사고로 인해 병원을 방문하여 진료, 검사 및 치료를 받음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비는 급여 항목이며, 국민건강보험 적용을 통해 본인부담금을 감면받은 상태임.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래 방문하여 진료, 검사, 치료를 받고 귀가함.
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원 없이 진료 및 치료만 받고 온 통원 상황임.
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 이용자가 특약 없이 기본형으로만 가입했음을 명시함. 이에 따라 비급여 의료비를 보장하는 특별약관(중증/비중증 비급여)은 가입되지 않은 상태임.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 진료, 검사, 치료만 받은 상황으로 장기 이식 등 특수 수술 내역 없음.
+  - <[Filled]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <자동차보험이나 산재보험 처리 없이 이용자가 치료비 전액을 직접 부담함.>
+=====================================================
+

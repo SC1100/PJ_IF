@@ -20,12 +20,14 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
     private readonly List<string> _exceptionMarkers;
     private readonly List<string> _itemSpecificMarkers;
     private readonly ArticleInclusionPolicyConfig _articleInclusionPolicy;
+    private readonly List<ScopePrerequisiteInferenceRule> _scopePrerequisiteInference;
 
     public PolicyPackageValidator(NormalizationRulesConfig rulesConfig)
     {
         _exceptionMarkers = rulesConfig.ProvisoDetection.ExceptionMarkers;
         _itemSpecificMarkers = rulesConfig.ExclusionScopeDetection.ItemSpecificMarkers;
         _articleInclusionPolicy = rulesConfig.ArticleInclusionPolicy;
+        _scopePrerequisiteInference = rulesConfig.ScopePrerequisiteInference;
     }
 
     public (bool IsValid, bool GuardrailVerified, List<string> Errors, Dictionary<string, string> Summary) Validate(
@@ -71,6 +73,77 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
         var validIssues = new HashSet<string>(
             masterPack.IssueTemplate.Playbooks.Select(p => p.IssuePatternId),
             StringComparer.Ordinal);
+
+        // 쟁점 플레이북 지배 시트 항목(governingFieldId) 외래 참조 무결성 검증
+        foreach (var pb in masterPack.IssueTemplate.Playbooks)
+        {
+            if (!string.IsNullOrWhiteSpace(pb.GoverningFieldId) &&
+                !validSheetFields.Contains(pb.GoverningFieldId))
+            {
+                errors.Add($"[미등록 governingFieldId] 쟁점 플레이북 '{pb.IssuePatternId}' -> '{pb.GoverningFieldId}' (sheet_field_template.json에 없음)");
+            }
+        }
+
+        // 원문 소스(source.json) 내 수동 전제조건(prerequisites) 혼입 차단 검증
+        foreach (var rawScope in rawSource.Scopes)
+        {
+            if (rawScope.Prerequisites.Count > 0)
+            {
+                errors.Add($"[수동 전제조건 혼입 금지] source.json의 스코프 '{rawScope.ScopeId}'에 수동 prerequisites가 기재되어 있습니다. 선택특약 전제조건은 반드시 normalization_rules.json의 scopePrerequisiteInference로만 정의하십시오.");
+            }
+        }
+
+        // 선택특약 전제조건 추론 규칙(scopePrerequisiteInference) 및 컴파일된 manifest.Scopes[].prerequisites 무결성 검증
+        foreach (var infRule in _scopePrerequisiteInference)
+        {
+            if (string.IsNullOrWhiteSpace(infRule.MatchInScopeDisplayName))
+            {
+                errors.Add("[scopePrerequisiteInference 오류] matchInScopeDisplayName이 비어 있습니다.");
+            }
+
+            if (string.IsNullOrWhiteSpace(infRule.Prerequisite.FieldId) ||
+                !validSheetFields.Contains(infRule.Prerequisite.FieldId))
+            {
+                errors.Add($"[미등록 scopePrerequisiteInference fieldId] '{infRule.MatchInScopeDisplayName}' -> '{infRule.Prerequisite.FieldId}' (sheet_field_template.json에 없음)");
+            }
+
+            foreach (var reopenTag in infRule.Prerequisite.ReopenWhenDirectTagIn)
+            {
+                if (!masterTagMap.ContainsKey(reopenTag))
+                {
+                    errors.Add($"[미등록 scopePrerequisiteInference 태그] '{infRule.MatchInScopeDisplayName}' -> '{reopenTag}' (마스터 태그 템플릿에 없음)");
+                }
+            }
+        }
+
+        var prerequisiteAttachedScopeCount = 0;
+        var totalCompiledPrerequisites = 0;
+        foreach (var scope in package.Manifest.Scopes)
+        {
+            if (scope.Prerequisites.Count == 0)
+            {
+                continue;
+            }
+
+            prerequisiteAttachedScopeCount++;
+            totalCompiledPrerequisites += scope.Prerequisites.Count;
+
+            foreach (var prereq in scope.Prerequisites)
+            {
+                if (!validSheetFields.Contains(prereq.FieldId))
+                {
+                    errors.Add($"[미등록 scope.prerequisites fieldId] 스코프 '{scope.ScopeId}' -> '{prereq.FieldId}' (sheet_field_template.json에 없음)");
+                }
+
+                foreach (var reopenTag in prereq.ReopenWhenDirectTagIn)
+                {
+                    if (!masterTagMap.ContainsKey(reopenTag))
+                    {
+                        errors.Add($"[미등록 scope.prerequisites 태그] 스코프 '{scope.ScopeId}' -> '{reopenTag}' (마스터 태그 템플릿에 없음)");
+                    }
+                }
+            }
+        }
 
         var validClauses = new Dictionary<string, NormalizedClause>(StringComparer.Ordinal);
         foreach (var c in package.Clauses.Clauses)
@@ -338,7 +411,8 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
             ["TotalNormalizedClauses"] = $"{package.Clauses.Clauses.Count}개 (비규범 제외 블록: {package.FilteredNonNormativeBlockCount}개)",
             ["VerbatimExactMatch"] = $"{verbatimMatchedCount}/{package.Clauses.Clauses.Count} (원문 변형 0건)",
             ["ActiveContractMenuCompiled"] = $"마스터 {package.ActiveMenu.TotalMasterTagCount}종 -> 계약 메뉴판 {package.ActiveMenu.TotalActiveTagCount}종 (L1:{activeL1}, L2:{activeL2}, L3:{activeL3}) / 불용 {package.ActiveMenu.PrunedMasterTagCount}종 자동 제거 [{string.Join(", ", package.ActiveMenu.PrunedTagIds)}]",
-            ["SheetFieldSingleMapping"] = $"표준 시트 항목 풀 {masterPack.SheetFieldTemplate.Fields.Count}종 연동 / {mappedFieldClauseCount}개 조항 requiredFieldIds 단일 매핑 완료",
+            ["SheetFieldSingleMapping"] = $"표준 시트 항목 풀 {masterPack.SheetFieldTemplate.Fields.Count}종(핀제외 공유칸 {masterPack.SheetFieldTemplate.Fields.Count(f => f.ExcludeFromStickyPin)}종) 연동 / {mappedFieldClauseCount}개 조항 requiredFieldIds 단일 매핑 완료",
+            ["ScopePrerequisiteRules"] = $"선택특약 전제조건 규칙 {_scopePrerequisiteInference.Count}종 -> 현재 계약 {prerequisiteAttachedScopeCount}개 스코프에 총 {totalCompiledPrerequisites}건 부착 검증 PASS",
             ["ClosedSetWhitelistGuard"] = guardrailVerified ? "PASS (임의 생성 키워드 및 미사용 소거 태그 100% 차단 확인)" : "FAIL",
             ["ExclusionModeBreakdown"] = $"단서보호형(ConditionalWithException): {provisoProtectedCount}개, 절대면책(StrictShortCircuit): {strictShortCircuitCount}개",
             ["ExclusionScopeBreakdown"] = $"전체방문·질환면책(EncounterWide): {encounterWideCount}개, 세부항목한정면책(ItemSpecific): {itemSpecificCount}개",

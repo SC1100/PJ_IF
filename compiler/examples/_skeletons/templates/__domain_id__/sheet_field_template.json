@@ -10,6 +10,7 @@
       "writingGuide": "__STAGE1_STAGE2_FACT_RECORDING_GUIDE__",
       "questionHint": "__COLLOQUIAL_QUESTIONIZE_HINT__",
       "defaultDocHint": "__REFERENCE_DOCUMENT_CHECK_HINT__",
+      "excludeFromStickyPin": false,
       "triggerClauseRoles": [
         "Coverage",
         "Exclusion"

@@ -20,7 +20,8 @@ public sealed class ClauseActivationEngine
         ScoringRules scoring,
         EngineSettings engineSettings,
         IEnumerable<string> currentTurnLexicalTags,
-        IEnumerable<string> currentTurnSemanticTags)
+        IEnumerable<string> currentTurnSemanticTags,
+        DomainMasterTemplates? templates = null)
     {
         ArgumentNullException.ThrowIfNull(contract);
         ArgumentNullException.ThrowIfNull(version);
@@ -55,11 +56,18 @@ public sealed class ClauseActivationEngine
 
         sheet.ActivatedTags = cumulativeTags;
 
-        // 1) NotSubscribed 확정 특약 scopeId 집합 (Sticky/AlwaysOn/Linked보다 최우선 제외)
+        // 1) NotSubscribed 확정 특약 + 전제조건 일시 보류(Suppressed) 특약 scopeId 집합
+        //    (단, Suppressed는 RiderStates 원본을 건드리지 않으므로 이용자 번복·추가 시 즉시 복구됨)
         var notSubscribedScopes = sheet.ContractContext.RiderStates
             .Where(kvp => kvp.Value == RiderSubscriptionState.NotSubscribed)
             .Select(kvp => kvp.Key)
             .ToHashSet(StringComparer.Ordinal);
+
+        var directTurnSet = directTurnTags.ToHashSet(StringComparer.Ordinal);
+        var suppressedScopes = ScopePrerequisiteEvaluator.GetTemporarilySuppressedScopes(
+            contract,
+            sheet,
+            directTurnSet);
 
         var excludedByNotSubscribed = new List<string>();
         bool IsEligibleClause(string clauseId, out NormalizedClause? clause, out ClauseBookmarkGuide? bookmark)
@@ -79,6 +87,11 @@ public sealed class ClauseActivationEngine
                     excludedByNotSubscribed.Add(clauseId);
                 }
 
+                return false;
+            }
+
+            if (suppressedScopes.Contains(clause.ScopeId))
+            {
                 return false;
             }
 
@@ -131,11 +144,30 @@ public sealed class ClauseActivationEngine
             }
         }
 
-        // 3) Sticky Pin: NotApplicable 제외 모든 유효 시트 항목(Pending/Conflict/Filled/Unknown)의 sourceClauseIds 보호
+        // 3) Sticky Pin 슬림화:
+        //    - 실제 면책이 마킹된 TriggeredExclusionClauseIds는 항상 고정 보호
+        //    - 범용 공유 항목(excludeFromStickyPin == true: 내원경위·급여구분 등)으로 인한 무차별 전 조항 고정은 배제하고,
+        //      개별 구체 쟁점 항목(excludeFromStickyPin == false)의 sourceClauseIds만 고정하여 깔때기 수렴 보장
         var stickyPinnedIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var field in sheet.Fields)
         {
             if (field.Status == SheetFieldStatus.NotApplicable)
+            {
+                continue;
+            }
+
+            foreach (var exclusionClauseId in field.TriggeredExclusionClauseIds)
+            {
+                if (IsEligibleClause(exclusionClauseId, out _, out _))
+                {
+                    stickyPinnedIds.Add(exclusionClauseId);
+                }
+            }
+
+            var isBroadSharedField = templates is not null &&
+                                     templates.SheetFieldsById.TryGetValue(field.FieldId, out var tpl) &&
+                                     tpl.ExcludeFromStickyPin;
+            if (isBroadSharedField)
             {
                 continue;
             }

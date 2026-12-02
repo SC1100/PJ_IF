@@ -1,0 +1,335 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-29 23:03:05)
+  Sheet Log    : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-23-03-05.log
+  Main Log     : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-23-03-05.log
+================================================================
+
+[23:03:05.844] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:03:17.319] [Turn 1] 사용자 입력: 턱관절 장애로 mri 촬영
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : <ContextGathering>
+  상담 목적 : <턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 턱관절 장애로 인해 MRI 촬영을 진행한 상황임>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[23:03:25.734] [Turn 2] 사용자 입력: kb실손
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 턱관절 장애로 인해 MRI 촬영을 진행하였으며, 가입 상품은 KB개인실손의료비보험으로 확인됨>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <검사촬영>, <MRI영상>, <질병>
+  활성 조항 : <33개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (11개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <MRI 촬영 시행>
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <MRI 촬영 단일 건으로 입원 치료 정황 없음>
+  - <[NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>
+      내용: <MRI 촬영 외 주사나 약제 처방 언급 없음>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <MRI 촬영 외 도수치료 등 이학요법 언급 없음>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술이나 시술 내역 없음>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+
+[포착된 실무 쟁점 (4개)]
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)>
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)>
+  - <본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)>
+=====================================================
+
+[23:03:52.016] [Turn 3] 사용자 입력: 평소 증상으로 내원 후 의사 소견으로 촬영, 급여인지 비급여인지 모름
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : ActiveExploration
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 턱관절 장애 증상으로 내원하여 의사 소견에 따라 MRI 촬영을 진행하였으며, 비용의 급여/비급여 여부는 알지 못하는 상태임>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 검사촬영, MRI영상, 질병, <통원>, <급여>, <비급여>, <치료목적경계>
+  활성 조항 : <42개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (11개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: <평소 증상으로 내원하여 의사 소견에 따라 MRI 촬영 시행 (건강검진 목적 아님)>
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: MRI 촬영 단일 건으로 입원 치료 정황 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: MRI 촬영 외 주사나 약제 처방 언급 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 외 도수치료 등 이학요법 언급 없음
+  - [Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+  - <[Unknown]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <급여 및 비급여 구분 여부를 알지 못함>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술 내역 없음
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+
+[포착된 실무 쟁점 (4개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)
+=====================================================
+
+[23:04:26.180] [Turn 4] 사용자 입력: 1.아님 2.mri 촬영만
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : ActiveExploration
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자는 턱관절 장애 증상으로 내원하여 의사 소견에 따라 MRI 촬영을 진행하였으며, 산정특례 대상자가 아니며 MRI 촬영 외에 추가적인 약제 처방이나 치료는 받지 않았음. 비용의 급여/비급여 여부는 알지 못함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 검사촬영, MRI영상, 질병, 통원, 급여, 비급여, 치료목적경계, <비중증>, <약제투여>
+  활성 조항 : <48개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (11개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 평소 증상으로 내원하여 의사 소견에 따라 MRI 촬영 시행 (건강검진 목적 아님)
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: MRI 촬영 단일 건으로 입원 치료 정황 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: <MRI 촬영만 진행하였으며 약제 및 주사 투여 내역 없음>
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 외 도수치료 등 이학요법 언급 없음
+  - <[Filled]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <산정특례 대상 질환에 해당하지 않음>
+  - [Unknown] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 급여 및 비급여 구분 여부를 알지 못함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술 내역 없음
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <MRI 촬영 외에 약국 처방이나 추가 치료 내역 없음>
+  - [Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+
+[포착된 실무 쟁점 (4개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)
+=====================================================
+
+[23:05:31.558] [Turn 5] 사용자 입력: 1.연세대 치과대학병원 2.턱관절장애가 치과로 들어가서 비급여일 수도 있는 것으로 알고 있음
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : ActiveExploration
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자는 연세대 치과대학병원에서 턱관절 장애로 MRI 촬영을 진행하였으며, 해당 진료가 치과 영역에 해당하여 비급여일 가능성이 있다고 인지하고 있음.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 검사촬영, MRI영상, 질병, 통원, 급여, 비급여, 치료목적경계, 비중증, 약제투여, <치과한방>
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 평소 증상으로 내원하여 의사 소견에 따라 MRI 촬영 시행 (건강검진 목적 아님)
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: MRI 촬영 단일 건으로 입원 치료 정황 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: MRI 촬영만 진행하였으며 약제 및 주사 투여 내역 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 외 도수치료 등 이학요법 언급 없음
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 산정특례 대상 질환에 해당하지 않음
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <치과 진료 특성상 비급여일 가능성이 있다고 이용자가 언급함>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술 내역 없음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: MRI 촬영 외에 약국 처방이나 추가 치료 내역 없음
+  - <[Filled]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <방문 의료기관은 연세대 치과대학병원임>
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[Pending] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+
+[포착된 실무 쟁점 (5개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)
+  - <치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)>
+=====================================================
+
+[23:05:43.844] [Turn 6] 사용자 입력: 의사
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : ActiveExploration
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자는 연세대 치과대학병원에서 턱관절 장애로 MRI 촬영을 진행하였으며, 담당 의료진이 '의사'임을 확인하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 검사촬영, MRI영상, 질병, 통원, 급여, 비급여, 치료목적경계, 비중증, 약제투여, 치과한방
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 평소 증상으로 내원하여 의사 소견에 따라 MRI 촬영 시행 (건강검진 목적 아님)
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: MRI 촬영 단일 건으로 입원 치료 정황 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: MRI 촬영만 진행하였으며 약제 및 주사 투여 내역 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 외 도수치료 등 이학요법 언급 없음
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 산정특례 대상 질환에 해당하지 않음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 치과 진료 특성상 비급여일 가능성이 있다고 이용자가 언급함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술 내역 없음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: MRI 촬영 외에 약국 처방이나 추가 치료 내역 없음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <방문 의료기관은 연세대 치과대학병원이며, 진료 담당자는 의사임>
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[Filled]> 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: <치과대학병원에서 진료를 받았으나, 담당 의료진이 '의사'임을 확인하였으므로 치과치료 면책의 예외 요건(의사의 의료행위)을 충족함>
+
+[포착된 실무 쟁점 (5개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+
+[23:05:54.409] [Turn 7] 사용자 입력: 모름
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : ActiveExploration
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자는 연세대 치과대학병원에서 턱관절 장애로 MRI 촬영을 진행하였으며, 담당 의료진이 '의사'임을 확인하였습니다. 비급여 특약 가입 여부에 대해서는 모른다고 답변하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Unknown>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 검사촬영, MRI영상, 질병, 통원, 급여, 비급여, 치료목적경계, 비중증, 약제투여, 치과한방, <계약특칙>, <한도공제연장>
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 평소 증상으로 내원하여 의사 소견에 따라 MRI 촬영 시행 (건강검진 목적 아님)
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: MRI 촬영 단일 건으로 입원 치료 정황 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: MRI 촬영만 진행하였으며 약제 및 주사 투여 내역 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 외 도수치료 등 이학요법 언급 없음
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 산정특례 대상 질환에 해당하지 않음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 치과 진료 특성상 비급여일 가능성이 있다고 이용자가 언급함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술 내역 없음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: MRI 촬영 외에 약국 처방이나 추가 치료 내역 없음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 방문 의료기관은 연세대 치과대학병원이며, 진료 담당자는 의사임
+  - <[Unknown]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <비급여 관련 특별약관 가입 여부에 대해 모른다고 답변함>
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 치과대학병원에서 진료를 받았으나, 담당 의료진이 '의사'임을 확인하였으므로 치과치료 면책의 예외 요건(의사의 의료행위)을 충족함
+
+[포착된 실무 쟁점 (5개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+
+[23:06:57.620] [Turn 8] 사용자 입력: 치과질환(K00~K08)약관면첵 있음
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_230305_80db2c
+  현재 상태 : ActiveExploration
+  상담 목적 : 턱관절 장애 MRI 촬영에 대한 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자는 연세대 치과대학병원에서 턱관절 장애로 MRI 촬영을 진행하였으며, 담당 의료진이 '의사'임을 확인하였습니다. 이용자가 직접 치과질환(K00~K08) 약관 면책 사항이 있음을 언급하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unknown, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 검사촬영, MRI영상, 질병, 통원, 급여, 비급여, 치료목적경계, 비중증, 약제투여, 치과한방, 계약특칙, 한도공제연장
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 평소 증상으로 내원하여 의사 소견에 따라 MRI 촬영 시행 (건강검진 목적 아님)
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: MRI 촬영 단일 건으로 입원 치료 정황 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: MRI 촬영만 진행하였으며 약제 및 주사 투여 내역 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 외 도수치료 등 이학요법 언급 없음
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 산정특례 대상 질환에 해당하지 않음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 치과 진료 특성상 비급여일 가능성이 있다고 이용자가 언급함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 턱관절 장애 증상으로 인해 의료기관을 방문하여 MRI 촬영을 진행함
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술 내역 없음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: MRI 촬영 외에 약국 처방이나 추가 치료 내역 없음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 방문 의료기관은 연세대 치과대학병원이며, 진료 담당자는 의사임
+  - [Unknown] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 비급여 관련 특별약관 가입 여부에 대해 모른다고 답변함
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: <치과대학병원에서 진료를 받았으며 담당 의료진이 '의사'임을 확인하여 예외 요건을 충족하나, 이용자가 치과질환(K00~K08) 약관 면책 사항이 있음을 인지하고 언급함>
+
+[포착된 실무 쟁점 (5개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-mri)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_non_severe::art4-common-3-ga)
+  - 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+

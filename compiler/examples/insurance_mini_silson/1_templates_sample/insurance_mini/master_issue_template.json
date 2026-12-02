@@ -7,6 +7,7 @@
     {
       "issuePatternId": "issue_nutrient_offlabel_purpose",
       "title": "영양제·비타민제 식약처 허가사항 및 복합 투여 경계",
+      "governingFieldId": "field_medication_purpose",
       "triggerClauseRoles": [
         "Exclusion"
       ],
@@ -25,6 +26,7 @@
     {
       "issuePatternId": "issue_rehab_10sessions_improvement",
       "title": "도수·체외충격파 10회 초과 시 객관적 병변 호전 입증 경계",
+      "governingFieldId": "field_rehab_musculoskeletal",
       "triggerClauseRoles": [
         "Coverage"
       ],
@@ -43,6 +45,7 @@
     {
       "issuePatternId": "issue_sleep_apnea_g473",
       "title": "단순 코골음 면책 vs 수면무호흡증(G47.3) 예외 보상 경계",
+      "governingFieldId": "field_sleep_apnea_kcd",
       "triggerClauseRoles": [
         "Exclusion"
       ],

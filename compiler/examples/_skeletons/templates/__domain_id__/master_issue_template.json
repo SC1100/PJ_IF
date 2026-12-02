@@ -7,6 +7,7 @@
     {
       "issuePatternId": "issue___BOUNDARY_CASE__",
       "title": "__ISSUE_TITLE__",
+      "governingFieldId": "field___PRIMARY_FACT__",
       "triggerClauseRoles": [
         "Coverage",
         "Exclusion"

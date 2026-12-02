@@ -387,6 +387,29 @@
       "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
       "expectedExclusionScopeForTopExclusion": "EncounterWide",
       "expectedIssuePatternIds": []
+    },
+    {
+      "caseId": "GQ-20",
+      "userUtterance": "연세대 치과대학병원에서 턱관절 장애로 비급여 MRI를 찍었는데 실비 청구 되나요?",
+      "simulatedStage1SemanticTags": [
+        "치과한방",
+        "MRI영상",
+        "비급여",
+        "비중증",
+        "질병"
+      ],
+      "expectedClauseIds": [
+        "rider_non_severe::art4-mri-4-1",
+        "rider_non_severe::art4-disease-3-1"
+      ],
+      "expectedForbiddenTags": [
+        "급여"
+      ],
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
+      "expectedExclusionScopeForTopExclusion": "EncounterWide",
+      "expectedIssuePatternIds": [
+        "issue_dental_oriental_doctor_scope"
+      ]
     }
   ]
 }

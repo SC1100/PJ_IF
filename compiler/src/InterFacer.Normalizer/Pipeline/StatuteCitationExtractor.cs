@@ -24,6 +24,10 @@ public sealed class StatuteCitationExtractor : IStatuteCitationExtractor
         @"제\s*\d+\s*조(?:의\s*\d+)?\s*부터\s*제\s*\d+\s*조(?:의\s*\d+)?\s*까지|제\s*\d+\s*(?:조|장)(?:의\s*\d+)?(?:\s*제\s*\d+\s*항)?(?:\s*제\s*\d+\s*호)?|별표\s*\d+(?:의\s*\d+)?|\[별표\]",
         RegexOptions.Compiled);
 
+    private static readonly Regex SecondaryLawInParensRegex = new(
+        @"(?:동법\s*|같은\s*(?:법|영|규칙)\s*)?(?:시행령|시행규칙|법률)\s*[^)]*",
+        RegexOptions.Compiled);
+
     private static readonly Regex SameLawEnfRuleRegex = new(
         @"(?:동법|같은\s*법)\s*(?<subType>시행규칙|시행령)",
         RegexOptions.Compiled);
@@ -180,13 +184,14 @@ public sealed class StatuteCitationExtractor : IStatuteCitationExtractor
             var provisions = new List<string>();
             var rawCitation = match.Value;
 
-            // 1) 괄호 직후 이어지는 조/항/별표 체인 추출 (약관 내부 조항 오인 방지)
+            // 1) 괄호 직후 이어지는 조/항/별표 체인 추출 (괄호 내 타 하위법령 표기 제거 후 토큰화하여 오염 방지)
             var chainMatch = ImmediateProvisionChainRegex.Match(followingSlice);
             if (chainMatch.Success)
             {
                 var chainStr = chainMatch.Groups["chain"].Value;
                 rawCitation = (match.Value + " " + Regex.Replace(chainStr, @"\s+", " ").Trim()).Trim();
-                foreach (Match tok in ProvisionTokenRegex.Matches(chainStr))
+                var sanitizedChain = SecondaryLawInParensRegex.Replace(chainStr, string.Empty);
+                foreach (Match tok in ProvisionTokenRegex.Matches(sanitizedChain))
                 {
                     provisions.Add(NormalizeProvisionToken(tok.Value));
                 }
@@ -231,36 +236,47 @@ public sealed class StatuteCitationExtractor : IStatuteCitationExtractor
             .ToList();
 
         var slug = ResolveLawSlug(lawTitle);
-        var provKey = distinctProvisions.Count > 0
-            ? string.Join("_", distinctProvisions.Select(ToAsciiProvisionSlug))
-            : "general";
-
-        var statuteRefId = $"statute::{slug}::{provKey}";
         var category = ClassifyLawCategory(lawTitle);
 
-        if (!refMap.TryGetValue(statuteRefId, out var entry))
+        // 다중 계약 간 법령 사전(master_statute_template.json) 100% 재사용을 위해
+        // 복수 조문·별표가 한 문장에 연속 인용되더라도 개별 조·별표 단위 원자 좌표(statute::{slug}::{single_prov})로 분리 등록한다.
+        var atomicTargets = distinctProvisions.Count > 0
+            ? distinctProvisions.Select(p => (ProvKey: ToAsciiProvisionSlug(p), ProvList: new List<string> { p }))
+            : new[] { (ProvKey: "general", ProvList: new List<string>()) };
+
+        foreach (var (provKey, provList) in atomicTargets)
         {
-            entry = new StatuteReferenceEntry
+            var statuteRefId = $"statute::{slug}::{provKey}";
+
+            if (!refMap.TryGetValue(statuteRefId, out var entry))
             {
-                StatuteRefId = statuteRefId,
-                LawTitle = lawTitle,
-                LawCategory = category,
-                Provisions = distinctProvisions
-            };
-            refMap[statuteRefId] = entry;
-        }
+                entry = new StatuteReferenceEntry
+                {
+                    StatuteRefId = statuteRefId,
+                    LawTitle = lawTitle,
+                    LawCategory = category,
+                    Provisions = provList
+                };
+                refMap[statuteRefId] = entry;
+            }
+            else if (lawTitle.Length > entry.LawTitle.Length)
+            {
+                // 약관 내 조사 생략 표기('요양급여 기준에 관한 규칙')와 정식 표기('요양급여의 기준에 관한 규칙') 병합 시 정식 명칭 유지
+                entry.LawTitle = lawTitle;
+            }
 
-        if (!entry.RawCitations.Contains(rawCitation, StringComparer.Ordinal))
-        {
-            entry.RawCitations.Add(rawCitation);
-        }
+            if (!entry.RawCitations.Contains(rawCitation, StringComparer.Ordinal))
+            {
+                entry.RawCitations.Add(rawCitation);
+            }
 
-        if (!entry.CitedByClauseIds.Contains(clauseId, StringComparer.Ordinal))
-        {
-            entry.CitedByClauseIds.Add(clauseId);
-        }
+            if (!entry.CitedByClauseIds.Contains(clauseId, StringComparer.Ordinal))
+            {
+                entry.CitedByClauseIds.Add(clauseId);
+            }
 
-        clauseRefIds.Add(statuteRefId);
+            clauseRefIds.Add(statuteRefId);
+        }
     }
 
     private string ClassifyLawCategory(string lawTitle)

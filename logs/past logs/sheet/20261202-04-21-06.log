@@ -1,0 +1,115 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-02 04:21:06)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261202-04-21-06.log
+  Main Log     : D:\PJ_IF\logs\20261202-04-21-06.log
+================================================================
+
+[04:21:06.907] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_042106_2ffd64
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[04:21:41.682] [Turn 1] 사용자 입력: 보험 보장받을 수 있나 해서, 얼마전에 치과에 다녀왔거든 kb실손 보험이야
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_042106_2ffd64
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <치과 진료비의 실손보험 보장 여부 확인>
+  상황 요약 : <이용자가 최근 치과에 방문하여 진료를 받았으며, KB개인실손의료비보험의 보장 가능 여부를 문의함.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <치과한방>, <통원>
+  활성 조항 : <28개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (6개)]
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <치과 진료로 내원하였으므로 산정특례 중증질환 해당 사항 없음>
+  - <[Pending] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)>
+=====================================================
+
+[04:22:17.996] [Turn 2] 사용자 입력: 이가 시려서 갔더니 충치라길래 충치치료 받았어, 비급여던데
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_042106_2ffd64
+  현재 상태 : ActiveExploration
+  상담 목적 : 치과 진료비의 실손보험 보장 여부 확인
+  상황 요약 : <이용자가 치아 시림 증상으로 치과에 방문하여 충치 진단을 받고 충치 치료를 받았으며, 해당 비용이 비급여 항목임을 확인하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 치과한방, 통원, <비급여>, <질병>
+  활성 조항 : <32개>
+  단락 결격 : <단서 보호 차단>
+
+[상담 시트 항목 (7개)]
+  - <[Filled]> 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <치아 시림 증상으로 내원하여 충치 진단 후 충치 치료를 받음>
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <비급여 항목으로 발생>
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - <[NotApplicable]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <일반적인 충치 치료로 입원 치료에 해당하지 않음>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 치과 진료로 내원하였으므로 산정특례 중증질환 해당 사항 없음
+  - <[Filled]> 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) <[면책감지]>
+      내용: <충치 치료(치과치료 K00~K08 범위)를 받았으며, 해당 비용은 비급여임>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+
+[포착된 실무 쟁점 (3개)]
+  - 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)>
+  - <상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_non_severe::art4-disease-3-9)>
+=====================================================
+
+[04:23:16.318] [Turn 3] 사용자 입력: 진료만이 아니라 치료만 받고왔어, 약은 따로 없는데, 그 약관 가입돼있어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_042106_2ffd64
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 치과 진료비의 실손보험 보장 여부 확인
+  상황 요약 : <이용자가 치아 시림 증상으로 치과에 방문하여 충치 치료를 받았으며, 비용은 비급여 항목입니다. 입원 없이 통원 치료만 받았고 처방 약은 없으며, '비중증 비급여 실손의료비' 특별약관에 가입되어 있음을 확인했습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 치과한방, 통원, 비급여, 질병, <약제투여>
+  활성 조항 : <34개>
+  단락 결격 : <해당없음>
+
+[상담 시트 항목 (9개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 치아 시림 증상으로 내원하여 충치 진단 후 충치 치료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목으로 발생
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <입원 없이 통원하여 치료만 받았으며, 처방 약은 없음>
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 일반적인 충치 치료로 입원 치료에 해당하지 않음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 치과 진료로 내원하였으므로 산정특례 중증질환 해당 사항 없음
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]
+      내용: 충치 치료(치과치료 K00~K08 범위)를 받았으며, 해당 비용은 비급여임
+  - <[NotApplicable]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <일반적인 치과 통원 치료로, 응급실 방문이나 타 보험 처리 등의 특이사항 없음>
+  - <[NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>
+      내용: <처방 약이나 주사 치료 내역이 없음>
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <충치 치료를 위해 내원하였으며, 별도의 영상 촬영이나 건강검진 내역 언급 없음>
+
+[포착된 실무 쟁점 (1개)]
+  - 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계 (issue_dental_oriental_doctor_scope <- rider_non_severe::art4-disease-3-1)
+=====================================================
+

@@ -1,6 +1,6 @@
 {
   "domainId": "insurance",
-  "version": "3.3.0",
+  "version": "3.5.0",
   "description": "정규화기(InterFacer.Normalizer)가 하드코딩 없이 주입받아 원문으로부터 태그·링크·법령색인·메뉴판을 자동 생성하는 다중 스코프 표준 프로세스 규칙",
   "articleInclusionPolicy": {
     "domainCompilationPurpose": "보험금 청구·보상 상담 인터페이스: 이용자의 구체적 사고·질병·진료 상황에 대해 보장 대상 여부, 공제·한도 계산, 면책·예외 요건, 청구 구비서류·지급절차, 알릴 의무·사기·시효·다수보험 여부를 대화로 좁혀 판별하기 위한 규범 데이터를 컴파일한다.",
@@ -112,9 +112,221 @@
       "matchInCoverageItem": "자기공명영상진단",
       "onlyForRoles": ["Coverage"],
       "addTag": "MRI영상"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "자기공명영상진단",
+      "onlyForRoles": ["Coverage"],
+      "addTag": "상해"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "자기공명영상진단",
+      "onlyForRoles": ["Coverage"],
+      "addTag": "질병"
+    },
+    {
+      "matchInScopeOrParent": null,
+      "matchInCoverageItem": "자기공명영상진단",
+      "onlyForRoles": ["Exclusion"],
+      "onlyWhenLayer3Empty": true,
+      "addTag": "검사촬영"
+    }
+  ],
+  "scopePrerequisiteInference": [
+    {
+      "matchInScopeDisplayName": "비급여",
+      "onlyNonMandatory": true,
+      "prerequisite": {
+        "fieldId": "field_cost_category",
+        "suppressWhenFieldNotApplicable": true,
+        "suppressWhenFilledContainsAny": [
+          "요양급여 대상",
+          "건강보험 급여",
+          "국민건강보험 급여",
+          "급여 본인부담금만",
+          "급여만",
+          "급여 단독",
+          "전액 급여",
+          "모두 급여",
+          "급여 항목으로만",
+          "급여 항목만",
+          "급여 칸",
+          "비급여 없음",
+          "비급여 내역 없음",
+          "비급여 항목 없음",
+          "비급여 발생 없음",
+          "비급여 해당 없음",
+          "비급여 해당없음",
+          "비급여는 없",
+          "비급여가 없"
+        ],
+        "negatedPhrasesToStrip": [
+          "비급여 없음",
+          "비급여 내역 없음",
+          "비급여 항목 없음",
+          "비급여 비용 없음",
+          "비급여 발생 없음",
+          "비급여 금액 없음",
+          "비급여 해당 없음",
+          "비급여 해당없음",
+          "비급여는 해당 없",
+          "비급여에 해당하지 않",
+          "비급여는 없",
+          "비급여가 없",
+          "비급여 없이",
+          "비급여 아님",
+          "비급여가 아님",
+          "비급여가 아닌",
+          "비급여는 아니",
+          "비급여가 아니",
+          "비급여 아니",
+          "비급여 제외"
+        ],
+        "keepActiveWhenFilledContainsAny": [
+          "비급여"
+        ],
+        "reopenWhenDirectTagIn": [
+          "비급여"
+        ]
+      }
+    },
+    {
+      "matchInScopeDisplayName": "(중증 비급여",
+      "onlyNonMandatory": true,
+      "prerequisite": {
+        "fieldId": "field_severe_disease_status",
+        "suppressWhenFieldNotApplicable": true,
+        "suppressWhenFilledContainsAny": [
+          "해당하지 않",
+          "해당 없음",
+          "해당없음",
+          "미해당",
+          "비대상",
+          "산정특례 대상이 아님",
+          "산정특례 대상 아님",
+          "산정특례 대상이 아니",
+          "산정특례 아님",
+          "산정특례가 아님",
+          "중증질환 아님",
+          "중증질환이 아님",
+          "중증질환에 해당하지",
+          "무관",
+          "일반 질환",
+          "일반 질병",
+          "일반 상병"
+        ],
+        "negatedPhrasesToStrip": [
+          "산정특례 대상 질환에는 해당하지 않",
+          "산정특례 대상 질환에 해당하지 않",
+          "산정특례 대상 중증질환에 해당하지 않",
+          "산정특례 대상 중증질환 치료에 해당하지 않",
+          "산정특례 대상 중증질환과 무관",
+          "산정특례 대상 질환과 무관",
+          "산정특례와 무관",
+          "산정특례 무관",
+          "산정특례 대상이 아님",
+          "산정특례 대상 아님",
+          "산정특례 대상이 아니",
+          "산정특례 대상 아니",
+          "산정특례 아님",
+          "산정특례가 아님",
+          "산정특례가 아니",
+          "산정특례는 아니",
+          "산정특례 해당 없음",
+          "산정특례 해당없음",
+          "산정특례 미해당",
+          "산정특례 비대상",
+          "산정특례 제외",
+          "산정특례 등록 없음",
+          "산정특례 등록 내역 없음",
+          "산정특례 미등록",
+          "산정특례 미적용",
+          "산정특례 없",
+          "산정특례는 없",
+          "산정특례가 없",
+          "산정특례같은거 없",
+          "중증질환 아님",
+          "중증질환이 아님",
+          "중증질환 아니",
+          "중증질환에 해당하지"
+        ],
+        "keepActiveWhenFilledContainsAny": [
+          "산정특례 등록",
+          "산정특례 적용",
+          "산정특례 대상",
+          "산정특례 암",
+          "산정특례 질환",
+          "산정특례 중증",
+          "산정특례 환자",
+          "산정특례 치료"
+        ],
+        "reopenWhenDirectTagIn": [
+          "산정특례중증"
+        ]
+      }
+    },
+    {
+      "matchInScopeDisplayName": "국민건강보험 미가입자",
+      "onlyNonMandatory": true,
+      "prerequisite": {
+        "fieldId": "field_cost_category",
+        "suppressWhenFieldNotApplicable": true,
+        "suppressWhenFilledContainsAny": [
+          "요양급여",
+          "국민건강보험 급여",
+          "건강보험 급여",
+          "국민건강보험 적용",
+          "건강보험 적용",
+          "건보 적용",
+          "의료급여 적용",
+          "급여 본인부담금"
+        ],
+        "negatedPhrasesToStrip": [
+          "미적용 없음",
+          "미적용 내역 없음",
+          "미적용 해당 없음",
+          "미적용 해당없음",
+          "미적용 아님",
+          "미적용이 아님",
+          "미적용 아니",
+          "미적용 대상 아님",
+          "미가입 아님",
+          "미가입이 아님",
+          "미가입자 아님",
+          "미가입 해당 없음",
+          "미가입 해당없음",
+          "미가입 아니",
+          "일반수가 없음",
+          "일반수가 아님",
+          "일반수가 해당 없음"
+        ],
+        "keepActiveWhenFilledContainsAny": [
+          "미가입",
+          "미적용",
+          "일반수가",
+          "적용 제외",
+          "적용제외",
+          "건강보험 제외",
+          "건보 제외",
+          "자격 상실",
+          "무보험"
+        ],
+        "reopenWhenDirectTagIn": [
+          "건보미적용감면"
+        ]
+      }
     }
   ],
   "autoLinkingRules": [
+    {
+      "ruleId": "link_to_scope_mri_definition",
+      "whenClauseRoleIn": ["Coverage", "Exclusion"],
+      "whenTextContainsAny": ["자기공명영상진단을 받", "(3)비급여 자기공명영상진단"],
+      "targetClauseRole": "Definition",
+      "targetTextMustContain": "[자기공명영상진단]",
+      "sameScopeOnly": true
+    },
     {
       "ruleId": "link_to_scope_limit",
       "whenTextContainsAny": ["제5조(보험가입금액 한도 등)", "제5조에서 정한", "연간 보험가입금액의 한도"],

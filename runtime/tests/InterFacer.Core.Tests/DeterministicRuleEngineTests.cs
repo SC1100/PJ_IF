@@ -33,7 +33,7 @@ public sealed class DeterministicRuleEngineTests
             File.ReadAllText(goldenPath),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
 
-        Assert.Equal(19, suite.Queries.Count);
+        Assert.Equal(20, suite.Queries.Count);
 
         var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
         var activationEngine = new ClauseActivationEngine();
@@ -521,6 +521,126 @@ public sealed class DeterministicRuleEngineTests
         Assert.Null(sheet.Fields[0].ConflictingContent);
         Assert.False(resolvedDir.ShortCircuitExcluded);
         Assert.Equal(new[] { "field_cost_category" }, resolvedDir.DecisiveUnknownFieldIds);
+    }
+
+    [Fact]
+    public void AlphaTestRegressions_ReversibleRiderPrerequisites_FunnelStickyPin_AndClosedFieldIssueCleanup()
+    {
+        var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
+        var activationEngine = new ClauseActivationEngine();
+        var sheetComposer = new SheetComposer();
+        var scanner = new VersionAndRiderScanner();
+        var evaluator = new SheetRuleEvaluator();
+        var engineSettings = new EngineSettings
+        {
+            MaxActiveClauses = 24,
+            MaxActivatedClausesHardCap = 48,
+            EnableLazyRiderResolution = true
+        };
+
+        var sheet = ConsultationSheet.CreateNew("sess_alpha_reversible");
+        ContractCatalogMatcher.InitializeContractContext(sheet, _kbContract);
+
+        // 1) 목디스크 입원 + 온열 물리치료 초반 진입: 수술/보조기 같은 미언급 Layer 1 항목(field_surgical_functional_purpose)이 열리지 않아야 함
+        var turn1Lex = matcher.MatchUtterance("목디스크 진단을 받고 입원해서 찜질 물리치료를 받았어");
+        var turn1Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, turn1Lex, new[] { "질병", "입원", "재활물리치료", "비급여", "비중증" }, _insuranceTemplates);
+        sheetComposer.Compose(sheet, turn1Act.ActiveClauses, _insuranceTemplates);
+
+        Assert.DoesNotContain(sheet.Fields, f => f.FieldId == "field_surgical_functional_purpose");
+
+        // 2) 일반 질환(목디스크) 확정 -> field_severe_disease_status = NotApplicable 마감 시
+        //    rider_severe_non_covered는 일시 보류되되 RiderStates 원본(Unasked)은 보존되고, rider_non_severe_non_covered만 질문 대상이 됨
+        SheetRuleEvaluator.ApplyFieldUpdates(sheet, new SheetEvaluationInput
+        {
+            FieldUpdates = new[]
+            {
+                new SheetFieldUpdateInput
+                {
+                    FieldId = "field_severe_disease_status",
+                    Status = SheetFieldStatus.NotApplicable,
+                    RecordedContent = "목디스크 일반 질환으로 산정특례 대상 아님"
+                },
+                new SheetFieldUpdateInput
+                {
+                    FieldId = "field_cost_category",
+                    Status = SheetFieldStatus.Filled,
+                    RecordedContent = "비급여 항목 발생"
+                }
+            }
+        });
+
+        var turn2Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, Array.Empty<string>(), Array.Empty<string>(), _insuranceTemplates);
+        var turn2Scan = scanner.Scan(_kbContract, sheet, turn2Act.ActiveClauses, engineSettings);
+        evaluator.Evaluate(sheet, turn2Act.ActiveClauses, turn2Scan, _insuranceTemplates, engineSettings);
+
+        Assert.DoesNotContain(turn2Act.ActiveClauses, c => c.Clause.ScopeId == "rider_severe_non_covered");
+        Assert.Equal(new[] { "rider_non_severe_non_covered" }, turn2Scan.PendingRiderScopeIds);
+        Assert.Equal(RiderSubscriptionState.Unasked, sheet.ContractContext.RiderStates["rider_severe_non_covered"]);
+        Assert.DoesNotContain(sheet.DetectedIssues, i => i.IssueId == "issue_severe_disease_causality");
+
+        // 범용 공유 항목(field_cost_category, excludeFromStickyPin=true) 때문에 모든 조항이 무차별 Pin 되지 않아야 함
+        var costField = sheet.Fields.Single(f => f.FieldId == "field_cost_category");
+        Assert.NotEmpty(costField.SourceClauseIds);
+
+        // 3) 영수증 확인 결과 "급여 대상" 단독으로 정정된 경우 -> 비급여 특약 전체가 일시 보류되어 특약 질문이 0개가 됨
+        SheetRuleEvaluator.ApplyFieldUpdates(sheet, new SheetEvaluationInput
+        {
+            FieldUpdates = new[]
+            {
+                new SheetFieldUpdateInput
+                {
+                    FieldId = "field_cost_category",
+                    Status = SheetFieldStatus.Filled,
+                    RecordedContent = "영수증 확인 결과 전액 급여 대상 항목임"
+                },
+                new SheetFieldUpdateInput
+                {
+                    FieldId = "field_admission_stay_details",
+                    Status = SheetFieldStatus.NotApplicable,
+                    RecordedContent = "입원 없이 2시간 수액 후 귀가"
+                }
+            }
+        });
+
+        var turn3Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, new[] { "급여" }, Array.Empty<string>(), _insuranceTemplates);
+        var turn3Scan = scanner.Scan(_kbContract, sheet, turn3Act.ActiveClauses, engineSettings);
+        evaluator.Evaluate(sheet, turn3Act.ActiveClauses, turn3Scan, _insuranceTemplates, engineSettings);
+
+        Assert.False(turn3Scan.RequireRiderResolution);
+        Assert.Empty(turn3Scan.PendingRiderScopeIds);
+        // 입원이 NotApplicable로 닫히면 입원 적정성 쟁점(issue_voluntary_admission)도 자동 정리되어야 함
+        Assert.DoesNotContain(sheet.DetectedIssues, i => i.IssueId == "issue_voluntary_admission");
+
+        // 4) [번복·복구 검증] 뒤늦게 "영수증 뒷장에 비급여도 있고 사실 암 산정특례 합병증 치료였다"고 추가 발화 시
+        //    보류되었던 rider_severe_non_covered와 rider_non_severe_non_covered가 즉시 복구되어야 함!
+        SheetRuleEvaluator.ApplyFieldUpdates(sheet, new SheetEvaluationInput
+        {
+            FieldUpdates = new[]
+            {
+                new SheetFieldUpdateInput
+                {
+                    FieldId = "field_cost_category",
+                    Status = SheetFieldStatus.Filled,
+                    RecordedContent = "급여 대상 항목 외에 비급여 치료비도 함께 있음"
+                }
+            }
+        });
+
+        var turn4Act = activationEngine.Activate(
+            _kbContract, _kbVersion, sheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, new[] { "비급여", "산정특례중증" }, Array.Empty<string>(), _insuranceTemplates);
+        var turn4Scan = scanner.Scan(_kbContract, sheet, turn4Act.ActiveClauses, engineSettings);
+
+        Assert.Equal(SheetFieldStatus.Pending, sheet.Fields.Single(f => f.FieldId == "field_severe_disease_status").Status);
+        Assert.Contains(turn4Act.ActiveClauses, c => c.Clause.ScopeId == "rider_severe_non_covered");
+        Assert.Contains("rider_severe_non_covered", turn4Scan.PendingRiderScopeIds);
+        Assert.Contains("rider_non_severe_non_covered", turn4Scan.PendingRiderScopeIds);
     }
 
     private sealed class GoldenSuiteDto

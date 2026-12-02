@@ -23,6 +23,8 @@ public sealed class ContractMenuCompiler : IContractMenuCompiler
         IReadOnlyList<PolicyMetadataDocument> versionMetadatas,
         MasterTemplatePack masterPack)
     {
+        AttachScopePrerequisites(manifest);
+
         var masterTags = masterPack.TagTemplate.Tags
             .Concat(manifest.CustomTagExtensions)
             .GroupBy(t => t.TagId, StringComparer.Ordinal)
@@ -103,5 +105,46 @@ public sealed class ContractMenuCompiler : IContractMenuCompiler
             SingleCharKoreanParticles = _rulesConfig.SingleCharKoreanParticles.ToList(),
             MenuItems = menuItems
         };
+    }
+
+    private void AttachScopePrerequisites(ProductManifestDocument manifest)
+    {
+        if (_rulesConfig.ScopePrerequisiteInference.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var scope in manifest.Scopes)
+        {
+            foreach (var rule in _rulesConfig.ScopePrerequisiteInference)
+            {
+                if (rule.OnlyNonMandatory && scope.IsMandatory)
+                {
+                    continue;
+                }
+
+                if (string.IsNullOrWhiteSpace(rule.MatchInScopeDisplayName) ||
+                    !scope.DisplayName.Contains(rule.MatchInScopeDisplayName, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (string.IsNullOrWhiteSpace(rule.Prerequisite.FieldId) ||
+                    scope.Prerequisites.Any(p => string.Equals(p.FieldId, rule.Prerequisite.FieldId, StringComparison.Ordinal)))
+                {
+                    continue;
+                }
+
+                scope.Prerequisites.Add(new ScopePrerequisiteRule
+                {
+                    FieldId = rule.Prerequisite.FieldId,
+                    SuppressWhenFieldNotApplicable = rule.Prerequisite.SuppressWhenFieldNotApplicable,
+                    SuppressWhenFilledContainsAny = rule.Prerequisite.SuppressWhenFilledContainsAny.ToList(),
+                    NegatedPhrasesToStrip = rule.Prerequisite.NegatedPhrasesToStrip.ToList(),
+                    KeepActiveWhenFilledContainsAny = rule.Prerequisite.KeepActiveWhenFilledContainsAny.ToList(),
+                    ReopenWhenDirectTagIn = rule.Prerequisite.ReopenWhenDirectTagIn.ToList()
+                });
+            }
+        }
     }
 }

@@ -14,49 +14,284 @@
       "scopeId": "base",
       "scopeType": "BaseContract",
       "displayName": "KB개인실손의료비보험 보통약관 (급여 실손의료비)",
-      "isMandatory": true
+      "isMandatory": true,
+      "prerequisites": []
     },
     {
       "scopeId": "addendum_y2k",
       "scopeType": "Addendum",
       "displayName": "날짜인식오류 보장제외 추가약관",
-      "isMandatory": true
+      "isMandatory": true,
+      "prerequisites": []
     },
     {
       "scopeId": "rider_severe_non_covered",
       "scopeType": "Rider",
       "displayName": "실손의료보험 특별약관1(중증 비급여 실손의료비)",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": [
+        {
+          "fieldId": "field_cost_category",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "요양급여 대상",
+            "건강보험 급여",
+            "국민건강보험 급여",
+            "급여 본인부담금만",
+            "급여만",
+            "급여 단독",
+            "전액 급여",
+            "모두 급여",
+            "급여 항목으로만",
+            "급여 항목만",
+            "급여 칸",
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 항목 없음",
+            "비급여 발생 없음",
+            "비급여 해당 없음",
+            "비급여 해당없음",
+            "비급여는 없",
+            "비급여가 없"
+          ],
+          "negatedPhrasesToStrip": [
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 항목 없음",
+            "비급여 비용 없음",
+            "비급여 발생 없음",
+            "비급여 금액 없음",
+            "비급여 해당 없음",
+            "비급여 해당없음",
+            "비급여는 해당 없",
+            "비급여에 해당하지 않",
+            "비급여는 없",
+            "비급여가 없",
+            "비급여 없이",
+            "비급여 아님",
+            "비급여가 아님",
+            "비급여가 아닌",
+            "비급여는 아니",
+            "비급여가 아니",
+            "비급여 아니",
+            "비급여 제외"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "비급여"
+          ],
+          "reopenWhenDirectTagIn": [
+            "비급여"
+          ]
+        },
+        {
+          "fieldId": "field_severe_disease_status",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "해당하지 않",
+            "해당 없음",
+            "해당없음",
+            "미해당",
+            "비대상",
+            "산정특례 대상이 아님",
+            "산정특례 대상 아님",
+            "산정특례 대상이 아니",
+            "산정특례 아님",
+            "산정특례가 아님",
+            "중증질환 아님",
+            "중증질환이 아님",
+            "중증질환에 해당하지",
+            "무관",
+            "일반 질환",
+            "일반 질병",
+            "일반 상병"
+          ],
+          "negatedPhrasesToStrip": [
+            "산정특례 대상 질환에는 해당하지 않",
+            "산정특례 대상 질환에 해당하지 않",
+            "산정특례 대상 중증질환에 해당하지 않",
+            "산정특례 대상 중증질환 치료에 해당하지 않",
+            "산정특례 대상 중증질환과 무관",
+            "산정특례 대상 질환과 무관",
+            "산정특례와 무관",
+            "산정특례 무관",
+            "산정특례 대상이 아님",
+            "산정특례 대상 아님",
+            "산정특례 대상이 아니",
+            "산정특례 대상 아니",
+            "산정특례 아님",
+            "산정특례가 아님",
+            "산정특례가 아니",
+            "산정특례는 아니",
+            "산정특례 해당 없음",
+            "산정특례 해당없음",
+            "산정특례 미해당",
+            "산정특례 비대상",
+            "산정특례 제외",
+            "산정특례 등록 없음",
+            "산정특례 등록 내역 없음",
+            "산정특례 미등록",
+            "산정특례 미적용",
+            "산정특례 없",
+            "산정특례는 없",
+            "산정특례가 없",
+            "산정특례같은거 없",
+            "중증질환 아님",
+            "중증질환이 아님",
+            "중증질환 아니",
+            "중증질환에 해당하지"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "산정특례 등록",
+            "산정특례 적용",
+            "산정특례 대상",
+            "산정특례 암",
+            "산정특례 질환",
+            "산정특례 중증",
+            "산정특례 환자",
+            "산정특례 치료"
+          ],
+          "reopenWhenDirectTagIn": [
+            "산정특례중증"
+          ]
+        }
+      ]
     },
     {
       "scopeId": "rider_non_severe_non_covered",
       "scopeType": "Rider",
       "displayName": "실손의료보험 특별약관2(비중증 비급여 실손의료비)",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": [
+        {
+          "fieldId": "field_cost_category",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "요양급여 대상",
+            "건강보험 급여",
+            "국민건강보험 급여",
+            "급여 본인부담금만",
+            "급여만",
+            "급여 단독",
+            "전액 급여",
+            "모두 급여",
+            "급여 항목으로만",
+            "급여 항목만",
+            "급여 칸",
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 항목 없음",
+            "비급여 발생 없음",
+            "비급여 해당 없음",
+            "비급여 해당없음",
+            "비급여는 없",
+            "비급여가 없"
+          ],
+          "negatedPhrasesToStrip": [
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 항목 없음",
+            "비급여 비용 없음",
+            "비급여 발생 없음",
+            "비급여 금액 없음",
+            "비급여 해당 없음",
+            "비급여 해당없음",
+            "비급여는 해당 없",
+            "비급여에 해당하지 않",
+            "비급여는 없",
+            "비급여가 없",
+            "비급여 없이",
+            "비급여 아님",
+            "비급여가 아님",
+            "비급여가 아닌",
+            "비급여는 아니",
+            "비급여가 아니",
+            "비급여 아니",
+            "비급여 제외"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "비급여"
+          ],
+          "reopenWhenDirectTagIn": [
+            "비급여"
+          ]
+        }
+      ]
     },
     {
       "scopeId": "rider_couple",
       "scopeType": "EligibilityRider",
       "displayName": "부부가입 특별약관",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": []
     },
     {
       "scopeId": "rider_family",
       "scopeType": "EligibilityRider",
       "displayName": "가족가입 특별약관",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": []
     },
     {
       "scopeId": "rider_family_ext",
       "scopeType": "EligibilityRider",
       "displayName": "가족확장 특별약관",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": []
     },
     {
       "scopeId": "rider_nhis_non_subscriber",
       "scopeType": "EligibilityRider",
       "displayName": "국민건강보험 미가입자 특별약관",
-      "isMandatory": false
+      "isMandatory": false,
+      "prerequisites": [
+        {
+          "fieldId": "field_cost_category",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "요양급여",
+            "국민건강보험 급여",
+            "건강보험 급여",
+            "국민건강보험 적용",
+            "건강보험 적용",
+            "건보 적용",
+            "의료급여 적용",
+            "급여 본인부담금"
+          ],
+          "negatedPhrasesToStrip": [
+            "미적용 없음",
+            "미적용 내역 없음",
+            "미적용 해당 없음",
+            "미적용 해당없음",
+            "미적용 아님",
+            "미적용이 아님",
+            "미적용 아니",
+            "미적용 대상 아님",
+            "미가입 아님",
+            "미가입이 아님",
+            "미가입자 아님",
+            "미가입 해당 없음",
+            "미가입 해당없음",
+            "미가입 아니",
+            "일반수가 없음",
+            "일반수가 아님",
+            "일반수가 해당 없음"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "미가입",
+            "미적용",
+            "일반수가",
+            "적용 제외",
+            "적용제외",
+            "건강보험 제외",
+            "건보 제외",
+            "자격 상실",
+            "무보험"
+          ],
+          "reopenWhenDirectTagIn": [
+            "건보미적용감면"
+          ]
+        }
+      ]
     }
   ],
   "versions": [

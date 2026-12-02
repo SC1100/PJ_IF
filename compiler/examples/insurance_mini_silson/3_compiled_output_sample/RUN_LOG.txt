@@ -1,4 +1,4 @@
-﻿=========================================================================
+=========================================================================
  InterFacer.Normalizer — 약관 정규화 · 시트 단일 매핑 · 메뉴판 컴파일러
 =========================================================================
 - 작업 루트          : D:\PJ_IF
@@ -6,84 +6,84 @@
 - 순수 원문 소스     : D:\PJ_IF\compiler/examples/insurance_mini_silson/2_source_sample/source.json
 
 [1] 무결성·시트 매핑·불용 태그 소거·화이트리스트 검증 (Integrity & Guardrail)
+  - ArticleInclusionPolicy      : 조문 한정 도메인 선별 기준 검증 PASS (applyOnlyTo=ArticleClausesOnly, 수록 범주 3종 / 패스 범주 2종)
   - TotalNormalizedClauses      : 14개 (비규범 제외 블록: 3개)
   - VerbatimExactMatch          : 14/14 (원문 변형 0건)
   - ActiveContractMenuCompiled  : 마스터 18종 -> 계약 메뉴판 16종 (L1:6, L2:6, L3:4) / 불용 2종 자동 제거 [치아보철임플란트, 운전자형사합의]
-  - SheetFieldSingleMapping     : 표준 시트 항목 풀 6종 연동 / 9개 조항 requiredFieldIds 단일 매핑 완료
+  - SheetFieldSingleMapping     : 표준 시트 항목 풀 6종(핀제외 공유칸 2종) 연동 / 9개 조항 requiredFieldIds 단일 매핑 완료
+  - ScopePrerequisiteRules      : 선택특약 전제조건 규칙 1종 -> 현재 계약 2개 스코프에 총 2건 부착 검증 PASS
   - ClosedSetWhitelistGuard     : PASS (임의 생성 키워드 및 미사용 소거 태그 100% 차단 확인)
   - ExclusionModeBreakdown      : 단서보호형(ConditionalWithException): 3개, 절대면책(StrictShortCircuit): 4개
   - ExclusionScopeBreakdown     : 전체방문·질환면책(EncounterWide): 4개, 세부항목한정면책(ItemSpecific): 3개
-  - ExternalStatutesIndexed     : 고유 법령·고시 11종 / 세부 인용 항목 16건
-  - StatuteDictionaryCoverage   : 공통 법령 사전 3종 보유 (외장 거대별표 1종 검증 PASS) -> 현재 계약 인용 16건 중 사전 매칭 3건 / 미등록 후보 큐 13건 분리
+  - ExternalStatutesIndexed     : 고유 법령·고시 11종 / 세부 인용 항목 22건
+  - StatuteDictionaryCoverage   : 공통 법령 사전 5종 보유 (외장 거대별표 1종 검증 PASS) -> 현재 계약 인용 22건 중 사전 매칭 5건 / 미등록 후보 큐 17건 분리
   - NewLexiconCandidatesQueued  : 3건 (개별 metadata 오염 없이 템플릿 후보 큐 분리)
   => 결과: PASS (오류 0건)
 
 [2] 외부 법령·시행령·시행규칙·고시 인용 색인 (external_refs.json)
   - [고시_기준] 건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수 : (조문 미특정 일반 인용) (인용 조항 1개)
   - [법률] 국가유공자 등 예우 및 지원에 관한 법률 : (조문 미특정 일반 인용) (인용 조항 2개)
-  - [시행규칙] 국민건강보험 요양급여의 기준에 관한 규칙 : 제9조제1항, 별표2 (인용 조항 2개)
+  - [시행규칙] 국민건강보험 요양급여의 기준에 관한 규칙 : 별표2, 제9조제1항 (인용 조항 2개)
   - [법률] 국민건강보험법 : 제42조제1항제2호, 제42조제1항제3호, 제42조제1항제4호, 제42조제1항제5호, 제42조제2항 (인용 조항 2개)
-  - [시행규칙] 국민건강보험법 시행규칙 : 제16조, 별표6 (인용 조항 1개)
+  - [시행규칙] 국민건강보험법 시행규칙 : 별표6, 제16조 (인용 조항 1개)
   - [법률] 독립유공자 예우에 관한 법률 : (조문 미특정 일반 인용) (인용 조항 2개)
   - [법률] 민법 : 제768조 (인용 조항 2개)
   - [법률] 의료급여법 : (조문 미특정 일반 인용) (인용 조항 2개)
-  - [시행령] 의료급여법 시행령 : 제13조, 별표1 (인용 조항 1개)
-  - [법률] 의료법 : 제3조, 제3조의4, 제3조의3, 제3조제2항 (인용 조항 3개)
+  - [시행령] 의료급여법 시행령 : 별표1, 제13조 (인용 조항 1개)
+  - [법률] 의료법 : 제3조, 제3조의3, 제3조의4, 제3조제2항 (인용 조항 3개)
   - [고시_기준] 의약품등 분류번호에 관한 규정 : (조문 미특정 일반 인용) (인용 조항 1개)
 
 [3] 순수 책갈피 리콜 & C# 최소 상담 시트 동적 조립 시뮬레이션 (10/10 통과, 100%)
   [PASS] GQ-01_P02-P10_급여_상해_입원수술 | 발화: "길에서 넘어져 다쳐서 정형외과 입원하고 수술받았는데 급여 본인부담금 청구되나요?"
          선매칭 태그  : [입원, 수술시술, 급여, 상해]
          활성 조항    : [base::art3-injury-1, base::art5-1to3, base::att1-admission, rider_severe::art3-3major-1, base::art4-disease-3-6, rider_severe::art2-musculo, rider_severe::art2-injection]
-         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal, field_admin_or_subitem_cost]
+         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal]
          최상위 면책  : Mode=StrictShortCircuit, Scope=ItemSpecific
   [PASS] GQ-02_P20-B05_비중증_비급여_도수치료_면책 | 발화: "일반 비중증 허리디스크 질병으로 비급여 도수치료 받았는데 보상되나요?"
          선매칭 태그  : [비급여, 질병, 비중증, 근골격계도수체외충격파]
-         활성 조항    : [rider_non_severe::art4-disease-3-17, rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_severe::art4-disease-3-2, base::art4-disease-3-6, base::art4bis-1, rider_severe::art2-2-junyong, rider_severe::art2-injection]
-         조립 시트칸  : [field_treatment_context, field_rehab_musculoskeletal, field_medication_purpose, field_admin_or_subitem_cost, field_contract_scope_or_special_exclusion]
+         활성 조항    : [rider_non_severe::art4-disease-3-17, rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_severe::art4-disease-3-2, base::art4-disease-3-6, base::art4bis-1, rider_severe::art2-2-junyong, rider_severe::art2-injection, rider_severe::art4-common-1-sleep, rider_severe::art4-common-3-vaccine, base::art3-injury-1, base::art5-1to3, base::att1-admission]
+         조립 시트칸  : [field_treatment_context, field_rehab_musculoskeletal, field_medication_purpose]
          최상위 면책  : Mode=StrictShortCircuit, Scope=ItemSpecific
   [PASS] GQ-03_P04_중증_산정특례_도수치료_파이프표 | 발화: "중증 산정특례 암환자인데 통원하면서 비급여 도수치료 15회째 받고 있어요"
          선매칭 태그  : [통원, 비급여, 중증, 근골격계도수체외충격파]
-         활성 조항    : [rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_non_severe::art4-disease-3-17, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art4-common-1-sleep, rider_severe::art4-common-3-vaccine]
-         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal, field_sleep_apnea_kcd]
+         활성 조항    : [rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_non_severe::art4-disease-3-17, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art4-common-1-sleep, rider_severe::art4-common-3-vaccine, base::art3-injury-1, base::art5-1to3, base::art4bis-1, base::att1-admission]
+         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal]
          최상위 면책  : Mode=StrictShortCircuit, Scope=ItemSpecific
   [PASS] GQ-04_P12-P13_영양제_단서_세부항목면책 | 발화: "중증 질병 치료 중에 병원에서 비급여 영양제 비타민 수액 주사를 맞았어요"
          선매칭 태그  : [약제처방, 비급여, 질병, 중증]
-         활성 조항    : [rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art3-3major-1, rider_severe::art4-common-3-vaccine, rider_severe::art2-2-junyong, rider_severe::art2-musculo, rider_severe::art4-common-1-sleep, rider_non_severe::art4-disease-3-17]
-         조립 시트칸  : [field_medication_purpose, field_treatment_context, field_rehab_musculoskeletal, field_sleep_apnea_kcd]
+         활성 조항    : [rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art3-3major-1, rider_severe::art4-common-3-vaccine, rider_severe::art2-2-junyong, rider_non_severe::art4-disease-3-17, rider_severe::art2-musculo, rider_severe::art4-common-1-sleep, base::art3-injury-1, base::art4-disease-3-6, base::art4bis-1, base::att1-admission, base::art5-1to3]
+         조립 시트칸  : [field_medication_purpose, field_treatment_context, field_rehab_musculoskeletal]
          최상위 면책  : Mode=ConditionalWithException, Scope=ItemSpecific
   [PASS] GQ-05_B08_파상풍_예방접종_괄호역단서 | 발화: "상처 치료 때문에 중증 특약에서 비급여로 파상풍 예방접종 주사를 맞았습니다"
          선매칭 태그  : [약제처방, 계약특칙, 비급여, 중증, 예방접종백신]
-         활성 조항    : [rider_severe::art4-common-3-vaccine, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art3-3major-1, base::art3-injury-1, base::art4bis-1, rider_severe::art2-musculo, base::att1-admission, base::art5-1to3]
-         조립 시트칸  : [field_medication_purpose, field_treatment_context, field_rehab_musculoskeletal, field_contract_scope_or_special_exclusion]
+         활성 조항    : [rider_severe::art4-common-3-vaccine, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art3-3major-1, base::art3-injury-1, base::art4bis-1, rider_severe::art2-musculo, rider_severe::art4-common-1-sleep, addendum_y2k::art1to2, base::art4-disease-3-6, base::art5-1to3, rider_non_severe::art4-disease-3-17, base::att1-admission]
+         조립 시트칸  : [field_medication_purpose, field_treatment_context, field_rehab_musculoskeletal, field_contract_scope_or_special_exclusion, field_admin_or_subitem_cost]
          최상위 면책  : Mode=ConditionalWithException, Scope=EncounterWide
   [PASS] GQ-06_P14_수면무호흡증_G473_코드매칭 | 발화: "진단코드 G47.3 수면무호흡증으로 중증 비급여 치료 받았는데 코골이 면책에 걸리나요?"
          선매칭 태그  : [비급여, 중증, 수면무호흡코골이]
-         활성 조항    : [rider_severe::art4-common-1-sleep, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art2-musculo, rider_severe::art2-injection, rider_severe::art3-3major-1, rider_severe::art4-common-3-vaccine, base::art4bis-1]
-         조립 시트칸  : [field_sleep_apnea_kcd, field_medication_purpose, field_treatment_context, field_rehab_musculoskeletal, field_contract_scope_or_special_exclusion]
+         활성 조항    : [rider_severe::art4-common-1-sleep, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art2-injection, rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_severe::art4-common-3-vaccine, base::art4bis-1, rider_non_severe::art4-disease-3-17]
+         조립 시트칸  : [field_sleep_apnea_kcd]
          최상위 면책  : Mode=ConditionalWithException, Scope=EncounterWide
   [PASS] GQ-07_1글자명사_잠실_오탐차단 | 발화: "잠실 정형외과에 다쳐서 통원 치료하고 급여 청구하려고요"
          선매칭 태그  : [통원, 급여, 상해]
-         활성 조항    : [base::art3-injury-1, base::art5-1to3, rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_non_severe::art4-disease-3-17, base::art4-disease-3-6, base::att1-admission, rider_severe::art2-injection]
-         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal, field_admin_or_subitem_cost]
+         활성 조항    : [base::art3-injury-1, base::art5-1to3, rider_non_severe::art4-disease-3-17, rider_severe::art2-musculo, rider_severe::art3-3major-1, base::art4-disease-3-6, base::att1-admission, rider_severe::art2-injection]
+         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal]
          최상위 면책  : Mode=StrictShortCircuit, Scope=ItemSpecific
   [PASS] GQ-08_P13_급여입원중_간병비_세부항목면책 | 발화: "폐렴 질병으로 입원하면서 급여 진료비랑 개인 간병비를 썼는데 간병비도 되나요?"
          선매칭 태그  : [입원, 계약특칙, 급여, 질병]
-         활성 조항    : [base::art3-injury-1, base::art5-1to3, base::art4-disease-3-6, base::att1-admission, base::art4bis-1, addendum_y2k::art1to2, rider_severe::art2-2-junyong, rider_severe::art3-3major-1, rider_severe::art2-musculo, rider_severe::art2-injection]
+         활성 조항    : [base::art3-injury-1, base::art5-1to3, base::art4-disease-3-6, addendum_y2k::art1to2, base::art4bis-1, base::att1-admission, rider_severe::art2-2-junyong, rider_severe::art3-3major-1, rider_severe::art4-disease-3-2, rider_non_severe::art4-disease-3-17, rider_severe::art2-musculo, rider_severe::art2-injection]
          조립 시트칸  : [field_treatment_context, field_medication_purpose, field_admin_or_subitem_cost, field_contract_scope_or_special_exclusion, field_rehab_musculoskeletal]
          최상위 면책  : Mode=StrictShortCircuit, Scope=ItemSpecific
   [PASS] GQ-09_P17_기본형단독_비급여_특약라우팅 | 발화: "특약 없이 기본형 실손만 있는데 비급여 진료비 청구 가능한가요?"
          선매칭 태그  : [계약특칙, 비급여]
-         활성 조항    : [base::art4bis-1, rider_severe::art2-2-junyong, base::art3-injury-1, base::art4-disease-3-6, base::art5-1to3, addendum_y2k::art1to2, rider_severe::art4-disease-3-2, rider_severe::art2-musculo, base::att1-admission, rider_severe::art2-injection]
+         활성 조항    : [base::art4bis-1, rider_severe::art2-2-junyong, addendum_y2k::art1to2, base::art3-injury-1, base::art4-disease-3-6, base::art5-1to3, rider_severe::art4-disease-3-2, rider_non_severe::art4-disease-3-17, rider_severe::art2-injection, rider_severe::art2-musculo, rider_severe::art3-3major-1, rider_severe::art4-common-1-sleep, rider_severe::art4-common-3-vaccine, base::att1-admission]
          조립 시트칸  : [field_contract_scope_or_special_exclusion, field_treatment_context, field_medication_purpose, field_admin_or_subitem_cost]
          최상위 면책  : Mode=StrictShortCircuit, Scope=EncounterWide
   [PASS] GQ-10_P09_중증_항암_비급여주사료 | 발화: "중증 암환자 비급여 항암제 주사치료 비용 한도가 어떻게 되나요?"
          선매칭 태그  : [약제처방, 계약특칙, 비급여, 중증, 비급여주사항암항생]
-         활성 조항    : [rider_severe::art2-injection, rider_severe::art3-3major-1, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art4-common-3-vaccine, base::art3-injury-1, base::art4bis-1, rider_severe::art2-musculo, base::att1-admission, base::art5-1to3]
-         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal, field_contract_scope_or_special_exclusion]
+         활성 조항    : [rider_severe::art2-injection, rider_severe::art3-3major-1, rider_severe::art2-2-junyong, rider_severe::art4-disease-3-2, rider_severe::art4-common-3-vaccine, base::art3-injury-1, base::art4bis-1, rider_severe::art2-musculo, rider_severe::art4-common-1-sleep, addendum_y2k::art1to2, base::art4-disease-3-6, base::art5-1to3, rider_non_severe::art4-disease-3-17, base::att1-admission]
+         조립 시트칸  : [field_treatment_context, field_medication_purpose, field_rehab_musculoskeletal, field_contract_scope_or_special_exclusion, field_admin_or_subitem_cost]
          최상위 면책  : Mode=ConditionalWithException, Scope=ItemSpecific
 
 [완료] 계약 전용 메뉴판 저장 : D:\PJ_IF\compiler/examples/insurance_mini_silson/3_compiled_output_sample/policies\example_kb\kb_silson_mini\active_menu.json
 [완료] 검증 리포트 저장 완료 : D:\PJ_IF\compiler/examples/insurance_mini_silson/3_compiled_output_sample/policies/example_kb/kb_silson_mini/versions/2026-05/validation_report.json
-
-ExitCode: 0

@@ -142,8 +142,32 @@ public sealed class RecallSimulator : IRecallSimulator
                 .Select(id => bookmarksById[id])
                 .ToList();
 
-            // 5) SheetComposer 시뮬레이션: ON 된 조항들의 requiredFieldIds 단일 매핑 합집합으로 최소 상담 시트 조립
-            var assembledFields = activeGuides
+            // 5) SheetComposer 시뮬레이션 (런타임과 동일): Layer 1/3 토픽 매칭 핵심 조항(및 AlwaysOn·순수 L2 정의 조항) 기준으로 최소 시트 조립
+            static bool IsTopicGrounded(ClauseBookmarkGuide g, HashSet<string> activatedTags)
+            {
+                if (g.IsAlwaysOn)
+                {
+                    return true;
+                }
+
+                if (g.TagLayers.Layer1.Count == 0 && g.TagLayers.Layer3.Count == 0)
+                {
+                    return true;
+                }
+
+                return g.TagLayers.Layer1.Any(activatedTags.Contains) ||
+                       g.TagLayers.Layer3.Any(activatedTags.Contains);
+            }
+
+            var topicGroundedGuides = activeGuides
+                .Where(g => IsTopicGrounded(g, combinedSet))
+                .ToList();
+
+            var composingGuides = topicGroundedGuides.Count > 0
+                ? topicGroundedGuides
+                : activeGuides;
+
+            var assembledFields = composingGuides
                 .SelectMany(g => g.RequiredFieldIds)
                 .Where(validFieldIds.Contains)
                 .Distinct(StringComparer.Ordinal)

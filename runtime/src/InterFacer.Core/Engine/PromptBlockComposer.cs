@@ -136,6 +136,7 @@ public sealed class PromptBlockComposer
                 displayName = contract.Manifest.DisplayName,
                 versionResolutionState = sheet.ContractContext.VersionResolutionState.ToString(),
                 confirmedSubscriptionDate = sheet.ContractContext.ConfirmedSubscriptionDate,
+                currentlyAskedRiderScopeIds = sheet.ContractContext.LastAskedRiderScopeIds,
                 availableRiders
             },
             fields = sheet.Fields.Select(f => new
@@ -168,7 +169,8 @@ public sealed class PromptBlockComposer
         TurnDirective directive,
         IReadOnlyList<string> newlyComposedFieldIds,
         string latestUserUtterance,
-        string? retryGuidance = null)
+        string? retryGuidance = null,
+        IReadOnlyList<string>? editableFieldIds = null)
     {
         var stage2Dir = string.IsNullOrWhiteSpace(_settings.Engine.Stage2PromptsDirectory)
             ? "data/prompts/stage2"
@@ -207,11 +209,42 @@ public sealed class PromptBlockComposer
             clauseRole = c.Clause.ClauseRole,
             exclusionMode = c.Bookmark.ExclusionMode,
             exclusionScope = c.Bookmark.EffectiveExclusionScope,
+            statuteRefIds = c.Bookmark.StatuteRefIds.Count > 0 ? c.Bookmark.StatuteRefIds : null,
+            clauseSpecificNote = c.Bookmark.ClauseSpecificNote,
             articleTitle = c.Clause.ArticleTitle,
             breadcrumb = c.Clause.Breadcrumb,
             parentLeadText = c.Clause.ParentLeadText,
             text = c.Clause.Text
         });
+
+        // 활성 조항들에 찍힌 법령 좌표(statuteRefIds) 중 법령 사전(master_statute_template.json)에 등록된 항목만 추출
+        var referencedStatutesPayload = directive.ActiveClauses
+            .SelectMany(c => c.Bookmark.StatuteRefIds.Select(statuteRefId => (StatuteRefId: statuteRefId, ClauseId: c.Clause.ClauseId)))
+            .GroupBy(x => x.StatuteRefId, StringComparer.Ordinal)
+            .Where(g => templates.StatuteEntriesById.ContainsKey(g.Key))
+            .Select(g =>
+            {
+                var entry = templates.StatuteEntriesById[g.Key];
+                return new
+                {
+                    statuteRefId = entry.StatuteRefId,
+                    lawTitle = entry.LawTitle,
+                    lawCategory = entry.LawCategory,
+                    provisions = entry.Provisions,
+                    contentText = entry.ContentText,
+                    checkPointNote = entry.CheckPointNote,
+                    citedByClauseIds = g.Select(x => x.ClauseId).Distinct(StringComparer.Ordinal).ToList()
+                };
+            })
+            .ToList();
+
+        var effectiveEditableFieldIds = editableFieldIds
+            ?? sheet.Fields
+                .Where(f => f.Status == SheetFieldStatus.Pending ||
+                            newlyComposedFieldIds.Contains(f.FieldId, StringComparer.Ordinal))
+                .Select(f => f.FieldId)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
 
         var pendingRiderScopes = directive.PendingRiderScopeIds.Select(scopeId => new
         {
@@ -239,6 +272,7 @@ public sealed class PromptBlockComposer
                     })
             },
             newlyComposedFieldIds,
+            editableFieldIds = effectiveEditableFieldIds,
             fields = sheet.Fields.Select(f =>
             {
                 templates.SheetFieldsById.TryGetValue(f.FieldId, out var tpl);
@@ -294,6 +328,12 @@ public sealed class PromptBlockComposer
         sb.AppendLine("## 1. 판정 기준 약관 원문 (`[SOURCE_CLAUSES]` — 보장·면책 판단의 유일한 기준)");
         sb.AppendLine(JsonSerializer.Serialize(sourceClausesPayload, PromptJsonOptions));
         sb.AppendLine();
+        if (referencedStatutesPayload.Count > 0)
+        {
+            sb.AppendLine("## 1-B. 약관 내 인용 법령·시행령·고시 사전 (`[REFERENCED_STATUTES]` — 원문 내 법령 용어·범위 해석 참조)");
+            sb.AppendLine(JsonSerializer.Serialize(referencedStatutesPayload, PromptJsonOptions));
+            sb.AppendLine();
+        }
         sb.AppendLine("## 2. 현재 상담 시트 (`[CONSULTATION_SHEET]`)");
         sb.AppendLine(JsonSerializer.Serialize(sheetPayload, PromptJsonOptions));
         sb.AppendLine();

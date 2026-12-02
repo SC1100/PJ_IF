@@ -140,6 +140,7 @@ public sealed class JsonPolicyRepository : IPolicyRepository
             var domainId = Path.GetFileName(domainDir);
             var sheetTemplatePath = Path.Combine(domainDir, "sheet_field_template.json");
             var issueTemplatePath = Path.Combine(domainDir, "master_issue_template.json");
+            var statuteTemplatePath = Path.Combine(domainDir, "master_statute_template.json");
             var rulesPath = Path.Combine(domainDir, "normalization_rules.json");
 
             if (!File.Exists(sheetTemplatePath) && !File.Exists(issueTemplatePath) && !File.Exists(rulesPath))
@@ -155,6 +156,10 @@ public sealed class JsonPolicyRepository : IPolicyRepository
                 ? ReadJson<MasterIssueTemplateDocument>(issueTemplatePath)
                 : new MasterIssueTemplateDocument { DomainId = domainId };
 
+            var statuteTemplate = File.Exists(statuteTemplatePath)
+                ? ReadJson<MasterStatuteTemplateDocument>(statuteTemplatePath)
+                : new MasterStatuteTemplateDocument { DomainId = domainId };
+
             var rules = File.Exists(rulesPath)
                 ? ReadJson<NormalizationRulesDocument>(rulesPath)
                 : new NormalizationRulesDocument { DomainId = domainId };
@@ -168,13 +173,18 @@ public sealed class JsonPolicyRepository : IPolicyRepository
                 DomainId = effectiveDomainId,
                 SheetFieldTemplate = sheetTemplate,
                 MasterIssueTemplate = issueTemplate,
+                MasterStatuteTemplate = statuteTemplate,
                 NormalizationRules = rules,
                 SheetFieldsById = sheetTemplate.Fields
                     .Where(f => !string.IsNullOrWhiteSpace(f.FieldId))
                     .ToDictionary(f => f.FieldId, StringComparer.Ordinal),
                 IssuePlaybooksById = issueTemplate.Playbooks
                     .Where(p => !string.IsNullOrWhiteSpace(p.IssuePatternId))
-                    .ToDictionary(p => p.IssuePatternId, StringComparer.Ordinal)
+                    .ToDictionary(p => p.IssuePatternId, StringComparer.Ordinal),
+                StatuteEntriesById = statuteTemplate.Entries
+                    .Where(e => !string.IsNullOrWhiteSpace(e.StatuteRefId))
+                    .GroupBy(e => e.StatuteRefId, StringComparer.Ordinal)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal)
             };
         }
 

@@ -21,8 +21,19 @@ public sealed class SheetComposer
         var newlyAdded = new List<string>();
         var totalRequired = new List<string>();
         var seenRequired = new HashSet<string>(StringComparer.Ordinal);
+        var activatedTagSet = sheet.ActivatedTags.ToHashSet(StringComparer.Ordinal);
 
-        foreach (var activeClause in activeClauses)
+        // 변두리(Layer 2 공통 태그만으로 슬롯 끝에 걸린 조항) 때문에 무관한 시트 빈칸이 폭발하는 현상 방지:
+        // Layer 1 또는 Layer 3 토픽 태그가 실제 매칭된 핵심 조항(또는 AlwaysOn / 순수 L2 정의 조항)만 시트 항목을 열도록 제한
+        var topicGroundedClauses = activeClauses
+            .Where(c => IsTopicGrounded(c, activatedTagSet))
+            .ToList();
+
+        var composingClauses = topicGroundedClauses.Count > 0
+            ? topicGroundedClauses
+            : activeClauses;
+
+        foreach (var activeClause in composingClauses)
         {
             var clauseId = activeClause.Clause.ClauseId;
             foreach (var fieldId in activeClause.Bookmark.RequiredFieldIds)
@@ -70,5 +81,22 @@ public sealed class SheetComposer
             NewlyAddedFieldIds = newlyAdded,
             TotalRequiredFieldIds = totalRequired
         };
+    }
+
+    private static bool IsTopicGrounded(ActiveClauseContext clauseContext, HashSet<string> activatedTags)
+    {
+        if (clauseContext.IsAlwaysOn)
+        {
+            return true;
+        }
+
+        var layers = clauseContext.Bookmark.TagLayers;
+        if (layers.Layer1.Count == 0 && layers.Layer3.Count == 0)
+        {
+            return true;
+        }
+
+        return layers.Layer1.Any(activatedTags.Contains) ||
+               layers.Layer3.Any(activatedTags.Contains);
     }
 }

@@ -101,7 +101,7 @@ public sealed class SheetRuleEvaluator
         };
     }
 
-    private static void ApplyFieldUpdates(ConsultationSheet sheet, SheetEvaluationInput? evaluationInput)
+    public static void ApplyFieldUpdates(ConsultationSheet sheet, SheetEvaluationInput? evaluationInput)
     {
         if (evaluationInput is null)
         {
@@ -214,6 +214,44 @@ public sealed class SheetRuleEvaluator
         IReadOnlyList<ActiveClauseContext> activeClauses,
         DomainMasterTemplates templates)
     {
+        var activeById = activeClauses.ToDictionary(c => c.Clause.ClauseId, StringComparer.Ordinal);
+        var fieldsById = sheet.Fields.ToDictionary(f => f.FieldId, StringComparer.Ordinal);
+
+        bool IsClauseTopicClosedAsNotApplicable(ClauseBookmarkGuide bookmark)
+        {
+            if (bookmark.RequiredFieldIds.Count == 0 || fieldsById.Count == 0)
+            {
+                return false;
+            }
+
+            var mappedFields = bookmark.RequiredFieldIds
+                .Where(fieldsById.ContainsKey)
+                .Select(id => fieldsById[id])
+                .ToList();
+
+            return mappedFields.Count > 0 &&
+                   mappedFields.All(f => f.Status == SheetFieldStatus.NotApplicable);
+        }
+
+        bool IsPlaybookSuppressedByGoverningField(string issuePatternId)
+        {
+            if (!templates.IssuePlaybooksById.TryGetValue(issuePatternId, out var pb) ||
+                string.IsNullOrWhiteSpace(pb.GoverningFieldId))
+            {
+                return false;
+            }
+
+            return fieldsById.TryGetValue(pb.GoverningFieldId, out var govField) &&
+                   govField.Status == SheetFieldStatus.NotApplicable;
+        }
+
+        // 전제조건 배제로 비활성화되었거나 지배 시트 항목(governingFieldId) / 연결 항목 전체가 NotApplicable로 닫힌 무관 쟁점 정리
+        // (추후 이용자가 번복하여 조항·필드가 다시 활성화되면 아래 루프에서 즉시 재부착됨)
+        sheet.DetectedIssues.RemoveAll(existing =>
+            !activeById.TryGetValue(existing.SourceClauseId, out var activeCtx) ||
+            IsClauseTopicClosedAsNotApplicable(activeCtx.Bookmark) ||
+            IsPlaybookSuppressedByGoverningField(existing.IssueId));
+
         var existingIssueIds = sheet.DetectedIssues
             .Select(i => i.IssueId)
             .ToHashSet(StringComparer.Ordinal);
@@ -221,9 +259,15 @@ public sealed class SheetRuleEvaluator
 
         foreach (var activeClause in activeClauses)
         {
+            if (IsClauseTopicClosedAsNotApplicable(activeClause.Bookmark))
+            {
+                continue;
+            }
+
             foreach (var issuePatternId in activeClause.Bookmark.IssuePatternIds)
             {
-                if (existingIssueIds.Contains(issuePatternId))
+                if (existingIssueIds.Contains(issuePatternId) ||
+                    IsPlaybookSuppressedByGoverningField(issuePatternId))
                 {
                     continue;
                 }

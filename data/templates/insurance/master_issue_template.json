@@ -1,11 +1,12 @@
 {
   "domainId": "insurance",
-  "version": "3.1.0",
-  "description": "정규화 시 조항별 issuePatternIds 부착 기준이자, 실제 상담 런타임에 업로드된 상태로 참조하여 무질문 경계 쟁점(detectedIssues) 및 서류 가이던스를 제공하는 도메인 공통 쟁점 템플릿",
+  "version": "3.2.0",
+  "description": "정규화 시 조항별 issuePatternIds 부착 기준이자, 실제 상담 런타임에 업로드된 상태로 참조하여 무질문 경계 쟁점(detectedIssues) 및 서류 가이던스를 제공하는 도메인 공통 쟁점 템플릿 (지배 시트 항목 governingFieldId 연동)",
   "playbooks": [
     {
       "issuePatternId": "issue_severe_disease_causality",
       "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "governingFieldId": "field_severe_disease_status",
       "triggerAnyTags": ["산정특례중증"],
       "triggerClauseRoles": ["Definition", "Coverage"],
       "contestedIssueSummary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
@@ -17,6 +18,7 @@
     {
       "issuePatternId": "issue_voluntary_admission",
       "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "governingFieldId": "field_admission_stay_details",
       "triggerAnyTags": ["고의자의입원", "입원"],
       "triggerTextKeywords": ["6시간 이상 체류", "자의적으로 입원"],
       "triggerClauseRoles": ["Definition", "Exclusion"],
@@ -29,6 +31,7 @@
     {
       "issuePatternId": "issue_nutrient_offlabel_purpose",
       "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "governingFieldId": "field_medication_injection_purpose",
       "triggerAnyTags": ["영양비타민호르몬", "항암항생희귀약제"],
       "triggerTextKeywords": ["영양제", "비급여 주사료", "[주사료]"],
       "triggerClauseRoles": ["Definition", "Coverage", "Exclusion"],
@@ -40,19 +43,21 @@
     },
     {
       "issuePatternId": "issue_dental_oriental_doctor_scope",
-      "title": "치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "governingFieldId": "field_specific_disease_kcd_exception",
       "triggerAnyTags": ["치과한방"],
       "triggerTextKeywords": ["한의사를 제외한"],
       "triggerClauseRoles": ["Exclusion"],
-      "contestedIssueSummary": "치과치료(K00~K08) 및 한방치료 비급여는 원칙적으로 보상 제외되나, 한의사를 제외한 의료법상 '의사'의 의료행위로 발생한 비급여 의료비는 예외 보상 대상으로 명시되어 있어 진료의 면허 구분 및 항목 분리가 쟁점이 됩니다.",
+      "contestedIssueSummary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
       "documentCheckPoints": [
-        "진료비 계산서·영수증 및 세부산정내역서(의과/치과/한방 진료과목 및 담당 의료인 구분)",
-        "진단서 또는 진료확인서"
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
       ]
     },
     {
       "issuePatternId": "issue_emergency_status",
       "title": "상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계",
+      "governingFieldId": "field_institution_and_special_exclusion",
       "triggerAnyTags": ["응급진료"],
       "triggerClauseRoles": ["Exclusion"],
       "contestedIssueSummary": "권역응급의료센터 또는 상급종합병원 응급실 이용 시 응급의료법상 '응급환자'에 해당하지 않는 경우 비급여 응급의료관리료가 보상 제외되므로 내원 당시 증상 및 응급 분류 기재가 중요합니다.",
@@ -64,6 +69,7 @@
     {
       "issuePatternId": "issue_cosmetic_vs_functional",
       "title": "외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계",
+      "governingFieldId": "field_surgical_functional_purpose",
       "triggerAnyTags": ["유방재건성형", "피부탈모모반", "시력교정안과"],
       "triggerTextKeywords": ["외모개선", "유방재건술", "선천성 비신생물성모반"],
       "triggerClauseRoles": ["Exclusion"],
@@ -76,6 +82,7 @@
     {
       "issuePatternId": "issue_checkup_abnormal_followup",
       "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "governingFieldId": "field_exam_imaging_checkup",
       "triggerAnyTags": ["예방검진목적"],
       "triggerTextKeywords": ["건강검진"],
       "triggerClauseRoles": ["Exclusion"],
@@ -88,6 +95,7 @@
     {
       "issuePatternId": "issue_snoring_vs_sleep_apnea",
       "title": "단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계",
+      "governingFieldId": "field_specific_disease_kcd_exception",
       "triggerAnyTags": ["수면무호흡코골이"],
       "triggerClauseRoles": ["Exclusion"],
       "contestedIssueSummary": "단순 코골음 치료 비급여는 보상 제외이나 수면무호흡증(G47.3) 진단 치료는 보상 대상으로 명시되어 있어 객관적 검사 결과 및 진단 코드 기재 여부가 기준이 됩니다.",

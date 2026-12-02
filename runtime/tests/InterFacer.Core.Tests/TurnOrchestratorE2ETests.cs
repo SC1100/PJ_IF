@@ -1153,6 +1153,249 @@ public sealed class TurnOrchestratorE2ETests
         }
     }
 
+    /// <summary>
+    /// 알파테스트 통합 회귀 검증:
+    /// 1) 2턴 이후 기존 Pending 항목을 Stage 1이 Filled로 채워도 Stage 2가 triggersExclusion을 정상 마킹하여 단락 평가(ShortCircuit) 작동 (5세대 도수·충격파 면책)
+    /// 2) 조기 브리핑 차단(retryGuidance) 시 Stage 2가 ReadyForBriefing + 빈 문자열("")을 반환하려 하면 검증기가 차단해 무응답 데드락 원천 방지
+    /// 3) 활성 조항의 법령 좌표(statuteRefIds: statute::medical_service_act::art2)가 Stage 2 프롬프트 [REFERENCED_STATUTES]에 자동 주입
+    /// 4) 상대 가입연도("작년") 해석 및 묻지 않은 자격 특약(EligibilityRider) Unknown 오염 차단 + 동반 질문 특약 동기화
+    /// </summary>
+    [Fact]
+    public async Task AlphaTestRegressions_Stage2ExclusionOnStage1FilledField_StatuteCoordinateInjection_AndEmptyReplyGuard()
+    {
+        // Case A: 치과대학병원 턱관절 비급여 MRI -> [REFERENCED_STATUTES](의료법 제2조 치과의사 제외) 주입 + 조기 브리핑 차단 시 빈 문자열 거부 검증
+        var capturedStage2Prompts = new List<string>();
+        var stage2Attempt = 0;
+
+        var dentalMockLlm = new ScriptedLlmClient(req =>
+        {
+            if (req.StageRole == LlmStageRole.Stage1Analyzer)
+            {
+                return new Stage1AnalyzerResponseDto
+                {
+                    DetectedGoalSummary = "턱관절 MRI 실손 청구 가능 여부",
+                    SituationSummary = "작년 가입 KB실손, 치과대학병원에서 턱관절 장애로 비급여 MRI 촬영",
+                    SelectedTagIds = new List<string> { "치과한방", "MRI영상", "비급여", "비중증", "질병" },
+                    DetectedContractClues = new Stage1ContractCluesDto
+                    {
+                        MentionedSubscriptionDate = "작년",
+                        RiderUpdates = new List<Stage1RiderUpdateDto>
+                        {
+                            // 묻지도 않은 부부/가족 자격 특약을 LLM이 잘못 Unknown으로 넣어도 C#이 방어해야 함
+                            new() { ScopeId = "rider_couple", State = "Unknown" },
+                            new() { ScopeId = "rider_family", State = "Unknown" }
+                        }
+                    }
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage2Reasoner)
+            {
+                stage2Attempt++;
+                var promptText = req.Messages.Last().Content;
+                capturedStage2Prompts.Add(promptText);
+
+                if (stage2Attempt == 1)
+                {
+                    // 모든 시트 항목을 채웠으나 rider_non_severe_non_covered가 Unasked이므로 C#이 ReadyForBriefing을 차단해야 함
+                    return new Stage2ReasonerResponseDto
+                    {
+                        NewFieldUpdates = new List<Stage2FieldUpdateDto>
+                        {
+                            new() { FieldId = "field_severe_disease_status", Status = "NotApplicable", RecordedContent = "턱관절 장애로 산정특례 아님" },
+                            new() { FieldId = "field_treatment_context", Status = "Filled", RecordedContent = "치과대학병원 턱관절 장애 진료" },
+                            new() { FieldId = "field_cost_category", Status = "Filled", RecordedContent = "비급여 MRI 비용" },
+                            new() { FieldId = "field_exam_imaging_checkup", Status = "Filled", RecordedContent = "턱관절 MRI 촬영" },
+                            new() { FieldId = "field_specific_disease_kcd_exception", Status = "Filled", RecordedContent = "턱관절 장애(K07.6)" },
+                            new() { FieldId = "field_admission_stay_details", Status = "NotApplicable", RecordedContent = "입원 아님" },
+                            new() { FieldId = "field_outpatient_visit_prescription", Status = "Filled", RecordedContent = "통원 검사" },
+                            new() { FieldId = "field_contract_scope_or_special_exclusion", Status = "Filled", RecordedContent = "일반 진료" }
+                        },
+                        NextAction = Stage2NextActions.ReadyForBriefing,
+                        ResponseMessage = string.Empty
+                    };
+                }
+
+                // 2차 재호출(retryGuidance 존재): 이제 ReadyForBriefing + ""는 customValidator가 거부하며, 정상 질문 응답만 통과됨
+                return new Stage2ReasonerResponseDto
+                {
+                    NextAction = Stage2NextActions.AskQuestion,
+                    CitedClauseIds = new List<string> { "rider_non_severe::art4-mri-4-1" },
+                    ResponseMessage = "가입하신 KB개인실손 보험에 '비중증 비급여 실손의료비(특별약관2)'가 포함되어 있는지 알고 계신가요?"
+                };
+            }
+
+            throw new InvalidOperationException($"Unexpected role: {req.StageRole}");
+        });
+
+        var (dentalOrch, _, _, tempDirA) = CreateTestRig(dentalMockLlm);
+        try
+        {
+            var turnRes = await dentalOrch.ProcessTurnAsync("작년에 가입한 KB개인실손이고 연세대 치과대학병원에서 턱관절 장애로 비급여 MRI 찍었어");
+            Assert.False(string.IsNullOrWhiteSpace(turnRes.AssistantMessage));
+            Assert.Contains("특별약관2", turnRes.AssistantMessage, StringComparison.Ordinal);
+
+            // 1) 법령 사전 좌표(statute::medical_service_act::art2)가 Stage 2 프롬프트에 자동 주입되었는지 검증
+            Assert.Contains("[REFERENCED_STATUTES]", capturedStage2Prompts[0], StringComparison.Ordinal);
+            Assert.Contains("statute::medical_service_act::art2", capturedStage2Prompts[0], StringComparison.Ordinal);
+            Assert.Contains("'치과의사'는 의료법 제2조의 '의사'에 포함되지 않는다", capturedStage2Prompts[0], StringComparison.Ordinal);
+
+            // 2) 비급여 MRI 치과 면책 조항(art4-mri-4-1) 활성화 검증
+            Assert.Contains("rider_non_severe::art4-mri-4-1", dentalOrch.CurrentSheet.ActivatedClauseIds);
+
+            // 3) 묻지 않은 자격 특약(rider_couple, rider_family)이 Unknown으로 오염되지 않았는지 검증
+            Assert.Equal(RiderSubscriptionState.Unasked, dentalOrch.CurrentSheet.ContractContext.RiderStates["rider_couple"]);
+            Assert.Equal(RiderSubscriptionState.Unasked, dentalOrch.CurrentSheet.ContractContext.RiderStates["rider_family"]);
+
+            // 4) retryGuidance 상태에서 LLM이 또 ReadyForBriefing + ""를 내놓으면 customValidator가 정확히 차단하는지 검증
+            var badRetryLlm = new ScriptedLlmClient(req =>
+            {
+                if (req.StageRole == LlmStageRole.Stage1Analyzer)
+                {
+                    return new Stage1AnalyzerResponseDto
+                    {
+                        SelectedTagIds = new List<string> { "질병", "비급여" }
+                    };
+                }
+
+                return new Stage2ReasonerResponseDto
+                {
+                    NextAction = Stage2NextActions.ReadyForBriefing,
+                    ResponseMessage = string.Empty
+                };
+            });
+            var (guardOrch, _, _, tempDirGuard) = CreateTestRig(badRetryLlm);
+            try
+            {
+                await Assert.ThrowsAsync<LlmStructuredOutputException>(() =>
+                    guardOrch.ProcessTurnAsync("KB개인실손인데 병원에서 비급여 치료 받았어"));
+            }
+            finally
+            {
+                Directory.Delete(tempDirGuard, recursive: true);
+            }
+        }
+        finally
+        {
+            Directory.Delete(tempDirA, recursive: true);
+        }
+
+        // Case B: 2턴 이후 Stage 1이 Filled로 채운 기존 항목(field_rehab_musculoskeletal)에 대해
+        //         Stage 2가 triggersExclusion=true(5세대 특약2 도수·체외충격파 면책)를 마킹하여 즉시 단락 종료되는지 검증
+        var turnCount = 0;
+        var rehabMockLlm = new ScriptedLlmClient(req =>
+        {
+            if (req.StageRole == LlmStageRole.Stage1Analyzer)
+            {
+                turnCount++;
+                if (turnCount == 1)
+                {
+                    return new Stage1AnalyzerResponseDto
+                    {
+                        DetectedGoalSummary = "교통사고 자비 도수치료·체외충격파 실손 청구 가능 여부",
+                        SituationSummary = "교통사고 입원 기본 병원비는 상대 자보 처리, 도수·체외충격파만 자비 지불 예정",
+                        SelectedTagIds = new List<string> { "상해", "입원", "산재자보", "도수충격파증식", "비급여" }
+                    };
+                }
+
+                // 2턴: 기존에 열려 있던 field_rehab_musculoskeletal을 Stage 1이 먼저 Filled로 기록!
+                return new Stage1AnalyzerResponseDto
+                {
+                    DetectedGoalSummary = "교통사고 자비 비급여 도수·체외충격파 30만원 단독 청구 여부",
+                    SituationSummary = "기본 치료비는 자동차보험 지불보증 완료, 비급여 도수·체외충격파 30만원만 본인 부담",
+                    SelectedTagIds = new List<string> { "도수충격파증식", "비급여" },
+                    FieldUpdates = new List<Stage1FieldUpdateDto>
+                    {
+                        new()
+                        {
+                            FieldId = "field_rehab_musculoskeletal",
+                            Status = "Filled",
+                            RecordedContent = "도수치료 및 체외충격파 치료 비급여 30만원 본인 결제"
+                        },
+                        new()
+                        {
+                            FieldId = "field_severe_disease_status",
+                            Status = "NotApplicable",
+                            RecordedContent = "일반 교통사고 상해로 산정특례 아님"
+                        }
+                    }
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage2Reasoner)
+            {
+                if (turnCount == 1)
+                {
+                    return new Stage2ReasonerResponseDto
+                    {
+                        NextAction = Stage2NextActions.AskQuestion,
+                        ResponseMessage = "본인이 직접 부담하신 치료 항목과 영수증상 급여/비급여 구분을 알려주시겠어요?"
+                    };
+                }
+
+                if (req.Messages[0].Content.Contains("mode_questionize", StringComparison.Ordinal))
+                {
+                    // Stage 1이 방금 Filled로 바꾼 field_rehab_musculoskeletal에 Stage 2가 면책 마커를 기입!
+                    return new Stage2ReasonerResponseDto
+                    {
+                        NewFieldUpdates = new List<Stage2FieldUpdateDto>
+                        {
+                            new()
+                            {
+                                FieldId = "field_rehab_musculoskeletal",
+                                Status = "Filled",
+                                RecordedContent = "비급여 도수치료·체외충격파 단독 본인부담 (특별약관2 제4조 제16·17호 면책)",
+                                TriggersExclusion = true,
+                                TriggeredExclusionClauseIds = new List<string>
+                                {
+                                    "rider_non_severe::art4-injury-3-16",
+                                    "rider_non_severe::art4-injury-3-17"
+                                }
+                            }
+                        },
+                        ExcludesEntireGoal = true,
+                        NextAction = Stage2NextActions.ReadyForBriefing,
+                        ResponseMessage = string.Empty
+                    };
+                }
+
+                return new Stage2ReasonerResponseDto
+                {
+                    NextAction = Stage2NextActions.FinalBriefing,
+                    CitedClauseIds = new List<string>
+                    {
+                        "rider_non_severe::art4-injury-3-16",
+                        "rider_non_severe::art4-injury-3-17"
+                    },
+                    ResponseMessage = "### [1. 약관 원문 기준 안내]\n말씀하신 비급여 도수치료(근골격계 이학요법)와 체외충격파 비용은 비중증 비급여(특별약관2) 제4조 제3항 제16호·제17호상 보상 제외 사유로 명시되어 있습니다."
+                };
+            }
+
+            throw new InvalidOperationException($"Unexpected role: {req.StageRole}");
+        });
+
+        var (rehabOrch, _, _, tempDirB) = CreateTestRig(rehabMockLlm);
+        try
+        {
+            var t1 = await rehabOrch.ProcessTurnAsync("KB개인실손 가입자인데 교통사고로 입원해서 자보 처리 중이고 도수치료랑 체외충격파만 내 돈 냈어");
+            Assert.Equal("ActiveExploration", t1.StateLabel);
+            Assert.Contains(rehabOrch.CurrentSheet.Fields, f => f.FieldId == "field_rehab_musculoskeletal");
+
+            var t2 = await rehabOrch.ProcessTurnAsync("기본 병원비는 다 상대 보험사가 냈고 비급여 도수치료랑 체외충격파 30만원만 청구하려 해");
+            Assert.Equal("FinalBriefing", t2.StateLabel);
+            Assert.True(rehabOrch.CurrentSheet.ShortCircuitExcluded);
+
+            var rehabField = rehabOrch.CurrentSheet.Fields.Single(f => f.FieldId == "field_rehab_musculoskeletal");
+            Assert.True(rehabField.TriggersExclusion);
+            Assert.Contains("rider_non_severe::art4-injury-3-16", rehabField.TriggeredExclusionClauseIds);
+            Assert.Contains("보상 제외 사유로 명시", t2.AssistantMessage, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(tempDirB, recursive: true);
+        }
+    }
+
     private sealed class ScriptedLlmClient(Func<LlmCompletionRequest, object> responder) : ILlmClient
     {
         public Task<LlmCompletionResult> CompleteAsync(LlmCompletionRequest request, CancellationToken ct = default)

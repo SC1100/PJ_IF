@@ -1,0 +1,635 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-11-29 21:54:05)
+  Text Log     : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-21-54-05.log
+  JSONL Stream : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\jsonl\20261129-21-54-05.jsonl
+  Sheet Log    : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-21-54-05.log
+================================================================
+[21:54:07.714] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\
+    Config: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    SheetWindow: 자동 실행됨
+    ReadableLog: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-21-54-05.log
+    JsonlStream: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\jsonl\20261129-21-54-05.jsonl
+    SheetLog: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-21-54-05.log
+----------------------------------------------------------------
+[21:55:25.841] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (15자, 상태: Opening -> ContextGathering)
+    | 독감 때문에 응급실에 다녀옴
+[21:55:25.862] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[21:55:25.882] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 4161
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[21:55:27.418] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1528ms, in=1004 / out=173)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1528ms
+    PromptTokens: 1004
+    CompletionTokens: 173
+    TotalTokens: 1177
+    RawChars: 373
+    ThinkingChars: 0
+[21:55:27.418] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 373자 -> 정제 361자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 독감 증상으로 응급실에 방문하였으며, 이에 대한 보장 내용을 확인하고자 함",   "mentionedProductName"...
+[21:55:27.453] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1611ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1611ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1528ms
+    | 독감으로 응급실까지 다녀오셨다니 고생이 많으셨겠어요. 빠르게 쾌차하시길 바랍니다.
+    | 
+    | 정확한 보장 범위와 청구 가능 여부를 확인해 드리기 위해, 현재 가입하고 계신 보험 상품명을 알려주실 수 있을까요? (예: KB개인실손의료비보험 등)
+----------------------------------------------------------------
+[21:55:45.793] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (4자, 상태: ContextGathering -> ContextGathering)
+    | kb실손
+[21:55:45.795] [Turn 2] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB실손)
+[21:55:45.817] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: 응급진료
+[21:55:45.823] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 25289
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[21:55:46.734] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (910ms, in=7798 / out=162)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 910ms
+    PromptTokens: 7798
+    CompletionTokens: 162
+    TotalTokens: 7960
+    RawChars: 407
+    ThinkingChars: 0
+[21:55:46.734] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 407자 -> 정제 395자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 독감 증상으로 응급실에 방문하였으며, KB개인실손의료비보험 가입자임을 확인하여 보장 내용을 확인하고자 함",   "sele...
+[21:55:46.739] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 2개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 응급진료, 질병
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[21:55:46.761] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 8개 ON, 신규 시트항목 6개, Action=AskQuestion)
+    CumulativeTags: 응급진료, 질병
+    ActiveClauses: rider_non_severe::art3-disease-1(Coverage:4), rider_severe::art3-disease-1(Coverage:4), rider_non_severe::art4-disease-3-9(Exclusion:13), rider_severe::art4-disease-3-9(Exclusion:13), rider_non_severe::art4-injury-3-8(Exclusion:9), rider_non_severe::art4-mri-4-9(Exclusion:9), rider_severe::art4-3major-4-9(Exclusion:9), rider_severe::art4-injury-3-8(Exclusion:9)
+    NewlyComposedFields: field_treatment_context, field_cost_category, field_admission_stay_details, field_outpatient_visit_prescription, field_severe_disease_status, field_institution_and_special_exclusion
+    PendingFields: field_treatment_context, field_cost_category, field_admission_stay_details, field_outpatient_visit_prescription, field_severe_disease_status, field_institution_and_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_severe_disease_causality, issue_emergency_status
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[21:55:46.777] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 32839
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[21:55:48.171] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1393ms, in=9055 / out=360)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1393ms
+    PromptTokens: 9055
+    CompletionTokens: 360
+    TotalTokens: 9415
+    RawChars: 880
+    ThinkingChars: 0
+[21:55:48.171] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 880자 -> 정제 868자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "독감 증상으로 인해 응급실에 내원하여 진료를 받음",    ...
+[21:55:48.182] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art3-disease-1, rider_severe::art3-disease-1
+    DroppedClauseIds: (없음)
+[21:55:48.194] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 1 / Pending 4 / Unknown 0 / N/A 1 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (6개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Pending]       field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> (미작성)
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+    |   [Pending]       field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> (미작성)
+    | 활성 조항 (8개, 논리 정렬 순):
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=4, Link) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-1 (Coverage, score=4, Link) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art4-disease-3-9 (Exclusion, score=13, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_severe::art4-disease-3-9 (Exclusion, score=13, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_non_severe::art4-injury-3-8 (Exclusion, score=9, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    |   - rider_non_severe::art4-mri-4-9 (Exclusion, score=9, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제9호
+    |   - rider_severe::art4-3major-4-9 (Exclusion, score=9, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제9호
+    |   - rider_severe::art4-injury-3-8 (Exclusion, score=9, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    | 포착 쟁점 (2개):
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_emergency_status (rider_non_severe::art4-disease-3-9) : 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계
+[21:55:48.195] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (2396ms, 상태=ActiveExploration, 시트항목 6개)
+    State: ActiveExploration
+    TotalTurnMs: 2396ms
+    FilledFields: 1
+    PendingFields: 4
+    UnknownFields: 0
+    NotApplicableFields: 1
+    ConflictFields: 0
+    LastLlmElapsedMs: 1393ms
+    | 독감으로 응급실까지 다녀오셔서 정말 고생 많으셨습니다. 가입하신 KB실손보험으로 보상이 가능한지 꼼꼼히 확인해 드릴게요.
+    | 
+    | 정확한 안내를 위해 두 가지만 더 여쭤보겠습니다.
+    | 
+    | 1. 방문하신 병원이 대학병원이나 권역응급의료센터 같은 큰 병원이었나요?
+    | 2. 응급실에서 진료만 받고 바로 귀가하셨는지, 아니면 입원실에서 6시간 이상 머무르며 치료를 받으셨는지 궁금합니다.
+----------------------------------------------------------------
+[21:56:26.728] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (34자, 상태: ActiveExploration -> ActiveExploration)
+    | 동네 병원, 진료받고 응급실에서 수액 하나 2시간  맞고 귀가
+[21:56:26.739] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (2개 태그)
+    MergedContextGathering: false
+    LexicalTags: 약제투여, 응급진료
+[21:56:26.741] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 27270
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[21:56:28.069] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1327ms, in=8336 / out=369)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1327ms
+    PromptTokens: 8336
+    CompletionTokens: 369
+    TotalTokens: 8705
+    RawChars: 980
+    ThinkingChars: 0
+[21:56:28.069] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 980자 -> 정제 968자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 독감 증상으로 동네 병원 응급실에 방문하여 진료를 받고, 약 2시간 동안 수액 처치를 받은 후 귀가함",   "select...
+[21:56:28.070] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 4개, 차단 0개, 시트 업데이트 3건)
+    AllowedTags: 응급진료, 약제투여, 비중증, 질병
+    DroppedTags: (없음)
+    FieldUpdates: 3
+[21:56:28.071] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 33개 ON, 신규 시트항목 3개, Action=AskQuestion)
+    CumulativeTags: 응급진료, 질병, 약제투여, 비중증
+    ActiveClauses: rider_non_severe::art2-injection(Definition:17), rider_severe::art2-injection(Definition:13), base::att1-admission(Definition:9), rider_non_severe::art2-severe-disease(Definition:4), rider_severe::art2-severe-disease(Definition:0), rider_non_severe::art3-disease-1(Coverage:17,Pin), base::art3-disease-1(Coverage:13), rider_non_severe::art3-injury-1(Coverage:13), rider_severe::art3-3major-2(Coverage:13), rider_severe::art3-disease-1(Coverage:13,Pin), rider_non_severe::art5(Limit:4), base::art33(Limit:0), base::art5(Limit:0), rider_severe::art5(Limit:0), rider_non_severe::art4-disease-3-16(Exclusion:17), rider_non_severe::art4-disease-3-2(Exclusion:17), rider_non_severe::art4-disease-3-3(Exclusion:17), rider_non_severe::art4-disease-3-9(Exclusion:17,Pin), rider_non_severe::art4-injury-3-15(Exclusion:17), rider_non_severe::art4-injury-3-2(Exclusion:17), rider_non_severe::art4-mri-4-16(Exclusion:17), rider_non_severe::art4-mri-4-2(Exclusion:17), base::art4-disease-3-3(Exclusion:13), rider_non_severe::art4-common-3-na(Exclusion:13), rider_non_severe::art4-injury-3-3(Exclusion:13), rider_non_severe::art4-injury-3-8(Exclusion:13,Pin), rider_non_severe::art4-mri-4-3(Exclusion:13), rider_non_severe::art4-mri-4-9(Exclusion:13,Pin), rider_severe::art4-disease-3-2(Exclusion:13), rider_severe::art4-disease-3-3(Exclusion:13), rider_severe::art4-disease-3-9(Exclusion:13,Pin), rider_severe::art4-3major-4-9(Exclusion:9,Pin), rider_severe::art4-injury-3-8(Exclusion:9,Pin)
+    NewlyComposedFields: field_medication_injection_purpose, field_rehab_musculoskeletal, field_exam_imaging_checkup
+    PendingFields: field_cost_category, field_medication_injection_purpose, field_rehab_musculoskeletal, field_exam_imaging_checkup
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_severe_disease_causality, issue_emergency_status, issue_nutrient_offlabel_purpose, issue_voluntary_admission
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[21:56:28.081] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 85733
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[21:56:30.116] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (2032ms, in=23898 / out=416)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2032ms
+    PromptTokens: 23898
+    CompletionTokens: 416
+    TotalTokens: 24314
+    RawChars: 968
+    ThinkingChars: 0
+[21:56:30.116] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 968자 -> 정제 956자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_rehab_musculoskeletal",       "status": "NotApplicable",       "recordedContent": "독감 증상으로 응급실 내원하여 수액 처치...
+[21:56:30.117] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-disease-3-16, rider_non_severe::art4-disease-3-2
+    DroppedClauseIds: (없음)
+[21:56:30.122] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 3 / Pending 2 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 4개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 응급실에서 2시간 동안 수액 처치 후 귀가하였으며, 입원 치료는 받지 않음
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 응급실 내원하여 진료 및 수액 1회 투여받음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+    |   [Filled]        field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> 동네 병원 응급실 방문
+    |   [Pending]       field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> (미작성)
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 근골격계 이학요법 치료 내역 없음
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 별도의 영상 촬영이나 건강검진 목적의 검사 내역 없음
+    | 활성 조항 (33개, 논리 정렬 순):
+    |   - rider_non_severe::art2-injection (Definition, score=17) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_severe::art2-injection (Definition, score=13) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - base::att1-admission (Definition, score=9, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=17, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=13) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=13) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-3major-2 (Coverage, score=13) : 제3조(보장종목별 보상내용) (3)3대비급여 제2항
+    |   - rider_severe::art3-disease-1 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art5 (Limit, score=4, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art4-disease-3-16 (Exclusion, score=17, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제16호
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=17, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=17, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-disease-3-9 (Exclusion, score=17, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_non_severe::art4-injury-3-15 (Exclusion, score=17, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제15호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=17, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_non_severe::art4-mri-4-16 (Exclusion, score=17, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제16호
+    |   - rider_non_severe::art4-mri-4-2 (Exclusion, score=17, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제2호
+    |   - base::art4-disease-3-3 (Exclusion, score=13, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=13, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - rider_non_severe::art4-injury-3-3 (Exclusion, score=13, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-8 (Exclusion, score=13, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    |   - rider_non_severe::art4-mri-4-3 (Exclusion, score=13, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제3호
+    |   - rider_non_severe::art4-mri-4-9 (Exclusion, score=13, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제9호
+    |   - rider_severe::art4-disease-3-2 (Exclusion, score=13, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_severe::art4-disease-3-3 (Exclusion, score=13, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_severe::art4-disease-3-9 (Exclusion, score=13, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_severe::art4-3major-4-9 (Exclusion, score=9, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제9호
+    |   - rider_severe::art4-injury-3-8 (Exclusion, score=9, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    | 포착 쟁점 (4개):
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_emergency_status (rider_non_severe::art4-disease-3-9) : 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+[21:56:30.123] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (3395ms, 상태=ActiveExploration, 시트항목 9개)
+    State: ActiveExploration
+    TotalTurnMs: 3395ms
+    FilledFields: 3
+    PendingFields: 2
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2032ms
+    | 상세히 말씀해 주셔서 감사합니다. 동네 병원 응급실에서 수액 치료를 받으셨군요.
+    | 
+    | 마지막으로 보상 금액을 정확히 확인하기 위해 두 가지만 더 여쭤볼게요.
+    | 
+    | 1. 맞으신 수액이 단순 영양제나 비타민제였는지, 아니면 독감 치료를 위한 해열제나 항바이러스제 같은 치료제였는지 기억하시나요?
+    | 2. 병원 영수증을 보셨을 때, 수액 비용이 '급여' 항목에 적혀 있었나요, 아니면 '비급여' 항목에 적혀 있었나요?
+----------------------------------------------------------------
+[21:57:00.906] [Turn 4] [Input] UserInputReceived — 사용자 입력 수신 (15자, 상태: ActiveExploration -> ActiveExploration)
+    | 치료제는 아니었음, 급여대상
+[21:57:00.916] [Turn 4] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 급여
+[21:57:00.916] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 29168
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[21:57:02.245] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1327ms, in=8846 / out=323)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1327ms
+    PromptTokens: 8846
+    CompletionTokens: 323
+    TotalTokens: 9169
+    RawChars: 815
+    ThinkingChars: 0
+[21:57:02.245] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 815자 -> 정제 803자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 독감 증상으로 동네 병원 응급실에 방문하여 진료를 받고, 약 2시간 동안 수액 처치를 받은 후 귀가함. 수액은 치료제가 아...
+[21:57:02.245] [Turn 4] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 4개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 응급진료, 약제투여, 급여, 영양비타민호르몬
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[21:57:02.246] [Turn 4] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 42개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 응급진료, 질병, 약제투여, 비중증, 급여, 영양비타민호르몬
+    ActiveClauses: rider_non_severe::art2-injection(Definition:14,Pin), rider_severe::art2-injection(Definition:10,Pin), base::att1-admission(Definition:6), base::att1-outpatient(Definition:6), rider_non_severe::art2-severe-disease(Definition:4), rider_severe::art2-severe-disease(Definition:0), base::art3-disease-1(Coverage:17,Pin), rider_non_severe::art3-disease-1(Coverage:14,Pin), base::art3-injury-1(Coverage:13), base::art3-disease-2(Coverage:11), base::art3-disease-3to5(Coverage:11), base::art3-disease-6to8(Coverage:11), rider_non_severe::art3-injury-1(Coverage:10,Pin), rider_severe::art3-3major-2(Coverage:10,Pin), rider_severe::art3-disease-1(Coverage:10,Pin), rider_severe::art3-injury-1(Coverage:6), base::art33(Limit:7), base::art5(Limit:7), rider_non_severe::art5(Limit:4), rider_severe::art5(Limit:0), base::art4-disease-3-3(Exclusion:33,Pin), rider_non_severe::art4-disease-3-2(Exclusion:30,Pin), rider_non_severe::art4-disease-3-3(Exclusion:30,Pin), rider_non_severe::art4-injury-3-2(Exclusion:30,Pin), rider_non_severe::art4-mri-4-2(Exclusion:30,Pin), rider_non_severe::art4-injury-3-3(Exclusion:26,Pin), rider_non_severe::art4-mri-4-3(Exclusion:26,Pin), rider_severe::art4-disease-3-2(Exclusion:26,Pin), rider_severe::art4-disease-3-3(Exclusion:26,Pin), rider_severe::art4-3major-4-2(Exclusion:22), rider_severe::art4-3major-4-3(Exclusion:22), rider_severe::art4-injury-3-2(Exclusion:22), rider_severe::art4-injury-3-3(Exclusion:22), rider_non_severe::art4-disease-3-16(Exclusion:14,Pin), rider_non_severe::art4-disease-3-9(Exclusion:14,Pin), rider_non_severe::art4-injury-3-15(Exclusion:14,Pin), rider_non_severe::art4-mri-4-16(Exclusion:14,Pin), rider_non_severe::art4-injury-3-8(Exclusion:10,Pin), rider_non_severe::art4-mri-4-9(Exclusion:10,Pin), rider_severe::art4-disease-3-9(Exclusion:10,Pin), rider_severe::art4-3major-4-9(Exclusion:6,Pin), rider_severe::art4-injury-3-8(Exclusion:6,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_severe_disease_causality, issue_emergency_status, issue_nutrient_offlabel_purpose, issue_voluntary_admission
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[21:57:02.248] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 106554
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[21:57:04.425] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (2176ms, in=29622 / out=302)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2176ms
+    PromptTokens: 29622
+    CompletionTokens: 302
+    TotalTokens: 29924
+    RawChars: 686
+    ThinkingChars: 0
+[21:57:04.426] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 686자 -> 정제 674자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_medication_injection_purpose",       "status": "Filled",       "recordedContent": "투여받은 수액이 치료제가 아니었으며(영양...
+[21:57:04.426] [Turn 4] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[21:57:04.430] [Turn 4] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 5 / Pending 0 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 4개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 수액 비용이 급여 항목에 해당함
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 응급실에서 2시간 동안 수액 처치 후 귀가하였으며, 입원 치료는 받지 않음
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 응급실 내원하여 진료 및 수액 1회 투여받음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+    |   [Filled]        field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> 동네 병원 응급실 방문
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 투여받은 수액이 치료제가 아니었음(영양제/비타민제 등으로 추정)
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 근골격계 이학요법 치료 내역 없음
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 별도의 영상 촬영이나 건강검진 목적의 검사 내역 없음
+    | 활성 조항 (42개, 논리 정렬 순):
+    |   - rider_non_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_severe::art2-injection (Definition, score=10, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=17, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=13) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=11) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=11) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=11) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-3major-2 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제2항
+    |   - rider_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-injury-1 (Coverage, score=6, Link) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art33 (Limit, score=7, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=7, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=4, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art4-disease-3-3 (Exclusion, score=33, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_non_severe::art4-mri-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제2호
+    |   - rider_non_severe::art4-injury-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-mri-4-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제3호
+    |   - rider_severe::art4-disease-3-2 (Exclusion, score=26, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_severe::art4-disease-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_severe::art4-3major-4-2 (Exclusion, score=22, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제2호
+    |   - rider_severe::art4-3major-4-3 (Exclusion, score=22, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제3호
+    |   - rider_severe::art4-injury-3-2 (Exclusion, score=22, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_severe::art4-injury-3-3 (Exclusion, score=22, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-disease-3-16 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제16호
+    |   - rider_non_severe::art4-disease-3-9 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_non_severe::art4-injury-3-15 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제15호
+    |   - rider_non_severe::art4-mri-4-16 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제16호
+    |   - rider_non_severe::art4-injury-3-8 (Exclusion, score=10, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    |   - rider_non_severe::art4-mri-4-9 (Exclusion, score=10, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제9호
+    |   - rider_severe::art4-disease-3-9 (Exclusion, score=10, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_severe::art4-3major-4-9 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제9호
+    |   - rider_severe::art4-injury-3-8 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    | 포착 쟁점 (4개):
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_emergency_status (rider_non_severe::art4-disease-3-9) : 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+[21:57:04.432] [Turn 4] [Pipeline] TurnCompleted — 턴 완료 (3524ms, 상태=ActiveExploration, 시트항목 9개)
+    State: ActiveExploration
+    TotalTurnMs: 3524ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2176ms
+    | 상세히 답변해 주셔서 감사합니다. 수액 비용이 '급여' 항목으로 처리되었다면, 치료제 여부와 상관없이 기본적으로 보상 대상에 포함될 가능성이 매우 높습니다.
+    | 
+    | 마지막으로 정확한 보상 금액(본인부담금 공제액)을 계산해 드리기 위해 한 가지만 더 확인하겠습니다.
+    | 
+    | 혹시 가입하신 보험의 상세 내용을 알고 계신가요? 특히 '비중증 비급여'나 '중증 비급여' 같은 특별약관 가입 여부를 모르셔도 괜찮습니다. 보험증권이나 보험사 앱에서 확인 가능하시다면 알려주시고, 어려우시다면 그냥 '모른다'고 말씀해 주세요!
+----------------------------------------------------------------
+[21:57:14.291] [Turn 5] [Input] UserInputReceived — 사용자 입력 수신 (3자, 상태: ActiveExploration -> ActiveExploration)
+    | 모른다
+[21:57:14.299] [Turn 5] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[21:57:14.299] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 30210
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[21:57:15.556] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (1255ms, in=9083 / out=347)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1255ms
+    PromptTokens: 9083
+    CompletionTokens: 347
+    TotalTokens: 9430
+    RawChars: 963
+    ThinkingChars: 0
+[21:57:15.556] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 963자 -> 정제 951자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 독감 증상으로 동네 병원 응급실에 방문하여 진료를 받고, 약 2시간 동안 수액 처치를 받은 후 귀가함. 수액은 치료제가 아...
+[21:57:15.557] [Turn 5] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Unknown, Rider[rider_non_severe_non_covered]=Unknown, Rider[rider_couple]=Unknown, Rider[rider_family]=Unknown, Rider[rider_family_ext]=Unknown, Rider[rider_nhis_non_subscriber]=Unknown)
+[21:57:15.557] [Turn 5] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 0개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: (없음)
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[21:57:15.557] [Turn 5] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 43개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 응급진료, 질병, 약제투여, 비중증, 급여, 영양비타민호르몬
+    ActiveClauses: rider_non_severe::art2-injection(Definition:14,Pin), rider_severe::art2-injection(Definition:10,Pin), base::att1-admission(Definition:6), base::att1-outpatient(Definition:6), rider_non_severe::art2-severe-disease(Definition:4), rider_severe::art2-severe-disease(Definition:0), base::art3-disease-1(Coverage:14,Pin), rider_non_severe::art3-disease-1(Coverage:14,Pin), base::art3-injury-1(Coverage:10,Pin), rider_non_severe::art3-injury-1(Coverage:10,Pin), rider_severe::art3-3major-2(Coverage:10,Pin), rider_severe::art3-disease-1(Coverage:10,Pin), base::art3-disease-2(Coverage:8,Pin), base::art3-disease-3to5(Coverage:8,Pin), base::art3-disease-6to8(Coverage:8,Pin), rider_severe::art3-injury-1(Coverage:6,Pin), base::art33(Limit:4), base::art5(Limit:4), rider_non_severe::art5(Limit:4), rider_severe::art5(Limit:0), base::art4-disease-3-3(Exclusion:30,Pin), rider_non_severe::art4-disease-3-2(Exclusion:30,Pin), rider_non_severe::art4-disease-3-3(Exclusion:30,Pin), rider_non_severe::art4-injury-3-2(Exclusion:30,Pin), rider_non_severe::art4-mri-4-2(Exclusion:30,Pin), rider_non_severe::art4-injury-3-3(Exclusion:26,Pin), rider_non_severe::art4-mri-4-3(Exclusion:26,Pin), rider_severe::art4-disease-3-2(Exclusion:26,Pin), rider_severe::art4-disease-3-3(Exclusion:26,Pin), rider_severe::art4-3major-4-2(Exclusion:22,Pin), rider_severe::art4-3major-4-3(Exclusion:22,Pin), rider_severe::art4-injury-3-2(Exclusion:22,Pin), rider_severe::art4-injury-3-3(Exclusion:22,Pin), rider_non_severe::art4-disease-3-16(Exclusion:14,Pin), rider_non_severe::art4-disease-3-9(Exclusion:14,Pin), rider_non_severe::art4-injury-3-15(Exclusion:14,Pin), rider_non_severe::art4-mri-4-16(Exclusion:14,Pin), rider_non_severe::art4-common-3-na(Exclusion:10), rider_non_severe::art4-injury-3-8(Exclusion:10,Pin), rider_non_severe::art4-mri-4-9(Exclusion:10,Pin), rider_severe::art4-disease-3-9(Exclusion:10,Pin), rider_severe::art4-3major-4-9(Exclusion:6,Pin), rider_severe::art4-injury-3-8(Exclusion:6,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_severe_disease_causality, issue_emergency_status, issue_nutrient_offlabel_purpose, issue_voluntary_admission
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[21:57:15.559] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 110741
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[21:57:18.906] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (3344ms, in=30685 / out=713)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3344ms
+    PromptTokens: 30685
+    CompletionTokens: 713
+    TotalTokens: 31398
+    RawChars: 1320
+    ThinkingChars: 0
+[21:57:18.906] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1320자 -> 정제 1308자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "base::art3-disease-1",     "base::att1-out...
+[21:57:18.907] [Turn 5] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 2건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-disease-1, base::att1-outpatient
+    DroppedClauseIds: (없음)
+[21:57:18.912] [Turn 5] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 5 / Pending 0 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 4개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unknown, rider_non_severe_non_covered=Unknown, rider_couple=Unknown, rider_family=Unknown, rider_family_ext=Unknown, rider_nhis_non_subscriber=Unknown
+    | 시트 항목 (9개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 수액 비용이 급여 항목에 해당함
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 응급실에서 2시간 동안 수액 처치 후 귀가하였으며, 입원 치료는 받지 않음
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 응급실 내원하여 진료 및 수액 1회 투여받음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+    |   [Filled]        field_institution_and_special_exclusion | 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인
+    |                   -> 동네 병원 응급실 방문
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 투여받은 수액이 치료제가 아니었음(영양제/비타민제 등으로 추정)
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 근골격계 이학요법 치료 내역 없음
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 별도의 영상 촬영이나 건강검진 목적의 검사 내역 없음
+    | 활성 조항 (43개, 논리 정렬 순):
+    |   - rider_non_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_severe::art2-injection (Definition, score=10, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-3major-2 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제2항
+    |   - rider_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=8, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=8, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=8, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - rider_severe::art3-injury-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art33 (Limit, score=4, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=4, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=4, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_non_severe::art4-mri-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제2호
+    |   - rider_non_severe::art4-injury-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-mri-4-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제3호
+    |   - rider_severe::art4-disease-3-2 (Exclusion, score=26, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_severe::art4-disease-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_severe::art4-3major-4-2 (Exclusion, score=22, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제2호
+    |   - rider_severe::art4-3major-4-3 (Exclusion, score=22, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제3호
+    |   - rider_severe::art4-injury-3-2 (Exclusion, score=22, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_severe::art4-injury-3-3 (Exclusion, score=22, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-disease-3-16 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제16호
+    |   - rider_non_severe::art4-disease-3-9 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_non_severe::art4-injury-3-15 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제15호
+    |   - rider_non_severe::art4-mri-4-16 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제16호
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=10, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - rider_non_severe::art4-injury-3-8 (Exclusion, score=10, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    |   - rider_non_severe::art4-mri-4-9 (Exclusion, score=10, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제9호
+    |   - rider_severe::art4-disease-3-9 (Exclusion, score=10, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제9호
+    |   - rider_severe::art4-3major-4-9 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제9호
+    |   - rider_severe::art4-injury-3-8 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제8호
+    | 포착 쟁점 (4개):
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_emergency_status (rider_non_severe::art4-disease-3-9) : 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+[21:57:18.913] [Turn 5] [Pipeline] TurnCompleted — 턴 완료 (4621ms, 상태=FinalBriefing, 시트항목 9개)
+    State: FinalBriefing
+    TotalTurnMs: 4621ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3344ms
+    | ### [1. 약관 원문 기준 안내]
+    | 
+    | **결론부터 말씀드리면, 이번에 지불하신 응급실 진료비와 수액 비용은 약관상 보상 대상에 포함됩니다.**
+    | 
+    | - **급여 비용 보상**: 말씀하신 수액 비용이 '급여' 항목으로 처리되었기 때문에, **약관 [제3조(보장종목별 보상내용)]에 따라 질병 통원 의료비로 보상받으실 수 있습니다.** 
+    | - **주사료 제한 관련**: 보통 영양제나 비타민제 같은 주사는 '비급여'일 때 보상 여부를 까다롭게 따지지만, 이번처럼 **건강보험이 적용된 '급여' 항목인 경우에는 치료제 여부와 상관없이 보상 대상**이 됩니다. 따라서 치료제가 아니었다고 하더라도 이 부분 때문에 보상이 막히지는 않습니다.
+    | - **통원 처리**: 응급실에 2시간 체류하신 것은 **약관 [<붙임1> 용어의 정의]상 '입원(6시간 이상 체류)'이 아닌 '통원'**에 해당합니다. 따라서 통원 의료비 한도 내에서 보상됩니다.
+    | 
+    | ### [2. 추가 확인이 필요한 사항]
+    | 
+    | 현재 상황에서 보상 여부는 명확하지만, **실제로 받으실 보험금 액수**는 가입하신 상세 특약(공제금액 설정)에 따라 달라집니다.
+    | 
+    | - **동네 병원(의원급) 방문 시**: 약관 [제3조 <표1>]에 따라 **1만원과 보장대상 의료비의 20%, 또는 건강보험 본인부담률 중 가장 큰 금액**을 뺀 나머지 금액을 돌려받게 됩니다.
+    | - 정확한 공제 금액은 보험금 청구 시 보험사에서 가입하신 상품의 세부 조건에 맞춰 자동으로 계산하여 지급합니다.
+    | 
+    | ### [3. 실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 보험금 청구를 위해 아래 서류를 준비하시길 권장하며, 특히 **'급여' 처리 여부**가 중요합니다.
+    | 
+    | - **필수 준비 서류**: 
+    |   1. **진료비 계산서·영수증**: 수액 비용이 '급여'란에 기재되어 있는지 다시 한번 확인하세요.
+    |   2. **진료비 세부산정내역서**: 어떤 항목으로 비용이 발생했는지 상세히 적힌 서류입니다. (보험사에서 추가 요청할 수 있습니다.)
+    | - **점검 포인트**: 동네 병원 응급실을 이용하셨으므로, 대학병원 응급실 이용 시 발생하는 '응급의료관리료' 면책 쟁점(응급환자 여부 판단)은 해당 사항이 없어 걱정하지 않으셔도 됩니다.

@@ -91,8 +91,17 @@ public sealed class PolicyNormalizationPipeline
             ContractGroupId = rawSource.ContractGroupId,
             DomainId = rawSource.DomainId,
             DisplayName = rawSource.DisplayName,
-            Aliases = rawSource.Aliases,
-            Scopes = rawSource.Scopes,
+            Aliases = rawSource.Aliases.ToList(),
+            Scopes = rawSource.Scopes
+                .Select(s => new PolicyScopeDefinition
+                {
+                    ScopeId = s.ScopeId,
+                    ScopeType = s.ScopeType,
+                    DisplayName = s.DisplayName,
+                    IsMandatory = s.IsMandatory,
+                    Prerequisites = new List<ScopePrerequisiteRule>()
+                })
+                .ToList(),
             Versions = new List<PolicyVersionEntry>
             {
                 new()

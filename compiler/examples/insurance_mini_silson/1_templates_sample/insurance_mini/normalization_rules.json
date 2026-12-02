@@ -110,6 +110,43 @@
       "addTag": "비급여"
     }
   ],
+  "scopePrerequisiteInference": [
+    {
+      "_comment": "미니 세트는 6개 축소 시트만 보유하므로 field_treatment_context로 시연(실운영 도메인에서는 비용 구분 전용 칸인 field_cost_category 연결 권장)",
+      "matchInScopeDisplayName": "비급여",
+      "onlyNonMandatory": true,
+      "prerequisite": {
+        "fieldId": "field_treatment_context",
+        "suppressWhenFieldNotApplicable": true,
+        "suppressWhenFilledContainsAny": [
+          "요양급여 대상",
+          "건강보험 급여",
+          "급여만",
+          "급여 단독",
+          "전액 급여",
+          "비급여 없음",
+          "비급여 해당 없음",
+          "비급여 발생 없음"
+        ],
+        "negatedPhrasesToStrip": [
+          "비급여 없음",
+          "비급여 내역 없음",
+          "비급여 해당 없음",
+          "비급여 발생 없음",
+          "비급여 아님",
+          "비급여가 아닌",
+          "비급여는 아니",
+          "비급여 제외"
+        ],
+        "keepActiveWhenFilledContainsAny": [
+          "비급여"
+        ],
+        "reopenWhenDirectTagIn": [
+          "비급여"
+        ]
+      }
+    }
+  ],
   "autoLinkingRules": [
     {
       "_comment": "보통약관 <붙임1> [입원] 공통 정의 참조만 sameScopeOnly: false 허용",

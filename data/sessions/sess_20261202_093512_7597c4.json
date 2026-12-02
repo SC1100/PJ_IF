@@ -1,0 +1,364 @@
+{
+  "sessionId": "sess_20261202_093512_7597c4",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-02T09:35:12.2912571+09:00",
+  "updatedAt": "2026-12-02T09:37:24.1095127+09:00",
+  "userGoal": "허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "허리 염좌로 정형외과에 내원하여 급여 항목(진료비, 일반 물리치료, 약제비)과 비급여 항목(도수치료, 비타민 영양수액) 치료를 받았으며, 엑스레이 등 별도의 검사나 영상 촬영은 진행하지 않았음을 확인함. 가입 시점은 2026년 7월이며, 중증 비급여 특약은 가입하고 비중증 비급여 특약은 제외하여 가입한 사실을 확인함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 7월",
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "NotSubscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "입원",
+    "약제투여",
+    "외과처치",
+    "재활물리치료",
+    "영양비타민호르몬",
+    "도수충격파증식",
+    "통원",
+    "상해",
+    "비중증",
+    "비급여",
+    "검사촬영",
+    "급여",
+    "산정특례중증",
+    "계약특칙"
+  ],
+  "activatedClauseIds": [
+    "base::att1-admission",
+    "base::att1-outpatient",
+    "base::art3-injury-1",
+    "base::art3-disease-1",
+    "base::art3-injury-4to6",
+    "base::art3-disease-3to5",
+    "base::art3-injury-3",
+    "base::art3-disease-2",
+    "base::art3-injury-7to8",
+    "base::art3-injury-9",
+    "base::art3-disease-6to8",
+    "base::art5",
+    "base::art33",
+    "base::art4-disease-3-3",
+    "base::art4-injury-1-1",
+    "base::art4-injury-1-2",
+    "base::art4-injury-1-3",
+    "base::art4-injury-1-5",
+    "base::art4-injury-1-6",
+    "base::art4-injury-1-7",
+    "base::art4-injury-2-1",
+    "base::art4-injury-2-2",
+    "base::art4-injury-2-3",
+    "base::art4-injury-3-3",
+    "base::art4-injury-3-5"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-musculo",
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-musculo",
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-4to6",
+        "rider_severe::art3-3major-1",
+        "rider_non_severe::art4-injury-3-16",
+        "rider_non_severe::art4-injury-3-17",
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18",
+        "rider_non_severe::art4-mri-4-17",
+        "rider_non_severe::art4-mri-4-18"
+      ],
+      "status": "Filled",
+      "recordedContent": "일반 물리치료(전기, 온열치료)와 비급여 도수치료를 모두 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-injury-3-16"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "허리 염좌라는 일반 상병이 확인되어 산정특례 대상 질환에 해당하지 않음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "base::art3-injury-4to6",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "이용자가 입원 및 수술을 하지 않았음을 명시함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_medication_injection_purpose",
+      "title": "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-injection",
+        "rider_severe::art2-injection",
+        "rider_severe::art3-3major-2",
+        "rider_non_severe::art4-injury-3-2",
+        "rider_non_severe::art4-injury-3-3",
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-disease-3-3",
+        "rider_non_severe::art4-mri-4-2",
+        "rider_non_severe::art4-mri-4-3",
+        "rider_severe::art4-injury-3-2",
+        "rider_severe::art4-injury-3-3",
+        "rider_severe::art4-3major-4-2",
+        "rider_severe::art4-3major-4-3",
+        "base::art4-disease-3-3",
+        "rider_severe::art4-disease-3-2",
+        "rider_severe::art4-disease-3-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 비타민 영양수액(링거)을 투여받았으며, 급여 항목으로 진통소염제를 처방받아 조제함.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-injury-3-2"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-4to6",
+        "rider_severe::art3-3major-1",
+        "rider_non_severe::art2-mri",
+        "rider_non_severe::art4-common-3-na",
+        "rider_severe::art2-mri",
+        "rider_severe::art4-common-3-na"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "엑스레이를 포함하여 별도의 검사나 영상 촬영을 받지 않았음을 확인함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-3major-2",
+        "rider_non_severe::art4-injury-3-2",
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-mri-4-2",
+        "rider_severe::art4-injury-3-2",
+        "rider_severe::art4-3major-4-2",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-8",
+        "base::art3-injury-4to6",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art4-disease-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "진료비, 일반 물리치료, 약제비는 '급여' 항목이며, 도수치료와 비타민 수액 비용은 '비급여' 항목임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-6to7",
+        "rider_severe::art3-injury-8",
+        "base::art3-injury-4to6",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "허리 염좌(삐끗함) 증상으로 정형외과 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-6to7",
+        "base::art3-injury-4to6",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "입원 없이 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-injury-7"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 염좌로 인한 물리치료 및 수액 처치만 받았으며, 수술이나 장기이식 등의 처치는 없었음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_institution_and_special_exclusion",
+      "title": "방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-injury-3-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "동네 정형외과 내원 및 일반적인 진료 과정으로, 특이 면책 사항(해외병원, 산재, 자보 등)에 해당하지 않음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증, 세부산정내역서 및 응급실 진료기록부"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 보험 가입자인데요, 어제 허리가 삐끗해서 동네 정형외과 가서 물리치료랑 도수치료 받고 비타민 수액 맞고 약도 타왔는데 실손 청구 되나요? 입원이나 수술은 안 했어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-02T09:35:29.0934117+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "허리를 다치셔서 고생이 많으셨겠네요. 말씀해 주신 내용을 바탕으로 꼼꼼히 확인해 드리겠습니다.\n\n정확한 보상 여부를 확인하기 위해 두 가지만 더 여쭤볼게요.\n\n1. 받으신 물리치료가 따뜻한 찜질이나 전기 자극 같은 일반적인 치료였나요? 아니면 치료사가 직접 손으로 교정해 주는 도수치료나 충격파 기기를 이용한 치료처럼 별도의 비용이 발생하는 치료였나요?\n\n2. 병원 영수증을 보시면 내신 비용이 '급여' 칸에 적혀 있는지, 아니면 '비급여' 칸에 적혀 있는지 확인해 주실 수 있을까요? (두 곳 모두에 적혀 있을 수도 있습니다.)",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-02T09:35:29.0934117+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "둘 다 받았어요! 기본 전기랑 따뜻한 온열 물리치료도 받았고, 병원에서 권해서 도수치료랑 비타민 영양수액(링거)도 같이 받았거든요. 영수증 보니까 의사 진료비랑 기본 물리치료, 약국에서 타온 먹는 진통소염제 약값은 '급여' 칸에 적혀 있고, 도수치료랑 비타민 수액 비용은 '비급여' 칸에 꽤 크게 적혀 있네요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-02T09:36:06.0964631+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "상세하게 확인해 주셔서 감사합니다. 이제 거의 다 확인되었습니다!\n\n마지막으로 한 가지만 더 여쭤볼게요. 혹시 이번에 병원 가셔서 엑스레이 촬영이나 다른 검사를 따로 받으신 게 있을까요? 있다면 어떤 검사를 받으셨는지 말씀해 주세요.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-injury-3-16",
+        "rider_non_severe::art4-injury-3-2"
+      ],
+      "timestamp": "2026-12-02T09:36:06.0964631+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "아니요, 엑스레이나 다른 검사는 따로 안 받았고 그냥 의사 선생님 진료 보고 물리치료랑 도수치료, 비타민 수액만 맞고 약 처방받아 왔어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-02T09:36:41.0527045+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "상세하게 답변해 주셔서 감사합니다. 이제 필요한 사실 관계는 모두 확인되었습니다.\n\n마지막으로 정확한 보상 금액 산출을 위해 확인이 필요한 부분이 있습니다. 가입하신 보험의 세부 특약 구성에 따라 보상 범위가 달라질 수 있는데요. 혹시 '비중증 비급여 실손의료비'와 같은 선택 특약에 가입되어 있으신지 알고 계실까요? 잘 모르셔도 괜찮습니다. 확인이 어려우시다면 그대로 말씀해 주세요!",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-02T09:36:41.0527045+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "아, 그건 확실히 기억해요! 올해 2026년 7월에 가입할 때 월 보험료를 좀 아끼려고 '중증 비급여(특별약관1)'만 넣고 '비중증 비급여(특별약관2)'는 빼고 가입 안 했거든요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-02T09:37:24.1094975+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "### [1. 약관 원문 기준 안내]\n\n말씀하신 진료 내역 중 **급여 항목(진료비, 일반 물리치료, 약제비)은 약관상 보상 대상에 포함됩니다.**\n\n- **급여 진료비 및 약제비**: 약관 [제3조(보장종목별 보상내용)]에 따라 상해로 인해 통원 치료를 받고 처방 조제를 받은 경우, 국민건강보험 급여 중 본인부담금을 보상하도록 명시되어 있습니다. 따라서 의사 진료비, 전기·온열 물리치료, 약국 약값은 공제금액을 제외하고 보상받으실 수 있습니다.\n\n반면, **비급여 항목(도수치료, 비타민 수액)은 이번 청구에서 보상받으실 수 없습니다.**\n\n- **도수치료**: 고객님께서는 '비중증 비급여(특별약관2)'를 제외하고 가입하셨습니다. 도수치료와 같은 근골격계 이학요법은 해당 특약에서만 보장하며, 가입하지 않으신 경우 약관상 보상 범위에 포함되지 않습니다.\n- **비타민 수액**: 비타민 영양제와 같은 주사료 역시 '비중증 비급여(특별약관2)'의 보장 영역입니다. 또한, 설령 특약에 가입하셨더라도 단순 영양 공급 목적의 수액은 약관 [제4조(보상하지 않는 사항)]의 보상 제외 사유에 해당할 가능성이 매우 높습니다.\n- **중증 비급여(특별약관1) 관련**: 가입하신 '중증 비급여' 특약은 암, 뇌혈관, 심장질환 등 나라에서 지정한 중증질환(산정특례 대상) 치료 시에만 적용됩니다. 이번 허리 염좌는 일반 상해에 해당하므로 이 특약의 보상 범위에는 포함되지 않습니다.",
+      "citedClauseIds": [
+        "base::art3-injury-1",
+        "base::att1-outpatient"
+      ],
+      "timestamp": "2026-12-02T09:37:24.1094975+09:00"
+    }
+  ]
+}

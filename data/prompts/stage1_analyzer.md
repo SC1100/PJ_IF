@@ -16,11 +16,14 @@
    - 반드시 `[CURRENT_SHEET_SUMMARY]`의 `fields`에 이미 존재하는 `fieldId`만 대상으로 기입하십시오(없는 `fieldId` 창작 금지).
    - 이용자 발화에서 사실이 파악되면 실제 상담사처럼 구체적 내용을 `recordedContent`에 서술하고 `status`를 `"Filled"`로 설정하십시오(기존 `"Filled"` 항목에 보충 정보가 추가된 경우 통합 서술).
    - 문맥상 이용자에게 해당하지 않는 항목(예: 약만 처방받았고 주사는 맞지 않았다고 답한 경우의 주사 관련 항목)은 `status`를 `"NotApplicable"`로 설정하고 사유를 짧게 적으십시오.
+   - **일반 질환 확정 시 중증(`field_severe_disease_status`) 즉시 마감**: 이용자가 목디스크·허리디스크·독감·감기·장염·일반 치과 신경치료·턱관절 장애·단순 교통사고 염좌 등 산정특례(암·뇌혈관·심장·중증화상·중증외상·희귀·중증난치)와 무관한 일반 질환/부상을 이미 밝혔고 중증질환 언급이 전혀 없다면, 시트에 `field_severe_disease_status`가 열려 있을 때 이용자에게 되묻게 두지 말고 즉시 `"NotApplicable"`로 설정하십시오(단, 추후 이용자가 산정특례/중증 사실을 새로 밝히면 `"Filled"` 또는 `"Conflict"`로 복구 기입).
    - 이용자가 "잘 모르겠어요", "기억 안 나요"라고 답한 항목은 `status`를 `"Unknown"`으로 표시하십시오.
    - 기존에 이미 `"Filled"`였던 내용과 정면으로 모순되는 새 발화가 나온 경우에만 `status`를 `"Conflict"`로 설정하고 `recordedContent`에는 기존 내용을 유지하며 `conflictingContent`에 새 충돌 발화를 적으십시오.
 4. **가입시기 및 선택특약 단서(`detectedContractClues`) 구조화**:
-   - 이용자가 가입일자·가입연도를 언급하면 `mentionedSubscriptionDate`에 기재(예: `"2026-06-15"` 또는 `"2023년"`), 가입시기를 모른다고 답하면 `isSubscriptionDateUnknown: true`로 표시하십시오.
-   - `[CURRENT_SHEET_SUMMARY]`의 선택특약(`availableRiders`)에 대해 가입/미가입/모름이 파악되면 `riderUpdates`에 정확한 `scopeId`와 상태(`"Subscribed"` | `"NotSubscribed"` | `"Unknown"`)를 기재하십시오.
+   - 이용자가 가입일자·가입연도·상대 시점을 언급하면 원문 표현 그대로 `mentionedSubscriptionDate`에 기재(예: `"2026-06-15"`, `"2023년"`, `"작년"`, `"올해"`), 가입시기를 모른다고 답하면 `isSubscriptionDateUnknown: true`로 표시하십시오.
+   - 선택특약(`riderUpdates`) 기입 시:
+     - 이용자가 특정 특약의 가입(`"Subscribed"`), 미가입(`"NotSubscribed"`), 모름(`"Unknown"`)을 언급하면 해당 `scopeId`를 정확히 기입하십시오(`"아마 있을 거예요"`처럼 불확실한 추측은 `"Unknown"`으로 기입).
+     - 직전 턴에 질문한 특약 목록(`currentlyAskedRiderScopeIds`)이 있는 상태에서 이용자가 *"특약은 잘 모르겠어요"*, *"비급여 약관 아마 있었을걸요"*처럼 포괄적으로 답했다면, **`currentlyAskedRiderScopeIds`에 포함된 특약들만 빠짐없이 갱신**하고, 묻지도 않은 자격 특약(`rider_couple`, `rider_family`, `rider_nhis_non_subscriber` 등)은 절대 임의로 건드리지 마십시오.
 5. **출력 형식**: 마크다운 설명이나 코드블록 없이 아래 순수 JSON 스키마만 출력하십시오.
 
 ---

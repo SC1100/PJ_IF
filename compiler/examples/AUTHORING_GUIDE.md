@@ -95,10 +95,16 @@ Stage N1은 대소문자를 무시하나 Stage N6a 검증기는 **`"NormativeCon
   - `InterFacer` 엔진은 배타 탈락 구조가 아닌 **순수 가산형 책갈피(24슬롯 기준)** 구조로, 초반 단발성 발화에서는 보통약관·특약1·특약2 등 다수 조항과 보조 쟁점이 넓게 켜진 뒤 대화를 통해 무관한 특약(`NotSubscribed`)과 시트 항목(`NotApplicable`)이 닫히며 좁혀집니다.
   - 따라서 수록 대상 조문(`제7조 청구서류`, `제15조 사기에 의한 계약` 등) 내 서류명·예시 병명에 의한 연관 태그 매칭, `implies`에 의한 `상해`+`질병` 동시 부착, `issuePatternIds`의 넓은 포착을 버그로 오인하여 기존 `implies`나 신호어를 임의로 깎아내거나 마스킹하지 마십시오(**누락보다 과잉 포착이 안전함**).
   - 반대로 `normalization_rules.json`의 `articleInclusionPolicy.skipArticleCategories`에 해당하는 도메인 무관 행정 조문을 수록한 뒤 태그 누락을 피하려고 `계약특칙.policySignals`에 범용 문장 조각(`"보험금을 지급합니다"`, `"개인정보를"` 등)을 마구 추가하는 행위는 엄격히 금지합니다.
-- **도메인 공통 법령·별표 사전 (`master_statute_template.json` & `statute_candidates.json`)**:
-  - 모든 계약은 조항별 `statuteRefIds` 포인터를 통해 도메인 폴더의 단일 법령 사전(`master_statute_template.json`)을 공동 참조합니다(계약 버전별 `external_refs.json`은 인용 조·항 색인으로 유지).
+- **도메인 공통 법령·별표 사전 (`master_statute_template.json` & `statute_candidates.json` → Stage 2 `[REFERENCED_STATUTES]` 주입)**:
+  - 모든 계약은 조항별 `statuteRefIds` **개별 조문·별표 단위 원자 좌표**(예: `statute::nhis_care_rule::art9-1`, `statute::nhis_care_rule::tbl2` — 다중 조문 연속 인용도 개별 좌표로 자동 분해)를 통해 도메인 폴더의 단일 법령 사전(`master_statute_template.json`)을 공동 참조합니다(계약 버전별 `external_refs.json`은 인용 조·항 색인으로 유지).
+  - 런타임 Stage 2 호출 시 활성화된 조항들의 `statuteRefIds` 좌표에 해당하는 법령 사전 엔트리(`contentText`, `checkPointNote`)가 자동으로 `[REFERENCED_STATUTES]` 블록으로 주입되어, 약관 내 법령 용어(예: `의료법 제2조`상 `'치과의사'`는 `'의사'`에 미포함) 오독을 방지합니다.
   - 일반 법조문과 짧은 별표는 `master_statute_template.json`의 `contentText`에 직접 기재(`"tableFilePath": null`)하고, 수백 개 질환·시술이 나열된 거대 별표만 `statute_tables/*.json` 외장 파일로 분리해 `tableFilePath`로 연결합니다.
   - 아직 사전에 등록되지 않은 신규 인용 법령·별표는 컴파일 시 에러 없이 `statute_candidates.json` 후보 큐로 자동 분리됩니다.
+- **깔때기 수렴용 도메인 템플릿 3대 제어 속성 (`source.json` 수동 삽입 금지 — 위반 시 `[수동 전제조건 혼입 금지]` 차단)**:
+  - `normalization_rules.json`의 **`scopePrerequisiteInference`**: 선택특약 표시명(`matchInScopeDisplayName`) 기준으로 `product_manifest.json`의 `scopes[].prerequisites`를 자동 컴파일합니다(런타임에서 전제 불충족 시 일시 보류하되 `RiderStates` 원본을 보존해 번복·추가 시 즉시 복구. 주의: `negatedPhrasesToStrip`에는 반드시 `keepActiveWhenFilledContainsAny` 긍정 전제어가 부정된 어구만 넣어야 하며, `"급여 대상"`처럼 `"비급여 대상"`에 부분문자열로 먹히는 표현은 사용 금지).
+  - `normalization_rules.json`의 **`ScopeInferenceRule.onlyWhenLayer3Empty`**: 보장종목 단위 구조 추론 시 이미 세부 질환·시술 `Layer 3` 태그가 붙은 면책 조항들에 범용 `Layer 1` 태그(`검사촬영` 등)가 중복 부착되어 일반 발화 슬롯을 과점하는 현상을 방지할 때 `true`로 지정합니다.
+  - `sheet_field_template.json`의 **`excludeFromStickyPin`**: 수십 개 조항이 공통 매칭되는 범용 공유 칸(`field_treatment_context`, `field_cost_category` 등)에만 `true`로 설정하여 무차별 영구 핀 고정을 막습니다(개별 구체 쟁점 필드는 `false`).
+  - `master_issue_template.json`의 **`governingFieldId`**: 각 실무 쟁점을 지배하는 시트 `fieldId`를 지정하여, 해당 항목이 `NotApplicable`로 닫히면 무관 쟁점이 런타임 `detectedIssues`에서 자동 정리되도록 연동합니다.
 
 ### 5.2 `golden_queries.json` 작성 및 `24슬롯` 표준
 1. 다중 스코프 전수 계약에서 세부 면책·정의 조항이 커트라인 밖으로 밀리지 않도록 `normalization_rules.json`의 `defaultMaxActiveClauses` 및 `golden_queries.json`의 `maxActiveClauses`는 **`24`**를 표준 기본값으로 사용합니다.

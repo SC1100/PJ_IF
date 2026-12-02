@@ -1,0 +1,164 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-02 09:35:12)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261202-09-35-12.log
+  Main Log     : D:\PJ_IF\logs\20261202-09-35-12.log
+================================================================
+
+[09:35:12.353] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_093512_7597c4
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[09:35:29.119] [Turn 1] 사용자 입력: KB개인실손 보험 가입자인데요, 어제 허리가 삐끗해서 동네 정형외과 가서 물리치료랑 도수치료 받고 비타민 수...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_093512_7597c4
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인>
+  상황 요약 : <어제 허리 부상(염좌)으로 정형외과에 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받았으며, 입원과 수술은 하지 않음.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <입원>, <약제투여>, <외과처치>, <재활물리치료>, <영양비타민호르몬>, <도수충격파증식>, <통원>, <상해>, <비중증>, <비급여>
+  활성 조항 : <29개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <허리 염좌라는 일반 상병이 확인되어 산정특례 대상 질환에 해당하지 않음.>
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <이용자가 입원 및 수술을 하지 않았음을 명시함.>
+  - <[Pending] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>
+  - <[Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <허리 염좌(삐끗함) 증상으로 정형외과 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 없이 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.>
+
+[포착된 실무 쟁점 (1개)]
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)>
+=====================================================
+
+[09:36:06.097] [Turn 2] 사용자 입력: 둘 다 받았어요! 기본 전기랑 따뜻한 온열 물리치료도 받았고, 병원에서 권해서 도수치료랑 비타민 영양수액(링...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_093512_7597c4
+  현재 상태 : ActiveExploration
+  상담 목적 : 허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리 염좌로 정형외과에 내원하여 급여 항목(진료비, 일반 물리치료, 약제비)과 비급여 항목(도수치료, 비타민 영양수액) 치료를 모두 받았음을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 약제투여, 외과처치, 재활물리치료, 영양비타민호르몬, 도수충격파증식, 통원, 상해, 비중증, 비급여, <검사촬영>, <급여>
+  활성 조항 : <31개>
+  단락 결격 : <단서 보호 차단>
+
+[상담 시트 항목 (10개)]
+  - <[Filled]> 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal) <[면책감지]>
+      내용: <일반 물리치료(전기, 온열치료)와 비급여 도수치료를 모두 받음.>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 허리 염좌라는 일반 상병이 확인되어 산정특례 대상 질환에 해당하지 않음.
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 이용자가 입원 및 수술을 하지 않았음을 명시함.
+  - <[Filled]> 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) <[면책감지]>
+      내용: <비급여 비타민 영양수액(링거)을 투여받았으며, 급여 항목으로 진통소염제를 처방받아 조제함.>
+  - [Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <진료비, 일반 물리치료, 약제비는 '급여' 항목이며, 도수치료와 비타민 수액 비용은 '비급여' 항목임.>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리 염좌(삐끗함) 증상으로 정형외과 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <단순 염좌로 인한 물리치료 및 수액 처치만 받았으며, 수술이나 장기이식 등의 처치는 없었음.>
+  - <[NotApplicable] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+      내용: <동네 정형외과 내원 및 일반적인 진료 과정으로, 특이 면책 사항(해외병원, 산재, 자보 등)에 해당하지 않음.>
+
+[포착된 실무 쟁점 (1개)]
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)
+=====================================================
+
+[09:36:41.054] [Turn 3] 사용자 입력: 아니요, 엑스레이나 다른 검사는 따로 안 받았고 그냥 의사 선생님 진료 보고 물리치료랑 도수치료, 비타민 수...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_093512_7597c4
+  현재 상태 : ActiveExploration
+  상담 목적 : 허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리 염좌로 정형외과에 내원하여 급여 항목(진료비, 일반 물리치료, 약제비)과 비급여 항목(도수치료, 비타민 영양수액) 치료를 받았으며, 엑스레이 등 별도의 검사나 영상 촬영은 진행하지 않았음을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 약제투여, 외과처치, 재활물리치료, 영양비타민호르몬, 도수충격파증식, 통원, 상해, 비중증, 비급여, 검사촬영, 급여
+  활성 조항 : 31개
+  단락 결격 : <해당없음>
+
+[상담 시트 항목 (10개)]
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal) [면책감지]
+      내용: 일반 물리치료(전기, 온열치료)와 비급여 도수치료를 모두 받음.
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 허리 염좌라는 일반 상병이 확인되어 산정특례 대상 질환에 해당하지 않음.
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 이용자가 입원 및 수술을 하지 않았음을 명시함.
+  - [Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]
+      내용: 비급여 비타민 영양수액(링거)을 투여받았으며, 급여 항목으로 진통소염제를 처방받아 조제함.
+  - <[NotApplicable]> 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: <엑스레이를 포함하여 별도의 검사나 영상 촬영을 받지 않았음을 확인함.>
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비, 일반 물리치료, 약제비는 '급여' 항목이며, 도수치료와 비타민 수액 비용은 '비급여' 항목임.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리 염좌(삐끗함) 증상으로 정형외과 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 염좌로 인한 물리치료 및 수액 처치만 받았으며, 수술이나 장기이식 등의 처치는 없었음.
+  - [NotApplicable] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 동네 정형외과 내원 및 일반적인 진료 과정으로, 특이 면책 사항(해외병원, 산재, 자보 등)에 해당하지 않음.
+
+[포착된 실무 쟁점 (1개)]
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)
+=====================================================
+
+[09:37:24.110] [Turn 4] 사용자 입력: 아, 그건 확실히 기억해요! 올해 2026년 7월에 가입할 때 월 보험료를 좀 아끼려고 '중증 비급여(특별약...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261202_093512_7597c4
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리 염좌로 정형외과에 내원하여 급여 항목(진료비, 일반 물리치료, 약제비)과 비급여 항목(도수치료, 비타민 영양수액) 치료를 받았으며, 엑스레이 등 별도의 검사나 영상 촬영은 진행하지 않았음을 확인함. 가입 시점은 2026년 7월이며, 중증 비급여 특약은 가입하고 비중증 비급여 특약은 제외하여 가입한 사실을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=NotSubscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 약제투여, 외과처치, 재활물리치료, 영양비타민호르몬, 도수충격파증식, 통원, 상해, 비중증, 비급여, 검사촬영, 급여, <산정특례중증>, <계약특칙>
+  활성 조항 : <25개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (10개)]
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal) [면책감지]
+      내용: 일반 물리치료(전기, 온열치료)와 비급여 도수치료를 모두 받음.
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 허리 염좌라는 일반 상병이 확인되어 산정특례 대상 질환에 해당하지 않음.
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 이용자가 입원 및 수술을 하지 않았음을 명시함.
+  - [Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]
+      내용: 비급여 비타민 영양수액(링거)을 투여받았으며, 급여 항목으로 진통소염제를 처방받아 조제함.
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 엑스레이를 포함하여 별도의 검사나 영상 촬영을 받지 않았음을 확인함.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 진료비, 일반 물리치료, 약제비는 '급여' 항목이며, 도수치료와 비타민 수액 비용은 '비급여' 항목임.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리 염좌(삐끗함) 증상으로 정형외과 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 염좌로 인한 물리치료 및 수액 처치만 받았으며, 수술이나 장기이식 등의 처치는 없었음.
+  - [NotApplicable] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 동네 정형외과 내원 및 일반적인 진료 과정으로, 특이 면책 사항(해외병원, 산재, 자보 등)에 해당하지 않음.
+=====================================================
+
+================================================================
+[09:38:02.566] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

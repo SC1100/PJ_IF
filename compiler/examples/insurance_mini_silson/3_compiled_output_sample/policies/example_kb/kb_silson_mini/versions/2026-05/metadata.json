@@ -56,13 +56,18 @@
         "statute::independence_merit_act::general",
         "statute::nhis_act::general",
         "statute::medical_aid_act::general",
-        "statute::medical_service_act::art3-2_art3-3",
-        "statute::nhis_act::art42-1-4_art42-1-5",
-        "statute::nhis_act::art42-1-2_art42-1-3",
+        "statute::medical_service_act::art3-2",
+        "statute::medical_service_act::art3-3",
+        "statute::nhis_act::art42-1-4",
+        "statute::nhis_act::art42-1-5",
+        "statute::nhis_act::art42-1-2",
+        "statute::nhis_act::art42-1-3",
         "statute::nhis_act::art42-2",
-        "statute::medical_service_act::art3-4_art3-3",
-        "statute::nhis_enf_rule::art16_tbl6",
-        "statute::medical_aid_decree::art13_tbl1",
+        "statute::medical_service_act::art3-4",
+        "statute::nhis_enf_rule::art16",
+        "statute::nhis_enf_rule::tbl6",
+        "statute::medical_aid_decree::art13",
+        "statute::medical_aid_decree::tbl1",
         "statute::civil_act::art768"
       ],
       "clauseSpecificNote": null
@@ -332,7 +337,8 @@
         "issue_sleep_apnea_g473"
       ],
       "statuteRefIds": [
-        "statute::nhis_care_rule::art9-1_tbl2"
+        "statute::nhis_care_rule::art9-1",
+        "statute::nhis_care_rule::tbl2"
       ],
       "clauseSpecificNote": null
     },
@@ -360,7 +366,8 @@
       "linkedClauseIds": [],
       "issuePatternIds": [],
       "statuteRefIds": [
-        "statute::nhis_care_rule::art9-1_tbl2"
+        "statute::nhis_care_rule::art9-1",
+        "statute::nhis_care_rule::tbl2"
       ],
       "clauseSpecificNote": null
     },

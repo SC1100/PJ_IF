@@ -1,0 +1,860 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-11-29 23:01:40)
+  Text Log     : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-23-01-40.log
+  JSONL Stream : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\jsonl\20261129-23-01-40.jsonl
+  Sheet Log    : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-23-01-40.log
+================================================================
+[23:01:40.500] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\
+    Config: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    SheetWindow: 자동 실행됨
+    ReadableLog: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-23-01-40.log
+    JsonlStream: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\jsonl\20261129-23-01-40.jsonl
+    SheetLog: C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-23-01-40.log
+----------------------------------------------------------------
+[23:01:52.061] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (4자, 상태: Opening -> ContextGathering)
+    | 치아진료
+[23:01:52.078] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[23:01:52.096] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 4134
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[23:01:53.095] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (992ms, in=998 / out=137)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 992ms
+    PromptTokens: 998
+    CompletionTokens: 137
+    TotalTokens: 1135
+    RawChars: 314
+    ThinkingChars: 0
+[23:01:53.096] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 314자 -> 정제 302자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 '치아진료'를 언급하며 관련 보장 내용을 확인하고자 함",   "mentionedProductName": null,   "confirmed...
+[23:01:53.128] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1065ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1065ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 992ms
+    | 치아 진료를 받으셨군요. 정확한 보장 범위와 청구 가능 여부를 확인해 드리기 위해, 현재 가입하고 계신 보험 상품명을 알려주시겠어요? (예: KB개인실손의료비보험 등)
+----------------------------------------------------------------
+[23:01:59.362] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (8자, 상태: ContextGathering -> ContextGathering)
+    | 어금니 신경치료
+[23:01:59.363] [Turn 2] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[23:01:59.364] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 4587
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[23:02:00.692] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1328ms, in=1103 / out=160)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1328ms
+    PromptTokens: 1103
+    CompletionTokens: 160
+    TotalTokens: 1263
+    RawChars: 349
+    ThinkingChars: 0
+[23:02:00.692] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 349자 -> 정제 337자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 어금니 신경치료를 받았으며, 이에 대한 보장 내용을 확인하고자 함",   "mentionedProductName": nu...
+[23:02:00.696] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (1333ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1333ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1328ms
+    | 어금니 신경치료를 받으셨군요. 고생 많으셨습니다. 해당 진료가 가입하신 보험에서 보장되는지 정확히 확인해 드리기 위해, 현재 가입 중이신 보험 상품명을 알려주시겠어요? (예: KB개인실손의료비보험 등)
+----------------------------------------------------------------
+[23:02:02.861] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (4자, 상태: ContextGathering -> ContextGathering)
+    | kb실손
+[23:02:02.862] [Turn 3] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB실손)
+[23:02:02.880] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: 치과한방
+[23:02:02.886] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 25511
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:02:03.857] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (969ms, in=7853 / out=162)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 969ms
+    PromptTokens: 7853
+    CompletionTokens: 162
+    TotalTokens: 8015
+    RawChars: 402
+    ThinkingChars: 0
+[23:02:03.857] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 402자 -> 정제 390자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 어금니 신경치료를 받은 것에 대해 보장 여부를 확인하고자 함",   "selectedT...
+[23:02:03.861] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 2개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 치과한방, 통원
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[23:02:03.876] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 31개 ON, 신규 시트항목 6개, Action=AskQuestion)
+    CumulativeTags: 치과한방, 통원
+    ActiveClauses: base::att1-outpatient(Definition:6), base::att1-admission(Definition:0), base::art3-disease-1(Coverage:6), base::art3-disease-2(Coverage:6), base::art3-disease-3to5(Coverage:6), base::art3-disease-6to8(Coverage:6), base::art3-injury-1(Coverage:6), base::art3-injury-3(Coverage:6), base::art3-injury-4to6(Coverage:6), base::art3-injury-7to8(Coverage:6), rider_non_severe::art3-disease-1(Coverage:6), rider_non_severe::art3-disease-2to4(Coverage:6), rider_non_severe::art3-disease-5(Coverage:6), rider_non_severe::art3-injury-1(Coverage:6), rider_non_severe::art3-injury-3to5(Coverage:6), rider_non_severe::art3-injury-6(Coverage:6), rider_severe::art3-disease-1(Coverage:6), rider_severe::art3-injury-1(Coverage:6), base::art5(Limit:6), rider_non_severe::art5(Limit:6), base::art33(Limit:0), rider_non_severe::art4-common-2-da(Exclusion:9), rider_non_severe::art4-disease-3-1(Exclusion:9), rider_non_severe::art4-injury-3-1(Exclusion:9), rider_non_severe::art4-mri-4-1(Exclusion:9), rider_severe::art4-3major-4-1(Exclusion:9), rider_severe::art4-common-2-da(Exclusion:9), rider_severe::art4-disease-3-1(Exclusion:9), rider_severe::art4-injury-3-1(Exclusion:9), base::art4-disease-3-7(Exclusion:6), base::art4-injury-3-5(Exclusion:6)
+    NewlyComposedFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_severe_disease_status, field_specific_disease_kcd_exception
+    PendingFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_severe_disease_status, field_specific_disease_kcd_exception
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[23:02:03.895] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 85486
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:02:05.774] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1878ms, in=23840 / out=325)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1878ms
+    PromptTokens: 23840
+    CompletionTokens: 325
+    TotalTokens: 24165
+    RawChars: 813
+    ThinkingChars: 0
+[23:02:05.774] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 813자 -> 정제 801자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "어금니 신경치료를 받음",       "triggersExc...
+[23:02:05.784] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::art3-disease-1, rider_non_severe::art4-disease-3-1
+    DroppedClauseIds: (없음)
+[23:02:05.794] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 1 / Pending 4 / Unknown 0 / N/A 1 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (6개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 신경치료 특성상 입원 없이 통원으로 진행됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어금니 신경치료를 받음
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [Pending]       field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> (미작성)
+    |   [Pending]       field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> (미작성)
+    | 활성 조항 (31개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=6) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=0, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::art3-disease-1 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-1 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-injury-7to8 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=6, Link) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=6, Link) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-disease-1 (Coverage, score=6, Link) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-injury-1 (Coverage, score=6, Link) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art5 (Limit, score=6) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=9, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_non_severe::art4-injury-3-1 (Exclusion, score=9, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - rider_non_severe::art4-mri-4-1 (Exclusion, score=9, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제1호
+    |   - rider_severe::art4-3major-4-1 (Exclusion, score=9, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제1호
+    |   - rider_severe::art4-common-2-da (Exclusion, score=9, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_severe::art4-disease-3-1 (Exclusion, score=9, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_severe::art4-injury-3-1 (Exclusion, score=9, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - base::art4-disease-3-7 (Exclusion, score=6, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (3개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계
+[23:02:05.795] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (2928ms, 상태=ActiveExploration, 시트항목 6개)
+    State: ActiveExploration
+    TotalTurnMs: 2928ms
+    FilledFields: 1
+    PendingFields: 4
+    UnknownFields: 0
+    NotApplicableFields: 1
+    ConflictFields: 0
+    LastLlmElapsedMs: 1878ms
+    | 어금니 신경치료를 받으셨군요. 치과 치료의 경우, 건강보험이 적용된 '급여' 항목은 보상이 가능하지만 '비급여' 항목은 보상에서 제외되는 경우가 많습니다.
+    | 
+    | 정확한 확인을 위해 혹시 병원 영수증을 보셨을 때, 치료비가 **[급여]** 칸에 적혀 있었나요, 아니면 **[비급여]** 칸에 적혀 있었나요?
+----------------------------------------------------------------
+[23:02:15.072] [Turn 4] [Input] UserInputReceived — 사용자 입력 수신 (3자, 상태: ActiveExploration -> ActiveExploration)
+    | 비급여
+[23:02:15.084] [Turn 4] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 비급여
+[23:02:15.086] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 27238
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:02:16.703] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1616ms, in=8338 / out=219)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1616ms
+    PromptTokens: 8338
+    CompletionTokens: 219
+    TotalTokens: 8557
+    RawChars: 556
+    ThinkingChars: 0
+[23:02:16.703] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 556자 -> 정제 544자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 어금니 신경치료를 받았고 해당 진료비가 비급여 항목임을 밝힘",   "selectedT...
+[23:02:16.703] [Turn 4] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 2개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 치과한방, 비급여
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[23:02:16.704] [Turn 4] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 42개 ON, 신규 시트항목 1개, Action=AskQuestion)
+    CumulativeTags: 치과한방, 통원, 비급여
+    ActiveClauses: rider_non_severe::art2-severe-disease(Definition:7), rider_severe::art2-severe-disease(Definition:7), base::att1-outpatient(Definition:6), base::att1-admission(Definition:0), rider_non_severe::art3-disease-1(Coverage:13,Pin), rider_non_severe::art3-disease-2to4(Coverage:13,Pin), rider_non_severe::art3-disease-5(Coverage:13,Pin), rider_non_severe::art3-injury-1(Coverage:13,Pin), rider_non_severe::art3-injury-3to5(Coverage:13,Pin), rider_non_severe::art3-injury-6(Coverage:13,Pin), rider_severe::art3-3major-7(Coverage:13), rider_severe::art3-3major-8(Coverage:13), rider_severe::art3-disease-1(Coverage:13,Pin), rider_severe::art3-disease-2to4(Coverage:13), rider_severe::art3-disease-5to7(Coverage:13), rider_severe::art3-disease-8(Coverage:13), rider_severe::art3-injury-1(Coverage:13,Pin), rider_severe::art3-injury-3to5(Coverage:13), rider_severe::art3-injury-6to7(Coverage:13), rider_severe::art3-injury-8(Coverage:13), base::art3-disease-1(Coverage:6,Pin), base::art3-disease-2(Coverage:6,Pin), base::art3-disease-3to5(Coverage:6,Pin), base::art3-disease-6to8(Coverage:6,Pin), base::art3-injury-1(Coverage:6,Pin), base::art3-injury-3(Coverage:6,Pin), base::art3-injury-4to6(Coverage:6,Pin), base::art3-injury-7to8(Coverage:6,Pin), rider_non_severe::art5(Limit:13), rider_severe::art5(Limit:13), base::art5(Limit:6), base::art33(Limit:0), rider_non_severe::art4-common-2-da(Exclusion:13,Pin), rider_non_severe::art4-disease-3-1(Exclusion:13,Pin), rider_non_severe::art4-injury-3-1(Exclusion:13,Pin), rider_non_severe::art4-mri-4-1(Exclusion:13,Pin), rider_severe::art4-3major-4-1(Exclusion:13,Pin), rider_severe::art4-common-2-da(Exclusion:13,Pin), rider_severe::art4-disease-3-1(Exclusion:13,Pin), rider_severe::art4-injury-3-1(Exclusion:13,Pin), base::art4-disease-3-7(Exclusion:6,Pin), base::art4-injury-3-5(Exclusion:6,Pin)
+    NewlyComposedFields: field_rehab_musculoskeletal
+    PendingFields: field_outpatient_visit_prescription, field_severe_disease_status, field_specific_disease_kcd_exception, field_rehab_musculoskeletal
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[23:02:16.707] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 111263
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:02:18.799] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (2090ms, in=30981 / out=290)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2090ms
+    PromptTokens: 30981
+    CompletionTokens: 290
+    TotalTokens: 31271
+    RawChars: 677
+    ThinkingChars: 0
+[23:02:18.799] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 677자 -> 정제 665자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_rehab_musculoskeletal",       "status": "NotApplicable",       "recordedContent": "치과 신경치료 건으로 근골격계 이학요법 ...
+[23:02:18.800] [Turn 4] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-disease-3-1, rider_severe::art4-disease-3-1
+    DroppedClauseIds: (없음)
+[23:02:18.804] [Turn 4] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 2 / Pending 3 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 신경치료 특성상 입원 없이 통원으로 진행됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어금니 신경치료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 진료비가 비급여 항목임
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [Pending]       field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> (미작성)
+    |   [Pending]       field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> (미작성)
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+    | 활성 조항 (42개, 논리 정렬 순):
+    |   - rider_non_severe::art2-severe-disease (Definition, score=7, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=7, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=0, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-3major-7 (Coverage, score=13) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=13) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_severe::art3-disease-1 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=13) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=13) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_severe::art3-disease-8 (Coverage, score=13) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - rider_severe::art3-injury-1 (Coverage, score=13, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-injury-3to5 (Coverage, score=13) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-injury-6to7 (Coverage, score=13) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항~제7항
+    |   - rider_severe::art3-injury-8 (Coverage, score=13) : 제3조(보장종목별 보상내용) (1)상해비급여 제8항
+    |   - base::art3-disease-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-injury-7to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art5 (Limit, score=13) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=13) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=13, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=13, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_non_severe::art4-injury-3-1 (Exclusion, score=13, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - rider_non_severe::art4-mri-4-1 (Exclusion, score=13, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제1호
+    |   - rider_severe::art4-3major-4-1 (Exclusion, score=13, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제1호
+    |   - rider_severe::art4-common-2-da (Exclusion, score=13, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_severe::art4-disease-3-1 (Exclusion, score=13, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_severe::art4-injury-3-1 (Exclusion, score=13, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - base::art4-disease-3-7 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (3개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계
+[23:02:18.807] [Turn 4] [Pipeline] TurnCompleted — 턴 완료 (3732ms, 상태=ActiveExploration, 시트항목 7개)
+    State: ActiveExploration
+    TotalTurnMs: 3732ms
+    FilledFields: 2
+    PendingFields: 3
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2090ms
+    | 비급여 항목으로 진료를 받으셨군요. 확인 감사합니다.
+    | 
+    | 안타깝게도 가입하신 보험의 약관상, 치과 치료 중 '비급여' 비용은 원칙적으로 보상 대상에서 제외되고 있습니다. 다만, 한의사가 아닌 '의사'의 의료행위에 의해 발생한 비용인 경우에는 예외적으로 보상이 가능할 수 있습니다.
+    | 
+    | 혹시 이번 신경치료를 받으신 곳이 일반 치과였나요, 아니면 한방 치과나 다른 형태의 의료기관이었나요?
+----------------------------------------------------------------
+[23:02:21.603] [Turn 5] [Input] UserInputReceived — 사용자 입력 수신 (2자, 상태: ActiveExploration -> ActiveExploration)
+    | 일반
+[23:02:21.612] [Turn 5] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[23:02:21.613] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 28223
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:02:23.315] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (1701ms, in=8585 / out=228)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1701ms
+    PromptTokens: 8585
+    CompletionTokens: 228
+    TotalTokens: 8813
+    RawChars: 562
+    ThinkingChars: 0
+[23:02:23.315] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 562자 -> 정제 550자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 어금니 신경치료를 받았고 해당 진료비가 비급여 항목임을 밝힘. 진료 기관은 일반 치과임...
+[23:02:23.316] [Turn 5] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 2개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 치과한방, 비급여
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[23:02:23.317] [Turn 5] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 42개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 치과한방, 통원, 비급여
+    ActiveClauses: base::att1-outpatient(Definition:6), rider_non_severe::art2-severe-disease(Definition:4), rider_severe::art2-severe-disease(Definition:4,Pin), base::att1-admission(Definition:0), rider_non_severe::art3-disease-1(Coverage:10,Pin), rider_non_severe::art3-disease-2to4(Coverage:10,Pin), rider_non_severe::art3-disease-5(Coverage:10,Pin), rider_non_severe::art3-injury-1(Coverage:10,Pin), rider_non_severe::art3-injury-3to5(Coverage:10,Pin), rider_non_severe::art3-injury-6(Coverage:10,Pin), rider_severe::art3-3major-7(Coverage:10,Pin), rider_severe::art3-3major-8(Coverage:10,Pin), rider_severe::art3-disease-1(Coverage:10,Pin), rider_severe::art3-disease-2to4(Coverage:10,Pin), rider_severe::art3-disease-5to7(Coverage:10,Pin), rider_severe::art3-disease-8(Coverage:10,Pin), rider_severe::art3-injury-1(Coverage:10,Pin), rider_severe::art3-injury-3to5(Coverage:10,Pin), rider_severe::art3-injury-6to7(Coverage:10,Pin), rider_severe::art3-injury-8(Coverage:10,Pin), base::art3-disease-1(Coverage:6,Pin), base::art3-disease-2(Coverage:6,Pin), base::art3-disease-3to5(Coverage:6,Pin), base::art3-disease-6to8(Coverage:6,Pin), base::art3-injury-1(Coverage:6,Pin), base::art3-injury-3(Coverage:6,Pin), base::art3-injury-4to6(Coverage:6,Pin), base::art3-injury-7to8(Coverage:6,Pin), rider_non_severe::art5(Limit:10), rider_severe::art5(Limit:10), base::art5(Limit:6), base::art33(Limit:0), rider_non_severe::art4-common-2-da(Exclusion:10,Pin), rider_non_severe::art4-disease-3-1(Exclusion:10,Pin), rider_non_severe::art4-injury-3-1(Exclusion:10,Pin), rider_non_severe::art4-mri-4-1(Exclusion:10,Pin), rider_severe::art4-3major-4-1(Exclusion:10,Pin), rider_severe::art4-common-2-da(Exclusion:10,Pin), rider_severe::art4-disease-3-1(Exclusion:10,Pin), rider_severe::art4-injury-3-1(Exclusion:10,Pin), base::art4-disease-3-7(Exclusion:6,Pin), base::art4-injury-3-5(Exclusion:6,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: field_outpatient_visit_prescription, field_severe_disease_status
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[23:02:23.319] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 111958
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:02:25.453] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (2132ms, in=31127 / out=322)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2132ms
+    PromptTokens: 31127
+    CompletionTokens: 322
+    TotalTokens: 31449
+    RawChars: 724
+    ThinkingChars: 0
+[23:02:25.453] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 724자 -> 정제 712자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_severe_disease_status",       "status": "NotApplicable",       "recordedContent": "치아 신경치료 건으로 암, 뇌혈관, 심장...
+[23:02:25.454] [Turn 5] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-disease-3-1, rider_severe::art4-disease-3-1
+    DroppedClauseIds: (없음)
+[23:02:25.462] [Turn 5] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 3 / Pending 1 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 신경치료 특성상 입원 없이 통원으로 진행됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어금니 신경치료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 진료비가 비급여 항목임
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 치아 신경치료 건으로 암, 뇌혈관, 심장질환 등 산정특례 대상 중증질환 치료와 무관함
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 일반 치과에서 진료를 받음
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+    | 활성 조항 (42개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=4, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=0, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-3major-7 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_severe::art3-disease-8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - rider_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-injury-3to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-injury-6to7 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항~제7항
+    |   - rider_severe::art3-injury-8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제8항
+    |   - base::art3-disease-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-injury-7to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_non_severe::art4-injury-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - rider_non_severe::art4-mri-4-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제1호
+    |   - rider_severe::art4-3major-4-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제1호
+    |   - rider_severe::art4-common-2-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_severe::art4-disease-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_severe::art4-injury-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - base::art4-disease-3-7 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (3개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계
+[23:02:25.464] [Turn 5] [Pipeline] TurnCompleted — 턴 완료 (3858ms, 상태=ActiveExploration, 시트항목 7개)
+    State: ActiveExploration
+    TotalTurnMs: 3858ms
+    FilledFields: 3
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2132ms
+    | 확인 감사합니다. 일반 치과에서 진료를 받으셨군요.
+    | 
+    | 가입하신 보험의 약관을 살펴보면, 치과 치료 중 '비급여' 비용은 원칙적으로 보상되지 않지만, 한의사가 아닌 '의사'의 의료행위로 발생한 비용은 예외적으로 보상이 가능합니다. 일반 치과 의사 선생님께 진료를 받으셨다면 이 예외 조건에 해당하여 보상 가능성이 열려 있습니다.
+    | 
+    | 마지막으로 확인을 위해, 이번 진료 때 병원에서 처방전을 받아 약국에서 약을 조제하신 내역이 있으신가요?
+----------------------------------------------------------------
+[23:02:31.184] [Turn 6] [Input] UserInputReceived — 사용자 입력 수신 (3자, 상태: ActiveExploration -> ActiveExploration)
+    | 진통제
+[23:02:31.191] [Turn 6] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[23:02:31.192] [Turn 6] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 12
+    RequireJsonObject: true
+    PayloadBytes: 29166
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:02:32.859] [Turn 6] [LLM] LlmResponseReceived — API 응답 수신 (1666ms, in=8807 / out=241)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1666ms
+    PromptTokens: 8807
+    CompletionTokens: 241
+    TotalTokens: 9048
+    RawChars: 580
+    ThinkingChars: 0
+[23:02:32.860] [Turn 6] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 580자 -> 정제 568자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 일반 치과에서 어금니 신경치료를 받았고 진료비가 비급여 항목임을 밝힘. 추가로 진통제를...
+[23:02:32.860] [Turn 6] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 3개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 치과한방, 비급여, 약제투여
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[23:02:32.861] [Turn 6] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 44개 ON, 신규 시트항목 1개, Action=AskQuestion)
+    CumulativeTags: 치과한방, 통원, 비급여, 약제투여
+    ActiveClauses: base::att1-outpatient(Definition:12), base::att1-admission(Definition:6), rider_non_severe::art2-severe-disease(Definition:4), rider_severe::art2-severe-disease(Definition:4), rider_severe::art3-injury-6to7(Coverage:16,Pin), base::art3-disease-1(Coverage:12,Pin), base::art3-injury-1(Coverage:12,Pin), rider_non_severe::art3-disease-1(Coverage:10,Pin), rider_non_severe::art3-disease-2to4(Coverage:10,Pin), rider_non_severe::art3-disease-5(Coverage:10,Pin), rider_non_severe::art3-injury-1(Coverage:10,Pin), rider_non_severe::art3-injury-3to5(Coverage:10,Pin), rider_non_severe::art3-injury-6(Coverage:10,Pin), rider_severe::art3-3major-7(Coverage:10,Pin), rider_severe::art3-3major-8(Coverage:10,Pin), rider_severe::art3-disease-1(Coverage:10,Pin), rider_severe::art3-disease-2to4(Coverage:10,Pin), rider_severe::art3-disease-5to7(Coverage:10,Pin), rider_severe::art3-disease-8(Coverage:10,Pin), rider_severe::art3-injury-1(Coverage:10,Pin), rider_severe::art3-injury-3to5(Coverage:10,Pin), rider_severe::art3-injury-8(Coverage:10,Pin), base::art3-disease-2(Coverage:6,Pin), base::art3-disease-3to5(Coverage:6,Pin), base::art3-disease-6to8(Coverage:6,Pin), base::art3-injury-3(Coverage:6,Pin), base::art3-injury-4to6(Coverage:6,Pin), base::art3-injury-7to8(Coverage:6,Pin), rider_non_severe::art5(Limit:10), rider_severe::art5(Limit:10), base::art5(Limit:6), base::art33(Limit:0), rider_non_severe::art4-common-2-da(Exclusion:10,Pin), rider_non_severe::art4-common-3-na(Exclusion:10), rider_non_severe::art4-disease-3-1(Exclusion:10,Pin), rider_non_severe::art4-injury-3-1(Exclusion:10,Pin), rider_non_severe::art4-mri-4-1(Exclusion:10,Pin), rider_severe::art4-3major-4-1(Exclusion:10,Pin), rider_severe::art4-common-2-da(Exclusion:10,Pin), rider_severe::art4-common-3-na(Exclusion:10), rider_severe::art4-disease-3-1(Exclusion:10,Pin), rider_severe::art4-injury-3-1(Exclusion:10,Pin), base::art4-disease-3-7(Exclusion:6,Pin), base::art4-injury-3-5(Exclusion:6,Pin)
+    NewlyComposedFields: field_exam_imaging_checkup
+    PendingFields: field_exam_imaging_checkup
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_severe_non_covered,rider_non_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[23:02:32.863] [Turn 6] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 12
+    RequireJsonObject: true
+    PayloadBytes: 116417
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:02:35.109] [Turn 6] [LLM] LlmResponseReceived — API 응답 수신 (2244ms, in=32347 / out=250)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2244ms
+    PromptTokens: 32347
+    CompletionTokens: 250
+    TotalTokens: 32597
+    RawChars: 587
+    ThinkingChars: 0
+[23:02:35.109] [Turn 6] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 587자 -> 정제 575자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_exam_imaging_checkup",       "status": "NotApplicable",       "recordedContent": "치아 신경치료 및 약제 처방 건으로, 별도...
+[23:02:35.110] [Turn 6] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[23:02:35.114] [Turn 6] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 4 / Pending 0 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 신경치료 특성상 입원 없이 통원으로 진행됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어금니 신경치료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 진료비가 비급여 항목임
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 진통제를 처방받아 조제함
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 치아 신경치료 건으로 암, 뇌혈관, 심장질환 등 산정특례 대상 중증질환 치료와 무관함
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 일반 치과에서 진료를 받음
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 치아 신경치료 및 약제 처방 건으로, 별도의 건강검진이나 예방접종 목적의 검사·영상촬영 내역 없음
+    | 활성 조항 (44개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=12) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art3-injury-6to7 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항~제7항
+    |   - base::art3-disease-1 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-3major-7 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_severe::art3-disease-8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - rider_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-injury-3to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-injury-8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제8항
+    |   - base::art3-disease-2 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-3 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-injury-7to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=10, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=10, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_non_severe::art4-injury-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - rider_non_severe::art4-mri-4-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제1호
+    |   - rider_severe::art4-3major-4-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제1호
+    |   - rider_severe::art4-common-2-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_severe::art4-common-3-na (Exclusion, score=10, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - rider_severe::art4-disease-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_severe::art4-injury-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - base::art4-disease-3-7 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (3개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계
+[23:02:35.115] [Turn 6] [Pipeline] TurnCompleted — 턴 완료 (3929ms, 상태=ActiveExploration, 시트항목 8개)
+    State: ActiveExploration
+    TotalTurnMs: 3929ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2244ms
+    | 처방받으신 진통제 내역까지 확인되었습니다. 이제 보장 금액을 결정짓는 마지막 단계만 남았습니다.
+    | 
+    | 가입하신 보험의 상세 보장 한도를 확인하기 위해, 혹시 '중증 비급여'나 '비중증 비급여' 같은 특별약관에 가입되어 있는지 알고 계신가요? 잘 모르셔도 괜찮습니다. 보험증권이나 보험사 앱에서 확인 가능하시니 천천히 말씀해 주세요.
+----------------------------------------------------------------
+[23:02:39.603] [Turn 7] [Input] UserInputReceived — 사용자 입력 수신 (2자, 상태: ActiveExploration -> ActiveExploration)
+    | 모름
+[23:02:39.610] [Turn 7] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[23:02:39.611] [Turn 7] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 14
+    RequireJsonObject: true
+    PayloadBytes: 30154
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:02:40.974] [Turn 7] [LLM] LlmResponseReceived — API 응답 수신 (1362ms, in=9048 / out=363)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1362ms
+    PromptTokens: 9048
+    CompletionTokens: 363
+    TotalTokens: 9411
+    RawChars: 963
+    ThinkingChars: 0
+[23:02:40.975] [Turn 7] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 963자 -> 정제 951자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "치아 진료(어금니 신경치료) 관련 보험금 청구 가능 여부 확인",   "situationSummary": "이용자가 KB개인실손의료비보험 가입자이며, 일반 치과에서 어금니 신경치료(비급여)를 받고 진통제를 처방받았음. 가입 중인 특별약관...
+[23:02:40.976] [Turn 7] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Unknown, Rider[rider_non_severe_non_covered]=Unknown, Rider[rider_couple]=Unknown, Rider[rider_family]=Unknown, Rider[rider_family_ext]=Unknown, Rider[rider_nhis_non_subscriber]=Unknown)
+[23:02:40.976] [Turn 7] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 계약특칙
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[23:02:40.976] [Turn 7] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 44개 ON, 신규 시트항목 1개, Action=AskQuestion)
+    CumulativeTags: 치과한방, 통원, 비급여, 약제투여, 계약특칙
+    ActiveClauses: base::att1-outpatient(Definition:12), rider_non_severe::art2-2(Definition:10), rider_non_severe::art2-severe-disease(Definition:10), rider_severe::art2-severe-disease(Definition:10), base::att1-admission(Definition:6), base::art3-disease-1(Coverage:18,Pin), base::art3-injury-1(Coverage:18,Pin), rider_non_severe::art3-disease-2to4(Coverage:16,Pin), rider_non_severe::art3-disease-5(Coverage:16,Pin), rider_non_severe::art3-injury-3to5(Coverage:16,Pin), rider_non_severe::art3-injury-6(Coverage:16,Pin), rider_severe::art3-3major-7(Coverage:16,Pin), rider_severe::art3-3major-8(Coverage:16,Pin), rider_severe::art3-disease-2to4(Coverage:16,Pin), rider_severe::art3-disease-8(Coverage:16,Pin), rider_severe::art3-injury-3to5(Coverage:16,Pin), rider_severe::art3-injury-6to7(Coverage:16,Pin), rider_severe::art3-injury-8(Coverage:16,Pin), base::art3-disease-2(Coverage:12,Pin), base::art3-disease-3to5(Coverage:12,Pin), base::art3-injury-3(Coverage:12,Pin), base::art3-injury-4to6(Coverage:12,Pin), rider_non_severe::art3-disease-1(Coverage:10,Pin), rider_non_severe::art3-injury-1(Coverage:10,Pin), rider_severe::art3-disease-1(Coverage:10,Pin), rider_severe::art3-disease-5to7(Coverage:10,Pin), rider_severe::art3-injury-1(Coverage:10,Pin), base::art3-disease-6to8(Coverage:6,Pin), base::art3-injury-7to8(Coverage:6,Pin), rider_non_severe::art5(Limit:16), rider_severe::art5(Limit:16), base::art5(Limit:12), base::art33(Limit:6), base::art4bis(Exclusion:10), rider_non_severe::art4-common-2-da(Exclusion:10,Pin), rider_non_severe::art4-disease-3-1(Exclusion:10,Pin), rider_non_severe::art4-injury-3-1(Exclusion:10,Pin), rider_non_severe::art4-mri-4-1(Exclusion:10,Pin), rider_severe::art4-3major-4-1(Exclusion:10,Pin), rider_severe::art4-common-2-da(Exclusion:10,Pin), rider_severe::art4-disease-3-1(Exclusion:10,Pin), rider_severe::art4-injury-3-1(Exclusion:10,Pin), base::art4-disease-3-7(Exclusion:6,Pin), base::art4-injury-3-5(Exclusion:6,Pin)
+    NewlyComposedFields: field_contract_scope_or_special_exclusion
+    PendingFields: field_contract_scope_or_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[23:02:40.978] [Turn 7] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 14
+    RequireJsonObject: true
+    PayloadBytes: 117062
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:02:43.019] [Turn 7] [LLM] LlmResponseReceived — API 응답 수신 (2039ms, in=32471 / out=179)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2039ms
+    PromptTokens: 32471
+    CompletionTokens: 179
+    TotalTokens: 32650
+    RawChars: 492
+    ThinkingChars: 0
+[23:02:43.019] [Turn 7] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 492자 -> 정제 480자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_contract_scope_or_special_exclusion",       "status": "Unknown",       "recordedContent": "이용자가 비급여 특약 가입...
+[23:02:43.019] [Turn 7] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[23:02:43.021] [Turn 7] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 14
+    RequireJsonObject: true
+    PayloadBytes: 119521
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:02:46.750] [Turn 7] [LLM] LlmResponseReceived — API 응답 수신 (3725ms, in=33110 / out=852)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3725ms
+    PromptTokens: 33110
+    CompletionTokens: 852
+    TotalTokens: 33962
+    RawChars: 1683
+    ThinkingChars: 0
+[23:02:46.750] [Turn 7] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1683자 -> 정제 1671자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_contract_scope_or_special_exclusion",       "status": "Unknown",       "recordedContent": "이용자가 비급여 특약 가입...
+[23:02:46.751] [Turn 7] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 5건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art4bis, rider_non_severe::art4-disease-3-1, rider_non_severe::art3-disease-1, rider_severe::art4-disease-3-1, rider_severe::art3-disease-1
+    DroppedClauseIds: (없음)
+[23:02:46.754] [Turn 7] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 4 / Pending 0 / Unknown 1 / N/A 4 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unknown, rider_non_severe_non_covered=Unknown, rider_couple=Unknown, rider_family=Unknown, rider_family_ext=Unknown, rider_nhis_non_subscriber=Unknown
+    | 시트 항목 (9개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 신경치료 특성상 입원 없이 통원으로 진행됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어금니 신경치료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 진료비가 비급여 항목임
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 진통제를 처방받아 조제함
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 치아 신경치료 건으로 암, 뇌혈관, 심장질환 등 산정특례 대상 중증질환 치료와 무관함
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 일반 치과에서 진료를 받음
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 치과 신경치료 건으로 근골격계 이학요법 치료와 무관함
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 치아 신경치료 및 약제 처방 건으로, 별도의 건강검진이나 예방접종 목적의 검사·영상촬영 내역 없음
+    |   [Unknown]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 이용자가 비급여 특약 가입 여부를 모른다고 답변함
+    | 활성 조항 (44개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=12) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-2 (Definition, score=10) : 제2조(용어의 정의) 제2항
+    |   - rider_non_severe::art2-severe-disease (Definition, score=10, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=10, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::art3-disease-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_severe::art3-3major-7 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-8 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - rider_severe::art3-injury-3to5 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-injury-6to7 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항~제7항
+    |   - rider_severe::art3-injury-8 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제8항
+    |   - base::art3-disease-2 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-injury-3 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-6to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-injury-7to8 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - rider_non_severe::art5 (Limit, score=16) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=16) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=12) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=6, Link) : 제33조(다수보험의 처리)
+    |   - base::art4bis (Exclusion, score=10, StrictShortCircuit/EncounterWide) : 제4조의2(특별약관에서 보상하는 사항)
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_non_severe::art4-injury-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - rider_non_severe::art4-mri-4-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제1호
+    |   - rider_severe::art4-3major-4-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제1호
+    |   - rider_severe::art4-common-2-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_severe::art4-disease-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_severe::art4-injury-3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제1호
+    |   - base::art4-disease-3-7 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    | 포착 쟁점 (3개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-1) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과·한방 의료기관 내 양방 '의사' 의료행위 해당 여부 경계
+[23:02:46.755] [Turn 7] [Pipeline] TurnCompleted — 턴 완료 (7151ms, 상태=FinalBriefing, 시트항목 9개)
+    State: FinalBriefing
+    TotalTurnMs: 7151ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 1
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3725ms
+    | ### [1. 약관 원문 기준 안내]
+    | 
+    | **결론부터 말씀드리면, 이번 치과 진료비는 가입하신 '비급여 특별약관'의 유무에 따라 보상 여부가 결정됩니다.**
+    | 
+    | - **비급여 진료비(신경치료 등):** 약관 [보통약관 제4조의2]에 따라 기본형 실손보험에서는 비급여 의료비를 보상하지 않습니다. 하지만 **'비급여 특별약관(특약1 또는 특약2)'에 가입되어 있으시다면 보상이 가능**합니다.
+    | - **치과 치료 예외 규정:** 비급여 특약에 가입되어 있더라도 치과 치료는 원칙적으로 보상에서 제외되지만, 약관 [특별약관 제4조]에서는 **한의사가 아닌 '의사'의 의료행위로 발생한 비용은 보상**한다고 명시하고 있습니다. 고객님은 일반 치과 의사에게 진료를 받으셨으므로, **특약에만 가입되어 있다면 이 제한 조건에는 걸리지 않습니다(보상 대상에 포함됩니다).**
+    | - **처방 진통제:** 약국에서 조제하신 진통제 비용 역시 위와 동일한 기준으로 비급여 특약 가입 여부에 따라 보상 여부가 결정됩니다.
+    | 
+    | ### [2. 추가 확인이 필요한 사항]
+    | 
+    | 현재 비급여 특약 가입 여부를 정확히 알 수 없어 최종 판정이 어렵습니다. 아래 내용을 확인해 보시길 권장합니다.
+    | 
+    | - **확인 방법:** 보험증권이나 보험사 앱의 '가입 담보' 목록에서 **[실손의료보험 특별약관1(중증 비급여)]** 또는 **[실손의료보험 특별약관2(비중증 비급여)]**가 포함되어 있는지 확인하십시오.
+    | - **결과 분기:**
+    |   - **특약에 가입된 경우:** 약관상 보상 대상에 해당하여 청구가 가능합니다.
+    |   - **특약에 가입되지 않은 경우(기본형만 가입):** 약관 원문상 비급여 의료비는 보상 대상에서 제외되어 보상이 어렵습니다.
+    | 
+    | ### [3. 실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 보험금 심사 시에는 단순히 '일반 치과'라는 사실보다 **서류상에 기재된 의료인의 면허 구분**이 중요합니다.
+    | 
+    | - **점검 서류:** `진료비 세부산정내역서`를 준비하시어, 진료 항목이 치과 의사의 의료행위로 명확히 구분되어 있는지 확인하시기 바랍니다. 심사 과정에서 한방 진료와 혼재되어 있을 경우 보상이 제한될 수 있으나, 일반 치과 진료라면 큰 무리 없이 인정될 가능성이 높습니다.

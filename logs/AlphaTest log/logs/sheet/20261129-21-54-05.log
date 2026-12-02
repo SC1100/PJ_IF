@@ -1,0 +1,178 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-29 21:54:05)
+  Sheet Log    : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-21-54-05.log
+  Main Log     : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-21-54-05.log
+================================================================
+
+[21:54:07.741] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_215405_068594
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[21:55:27.451] [Turn 1] 사용자 입력: 독감 때문에 응급실에 다녀옴
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_215405_068594
+  현재 상태 : <ContextGathering>
+  상담 목적 : <독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인>
+  상황 요약 : <이용자가 독감 증상으로 응급실에 방문하였으며, 이에 대한 보장 내용을 확인하고자 함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[21:55:48.195] [Turn 2] 사용자 입력: kb실손
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_215405_068594
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 독감 증상으로 응급실에 방문하였으며, KB개인실손의료비보험 가입자임을 확인하여 보장 내용을 확인하고자 함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <응급진료>, <질병>
+  활성 조항 : <8개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (6개)]
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <독감 증상으로 인해 응급실에 내원하여 진료를 받음>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+
+[포착된 실무 쟁점 (2개)]
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)>
+  - <상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_non_severe::art4-disease-3-9)>
+=====================================================
+
+[21:56:30.123] [Turn 3] 사용자 입력: 동네 병원, 진료받고 응급실에서 수액 하나 2시간  맞고 귀가
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_215405_068594
+  현재 상태 : ActiveExploration
+  상담 목적 : 독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 독감 증상으로 동네 병원 응급실에 방문하여 진료를 받고, 약 2시간 동안 수액 처치를 받은 후 귀가함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 응급진료, 질병, <약제투여>, <비중증>
+  활성 조항 : <33개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - <[NotApplicable]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <응급실에서 2시간 동안 수액 처치 후 귀가하였으며, 입원 치료는 받지 않음>
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <응급실 내원하여 진료 및 수액 1회 투여받음>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+  - <[Filled]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <동네 병원 응급실 방문>
+  - <[Pending] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 근골격계 이학요법 치료 내역 없음>
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 별도의 영상 촬영이나 건강검진 목적의 검사 내역 없음>
+
+[포착된 실무 쟁점 (4개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_non_severe::art4-disease-3-9)
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)>
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+=====================================================
+
+[21:57:04.431] [Turn 4] 사용자 입력: 치료제는 아니었음, 급여대상
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_215405_068594
+  현재 상태 : ActiveExploration
+  상담 목적 : 독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 독감 증상으로 동네 병원 응급실에 방문하여 진료를 받고, 약 2시간 동안 수액 처치를 받은 후 귀가함. 수액은 치료제가 아니었으며, 비용은 급여 항목에 해당함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 응급진료, 질병, 약제투여, 비중증, <급여>, <영양비타민호르몬>
+  활성 조항 : <42개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <수액 비용이 급여 항목에 해당함>
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 응급실에서 2시간 동안 수액 처치 후 귀가하였으며, 입원 치료는 받지 않음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 응급실 내원하여 진료 및 수액 1회 투여받음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 동네 병원 응급실 방문
+  - <[Filled]> 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: <투여받은 수액이 치료제가 아니었음(영양제/비타민제 등으로 추정)>
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 근골격계 이학요법 치료 내역 없음
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 별도의 영상 촬영이나 건강검진 목적의 검사 내역 없음
+
+[포착된 실무 쟁점 (4개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_non_severe::art4-disease-3-9)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+
+[21:57:18.913] [Turn 5] 사용자 입력: 모른다
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_215405_068594
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 독감으로 인한 응급실 내원 비용의 보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 독감 증상으로 동네 병원 응급실에 방문하여 진료를 받고, 약 2시간 동안 수액 처치를 받은 후 귀가함. 수액은 치료제가 아니었으며, 비용은 급여 항목에 해당함. 가입한 보험의 상세 특약 가입 여부는 알지 못함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : <rider_severe_non_covered=Unknown>, <rider_non_severe_non_covered=Unknown>, <rider_couple=Unknown>, <rider_family=Unknown>, <rider_family_ext=Unknown>, <rider_nhis_non_subscriber=Unknown>
+  활성 태그 : 응급진료, 질병, 약제투여, 비중증, 급여, 영양비타민호르몬
+  활성 조항 : <43개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 독감 증상으로 인해 응급실에 내원하여 진료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 수액 비용이 급여 항목에 해당함
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 응급실에서 2시간 동안 수액 처치 후 귀가하였으며, 입원 치료는 받지 않음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 응급실 내원하여 진료 및 수액 1회 투여받음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 독감은 일반적으로 산정특례 대상 중증질환에 해당하지 않음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 동네 병원 응급실 방문
+  - [Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: 투여받은 수액이 치료제가 아니었음(영양제/비타민제 등으로 추정)
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 근골격계 이학요법 치료 내역 없음
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 독감 증상으로 응급실 내원하여 수액 처치만 받았으며, 별도의 영상 촬영이나 건강검진 목적의 검사 내역 없음
+
+[포착된 실무 쟁점 (4개)]
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-1)
+  - 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_non_severe::art4-disease-3-9)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+

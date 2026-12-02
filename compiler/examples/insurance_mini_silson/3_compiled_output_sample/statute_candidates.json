@@ -1,6 +1,6 @@
 {
   "domainId": "insurance_mini",
-  "generatedAt": "2026-11-28T23:11:38+09:00",
+  "generatedAt": "2026-12-02T08:59:50+09:00",
   "sourceContractGroupId": "example_kb::kb_silson_mini",
   "sourceVersionId": "2026-05",
   "candidates": [
@@ -46,11 +46,25 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_act::art42-1-2_art42-1-3",
+      "statuteRefId": "statute::nhis_act::art42-1-2",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
       "provisions": [
-        "제42조제1항제2호",
+        "제42조제1항제2호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제2호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-3",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
         "제42조제1항제3호"
       ],
       "rawCitations": [
@@ -62,11 +76,25 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::nhis_act::art42-1-4_art42-1-5",
+      "statuteRefId": "statute::nhis_act::art42-1-4",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
       "provisions": [
-        "제42조제1항제4호",
+        "제42조제1항제4호"
+      ],
+      "rawCitations": [
+        "「국민건강보험법」 제42조제1항제4호"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::nhis_act::art42-1-5",
+      "lawTitle": "국민건강보험법",
+      "lawCategory": "법률",
+      "provisions": [
         "제42조제1항제5호"
       ],
       "rawCitations": [
@@ -137,11 +165,10 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_aid_decree::art13_tbl1",
+      "statuteRefId": "statute::medical_aid_decree::tbl1",
       "lawTitle": "의료급여법 시행령",
       "lawCategory": "시행령",
       "provisions": [
-        "제13조",
         "별표1"
       ],
       "rawCitations": [
@@ -153,12 +180,42 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_service_act::art3-4_art3-3",
+      "statuteRefId": "statute::medical_aid_decree::art13",
+      "lawTitle": "의료급여법 시행령",
+      "lawCategory": "시행령",
+      "provisions": [
+        "제13조"
+      ],
+      "rawCitations": [
+        "「의료급여법 시행령」 제13조 및 별표1"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-3",
       "lawTitle": "의료법",
       "lawCategory": "법률",
       "provisions": [
-        "제3조의4",
         "제3조의3"
+      ],
+      "rawCitations": [
+        "「의료법」 제3조 제2항",
+        "「의료법」 제3조의4"
+      ],
+      "citedByClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "reviewStatus": "PendingStatuteDictionaryEntry"
+    },
+    {
+      "statuteRefId": "statute::medical_service_act::art3-4",
+      "lawTitle": "의료법",
+      "lawCategory": "법률",
+      "provisions": [
+        "제3조의4"
       ],
       "rawCitations": [
         "「의료법」 제3조의4"
@@ -169,12 +226,11 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::medical_service_act::art3-2_art3-3",
+      "statuteRefId": "statute::medical_service_act::art3-2",
       "lawTitle": "의료법",
       "lawCategory": "법률",
       "provisions": [
-        "제3조제2항",
-        "제3조의3"
+        "제3조제2항"
       ],
       "rawCitations": [
         "「의료법」 제3조 제2항"

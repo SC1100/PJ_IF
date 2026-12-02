@@ -43,7 +43,30 @@
         "Exclusion",
         "Limit"
       ],
+      "onlyWhenLayer3Empty": false,
       "addTag": "__L2_CONDITION_TAG__"
+    }
+  ],
+  "scopePrerequisiteInference": [
+    {
+      "matchInScopeDisplayName": "__OPTIONAL_RIDER_DISPLAY_MARKER__",
+      "onlyNonMandatory": true,
+      "prerequisite": {
+        "fieldId": "field___PRIMARY_FACT__",
+        "suppressWhenFieldNotApplicable": true,
+        "suppressWhenFilledContainsAny": [
+          "__RULED_OUT_PHRASE__"
+        ],
+        "negatedPhrasesToStrip": [
+          "__NEGATED_POSITIVE_PHRASE__"
+        ],
+        "keepActiveWhenFilledContainsAny": [
+          "__COMPOSITE_POSITIVE_CONCEPT__"
+        ],
+        "reopenWhenDirectTagIn": [
+          "__L2_CONDITION_TAG__"
+        ]
+      }
     }
   ],
   "autoLinkingRules": [

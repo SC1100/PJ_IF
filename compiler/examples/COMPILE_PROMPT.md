@@ -63,6 +63,7 @@
    - **가산형 느슨한 책갈피 & 깔때기 수렴 원칙 준수 (과잉 포착 > 누락)**:
      - 부정 접두사(`비`/`미`) 부분문자열 충돌(`급여`↔`비급여`, `중증`↔`비중증`)만 원천 차단하되,
      - 수록 대상 조문 내 서류명·예시 병명에 의한 연관 태그 발동(예: 청구서류의 `처방조제비`→`약제투여`, 사기계약의 `HIV`→`감염혈액HIV`), 가산형 다중 태그(`상해`+`질병` 동시 부착), 넓은 실무 쟁점(`issuePatternIds`) 포착 및 초반 다수 스코프 동시 활성화는 **초반에 넓게 켜고 런타임 대화로 좁혀가는 의도된 설계이므로 오류로 간주해 인위적으로 마스킹·제거하지 않는다.**
+     - 런타임 깔때기 수렴을 위한 도메인 제어 메타데이터(`normalization_rules.json`의 `scopePrerequisiteInference`, `sheet_field_template.json`의 `excludeFromStickyPin`, `master_issue_template.json`의 `governingFieldId`) 역시 `source.json`에 수동 기재하지 않고 도메인 템플릿에서만 관리한다.
 
 #### Step 5. 골든 쿼리 검증 (`maxActiveClauses: 24`, `ExitCode: 0` & 리콜 `100%`) 및 런타임 테스트
 1. 해당 계약의 핵심 담보·단서 면책·세부항목 면책·부정 접두사·질병코드를 검증하는 `compiler/sources/golden_queries_<계약식별자>.json`(`"maxActiveClauses": 24` 기본 기준)을 작성하고 `ExitCode: 0` 및 리콜 `100%` 통과를 확인한다.

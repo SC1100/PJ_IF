@@ -673,3 +673,112 @@
    - [04_glossary_and_tuning_cheatsheet.md](guide/04_glossary_and_tuning_cheatsheet.md): 컴파일러·런타임 전용 용어 번역 사전 및 코드 수정 없이 열람·조정 가능한 프롬프트·템플릿·설정 파일 매핑 치트시트.
 2. **구조 안내서 동기화**:
    - [PROJECT_STRUCTURE.md](../PROJECT_STRUCTURE.md) 내 `docs/guide/` 트리 및 역할 주석 반영 (기존 코드 및 런타임/컴파일러 자산 변경 `0건`).
+
+
+---
+
+## 2026-12-02 — 외부 알파테스트 5종 로그 심층 진단 및 채팅 생성 파이프라인 6대 핵심 결함 전면 교정
+
+### 작업 배경 및 목적
+- 외부 알파테스트 5개 세션(`logs/AlphaTest log/`: 목디스크 입원 물리치료, 독감 응급실 수액, 교통사고 자보+자비 도수·충격파, 일반 치과 신경치료, 치과대학병원 턱관절 MRI) 로그 전수 분석을 통해 드러난 **무응답(0자 출력) 데드락**, **후속 턴 면책 마킹 잠금 사각지대(5세대 도수·충격파 역방향 오안내)**, **치과 `K00~K08` 법령 단서 오독**, **무관 선택특약 질문 강제**, **공유 필드발 `Sticky Pin` 슬롯 과포화·쟁점 오염**, **기응답 일반 질환의 산정특례 재질문·성급한 긍정 예단**을 근본 해결.
+
+### 주요 구현 및 개선 내역
+1. **조기 브리핑 차단 재호출 시 무응답(`""`) 데드락 원천 차단 ([TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs))**:
+   - `EarlyBriefingBlockedByCSharpGuard` 보정 재호출(`retryGuidance != null`) 시 `InvokeStage2Async` 검증기에서 `ReadyForBriefing` 및 빈 `responseMessage` 반환을 거부하고, 최후 안전망으로 결정론적 한국어 확인 질문 생성(`BuildDeterministicFallbackQuestion`)을 추가하여 빈 콘솔 출력을 원천 방지.
+   - 상대 시점 가입일(`"작년"`, `"올해"`, `"N년 전"` 등) 파싱 보강 및 직전 질문 대상 특약(`LastAskedRiderScopeIds`) 추적을 통한 미질문 자격 특약(`EligibilityRider`) `Unknown` 오염 차단·동반 질문 특약 상태 동기화.
+2. **Stage 1 선반영 ↔ Stage 2 `Scope Lock` 사각지대 해소 ([TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs), [00_common_rules.md](../data/prompts/stage2/00_common_rules.md))**:
+   - 기존 열린 항목을 Stage 1이 `Filled`로 채우면 같은 턴 Stage 2의 잠금 목록(`scopeLockedFieldIds`)에서 빠져 면책 마커(`triggersExclusion`)가 버려지던 사각지대를 해소(`editableFieldIds`로 개방하되 `Conflict` 항목은 보호).
+   - 이를 통해 2턴 이후 밝혀진 면책 사안(5세대 특약2 도수·체외충격파 단독 청구 등)에서도 시트 `[면책감지]` 마킹과 `ShortCircuitExcluded` 단락 종료가 정상 작동하도록 교정.
+3. **비파괴 복구형 선택특약 전제조건 평가 ([ScopePrerequisiteEvaluator.cs](../runtime/src/InterFacer.Core/Engine/ScopePrerequisiteEvaluator.cs), [ContractMenuCompiler.cs](../compiler/src/InterFacer.Normalizer/Pipeline/ContractMenuCompiler.cs), [normalization_rules.json](../data/templates/insurance/normalization_rules.json))**:
+   - `normalization_rules.json`의 `scopePrerequisiteInference`로부터 컴파일 시 `product_manifest.json`의 선택특약별 `prerequisites`를 자동 부착(`source.json` 수동 수정 0건).
+   - `급여 단독` 확정 시 비급여 특약, `일반 상병` 확정(`field_severe_disease_status = NotApplicable`) 시 중증 비급여 특약1을 일시 보류하되, `RiderStates` 원본(`Unasked`)을 보존하고 복합 영수증(`급여+비급여`) 보호 및 이용자 번복·추가 발화 시 즉시 자동 복구되도록 구현.
+4. **복합 케이스 보존형 깔때기 `Sticky Pin` 슬림화 · 핵심 토픽 시트 조립 · 지배 항목 연동 쟁점 정리**:
+   - 반대 축 강제 해제를 배제해 복합 케이스를 보존하면서, [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json)의 범용 공유 칸 3종(`field_treatment_context`, `field_cost_category`, `field_contract_scope_or_special_exclusion`)에 `excludeFromStickyPin: true`를 부여해 무차별 48슬롯 고정 현상 해소([ClauseActivationEngine.cs](../runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs)).
+   - [SheetComposer.cs](../runtime/src/InterFacer.Core/Engine/SheetComposer.cs)가 `Layer 1 / Layer 3` 토픽 매칭 핵심 조항(및 정의·상시 조항)으로만 신규 시트 항목을 열도록 개선해 미언급 변두리 항목(수술·보조기 등) 질문 폭발 방지.
+   - [master_issue_template.json](../data/templates/insurance/master_issue_template.json)에 `governingFieldId`를 연동하여 통원 건(`field_admission_stay_details = NotApplicable`)에서 `issue_voluntary_admission` 등 무관 쟁점이 남지 않도록 정리([SheetRuleEvaluator.cs](../runtime/src/InterFacer.Core/Engine/SheetRuleEvaluator.cs)).
+5. **좌표 기반 외부 법령 사전(`statuteRefIds` → `[REFERENCED_STATUTES]`) 런타임 연결 및 프롬프트 고도화**:
+   - [JsonPolicyRepository.cs](../runtime/src/InterFacer.Infrastructure/Storage/Json/JsonPolicyRepository.cs)가 [master_statute_template.json](../data/templates/insurance/master_statute_template.json)을 로드하고, [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs)가 활성 조항들의 `statuteRefIds` 좌표에 등록된 법령 해설을 Stage 2 `[REFERENCED_STATUTES]` 블록으로 자동 주입하도록 연결(`statute::medical_service_act::art2` 의료법 제2조 `'의사'` 범위 내 치과의사·한의사 제외 명시).
+   - `비급여 자기공명영상진단` 면책 조항군 구조 추론(`검사촬영`) 보강으로 턱관절 비급여 MRI 면책 조항(`rider_non_severe::art4-mri-4-1`) 리콜 확보(`GQ-20` 추가).
+   - [stage1_analyzer.md](../data/prompts/stage1_analyzer.md), [mode_questionize.md](../data/prompts/stage2/mode_questionize.md), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md)에 큰 분기 우선 질문, 탐색 중 성급한 긍정 예단 금지, 일반 질환의 산정특례 자동 마감, 전문 면허 구분 질문 전가 금지 및 일상어 풀이 규칙 반영.
+
+### 검증 및 배포 결과
+- **컨트랙트 컴파일러**: `kb_personal_silson`(`349/349` 무변형 일치, 골든 쿼리 **`20/20 (100%) PASS`**) 및 `insurance_mini_silson`(`10/10 PASS`) 모두 `ExitCode: 0`.
+- **런타임 테스트 (`InterFacer.Core.Tests`)**: 알파테스트 핵심 회귀 검증 2개 스위트 추가 포함 **`46 / 46 전원 통과`**.
+- **실행 바이너리 재배포 (`runtime/publish.ps1`)**: `runtime/dist/InterFacer.Cli.exe` 및 `InterFacer.Inspector.exe` 최신화 완료.
+
+
+---
+
+## 2026-12-02 — 컨트랙트 컴파일러 검증기·시뮬레이터·스켈레톤·미니예제 전수 동기화 및 최종 검증 지시서(`Orchestrate.md`) 작성
+
+### 작업 내용
+1. **컴파일러 무결성 검증기 및 리콜 시뮬레이터 동기화 (`compiler/src/InterFacer.Normalizer/Validation/`)**:
+   - [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): `master_issue_template.json`의 `governingFieldId` 및 `normalization_rules.json`의 `scopePrerequisiteInference`(`fieldId`, `reopenWhenDirectTagIn`), `product_manifest.json`의 컴파일된 `scopes[].prerequisites` 외래 참조 무결성 검증 규칙 추가 및 `validation_report.json` 요약 지표(`ScopePrerequisiteRules`, 핀 제외 공유칸 수) 반영.
+   - [RecallSimulator.cs](../compiler/src/InterFacer.Normalizer/Validation/RecallSimulator.cs): 시트 조립 시뮬레이션 로직을 런타임 [SheetComposer.cs](../runtime/src/InterFacer.Core/Engine/SheetComposer.cs)와 동일하게 `Layer 1 / Layer 3` 토픽 매칭 핵심 조항 기준으로 일치화.
+2. **스켈레톤 · 미니 예제 · 컴파일 가이드 문서 일괄 동기화**:
+   - `compiler/examples/_skeletons/templates/__domain_id__/` 및 `compiler/examples/insurance_mini_silson/1_templates_sample/insurance_mini/`에 `scopePrerequisiteInference`, `excludeFromStickyPin`, `governingFieldId` 반영 후 미니 예제 재컴파일(`10/10 PASS`).
+   - [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md), [AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md), [policy_normalization.md](policy_normalization.md)에 도메인 제어 속성 3종 및 법령 사전 좌표(`statuteRefIds` → Stage 2 `[REFERENCED_STATUTES]`) 연동 규격 명문화.
+3. **컴파일러 세션용 최종 교차 검증 지시서 작성**:
+   - [Orchestrate.md](../Orchestrate.md)를 갱신하여 이번 컴파일러·템플릿 변경 5대 내역과 컴파일러 세션이 수행할 5단계 정밀 감사 체크리스트(원문 순수성, MRI 구조 추론 점수 분포, `scopePrerequisiteInference` 부분문자열 경계, 검증기 네거티브 테스트, `statute_candidates.json` 좌표 정합성)를 구체적으로 정리.
+
+
+---
+
+## [2026-12-02] 컴파일러 교차 감사 및 4대 경계 허점 정밀 보완 (전제조건 누수 교정 · MRI 슬롯 정규화 · 법령 좌표 원자화)
+
+### 1. 작업 배경 및 변경 이유
+- [Orchestrate.md](../Orchestrate.md)의 5단계 검증 지시서에 따라 격리 시뮬레이션 및 네거티브 감사를 수행한 결과, ① `source.json` 내 수동 `prerequisites` 유입 미차단, ② 일반 `"검사"` 발화 시 `art4-mri-*` 무관 질병 MRI 면책 조항의 슬롯 과점 및 `art3-mri-1`의 `field_exam_imaging_checkup` 미매핑, ③ `scopePrerequisiteInference` 3종 규칙의 역방향 스트립(`국민건강보험 미가입자`)·부분문자열(`"급여 대상"` ↔ `"비급여 대상"`)·범용어(`"치료 진행 중"`) 누수, ④ 복수 법조문 연속 인용의 조합형 `statuteRefId`로 인한 사전 미매칭(고아 항목) 및 타 약관 재사용 저해 문제를 확인하여 일괄 보완함.
+
+### 2. 주요 구현 및 변경 내역
+1. **컴파일러 C# 코어 보강 (`compiler/src/InterFacer.Normalizer/`)**:
+   - [PolicyNormalizationPipeline.cs](../compiler/src/InterFacer.Normalizer/Pipeline/PolicyNormalizationPipeline.cs) & [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): `rawSource.Scopes` 참조 복제 격리 및 `source.json` 내 수동 `prerequisites` 기재 시 `[수동 전제조건 혼입 금지]`(`ExitCode: 2`) 차단 추가.
+   - [NormalizerOptions.cs](../compiler/src/InterFacer.Normalizer/Options/NormalizerOptions.cs) & [DomainTagAndIssueMapper.cs](../compiler/src/InterFacer.Normalizer/Pipeline/DomainTagAndIssueMapper.cs): `ScopeInferenceRule.OnlyWhenLayer3Empty` 게이팅 추가(세부 질환·시술 L3가 없는 면책 조항에만 범용 L1 보조 태그 부착).
+   - [StatuteCitationExtractor.cs](../compiler/src/InterFacer.Normalizer/Pipeline/StatuteCitationExtractor.cs): 괄호 내 타 하위법령(`시행령 별표2` 등) 표기 마스킹, 조사 생략 법령명의 정식 명칭 병합, 복수 인용 조문·별표의 개별 원자 좌표(`statute::{slug}::{single_prov}`) 분리 등록 구현.
+2. **도메인 공통 템플릿 · 스켈레톤 · 미니 예제 · 실운영 패키지 동기화**:
+   - [normalization_rules.json](../data/templates/insurance/normalization_rules.json) (v3.5.0): `scopePrerequisiteInference` 3종 역방향/부분문자열/범용어 누수 교정, `자기공명영상진단` 보장(`상해`·`질병` 추론 및 `link_to_scope_mri_definition`) 및 면책(`onlyWhenLayer3Empty: true`) 정밀화.
+   - [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json): `field_exam_imaging_checkup`에 `Coverage` 역할 및 `"자기공명영상진단"` 키워드 트리거 보강 (`310`개 조항 매핑).
+   - [master_statute_template.json](../data/templates/insurance/master_statute_template.json) (v1.1.0, `15종`) & [copay_special_tbl4_rare_sample.json](../data/templates/insurance/statute_tables/copay_special_tbl4_rare_sample.json): 원자 법령 좌표(`art9-1`, `tbl2`, `art4`, `tbl3`, `art5`, `tbl4`, `tbl4-2`, `art5-2`, `tbl5`)로 분리 정렬.
+   - `_skeletons/` 및 `insurance_mini_silson/` 템플릿·산출물·`RUN_LOG.txt` 전수 동기화 및 재컴파일 완료.
+
+### 3. 검증 결과 요약
+- **실운영 `kb_personal_silson`**: `ExitCode: 0`, 원문 무변형 `349/349`, 골든 리콜 `20/20 (100%) PASS`, 공통 법령 사전 `15/15` 전원 매칭(미등록 원자 후보 큐 `62건`, 다중 조문 합본 `0건`), `scopePrerequisiteInference` 15개 경계 시뮬레이션 `15/15 PASS`.
+- **미니 예제 `insurance_mini_silson` & 네거티브 검증**: `ExitCode: 0` (`14/14` 원문 일치, 골든 `10/10 PASS`, 법령 사전 `5/5` 매칭) 및 수동 `prerequisites` 주입 네거티브 테스트 `ExitCode: 2` 정상 차단 확인.
+- **런타임 통합 테스트 (`InterFacer.Core.Tests`)**: `runtime/` 코드 수정 없이 전체 `46/46 PASS` 확인.
+
+
+---
+
+## 2026-12-02 — `\testing` 4축 케이스 생성 매트릭스 구축 및 Swarm `fresh` 워커 3기 실전 CLI 파일럿 블라인드 테스트(Round 1) 수행
+
+### 작업 배경 및 방법론
+- 실제 비전문가 이용자 환경과 동일하게 맥락 오염(Leakage) 없는 상태에서 `InterFacer.Cli.exe` + `KB개인실손 2026-05 (349조항)` 패키지를 검증하기 위해, **출제·채점(`Coordinator`)**과 **블라인드 실사용 수행(`Swarm fresh 워커 — Gemini 4 Neon High` 3기)**을 분리한 테스트 체계를 `\testing` 폴더에 구축.
+- 워커 3기를 시차 순차 기동(`09:34:23` → `09:35:12` → `09:36:09`)하여 로그 타임스탬프 순서를 정렬하고, 완료 후 생성된 세션 JSON·시트 미러 로그·JSONL 스트림을 전수 대조 채점함.
+
+### 생성 문서 (`\testing`)
+- [case_matrix.md](../testing/case_matrix.md): 4축 케이스 생성 매트릭스(축1 비중복 약관 시나리오 `S1~S6` × 축2 KB실손 고정 및 특약 4분류 `전부/일부/미가입/모름` × 축3 이용자 행동 패턴 × 축4 실무 심사 경계) 및 코어 10대 시나리오 로드맵.
+- [pilot_round1_cases.md](../testing/pilot_round1_cases.md): 파일럿 3개 케이스(`Pilot-01~03`)의 워커 전달용 앞면 메모 및 코디네이터 뒷면 채점 기준표.
+- [pilot_round1_report.md](../testing/pilot_round1_report.md): `sess_20261202_093423_a6b1c7` · `sess_20261202_093512_7597c4` · `sess_20261202_093609_18f054` 로그 전수 채점 및 L1~L4 루트코즈 분석 보고서.
+
+### 파일럿 검증 결과 요약
+1. **검증 성공 항목**: 3기 전원 4턴 내 정상 완주(오류·한글 깨짐 0건). 건강검진 이상소견 단서 구제(`Pilot-01`), `Unknown` 무추궁 통과 및 2축 분기 안내(`Pilot-01`), 부정 발화 `NotApplicable` 마감 및 급여/비급여 복합 청구 분리(`Pilot-02`), 1턴→2턴 말 바꾸기 `Conflict` 감지·해소 및 5시간 체류 통원 기준(`base::att1-admission`)·간병비 부분 면책(`ItemSpecific`) 분리(`Pilot-03`) 정상 작동 확인.
+2. **로그 분석으로 도출된 주요 개선 과제**:
+   - `NotSubscribed` 특약 조항 제거 시 LLM이 미가입 특약의 보장 범위를 역추측(특약2에서도 면책인 도수치료를 특약2 보장 영역으로 서술)하는 현상 및 복합 특약 발화 시 Stage 1 부분 추출 누락 (`Pilot-02`).
+   - 직전 AI 질문에 대한 단순 부정 답변(`"영양제 주사 안 맞았어요"`)이 Layer 3 고득점 태그를 역점화하여 `응급진료(Layer 1)` 기반 상급종합병원 비응급 응급관리료 면책 조항(`art4-disease-3-9`)이 상위 슬롯에서 밀리는 현상 (`Pilot-03`).
+   - 포괄 시트 항목(`field_institution_and_special_exclusion` 등) 잔류로 인한 문맥 외 확인 질문 추가, `"마지막으로"` 상투어 연속 반복, 최종 브리핑 2축 생략 시 `[1] → [3]` 번호 점프 현상.
+
+
+---
+
+## 2026-12-03 — `\testing\feedback\` 3대 수정 책임 층위별 테스트 피드백 분리 문서화
+
+### 작업 배경 및 목적
+- 블라인드 실사용 테스트(Pilot Round 1, 워커 3기 로그 `20261202-09-34-23` · `09-35-12` · `09-36-09`)에서 도출된 이슈들을 수정 책임 층위에 따라 독립 관리·처리할 수 있도록 `\testing\feedback\` 디렉토리를 신설하고 3개 층위별 피드백 문서로 분류 기록함.
+
+### 생성 파일 및 수록 요약 (`\testing\feedback\`)
+1. [chat design feedback.md](../testing/feedback/chat%20design%20feedback.md) (`data/prompts/` 대화·프롬프트 설계 층 — 총 6건 `CD-01 ~ CD-06`):
+   - 미가입(`NotSubscribed`) 특약 보장 범위 역추측 서술 금지(`CD-01`), 복합 특약 발화 시 Stage 1 `Subscribed` 추출 누락(`CD-02`), 문맥 무관 부수 시트 항목 적극 `NotApplicable` 마감(`CD-03`), 1턴 기언급 처치 재질문 방지(`CD-04`), `"마지막으로"` 상투어 연속 발화 억제(`CD-05`), 2번 축 생략 시 소제목 번호 `[1]→[3]` 점프(`CD-06`).
+2. [contract compiler feedback.md](../testing/feedback/contract%20compiler%20feedback.md) (`compiler/` & `data/templates/insurance/` 계약 정규화·템플릿 층 — 총 4건 `CC-01 ~ CC-04`):
+   - `응급진료` Layer 1 점수 열세로 인한 상급종합병원 비응급 응급의료관리료 면책(`art4-*-3-9`) 슬롯 탈락(`CC-01`), 포괄 시트 항목(`field_institution_and_special_exclusion`) 이질적 요건 과밀(`CC-02`), 심장 MRI 질의 시 `[주사료]` 정의 조항 부수 진입(`CC-03`), 특약2 `art4-mri-4-9`에 `MRI영상` 태그 미부착으로 인한 일반 검진 질의 부수 포착(`CC-04`).
+3. [runtime engine feedback.md](../testing/feedback/runtime%20engine%20feedback.md) (`runtime/src/InterFacer.Core/` C# 결정론적 엔진 층 — 총 3건 `RE-01 ~ RE-03`):
+   - 직전 AI 확인 질문에 대한 단순 부정 답변 단어가 `KeywordTagMatcher`를 통해 Layer 3 고득점 태그를 역점화하는 현상(`RE-01`), `NotSubscribed` 스코프 제거 시 `base::art4bis` 공급 및 기존 `triggeredExclusionClauseIds` 가드레일 충돌 정리(`RE-02`), 동일 턴 `ReadyForBriefing` 전환 시 `rider_severe` 조항 일괄 증발(`RE-03`).
+- 모든 항목에 해당 현상이 관측된 `Main Log` · `Sheet Log` · `JSONL` · `Session JSON` 파일 링크 및 정확한 턴·라인 위치를 함께 명기함.

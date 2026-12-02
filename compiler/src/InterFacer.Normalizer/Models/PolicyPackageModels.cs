@@ -115,6 +115,30 @@ public sealed class PolicyScopeDefinition
 
     [JsonPropertyName("isMandatory")]
     public bool IsMandatory { get; set; }
+
+    [JsonPropertyName("prerequisites")]
+    public List<ScopePrerequisiteRule> Prerequisites { get; set; } = new();
+}
+
+public sealed class ScopePrerequisiteRule
+{
+    [JsonPropertyName("fieldId")]
+    public string FieldId { get; set; } = string.Empty;
+
+    [JsonPropertyName("suppressWhenFieldNotApplicable")]
+    public bool SuppressWhenFieldNotApplicable { get; set; }
+
+    [JsonPropertyName("suppressWhenFilledContainsAny")]
+    public List<string> SuppressWhenFilledContainsAny { get; set; } = new();
+
+    [JsonPropertyName("negatedPhrasesToStrip")]
+    public List<string> NegatedPhrasesToStrip { get; set; } = new();
+
+    [JsonPropertyName("keepActiveWhenFilledContainsAny")]
+    public List<string> KeepActiveWhenFilledContainsAny { get; set; } = new();
+
+    [JsonPropertyName("reopenWhenDirectTagIn")]
+    public List<string> ReopenWhenDirectTagIn { get; set; } = new();
 }
 
 public sealed class PolicyVersionEntry

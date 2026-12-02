@@ -127,6 +127,9 @@ public sealed class SheetFieldTemplateEntry
     [JsonPropertyName("defaultDocHint")]
     public string DefaultDocHint { get; set; } = string.Empty;
 
+    [JsonPropertyName("excludeFromStickyPin")]
+    public bool ExcludeFromStickyPin { get; set; }
+
     [JsonPropertyName("triggerClauseRoles")]
     public List<string> TriggerClauseRoles { get; set; } = new();
 
@@ -159,6 +162,9 @@ public sealed class IssuePlaybookEntry
 
     [JsonPropertyName("title")]
     public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("governingFieldId")]
+    public string? GoverningFieldId { get; set; }
 
     [JsonPropertyName("triggerAnyTags")]
     public List<string> TriggerAnyTags { get; set; } = new();

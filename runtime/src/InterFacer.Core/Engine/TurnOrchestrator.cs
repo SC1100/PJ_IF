@@ -16,7 +16,9 @@ namespace InterFacer.Core.Engine;
 /// </summary>
 public sealed class TurnOrchestrator : IChatSessionService
 {
-    private static readonly Regex IsoDateRegex = new(@"\b(?<y>\d{4})[-./년\s]*(?<m>\d{1,2})[-./월\s]*(?<d>\d{1,2})?", RegexOptions.Compiled);
+    private static readonly Regex IsoDateRegex = new(@"\b(?<y>\d{4})(?:[-./년\s]+(?<m>\d{1,2})(?:[-./월\s]+(?<d>\d{1,2}))?)?", RegexOptions.Compiled);
+    private static readonly Regex YearOnlyRegex = new(@"(?<y>(?:19|20)\d{2})\s*년?", RegexOptions.Compiled);
+    private static readonly Regex YearsAgoRegex = new(@"(?<n>\d{1,2})\s*년\s*전", RegexOptions.Compiled);
 
     private readonly ILlmClient _llmClient;
     private readonly IPolicyRepository _policyRepository;
@@ -323,8 +325,17 @@ public sealed class TurnOrchestrator : IChatSessionService
         });
 
         // 3) 중간 C# 결정론적 엔진 (토큰 0원)
-        // 먼저 Stage 1의 기존 시트 업데이트를 안전하게 반영하기 위해 DTO 변환
+        // Stage 1의 기존 시트 업데이트(및 번복/보충)를 먼저 반영해 특약 전제조건 제외·복구가 즉시 활성화에 반영되도록 처리
+        var prePassPendingFieldIds = _sheet.Fields
+            .Where(f => f.Status == SheetFieldStatus.Pending)
+            .Select(f => f.FieldId)
+            .ToHashSet(StringComparer.Ordinal);
+
         var stage1FieldInputs = ConvertStage1FieldUpdates(stage1Dto.FieldUpdates);
+        if (stage1FieldInputs.Count > 0)
+        {
+            SheetRuleEvaluator.ApplyFieldUpdates(_sheet, new SheetEvaluationInput { FieldUpdates = stage1FieldInputs });
+        }
 
         var activationResult = _activationEngine.Activate(
             contract,
@@ -333,7 +344,8 @@ public sealed class TurnOrchestrator : IChatSessionService
             templates.NormalizationRules.Scoring,
             _settings.Engine,
             lexicalTags,
-            allowedSemanticTags);
+            allowedSemanticTags,
+            templates);
 
         var composeResult = _sheetComposer.Compose(_sheet, activationResult.ActiveClauses, templates);
         var scanResult = _versionAndRiderScanner.Scan(contract, _sheet, activationResult.ActiveClauses, _settings.Engine);
@@ -343,8 +355,7 @@ public sealed class TurnOrchestrator : IChatSessionService
             activationResult.ActiveClauses,
             scanResult,
             templates,
-            _settings.Engine,
-            new SheetEvaluationInput { FieldUpdates = stage1FieldInputs });
+            _settings.Engine);
 
         EmitDeterministicEngineDiagnostics(turnNumber, activationResult, composeResult, scanResult, pass1Directive);
 
@@ -353,10 +364,19 @@ public sealed class TurnOrchestrator : IChatSessionService
             ? "2/2 약관 원문 기반 최종 브리핑 작성 중"
             : "2/2 약관 원문 대조 중");
 
-        // 범위 잠금(Scope Lock): Stage 2는 이번 턴에 새로 조립되었거나 여전히 Pending인 항목만 작성 가능
+        // 범위 잠금(Scope Lock): Pending 항목 + 신규 조립 항목 + 이번 턴에 Stage 1이 방금 갱신한 항목(Conflict 제외)까지
+        // Stage 2가 약관 원문과 대조해 triggersExclusion 및 보강 내용을 마킹할 수 있도록 허용
+        var stage1NonConflictFieldIds = stage1FieldInputs
+            .Where(u => u.Status != SheetFieldStatus.Conflict)
+            .Select(u => u.FieldId)
+            .ToHashSet(StringComparer.Ordinal);
+
         var scopeLockedFieldIds = _sheet.Fields
-            .Where(f => f.Status == SheetFieldStatus.Pending ||
-                        composeResult.NewlyAddedFieldIds.Contains(f.FieldId, StringComparer.Ordinal))
+            .Where(f => f.Status != SheetFieldStatus.Conflict &&
+                        (f.Status == SheetFieldStatus.Pending ||
+                         composeResult.NewlyAddedFieldIds.Contains(f.FieldId, StringComparer.Ordinal) ||
+                         prePassPendingFieldIds.Contains(f.FieldId) ||
+                         stage1NonConflictFieldIds.Contains(f.FieldId)))
             .Select(f => f.FieldId)
             .Distinct(StringComparer.Ordinal)
             .ToList();
@@ -367,6 +387,7 @@ public sealed class TurnOrchestrator : IChatSessionService
             templates,
             activeDirective,
             composeResult.NewlyAddedFieldIds,
+            scopeLockedFieldIds,
             analysisUtterance,
             turnNumber,
             retryGuidance: null,
@@ -374,19 +395,44 @@ public sealed class TurnOrchestrator : IChatSessionService
         AccumulateTokens(stage2Raw);
 
         // Stage 2의 신규 시트 항목 기입 + ExcludesEntireGoal을 C# 엔진(Pass 2)에 반영 및 검증
-        var stage2FieldInputs = ConvertStage2FieldUpdates(stage2Dto.NewFieldUpdates, scopeLockedFieldIds);
-        var pass2Scan = _versionAndRiderScanner.Scan(contract, _sheet, activationResult.ActiveClauses, _settings.Engine);
+        var stage2FieldInputs = ConvertStage2FieldUpdates(stage2Dto.NewFieldUpdates, scopeLockedFieldIds, _sheet);
+        if (stage2FieldInputs.Count > 0)
+        {
+            // Stage 2가 이번 턴에 NotApplicable/Filled로 갱신한 시트 내용을 먼저 반영한 뒤 특약 스캐너 및 규칙 엔진 평가
+            _ruleEvaluator.Evaluate(
+                _sheet,
+                activationResult.ActiveClauses,
+                scanResult,
+                templates,
+                _settings.Engine,
+                new SheetEvaluationInput
+                {
+                    FieldUpdates = stage2FieldInputs,
+                    ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal
+                });
+        }
+
+        // 시트 갱신으로 특약 전제조건이 제외/복구되었을 수 있으므로 재활성화 및 재스캔
+        var pass2Activation = _activationEngine.Activate(
+            contract,
+            version,
+            _sheet,
+            templates.NormalizationRules.Scoring,
+            _settings.Engine,
+            Array.Empty<string>(),
+            Array.Empty<string>(),
+            templates);
+
+        var pass2Scan = _versionAndRiderScanner.Scan(contract, _sheet, pass2Activation.ActiveClauses, _settings.Engine);
         var pass2Directive = _ruleEvaluator.Evaluate(
             _sheet,
-            activationResult.ActiveClauses,
+            pass2Activation.ActiveClauses,
             pass2Scan,
             templates,
             _settings.Engine,
-            new SheetEvaluationInput
-            {
-                FieldUpdates = stage2FieldInputs,
-                ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal
-            });
+            stage2FieldInputs.Count == 0
+                ? new SheetEvaluationInput { ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal }
+                : null);
 
         // 5) 디테일 ②: mode_questionize 호출 후 ReadyForBriefing / 잔여 Pending 0 / 결격 확정 시
         //    같은 턴 내에 즉시 mode_final_briefing으로 전환 (무한루프 방지를 위해 턴당 최대 1회)
@@ -425,6 +471,7 @@ public sealed class TurnOrchestrator : IChatSessionService
                     templates,
                     pass2Directive,
                     Array.Empty<string>(),
+                    Array.Empty<string>(),
                     analysisUtterance,
                     turnNumber,
                     retryGuidance: null,
@@ -455,6 +502,7 @@ public sealed class TurnOrchestrator : IChatSessionService
                     templates,
                     pass2Directive,
                     Array.Empty<string>(),
+                    scopeLockedFieldIds,
                     analysisUtterance,
                     turnNumber,
                     retryGuidance: blockReason,
@@ -467,8 +515,18 @@ public sealed class TurnOrchestrator : IChatSessionService
             }
         }
 
-        // 6) 후검증 가드레일 (원문 ClauseId 실존 검증 + DB 원문/면책 고지 비파괴 결합)
+        // 6) 후검증 가드레일 (무응답 데드락 원천 차단 폴백 + 원문 ClauseId 실존 검증 + DB 원문/면책 고지 비파괴 결합)
         var isFinalBriefing = finalDirective.ActionMode == TurnActionMode.FinalBriefing;
+        if (!isFinalBriefing && string.IsNullOrWhiteSpace(finalStage2Dto.ResponseMessage))
+        {
+            finalStage2Dto.NextAction = Stage2NextActions.AskQuestion;
+            finalStage2Dto.ResponseMessage = BuildDeterministicFallbackQuestion(finalDirective, contract, templates);
+        }
+
+        _sheet.ContractContext.LastAskedRiderScopeIds = isFinalBriefing
+            ? new List<string>()
+            : finalDirective.PendingRiderScopeIds.ToList();
+
         var rendered = _guardrail.Apply(finalStage2Dto, finalDirective, version, isFinalBriefing);
 
         if (isFinalBriefing)
@@ -684,6 +742,7 @@ public sealed class TurnOrchestrator : IChatSessionService
         DomainMasterTemplates templates,
         TurnDirective directive,
         IReadOnlyList<string> newlyComposedFieldIds,
+        IReadOnlyList<string> editableFieldIds,
         string latestUserUtterance,
         int turnNumber,
         string? retryGuidance,
@@ -696,7 +755,10 @@ public sealed class TurnOrchestrator : IChatSessionService
             directive,
             newlyComposedFieldIds,
             latestUserUtterance,
-            retryGuidance);
+            retryGuidance,
+            editableFieldIds);
+
+        var forbidReadyForBriefing = !string.IsNullOrWhiteSpace(retryGuidance);
 
         return await _llmClient.CompleteStructuredAsync<Stage2ReasonerResponseDto>(
             new LlmCompletionRequest
@@ -710,9 +772,14 @@ public sealed class TurnOrchestrator : IChatSessionService
             dto =>
             {
                 var isReady = string.Equals(dto.NextAction, Stage2NextActions.ReadyForBriefing, StringComparison.OrdinalIgnoreCase);
-                if (!isReady && string.IsNullOrWhiteSpace(dto.ResponseMessage))
+                if (forbidReadyForBriefing && isReady)
                 {
-                    return "nextAction이 ReadyForBriefing이 아닐 때는 responseMessage를 반드시 작성해야 합니다.";
+                    return "C# 엔진 가드에 의해 아직 미해결 확인 사항이 남아 있으므로 ReadyForBriefing을 반환할 수 없습니다. nextAction을 AskQuestion으로 설정하고 responseMessage에 이용자에게 전달할 답변과 질문을 작성해 주세요.";
+                }
+
+                if ((!isReady || forbidReadyForBriefing) && string.IsNullOrWhiteSpace(dto.ResponseMessage))
+                {
+                    return "이용자에게 전달할 응답 본문(responseMessage)이 비어 있을 수 없습니다.";
                 }
 
                 if (directive.ActionMode == TurnActionMode.FinalBriefing &&
@@ -807,6 +874,10 @@ public sealed class TurnOrchestrator : IChatSessionService
 
         if (clues.RiderUpdates is { Count: > 0 })
         {
+            var askedSet = _sheet.ContractContext.LastAskedRiderScopeIds
+                .ToHashSet(StringComparer.Ordinal);
+            var anyAskedMarkedUnknown = false;
+
             foreach (var ru in clues.RiderUpdates)
             {
                 if (string.IsNullOrWhiteSpace(ru.ScopeId) ||
@@ -816,11 +887,51 @@ public sealed class TurnOrchestrator : IChatSessionService
                     continue;
                 }
 
-                if (Enum.TryParse<RiderSubscriptionState>(ru.State?.Trim(), ignoreCase: true, out var parsedState) &&
-                    parsedState != RiderSubscriptionState.Unasked)
+                if (!Enum.TryParse<RiderSubscriptionState>(ru.State?.Trim(), ignoreCase: true, out var parsedState) ||
+                    parsedState == RiderSubscriptionState.Unasked)
                 {
-                    _sheet.ContractContext.RiderStates[scope.ScopeId] = parsedState;
-                    changes.Add($"Rider[{scope.ScopeId}]={parsedState}");
+                    continue;
+                }
+
+                // 묻지도 않은 자격 특약(부부/가족/건보미가입 등)까지 Unknown으로 일괄 오염시키는 현상 방어
+                if (parsedState == RiderSubscriptionState.Unknown &&
+                    string.Equals(scope.ScopeType, "EligibilityRider", StringComparison.OrdinalIgnoreCase) &&
+                    !askedSet.Contains(scope.ScopeId))
+                {
+                    continue;
+                }
+
+                _sheet.ContractContext.RiderStates[scope.ScopeId] = parsedState;
+                changes.Add($"Rider[{scope.ScopeId}]={parsedState}");
+
+                if (parsedState == RiderSubscriptionState.Unknown && askedSet.Contains(scope.ScopeId))
+                {
+                    anyAskedMarkedUnknown = true;
+                }
+            }
+
+            // 포괄 질문에 대해 이용자가 "모름/아마 있을걸" 등 불확실 응답을 했을 때
+            // 직전 질문 대상 특약 중 일부만 Unknown으로 바뀌고 나머지가 Unasked로 남아 데드락이 걸리는 현상 동기화
+            if (anyAskedMarkedUnknown && askedSet.Count > 1)
+            {
+                var explicitlyUpdatedIds = clues.RiderUpdates
+                    .Where(u => !string.IsNullOrWhiteSpace(u.ScopeId))
+                    .Select(u => u.ScopeId.Trim())
+                    .ToHashSet(StringComparer.Ordinal);
+
+                foreach (var askedScopeId in askedSet)
+                {
+                    if (explicitlyUpdatedIds.Contains(askedScopeId))
+                    {
+                        continue;
+                    }
+
+                    if (_sheet.ContractContext.RiderStates.TryGetValue(askedScopeId, out var cur) &&
+                        cur == RiderSubscriptionState.Unasked)
+                    {
+                        _sheet.ContractContext.RiderStates[askedScopeId] = RiderSubscriptionState.Unknown;
+                        changes.Add($"Rider[{askedScopeId}]=Unknown(동반질문 동기화)");
+                    }
                 }
             }
         }
@@ -841,17 +952,84 @@ public sealed class TurnOrchestrator : IChatSessionService
 
     private static PolicyVersionEntry? MatchVersionByDate(ContractPolicyPackage contract, string rawDateText)
     {
-        var match = IsoDateRegex.Match(rawDateText);
-        if (!match.Success)
+        var currentYear = DateTimeOffset.Now.Year;
+        int? year = null;
+        int? month = null;
+        int? day = null;
+
+        var isoMatch = IsoDateRegex.Match(rawDateText);
+        if (isoMatch.Success && isoMatch.Groups["m"].Success)
+        {
+            year = int.Parse(isoMatch.Groups["y"].Value);
+            month = int.Parse(isoMatch.Groups["m"].Value);
+            if (isoMatch.Groups["d"].Success && int.TryParse(isoMatch.Groups["d"].Value, out var dVal))
+            {
+                day = dVal;
+            }
+        }
+        else
+        {
+            var yearMatch = YearOnlyRegex.Match(rawDateText);
+            if (yearMatch.Success)
+            {
+                year = int.Parse(yearMatch.Groups["y"].Value);
+            }
+            else if (rawDateText.Contains("재작년", StringComparison.Ordinal))
+            {
+                year = currentYear - 2;
+            }
+            else if (rawDateText.Contains("작년", StringComparison.Ordinal) ||
+                     rawDateText.Contains("전년", StringComparison.Ordinal) ||
+                     rawDateText.Contains("지난해", StringComparison.Ordinal))
+            {
+                year = currentYear - 1;
+            }
+            else if (rawDateText.Contains("올해", StringComparison.Ordinal) ||
+                     rawDateText.Contains("금년", StringComparison.Ordinal))
+            {
+                year = currentYear;
+            }
+            else
+            {
+                var agoMatch = YearsAgoRegex.Match(rawDateText);
+                if (agoMatch.Success && int.TryParse(agoMatch.Groups["n"].Value, out var yearsAgo))
+                {
+                    year = currentYear - yearsAgo;
+                }
+            }
+        }
+
+        if (!year.HasValue)
         {
             return null;
         }
 
-        var year = int.Parse(match.Groups["y"].Value);
-        var month = int.Parse(match.Groups["m"].Value);
-        var day = match.Groups["d"].Success && int.TryParse(match.Groups["d"].Value, out var d) ? d : 1;
+        // 월 정보가 없는 연도 단위 발화("작년", "2025년")는 해당 연도 전체(1월 1일 ~ 12월 31일)가 단일 버전 구간에 속할 때만 확정
+        if (!month.HasValue)
+        {
+            if (!DateOnly.TryParse($"{year.Value:D4}-01-01", out var yearStart) ||
+                !DateOnly.TryParse($"{year.Value:D4}-12-31", out var yearEnd))
+            {
+                return null;
+            }
 
-        if (!DateOnly.TryParse($"{year:D4}-{month:D2}-{Math.Clamp(day, 1, 28):D2}", out var parsedDate))
+            foreach (var v in contract.Manifest.Versions.OrderByDescending(v => v.EffectiveFrom, StringComparer.Ordinal))
+            {
+                var fromOk = DateOnly.TryParse(v.EffectiveFrom, out var fromDate) && yearStart >= fromDate;
+                var toOk = string.IsNullOrWhiteSpace(v.EffectiveTo) ||
+                           (DateOnly.TryParse(v.EffectiveTo, out var toDate) && yearEnd <= toDate);
+
+                if (fromOk && toOk && contract.VersionsById.ContainsKey(v.VersionId))
+                {
+                    return v;
+                }
+            }
+
+            return null;
+        }
+
+        var clampedDay = Math.Clamp(day ?? 1, 1, 28);
+        if (!DateOnly.TryParse($"{year.Value:D4}-{month.Value:D2}-{clampedDay:D2}", out var parsedDate))
         {
             return null;
         }
@@ -901,7 +1079,8 @@ public sealed class TurnOrchestrator : IChatSessionService
 
     private static List<SheetFieldUpdateInput> ConvertStage2FieldUpdates(
         List<Stage2FieldUpdateDto>? updates,
-        IReadOnlyList<string> allowedScopeLockedFieldIds)
+        IReadOnlyList<string> allowedScopeLockedFieldIds,
+        ConsultationSheet sheet)
     {
         var result = new List<SheetFieldUpdateInput>();
         if (updates is null || updates.Count == 0)
@@ -910,10 +1089,18 @@ public sealed class TurnOrchestrator : IChatSessionService
         }
 
         var allowedSet = new HashSet<string>(allowedScopeLockedFieldIds, StringComparer.Ordinal);
+        var existingById = sheet.Fields.ToDictionary(f => f.FieldId, StringComparer.Ordinal);
+
         foreach (var u in updates)
         {
             var fieldId = u.FieldId?.Trim();
             if (string.IsNullOrWhiteSpace(fieldId) || !allowedSet.Contains(fieldId))
+            {
+                continue;
+            }
+
+            if (existingById.TryGetValue(fieldId, out var currentField) &&
+                currentField.Status == SheetFieldStatus.Conflict)
             {
                 continue;
             }
@@ -935,6 +1122,37 @@ public sealed class TurnOrchestrator : IChatSessionService
         }
 
         return result;
+    }
+
+    private static string BuildDeterministicFallbackQuestion(
+        TurnDirective directive,
+        ContractPolicyPackage contract,
+        DomainMasterTemplates templates)
+    {
+        if (directive.PendingFieldIds.Count > 0)
+        {
+            var firstFieldId = directive.PendingFieldIds[0];
+            if (templates.SheetFieldsById.TryGetValue(firstFieldId, out var tpl) &&
+                !string.IsNullOrWhiteSpace(tpl.Title))
+            {
+                return $"정확한 약관 대조를 위해 한 가지만 더 확인 부탁드립니다. {tpl.Title} 관련 내용을 편하게 알려주실 수 있을까요? (잘 모르시면 '모름'이라고 답해 주셔도 괜찮습니다.)";
+            }
+        }
+
+        if (directive.RequireRiderResolution && directive.PendingRiderScopeIds.Count > 0)
+        {
+            var names = directive.PendingRiderScopeIds
+                .Select(id => contract.ScopesById.TryGetValue(id, out var s) ? s.DisplayName : id)
+                .ToList();
+            return $"말씀해 주신 내용을 바탕으로 확인 중입니다. 혹시 가입하신 보험에 {string.Join(", ", names)} 담보가 포함되어 있는지 아시나요? (보험증권 확인이 어렵거나 잘 모르시면 '모름'이라고 말씀해 주셔도 조건별로 안내해 드릴 수 있습니다.)";
+        }
+
+        if (directive.RequireVersionResolution && directive.PendingBoundaryDates.Count > 0)
+        {
+            return $"약관 개정 기준일({string.Join(", ", directive.PendingBoundaryDates)}) 전후에 따라 기준이 달라질 수 있어, 대략적인 보험 가입 시기를 알고 계신지 여쭤봅니다. (잘 모르시면 '모름'이라고 말씀해 주셔도 괜찮습니다.)";
+        }
+
+        return "정확한 안내를 위해 어떤 증상이나 진단으로 병원에서 어떤 진료를 받으셨는지 조금만 더 말씀해 주실 수 있을까요?";
     }
 
     private static string BuildEarlyBriefingBlockGuidance(TurnDirective directive)

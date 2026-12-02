@@ -10,6 +10,7 @@
       "writingGuide": "입원/통원 여부, 상해/질병 원인, 건강보험 급여/비급여 해당 여부를 사실대로 기록",
       "questionHint": "병원에 입원하셨나요, 외래로 통원하셨나요? 진료비 영수증상 급여 항목인지 비급여 항목인지도 알려주세요.",
       "defaultDocHint": "진료비 계산서·영수증 및 진료비 세부내역서",
+      "excludeFromStickyPin": true,
       "triggerClauseRoles": [
         "Coverage",
         "Exclusion"
@@ -92,6 +93,7 @@
       "writingGuide": "기본형 단독 가입인지 비급여 특별약관(특약1·특약2) 가입 여부 및 전산 날짜인식오류 등 특수 사유 해당 여부 기록",
       "questionHint": "가입하신 보험 증권에 비급여 실손 특별약관(중증/비중증)이 함께 포함되어 있는지 확인 가능하신가요?",
       "defaultDocHint": "보험증권(가입 담보·특별약관 목록)",
+      "excludeFromStickyPin": true,
       "triggerClauseRoles": [
         "Coverage",
         "Exclusion"

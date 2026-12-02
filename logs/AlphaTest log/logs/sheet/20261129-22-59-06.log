@@ -1,0 +1,162 @@
+================================================================
+  InterFacer Live Sheet Log (2026-11-29 22:59:06)
+  Sheet Log    : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\sheet\20261129-22-59-06.log
+  Main Log     : C:\Users\skdlz\OneDrive\문서\카카오톡 받은 파일\If_ins v.261129\logs\20261129-22-59-06.log
+================================================================
+
+[22:59:06.806] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_225906_49a26e
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[22:59:16.451] [Turn 1] 사용자 입력: 교통사고
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_225906_49a26e
+  현재 상태 : <ContextGathering>
+  상담 목적 : <교통사고 관련 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 '교통사고' 상황임을 언급함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[22:59:57.492] [Turn 2] 사용자 입력: kb실손
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_225906_49a26e
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 교통사고 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 교통사고가 발생했음을 언급하였으며, 가입 상품으로 'kb실손'을 확인하였습니다.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <상해>, <산재자보>, <계약특칙>
+  활성 조항 : <34개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (7개)]
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-injury-1)>
+=====================================================
+
+[23:00:26.340] [Turn 3] 사용자 입력: 전치 3주 입원, 자동차보험
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_225906_49a26e
+  현재 상태 : ActiveExploration
+  상담 목적 : 교통사고 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 교통사고로 인해 전치 3주 진단을 받고 입원 치료를 받았으며, 자동차보험으로 처리하였음을 확인하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 상해, 산재자보, 계약특칙, <입원>
+  활성 조항 : <42개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - <[Filled]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <전치 3주 진단으로 입원 치료를 받음>
+  - <[Filled]> 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <교통사고로 인한 상해 치료>
+  - [Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+  - [Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+  - <[NotApplicable]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <교통사고로 인한 상해 치료 건으로, 암·뇌혈관 등 산정특례 대상 중증질환 치료에 해당하지 않음>
+  - <[Filled]> 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: <자동차보험으로 처리함>
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-injury-1)
+=====================================================
+
+[23:00:55.309] [Turn 4] 사용자 입력: 자비 결제 있음, 도수치료 및 충격파
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_225906_49a26e
+  현재 상태 : ActiveExploration
+  상담 목적 : 교통사고 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 교통사고로 전치 3주 입원 치료를 받았으며, 자동차보험 처리 외에 자비로 결제한 금액이 있고 도수치료 및 체외충격파 치료를 받았음을 확인하였습니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 상해, 산재자보, 계약특칙, 입원, <도수충격파증식>, <재활물리치료>, <비급여>
+  활성 조항 : <48개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 전치 3주 진단으로 입원 치료를 받음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 교통사고로 인한 상해 치료
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <자동차보험 처리 외에 자비로 결제한 금액이 있음>
+  - <[NotApplicable]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <전치 3주 입원 치료를 받은 건으로, 별도의 외래 통원 및 약국 처방 내역은 언급되지 않음>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 교통사고로 인한 상해 치료 건으로, 암·뇌혈관 등 산정특례 대상 중증질환 치료에 해당하지 않음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 자동차보험으로 처리함
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[Filled]> 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <도수치료 및 체외충격파 치료를 받음>
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-injury-1)
+=====================================================
+
+[23:01:22.349] [Turn 5] 사용자 입력: 출퇴근 운전길, 특약 모름
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261129_225906_49a26e
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 교통사고 관련 보험금 청구 가능 여부 확인
+  상황 요약 : <이용자가 출퇴근 운전 중 교통사고로 전치 3주 입원 치료를 받았으며, 자동차보험 처리 외에 자비 결제 금액이 있고 도수치료 및 체외충격파 치료를 받았습니다. 가입 특약 구성에 대해서는 알지 못하는 상태입니다.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : <rider_severe_non_covered=Unknown>, <rider_non_severe_non_covered=Unknown>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 상해, 산재자보, 계약특칙, 입원, 도수충격파증식, 재활물리치료, 비급여
+  활성 조항 : 48개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 전치 3주 진단으로 입원 치료를 받음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 교통사고로 인한 상해 치료
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 자동차보험 처리 외에 자비로 결제한 금액이 있음
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 전치 3주 입원 치료를 받은 건으로, 별도의 외래 통원 및 약국 처방 내역은 언급되지 않음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 교통사고로 인한 상해 치료 건으로, 암·뇌혈관 등 산정특례 대상 중증질환 치료에 해당하지 않음
+  - [Filled] 방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인 (field_institution_and_special_exclusion)
+      내용: 자동차보험으로 처리함
+  - <[Filled]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <출퇴근 운전 중 사고 발생(위험활동 해당 없음), 가입 특약 구성은 알지 못함>
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료 및 체외충격파 치료를 받음
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-injury-1)
+=====================================================
+

@@ -76,7 +76,7 @@ d:\PJ_IF\
 │   │
 │   ├── sources/                                # [컴파일 입력본] 계약서 PDF에서 무변형 발췌한 순수 원문과 검증용 골든 질문지
 │   │   ├── kb_personal_silson_202605_source.json       # KB개인실손(2026-05) 정식 원문 입력본 (349개 규범·정의 블록 + 노이즈 7개 + 순화어 51쌍)
-│   │   ├── golden_queries_kb_silson.json               # KB개인실손 컴파일 품질·리콜 100% 검증용 대표 질문 19건 세트 (24슬롯 기준)
+│   │   ├── golden_queries_kb_silson.json               # KB개인실손 컴파일 품질·리콜 100% 검증용 대표 질문 20건 세트 (24슬롯 기준)
 │   │   └── kb_personal_silson_202605.appsettings.json  # KB개인실손 전용 컴파일 경로 지정 설정 파일
 │   │
 │   ├── candidates/                             # [미등록 후보함] 컴파일 중 템플릿/사전에 아직 없는 용어·법령만 자동으로 모아두는 대기 큐
@@ -189,11 +189,12 @@ d:\PJ_IF\
 │   │   │   │   ├── PolicyIndexBuilder.cs       # 로드된 약관 버전 간 개정 차이(Diff) 색인을 구성하는 빌더
 │   │   │   │   ├── KeywordTagMatcher.cs        # 이용자 발화에서 일상어·질병코드를 찾아 즉시 태그를 켜주는 0토큰 선매칭기 (부정 접두사 방어 포함)
 │   │   │   │   ├── ActiveMenuWhitelistGuard.cs # Stage 1 AI가 계약 메뉴판 밖의 엉뚱한 태그를 고르면 즉시 걸러내는 차단기
-│   │   │   │   ├── ClauseActivationEngine.cs   # 가산형 3-Layer 태그 점수 계산으로 상위 24개 조항 + 시트 고정 조항 + 링크 조항을 켜고 논리순 정렬
-│   │   │   │   ├── SheetComposer.cs            # 현재 켜진 조항들이 요구하는 확인 항목(requiredFieldIds)만 합쳐 최소 상담 시트를 동적 조립
-│   │   │   │   ├── VersionAndRiderScanner.cs   # 개정 경계일 충돌 시 가입시기 확인, 선택특약 실질 조항 활성 시 특약 가입 여부 확인 신호 생성
-│   │   │   │   ├── SheetRuleEvaluator.cs       # 시트 상태 갱신, 무질문 쟁점 포착, 단서 보호 브레이크 및 명백한 면책 즉시 단락 종료(ShortCircuit) 판정
-│   │   │   │   ├── PromptBlockComposer.cs      # 프롬프트 캐시 친화 구조로 Stage 0/1/2 시스템 프롬프트와 약관 원문·시트 데이터를 조립
+│   │   │   │   ├── ScopePrerequisiteEvaluator.cs # 선택특약 전제조건(급여 단독·비중증 등) 동적 일시 보류 및 번복·추가 시 자동 복구 평가기
+│   │   │   │   ├── ClauseActivationEngine.cs   # 가산형 3-Layer 태그 점수 계산으로 상위 24개 조항 + 핵심 시트 고정 조항 + 링크 조항을 켜고 논리순 정렬
+│   │   │   │   ├── SheetComposer.cs            # 현재 켜진 핵심 토픽 조항들이 요구하는 확인 항목(requiredFieldIds)만 합쳐 최소 상담 시트를 동적 조립
+│   │   │   │   ├── VersionAndRiderScanner.cs   # 개정 경계일 충돌 시 가입시기 확인, 유효 선택특약 실질 조항 활성 시 특약 가입 여부 확인 신호 생성
+│   │   │   │   ├── SheetRuleEvaluator.cs       # 시트 상태 갱신, 지배 항목 연동 쟁점 동기화, 단서 보호 브레이크 및 명백한 면책 단락 종료 판정
+│   │   │   │   ├── PromptBlockComposer.cs      # Stage 0/1/2 시스템 프롬프트와 약관 원문·법령 사전 좌표([REFERENCED_STATUTES])·시트를 조립
 │   │   │   │   ├── ResponseGuardrail.cs        # 환각 조항 ID 인용을 제거하고 최종 브리핑에 DB 무변형 약관 원문과 면책 고지문을 안전하게 결합
 │   │   │   │   ├── LlmOutputSanitizer.cs       # LLM 응답에서 코드블록 껍데기나 깨진 JSON 형식을 정제·복구하는 파서 보조기
 │   │   │   │   └── BasicChatSessionService.cs  # 초기 1단계 연결 테스트용 단순 채팅 서비스 구현체
@@ -220,7 +221,7 @@ d:\PJ_IF\
 │   │       ├── InterFacer.Inspector.csproj
 │   │       └── Program.cs                      # 기본 파이프라인 컬러 로그 스트리밍 모드 및 실시간 상담 시트 미러링(--mode sheet) 모드 구현
 │   │
-│   └── tests/InterFacer.Core.Tests/            # 런타임 전체 규칙 엔진·저장소·E2E 시나리오 자동 검증 단위 테스트 (총 44개 테스트)
+│   └── tests/InterFacer.Core.Tests/            # 런타임 전체 규칙 엔진·저장소·E2E 시나리오 자동 검증 단위 테스트 (총 46개 테스트)
 │       ├── InterFacer.Core.Tests.csproj
 │       ├── AppSettingsAndLoaderTests.cs        # 설정 파일 병합 및 LLM 연결 유효성 검사 테스트
 │       ├── ConfigurableLlmClientTests.cs       # HTTP LLM 클라이언트 요청·응답 및 타임아웃 처리 테스트
