@@ -3566,7 +3566,7 @@
       "requiredFieldIds": [
         "field_surgical_functional_purpose"
       ],
-      "exclusionMode": "StrictShortCircuit",
+      "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
@@ -4293,7 +4293,7 @@
       "requiredFieldIds": [
         "field_surgical_functional_purpose"
       ],
-      "exclusionMode": "StrictShortCircuit",
+      "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
@@ -5069,7 +5069,7 @@
       "requiredFieldIds": [
         "field_surgical_functional_purpose"
       ],
-      "exclusionMode": "StrictShortCircuit",
+      "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,

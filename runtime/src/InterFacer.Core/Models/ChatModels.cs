@@ -5,7 +5,8 @@ public enum LlmStageRole
     DefaultChat = 0,
     Stage0Context = 1,
     Stage1Analyzer = 2,
-    Stage2Reasoner = 3
+    Stage2Reasoner = 3,
+    Stage1FactCollection = 4
 }
 
 public sealed record LlmChatMessage(string Role, string Content)

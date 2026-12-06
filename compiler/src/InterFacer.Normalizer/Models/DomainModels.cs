@@ -13,6 +13,7 @@ public sealed class MasterTemplatePack
     public required SheetFieldTemplateDocument SheetFieldTemplate { get; init; }
     public required MasterIssueTemplateDocument IssueTemplate { get; init; }
     public MasterStatuteTemplateDocument StatuteTemplate { get; init; } = new();
+    public FactCollectionSchemaDocument? FactCollectionSchema { get; init; }
     public string TemplateDirectoryPath { get; init; } = string.Empty;
 }
 
@@ -334,4 +335,61 @@ public sealed class StatuteCandidateItem
 
     [JsonPropertyName("reviewStatus")]
     public string ReviewStatus { get; set; } = "PendingStatuteDictionaryEntry";
+}
+
+/// <summary>
+/// Phase 1(FactCollection) 기초 사실 수집 스키마 및 절대 면책 Fast-Track 규칙 (data/templates/{domainId}/fact_collection_schema.json).
+/// </summary>
+public sealed class FactCollectionSchemaDocument
+{
+    [JsonPropertyName("domainId")]
+    public string DomainId { get; set; } = string.Empty;
+
+    [JsonPropertyName("version")]
+    public string Version { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("requiredFacts")]
+    public List<FactRequirementItem> RequiredFacts { get; set; } = new();
+
+    [JsonPropertyName("fastTrackExclusions")]
+    public List<FastTrackExclusionRule> FastTrackExclusions { get; set; } = new();
+}
+
+public sealed class FactRequirementItem
+{
+    [JsonPropertyName("factKey")]
+    public string FactKey { get; set; } = string.Empty;
+
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("guide")]
+    public string Guide { get; set; } = string.Empty;
+
+    [JsonPropertyName("questionHint")]
+    public string QuestionHint { get; set; } = string.Empty;
+}
+
+public sealed class FastTrackExclusionRule
+{
+    [JsonPropertyName("ruleId")]
+    public string RuleId { get; set; } = string.Empty;
+
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("triggerTags")]
+    public List<string> TriggerTags { get; set; } = new();
+
+    [JsonPropertyName("skipRemainingFacts")]
+    public bool SkipRemainingFacts { get; set; } = true;
+
+    [JsonPropertyName("forceImmediateBriefing")]
+    public bool ForceImmediateBriefing { get; set; } = true;
 }

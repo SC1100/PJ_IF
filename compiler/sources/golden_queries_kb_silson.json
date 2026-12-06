@@ -384,7 +384,7 @@
       "expectedForbiddenTags": [
         "급여"
       ],
-      "expectedExclusionModeForTopExclusion": "StrictShortCircuit",
+      "expectedExclusionModeForTopExclusion": "ConditionalWithException",
       "expectedExclusionScopeForTopExclusion": "EncounterWide",
       "expectedIssuePatternIds": []
     },

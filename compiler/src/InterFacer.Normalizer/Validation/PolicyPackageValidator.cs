@@ -21,6 +21,7 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
     private readonly List<string> _itemSpecificMarkers;
     private readonly ArticleInclusionPolicyConfig _articleInclusionPolicy;
     private readonly List<ScopePrerequisiteInferenceRule> _scopePrerequisiteInference;
+    private readonly SlotFocusRulesConfig? _slotFocusRules;
 
     public PolicyPackageValidator(NormalizationRulesConfig rulesConfig)
     {
@@ -28,6 +29,7 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
         _itemSpecificMarkers = rulesConfig.ExclusionScopeDetection.ItemSpecificMarkers;
         _articleInclusionPolicy = rulesConfig.ArticleInclusionPolicy;
         _scopePrerequisiteInference = rulesConfig.ScopePrerequisiteInference;
+        _slotFocusRules = rulesConfig.SlotFocusRules;
     }
 
     public (bool IsValid, bool GuardrailVerified, List<string> Errors, Dictionary<string, string> Summary) Validate(
@@ -81,6 +83,85 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
                 !validSheetFields.Contains(pb.GoverningFieldId))
             {
                 errors.Add($"[미등록 governingFieldId] 쟁점 플레이북 '{pb.IssuePatternId}' -> '{pb.GoverningFieldId}' (sheet_field_template.json에 없음)");
+            }
+        }
+
+        // SlotFocusRules 외래 태그 참조 무결성 검증
+        if (_slotFocusRules is not null)
+        {
+            foreach (var axisGroup in _slotFocusRules.MutuallyExclusiveAxisGroups)
+            {
+                if (axisGroup.Count < 2)
+                {
+                    errors.Add("[slotFocusRules 오류] mutuallyExclusiveAxisGroups의 각 그룹은 최소 2개 이상의 태그를 포함해야 합니다.");
+                    continue;
+                }
+
+                foreach (var axisTag in axisGroup)
+                {
+                    if (!masterTagMap.ContainsKey(axisTag))
+                    {
+                        errors.Add($"[미등록 slotFocusRules 축 태그] '{axisTag}' (마스터 태그 템플릿에 없음)");
+                    }
+                }
+            }
+
+            foreach (var gate in _slotFocusRules.SpecialistCoverageExclusionGates)
+            {
+                if (string.IsNullOrWhiteSpace(gate.MatchInCoverageItem) || gate.RequireAnyTags.Count == 0)
+                {
+                    errors.Add("[slotFocusRules 오류] specialistCoverageExclusionGates에는 matchInCoverageItem과 1개 이상의 requireAnyTags가 필요합니다.");
+                    continue;
+                }
+
+                foreach (var reqTag in gate.RequireAnyTags)
+                {
+                    if (!masterTagMap.ContainsKey(reqTag))
+                    {
+                        errors.Add($"[미등록 slotFocusRules 게이트 태그] '{gate.MatchInCoverageItem}' -> '{reqTag}' (마스터 태그 템플릿에 없음)");
+                    }
+                }
+            }
+        }
+
+        // Phase 1 기초 사실 수집 스키마(fact_collection_schema.json) 무결성 및 Fast-Track 태그 참조 검증
+        if (masterPack.FactCollectionSchema is not null)
+        {
+            var schema = masterPack.FactCollectionSchema;
+            if (schema.RequiredFacts.Count == 0)
+            {
+                errors.Add("[fact_collection_schema 오류] requiredFacts가 비어 있습니다.");
+            }
+
+            var seenFactKeys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var fact in schema.RequiredFacts)
+            {
+                if (string.IsNullOrWhiteSpace(fact.FactKey) || !seenFactKeys.Add(fact.FactKey))
+                {
+                    errors.Add($"[fact_collection_schema 오류] requiredFacts의 factKey('{fact.FactKey}')가 비어 있거나 중복되었습니다.");
+                }
+            }
+
+            var seenFastTrackIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var ft in schema.FastTrackExclusions)
+            {
+                if (string.IsNullOrWhiteSpace(ft.RuleId) || !seenFastTrackIds.Add(ft.RuleId))
+                {
+                    errors.Add($"[fact_collection_schema 오류] fastTrackExclusions의 ruleId('{ft.RuleId}')가 비어 있거나 중복되었습니다.");
+                }
+
+                if (ft.TriggerTags.Count == 0)
+                {
+                    errors.Add($"[fact_collection_schema 오류] fastTrackExclusions '{ft.RuleId}'에 triggerTags가 비어 있습니다.");
+                }
+
+                foreach (var trigTag in ft.TriggerTags)
+                {
+                    if (!masterTagMap.ContainsKey(trigTag))
+                    {
+                        errors.Add($"[미등록 fastTrackExclusions 태그] '{ft.RuleId}' -> '{trigTag}' (마스터 태그 템플릿에 없음)");
+                    }
+                }
             }
         }
 
@@ -318,10 +399,12 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
                 }
             }
 
-            var hasProvisoInText = _exceptionMarkers.Any(m => clause.Text.Contains(m, StringComparison.Ordinal));
-            if (hasProvisoInText && string.Equals(bm.ExclusionMode, "StrictShortCircuit", StringComparison.Ordinal))
+            var hasProvisoInTextOrParent = _exceptionMarkers.Any(m =>
+                clause.Text.Contains(m, StringComparison.Ordinal) ||
+                (!string.IsNullOrWhiteSpace(clause.ParentLeadText) && clause.ParentLeadText.Contains(m, StringComparison.Ordinal)));
+            if (hasProvisoInTextOrParent && string.Equals(bm.ExclusionMode, "StrictShortCircuit", StringComparison.Ordinal))
             {
-                errors.Add($"[단락평가 위험] '{bm.ClauseId}' 원문에 예외 단서('다만' 등)가 포함되어 있으나 StrictShortCircuit으로 오지정됨");
+                errors.Add($"[단락평가 위험] '{bm.ClauseId}' 원문 또는 상위 리드문(parentLeadText)에 조건부 예외 단서가 포함되어 있으나 StrictShortCircuit으로 오지정됨");
             }
 
             // 면책 조항 내 하위 목(가./나./다.) 간 단서 유무 혼재 검사:
@@ -413,6 +496,12 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
             ["ActiveContractMenuCompiled"] = $"마스터 {package.ActiveMenu.TotalMasterTagCount}종 -> 계약 메뉴판 {package.ActiveMenu.TotalActiveTagCount}종 (L1:{activeL1}, L2:{activeL2}, L3:{activeL3}) / 불용 {package.ActiveMenu.PrunedMasterTagCount}종 자동 제거 [{string.Join(", ", package.ActiveMenu.PrunedTagIds)}]",
             ["SheetFieldSingleMapping"] = $"표준 시트 항목 풀 {masterPack.SheetFieldTemplate.Fields.Count}종(핀제외 공유칸 {masterPack.SheetFieldTemplate.Fields.Count(f => f.ExcludeFromStickyPin)}종) 연동 / {mappedFieldClauseCount}개 조항 requiredFieldIds 단일 매핑 완료",
             ["ScopePrerequisiteRules"] = $"선택특약 전제조건 규칙 {_scopePrerequisiteInference.Count}종 -> 현재 계약 {prerequisiteAttachedScopeCount}개 스코프에 총 {totalCompiledPrerequisites}건 부착 검증 PASS",
+            ["SlotFocusRules"] = _slotFocusRules is { Enabled: true }
+                ? $"활성 (상호배타 축 {_slotFocusRules.MutuallyExclusiveAxisGroups.Count}그룹, 특화 면책 게이트 {_slotFocusRules.SpecialistCoverageExclusionGates.Count}종 태그 참조 PASS)"
+                : "미설정/비활성",
+            ["FactCollectionSchema"] = masterPack.FactCollectionSchema is not null
+                ? $"등록 (기초 사실 {masterPack.FactCollectionSchema.RequiredFacts.Count}축, Fast-Track {masterPack.FactCollectionSchema.FastTrackExclusions.Count}종 태그 참조 PASS)"
+                : "미등록 (선택)",
             ["ClosedSetWhitelistGuard"] = guardrailVerified ? "PASS (임의 생성 키워드 및 미사용 소거 태그 100% 차단 확인)" : "FAIL",
             ["ExclusionModeBreakdown"] = $"단서보호형(ConditionalWithException): {provisoProtectedCount}개, 절대면책(StrictShortCircuit): {strictShortCircuitCount}개",
             ["ExclusionScopeBreakdown"] = $"전체방문·질환면책(EncounterWide): {encounterWideCount}개, 세부항목한정면책(ItemSpecific): {itemSpecificCount}개",

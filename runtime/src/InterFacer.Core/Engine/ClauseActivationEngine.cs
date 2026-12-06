@@ -97,6 +97,37 @@ public sealed class ClauseActivationEngine
             }
         }
 
+        var slotFocus = templates?.NormalizationRules.SlotFocusRules;
+        var activeExclusiveAxes = new List<(string ActiveTag, HashSet<string> OpposingTags)>();
+        if (slotFocus is { Enabled: true } && slotFocus.MutuallyExclusiveAxisGroups.Count > 0)
+        {
+            foreach (var group in slotFocus.MutuallyExclusiveAxisGroups)
+            {
+                if (group is null || group.Count < 2)
+                {
+                    continue;
+                }
+
+                var matchedInGroup = group
+                    .Where(t => !string.IsNullOrWhiteSpace(t) && cumulativeSet.Contains(t))
+                    .Distinct(StringComparer.Ordinal)
+                    .ToList();
+
+                // 단일 축으로 명확히 잠긴 경우(예: '상해'만 활성이고 '질병'은 비활성)에만 반대 축 조항 배제
+                if (matchedInGroup.Count == 1)
+                {
+                    var activeTag = matchedInGroup[0];
+                    var opposing = group
+                        .Where(t => !string.IsNullOrWhiteSpace(t) && !string.Equals(t, activeTag, StringComparison.Ordinal))
+                        .ToHashSet(StringComparer.Ordinal);
+                    if (opposing.Count > 0)
+                    {
+                        activeExclusiveAxes.Add((activeTag, opposing));
+                    }
+                }
+            }
+        }
+
         var excludedByNotSubscribed = new List<string>();
         bool IsEligibleClause(string clauseId, out NormalizedClause? clause, out ClauseBookmarkGuide? bookmark)
         {
@@ -124,6 +155,36 @@ public sealed class ClauseActivationEngine
                 return false;
             }
 
+            if (slotFocus is { Enabled: true } && !bookmark.IsAlwaysOn)
+            {
+                foreach (var (activeTag, opposingTags) in activeExclusiveAxes)
+                {
+                    var hasOpposing = bookmark.TagLayers.Layer1.Any(opposingTags.Contains) ||
+                                      bookmark.TagLayers.Layer2.Any(opposingTags.Contains);
+                    var hasActive = bookmark.TagLayers.Layer1.Contains(activeTag, StringComparer.Ordinal) ||
+                                    bookmark.TagLayers.Layer2.Contains(activeTag, StringComparer.Ordinal);
+                    if (hasOpposing && !hasActive)
+                    {
+                        return false;
+                    }
+                }
+
+                if (string.Equals(clause.ClauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase) &&
+                    slotFocus.SpecialistCoverageExclusionGates.Count > 0)
+                {
+                    foreach (var gate in slotFocus.SpecialistCoverageExclusionGates)
+                    {
+                        if (!string.IsNullOrWhiteSpace(gate.MatchInCoverageItem) &&
+                            clause.CoverageItem.Contains(gate.MatchInCoverageItem, StringComparison.Ordinal) &&
+                            gate.RequireAnyTags.Count > 0 &&
+                            !gate.RequireAnyTags.Any(cumulativeSet.Contains))
+                        {
+                            return false;
+                        }
+                    }
+                }
+            }
+
             return true;
         }
 
@@ -148,12 +209,8 @@ public sealed class ClauseActivationEngine
             }
         }
 
-        // 최신 RecallSimulator와 동일한 타이브레이커: Score 내림차순 -> HasNoUnmatchedLayer3 우선
-        var orderedScored = scoredList
-            .OrderByDescending(x => x.Score)
-            .ThenByDescending(x => x.HasNoUnmatchedLayer3)
-            .ThenBy(x => x.Guide.ClauseId, StringComparer.Ordinal)
-            .ToList();
+        // RE-05: Score 내림차순 -> HasNoUnmatchedLayer3 우선, 동점 구간 내 ScopeId별 라운드로빈 공정 타이브레이커
+        var orderedScored = OrderWithScopeFairTieBreak(scoredList, version);
 
         var maxActiveClauses = engineSettings.MaxActiveClauses > 0
             ? engineSettings.MaxActiveClauses
@@ -188,21 +245,29 @@ public sealed class ClauseActivationEngine
             stickyPinnedIds.Add(preservedDefId);
         }
 
-        // RE-02: 미가입(NotSubscribed) 특약의 핵심 전제 태그(예: '비급여')가 활성 상태이면서
-        // 해당 태그를 담당하는 적용 가능한 선택특약이 하나도 남아있지 않을 때(모두 NotSubscribed 또는 Suppressed),
+        // RE-02 & RE-04: 미가입(NotSubscribed) 또는 미확인(Unknown) 특약의 핵심 전제 태그(예: '비급여')가 활성 상태이면서
+        // 해당 태그를 담당하는 확정 가입(Subscribed) 또는 미질문(Unasked) 선택특약이 남아있지 않을 때,
         // 필수 계약(isMandatory) 내 해당 태그를 다루는 면책·라우팅 조항(예: 기본형 제4조의2)을 원문 근거로 자동 보호
-        if (notSubscribedScopes.Count > 0)
+        var unknownScopes = sheet.ContractContext.RiderStates
+            .Where(kvp => kvp.Value == RiderSubscriptionState.Unknown)
+            .Select(kvp => kvp.Key)
+            .ToHashSet(StringComparer.Ordinal);
+        var nonConfirmedRiderScopes = notSubscribedScopes
+            .Union(unknownScopes, StringComparer.Ordinal)
+            .ToHashSet(StringComparer.Ordinal);
+
+        if (nonConfirmedRiderScopes.Count > 0)
         {
             var remainingEligibleRiderTags = contract.Manifest.Scopes
                 .Where(s => !s.IsMandatory &&
-                            !notSubscribedScopes.Contains(s.ScopeId) &&
+                            !nonConfirmedRiderScopes.Contains(s.ScopeId) &&
                             !suppressedScopeViolations.ContainsKey(s.ScopeId))
                 .SelectMany(s => s.Prerequisites)
                 .SelectMany(p => p.ReopenWhenDirectTagIn)
                 .ToHashSet(StringComparer.Ordinal);
 
             var uncoveredNotSubscribedTags = contract.Manifest.Scopes
-                .Where(s => notSubscribedScopes.Contains(s.ScopeId))
+                .Where(s => nonConfirmedRiderScopes.Contains(s.ScopeId))
                 .SelectMany(s => s.Prerequisites)
                 .SelectMany(p => p.ReopenWhenDirectTagIn)
                 .Where(t => cumulativeSet.Contains(t) && !remainingEligibleRiderTags.Contains(t))
@@ -527,6 +592,42 @@ public sealed class ClauseActivationEngine
         }
 
         return closedFieldIds;
+    }
+
+    private static List<ScoredBookmark> OrderWithScopeFairTieBreak(
+        List<ScoredBookmark> scoredList,
+        PolicyVersionPackage version)
+    {
+        var result = new List<ScoredBookmark>(scoredList.Count);
+        var tieGroups = scoredList
+            .GroupBy(x => (x.Score, x.HasNoUnmatchedLayer3))
+            .OrderByDescending(g => g.Key.Score)
+            .ThenByDescending(g => g.Key.HasNoUnmatchedLayer3);
+
+        foreach (var tieGroup in tieGroups)
+        {
+            var scopeQueues = tieGroup
+                .GroupBy(x => version.ClausesById.TryGetValue(x.Guide.ClauseId, out var c) ? c.ScopeId : string.Empty, StringComparer.Ordinal)
+                .OrderBy(g => g.Key, StringComparer.Ordinal)
+                .Select(g => new Queue<ScoredBookmark>(g.OrderBy(x => x.Guide.ClauseId, StringComparer.Ordinal)))
+                .ToList();
+
+            var anyRemaining = true;
+            while (anyRemaining)
+            {
+                anyRemaining = false;
+                foreach (var queue in scopeQueues)
+                {
+                    if (queue.Count > 0)
+                    {
+                        result.Add(queue.Dequeue());
+                        anyRemaining = true;
+                    }
+                }
+            }
+        }
+
+        return result;
     }
 
     private sealed record ScoredBookmark(

@@ -84,6 +84,7 @@ public sealed class LlmSettings
         {
             LlmStageRole.Stage0Context => Stage0Override,
             LlmStageRole.Stage1Analyzer => Stage1Override,
+            LlmStageRole.Stage1FactCollection => Stage1Override,
             LlmStageRole.Stage2Reasoner => Stage2Override,
             _ => null
         };
@@ -141,6 +142,8 @@ public sealed record ResolvedLlmProfile(
 public sealed class EngineSettings
 {
     public string Stage2PromptsDirectory { get; set; } = "data/prompts/stage2";
+    public bool EnableFactFirstPhase { get; set; } = false;
+    public string FactCollectionPromptPath { get; set; } = "data/prompts/stage1_fact_collection.md";
     public int MaxActiveClauses { get; set; } = 24;
     public int MaxActivatedClausesHardCap { get; set; } = 48;
     public int MaxJsonRetryCount { get; set; } = 2;

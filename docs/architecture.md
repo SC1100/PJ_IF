@@ -3,7 +3,7 @@
 > **문서 성격**: 프로젝트 `InterFacer` (`PJ_IF`)의 백엔드 아키텍처, 데이터 스키마, 핵심 턴(Turn) 파이프라인 및 예외 처리 로직을 정의하는 **구현 기준 설계서**
 > **상위 기준 문서**: [WhitePaper.md](../WhitePaper.md)
 > **대상 범위**: 1차 백엔드 검증 프로토타입(Local Standalone PoC, C# / .NET) 및 추후 SQLite·다중 도메인 확장을 고려한 모듈 경계 설계
-> **최종 개정일**: 2026-11-26
+> **최종 개정일**: 2026-12-07 (3-Phase Fact-First + Fast-Track + SlotFocusRules 반영)
 
 ---
 
@@ -395,21 +395,23 @@ data/
 
 ### 4.1 세션 라이프사이클 상태 머신 (Session FSM)
 
-상담은 일회성 종료로 닫히지 않는다. 조립된 최소 시트의 항목 작성이 끝나거나 확정된 결격 사유로 단락 평가되면 **3축 최종 브리핑(`FinalBriefing`)**을 출력하며, 이후 이용자가 미확인 서류나 가입일을 확인해 추가 입력하면 **`ActiveExploration`으로 복귀해 시트를 갱신하고 결론을 즉시 재계산**한다.
+상담은 일회성 종료로 닫히지 않으며, 계약 매칭 직후 곧바로 수십 개 조항을 열지 않고 **Phase 1 기초 사실 수집(`FactCollection`, 원문 조항 0개)**을 거쳐 큰 뼈대가 잡힌 뒤 **Phase 2 약관 원문 대조(`ActiveExploration`)**로 진입한다(`Engine.EnableFactFirstPhase == true` 기준). 이용자가 한 번에 핵심 사실을 모두 말했거나 여지없는 절대 면책(`fastTrackExclusions`)에 해당하면 **동일 턴 내에 즉시 Phase 2로 승격**된다. 조립된 최소 시트 작성이 끝나거나 단락 결격이 확정되면 **3축 최종 브리핑(`FinalBriefing`)**을 출력하며, 이후 추가 사실 입력 시 **`ActiveExploration`으로 복귀해 결론을 즉시 재계산**한다.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Opening : 새 세션 시작 (기본 시트 헤더 초기화)
     Opening --> ContextGathering : AI 선질문(알고 싶은 것 + 상황)
-    ContextGathering --> ActiveExploration : 상품 매칭 및 초기 조항 ON -> 최소 시트 동적 조립
+    ContextGathering --> FactCollection : 상품 매칭 (Phase 1, 약관 원문 0개 · 기초 3대 사실 수집)
+    FactCollection --> FactCollection : 단답형·기초 사실 부족 시 일상어 경량 질문 (원문 미로딩)
+    FactCollection --> ActiveExploration : 3대 기초 사실 충족 또는 절대 면책 Fast-Track 감지 (동일 턴 승격)
 
     state ActiveExploration {
         [*] --> TurnLoop
-        TurnLoop --> TurnLoop : 시트 내용 기입 & Questionize 탐색 / Diff·특약 지연 확인 / Conflict 해소 (Unknown·NotApplicable 즉시 통과)
+        TurnLoop --> TurnLoop : SlotFocusRules 기반 약관 ON / 최소 시트 기입 / Questionize / Diff·특약 지연 확인 / Conflict 해소
     }
 
-    ActiveExploration --> FinalBriefing : 1) 조립된 시트 항목이 모두 종료 상태(Filled/Unknown/NotApplicable) 도달, 또는 2) 명백한 결격 단락 평가 확정
-    FinalBriefing --> ActiveExploration : 이용자가 미확인 정보·서류 확인 결과 추가 입력 (이어하기 / 시트 증분 갱신)
+    ActiveExploration --> FinalBriefing : 1) 전 항목 마감, 2) 단락 결격 확정, 또는 3) Fast-Track 절대 면책 즉시 안내
+    FinalBriefing --> ActiveExploration : 이용자 추가 사실·서류 확인 결과 입력 (이어하기 / 시트 증분 갱신)
     FinalBriefing --> [*] : 세션 저장 및 종료
 ```
 
@@ -468,6 +470,13 @@ sequenceDiagram
   - 계약(`contractGroupId`)이 아직 특정되지 않은 `ContextGathering` 구간에서는 켤 약관 패키지가 없으므로 무거운 `2-Stage`를 호출하지 않고, `IContractCatalogMatcher` 스캔 및 경량 단일 프롬프트(`stage0_context_gathering.md`)로 상황 요약을 받아 적으면서 가입 보험을 자연스럽게 질문한다.
   - **초반 누적 발화 합산 매칭**: 예컨대 1턴에 이용자가 상황(*"내시경 중 혹 제거"*)만 말하고 2턴에 보험명(*"KB실손이요"*)만 짧게 답해 처음으로 계약이 매칭될 때, 2턴 발화만 분석하면 1턴의 핵심 의료 단서가 누락된다. 따라서 **계약이 최초 특정되어 본 `2-Stage`가 첫 가동되는 턴에는 앞선 `ContextGathering` 구간의 모든 이용자 발화를 합산한 컨텍스트**로 `KeywordTagMatcher` 선매칭과 `Stage 1` 분석을 수행한다.
 
+#### 0-B) Phase 1 기초 사실 선(先)수집 및 절대 면책 Fast-Track (`FactCollection`, `fact_collection_schema.json`)
+- **목적**: 단답형 초반 발화(*"병원 다녀왔어" → "kb실손이야"*)에서 증상 파악 전 대량의 약관 조항과 체크리스트가 한꺼번에 열려 대화 품질이 떨어지는 현상을 방지하고, 큰 뼈대 사실(`CollectedFactSheet`)이 모인 뒤 정밀 약관 조회를 수행한다.
+- **처리 규칙**:
+  - `data/templates/<domainId>/fact_collection_schema.json`에 정의된 필수 기초 사실 3축(`causeAndCondition` + `causeAxis`, `visitType`, `treatmentsAndCost`)을 `stage1_fact_collection.md`로 **약관 원문 0개 상태**에서 가볍게 수집한다.
+  - 3축이 모두 파악되면 추가 턴 없이 **동일 턴에 `ActiveExploration`으로 승격**한다. 승격 직후 정제된 `CollectedFacts` + `PositiveFactTags`(및 원 발화 KCD 코드)로 약관 조항 활성화(`Activate`) 및 정밀 시트 조립(`SheetComposer`)을 수행한 뒤, **조립된 정밀 시트와 특약 목록을 대상으로 `Stage 1 Analyzer` 1회 사전 스윕(Pre-fill)**을 실행해 Phase 1 누적 대화에서 이미 언급된 사실·특약·가입시기를 먼저 반영하고 C# 엔진을 재평가하여 중복 재질문을 원천 차단한다.
+  - **여지없는 절대 면책 Fast-Track (`fastTrackExclusions`)**: `overseas_hospital_only`(외국 소재 의료기관 단독 청구) · `pure_cosmetic_only`(단순 외모개선 미용 단독) 등 예외 여지 없는 절대 면책이 감지되면 잔여 기초 질문과 사전 스윕을 모두 생략하고 즉시 Phase 2 원문 조회 → `ShortCircuitExcluded = true` → **질문 모드 없이 동일 턴 즉시 `FinalBriefing`으로 면책 근거를 안내**한다.
+
 #### 1) Stage 1 — 경량 분석 및 기존 시트 기입기 (`Analyzer` + `KeywordTagMatcher` + `ActiveMenuWhitelistGuard`)
 - **목적**: 일상 자연어를 계약 메뉴판(`active_menu.json`) 내 표준 태그로 역매핑하고, **이미 상담 시트에 열려 있던 항목**에 대한 이용자의 답변 내용을 서술해 채운다.
 - **처리 규칙**:
@@ -476,8 +485,11 @@ sequenceDiagram
   - **C# 화이트리스트 & `implies` 자동 확장**: 메뉴판 밖의 임의 문자열은 폐기하고 유효 태그의 상위 함의(`implies`)를 합산한다.
 
 #### 2) 중간 단계 — C# 결정론적 엔진 (`DeterministicRuleEngine`, AI 호출 0회)
-1. **3-Layer 느슨한 책갈피 활성화 · 복구형 특약 전제조건 평가 · 깔때기형 Sticky 유지 · 논리 순서 정렬 (`ClauseActivationEngine` + `ScopePrerequisiteEvaluator`)**:
+1. **3-Layer 책갈피 활성화 · `SlotFocusRules` 집중 필터 · Scope 공정 동점 분배 · 복구형 특약 전제조건 · 깔때기형 Sticky 유지 (`ClauseActivationEngine` + `ScopePrerequisiteEvaluator`)**:
    - 업로드된 `normalization_rules.json`의 점수 가중치에 따라 `Layer 1 · 2 · 3` 일치 점수를 합산해 상위 `MaxActiveClauses` 조항 및 `isAlwaysOn`·`linkedClauseIds` 연관 조항을 ON 한다.
+   - **`SlotFocusRules` (외부 설정 기반 슬롯 과부하 방지)**: `normalization_rules.json`의 `slotFocusRules`가 활성화되면, ① 상호배타 축 그룹(`["상해", "질병"]`) 중 **단일 축만 확정된 경우** 반대 축 전용 조항(`Layer 1/2`)을 후보에서 배제(복합 상해+질병 시 양쪽 모두 유지)하고, ② 특화 담보 면책 게이트(`자기공명영상진단`→`MRI영상`, `3대비급여`→3대비급여 태그군) 미충족 시 해당 특화 면책 조항의 불필요한 진입을 차단한다.
+   - **동점 구간 `ScopeId` 라운드로빈 공정 분배 (`OrderWithScopeFairTieBreak`)**: `(Score, HasNoUnmatchedLayer3)` 동점 구간에서 `ClauseId` 알파벳순 편중(`base`·`rider_non_severe` 우선, `rider_severe` 탈락)을 방지하기 위해 `ScopeId`별 라운드로빈 교차 선정을 수행한다.
+   - **미질문 `OptionalRider` `Unknown` 방어 및 미확인(`Unknown`) 특약 `base::art4bis` 보호**: 이용자가 특약을 언급하지 않았고 직전 턴 질문 대상에도 없다면 선제적 `Unknown` 오염을 차단하며, 특약이 `NotSubscribed` 또는 `Unknown`으로 확정되어 비급여 담당 특약이 부재할 때는 필수 계약 라우팅 면책 조항(`base::art4bis`)을 자동 고정(Pin)해 Stage 2가 `[특약 가입 시]` vs `[특약 미가입 시]` 양쪽 분기를 원문 근거와 함께 안내할 수 있게 한다.
    - **배타 속성 강제 소거 배제 & 비파괴 특약 전제조건 동적 평가(`ScopePrerequisiteEvaluator`)**: 복합 청구(예: 급여+비급여 혼재, 입원+전후 통원 동시 발생)를 손실 없이 보존하기 위해 `입원↔통원`, `급여↔비급여` 등의 반대 축 강제 해제는 수행하지 않는다. 대신 `product_manifest.json`의 각 선택특약(`scopes[].prerequisites`)에 컴파일된 전제조건이 시트 확정 사실로 명백히 배제된 경우(예: `급여 단독` 확정 시 비급여 특약, `일반 질환` 확정으로 `field_severe_disease_status = NotApplicable` 시 중증 비급여 특약1)에는 시트의 `RiderStates` 원본(`Unasked` 등)을 절대 덮어쓰지 않고 해당 턴에만 일시 보류(Suppressed)하며, 추후 이용자가 번복(`Conflict`)하거나 비급여·중증 사실을 추가 언급하면 보류가 즉시 해제되어 조항과 가입 확인 질문이 자동 복구된다.
    - **깔때기형 Sticky 유지 (`excludeFromStickyPin` 범용 공유 칸 제외)**: 실제 면책이 감지된 `triggeredExclusionClauseIds`와 개별 구체 쟁점 항목(`excludeFromStickyPin == false`)의 원인 조항은 다음 턴에도 꺼지지 않도록 고정(Pin)하되, 거의 모든 조항이 매달리는 범용 공유 항목(`field_treatment_context`, `field_cost_category`, `field_contract_scope_or_special_exclusion`)으로 인한 무차별 전 조항 고정은 배제하여 초반 큰 분기 질문 이후 무관 조항들이 자연 교체되도록 한다.
    - **약관 논리 순서 정렬 주입**: 프롬프트에 주입할 활성 조항 목록은 단순 점수순이 아니라 **`Definition(용어정의) → Coverage(보장) → Limit(한도) → Exclusion(면책·단서)`** 순으로 정렬해 LLM의 약관 독해 일관성을 확보한다.

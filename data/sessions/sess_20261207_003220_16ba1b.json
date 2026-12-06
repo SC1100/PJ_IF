@@ -1,0 +1,260 @@
+{
+  "sessionId": "sess_20261207_003220_16ba1b",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-07T00:32:20.5577329+09:00",
+  "updatedAt": "2026-12-07T00:32:36.1822848+09:00",
+  "userGoal": "일본 도쿄 여행 중 상해(손목 골절)로 인한 해외 병원 치료비 청구 가능 여부 확인",
+  "situationSummary": "도쿄 여행 중 길에서 넘어져 손목이 부러지는 사고가 발생하여 현지 병원에서 80만원의 치료비를 지불함",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "길에서 넘어져 손목이 부러짐 (상해)",
+    "causeAxis": "상해",
+    "visitType": null,
+    "treatmentsAndCost": "현지 병원 치료비 80만원",
+    "fastTrackExclusionRuleId": "overseas_hospital_only",
+    "positiveFactTags": [
+      "상해",
+      "해외병원"
+    ],
+    "isComplete": true
+  },
+  "activatedTags": [
+    "외과처치",
+    "치료재료보조기",
+    "상해",
+    "해외병원",
+    "계약특칙"
+  ],
+  "activatedClauseIds": [
+    "base::att1-admission",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "base::art3-injury-1",
+    "base::art3-injury-9",
+    "rider_non_severe::art3-injury-1",
+    "rider_non_severe::art3-injury-7",
+    "rider_non_severe::art3-mri-8",
+    "rider_severe::art3-injury-1",
+    "rider_severe::art3-injury-9",
+    "base::art3-injury-3",
+    "rider_non_severe::art3-injury-3to5",
+    "base::art33",
+    "base::art5",
+    "rider_non_severe::art5",
+    "rider_severe::art5",
+    "rider_non_severe::art4-injury-3-7",
+    "rider_severe::art4-injury-3-7",
+    "rider_non_severe::art4-injury-3-10",
+    "rider_non_severe::art4-injury-3-11",
+    "rider_non_severe::art4-injury-3-12",
+    "rider_non_severe::art4-injury-3-13",
+    "rider_non_severe::art4-injury-3-14",
+    "rider_non_severe::art4-injury-3-18",
+    "rider_non_severe::art4-injury-3-4",
+    "rider_non_severe::art4-injury-3-9",
+    "rider_severe::art4-injury-3-10",
+    "rider_severe::art4-injury-3-11",
+    "rider_severe::art4-injury-3-4",
+    "rider_severe::art4-injury-3-9-ga",
+    "rider_severe::art4-injury-3-9-na-to-ra"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-9",
+        "base::art3-injury-3",
+        "rider_non_severe::art3-injury-3to5"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-9",
+        "base::art3-injury-3",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art4-injury-3-4",
+        "rider_severe::art4-injury-3-4"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-injury-9",
+        "rider_non_severe::art4-injury-3-10",
+        "rider_non_severe::art4-injury-3-11",
+        "rider_non_severe::art4-injury-3-12",
+        "rider_non_severe::art4-injury-3-13",
+        "rider_non_severe::art4-injury-3-14",
+        "rider_non_severe::art4-injury-3-18",
+        "rider_non_severe::art4-injury-3-4",
+        "rider_non_severe::art4-injury-3-9",
+        "rider_severe::art4-injury-3-10",
+        "rider_severe::art4-injury-3-11",
+        "rider_severe::art4-injury-3-4",
+        "rider_severe::art4-injury-3-9-ga",
+        "rider_severe::art4-injury-3-9-na-to-ra"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-injury-3-7",
+        "rider_severe::art4-injury-3-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "외국 소재 의료기관 단독 청구 (도쿄 여행 중 길에서 넘어져 손목이 부러지는 사고가 발생하여 현지 병원에서 80만원의 치료비를 지불함)",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-injury-3-7",
+        "rider_severe::art4-injury-3-7"
+      ],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::art2-severe-disease",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 가입자인데 도쿄 여행 중에 길에서 넘어져서 손목이 부러져 현지 병원에서 치료비만 80만원 냈어요. 실손 청구 가능한가요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-07T00:32:36.1816694+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n안타깝게도 말씀하신 일본 도쿄 현지 병원 치료비는 **약관상 보상 대상에서 제외됩니다.**\n\n약관 [실손의료보험 특별약관1 및 2 제4조(보상하지 않는 사항)]에 따르면, 국민건강보험법에서 정한 요양기관(국내 의료기관, 약국 등)이 아닌 **외국에 있는 의료기관에서 발생한 의료비는 보상하지 않는 사항으로 명시**되어 있기 때문입니다.\n\n따라서 이번 사고로 일본 현지 병원에서 지불하신 치료비 80만 원은 실손의료비 보험으로 청구하시더라도 보상을 받으실 수 없습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-injury-3-7",
+        "rider_severe::art4-injury-3-7"
+      ],
+      "timestamp": "2026-12-07T00:32:36.1816694+09:00"
+    }
+  ]
+}

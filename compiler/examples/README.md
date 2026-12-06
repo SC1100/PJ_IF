@@ -20,7 +20,7 @@
 ## 2. 5분 온보딩 열람 순서 및 원클릭 컴파일 시작법
 
 > **원클릭 새 계약서 컴파일 (시동 모터 프롬프트)**:
-> 새 세션에서 계약서 PDF를 첨부하고 **`"@compiler/examples/COMPILE_PROMPT.md 에 적힌 절차대로 컴파일해 줘"`** 라고 지시하면, 아래 규범 열람부터 구간 분할 발췌·컴파일·미등록 법령 후보 보고까지 전 과정이 자동으로 진행됩니다. ([COMPILE_PROMPT.md](COMPILE_PROMPT.md))
+> 새 세션에서 계약서 PDF를 첨부하고 **`"@compiler/COMPILE_PROMPT.md 에 적힌 절차대로 컴파일해 줘"`** 라고 지시하면, 아래 규범 열람부터 구간 분할 발췌·컴파일·미등록 법령 후보 보고까지 전 과정이 자동으로 진행됩니다. ([COMPILE_PROMPT.md](../COMPILE_PROMPT.md))
 
 1. **[AUTHORING_GUIDE.md](AUTHORING_GUIDE.md)**: 원문 텍스트를 `source.json`으로 옮기는 허용 변환 규칙(`V1~V6`), 영역(`zone`)·역할(`clauseRole`) 결정 트리, 도메인 공통 템플릿 6종(`master_statute_template.json` 및 거대 별표 `statute_tables/` 포함), 제출 전 체크리스트 및 **오답 반례 10종**을 확인합니다.
 2. **[PATTERN_AND_BOUNDARY_SPEC.md](PATTERN_AND_BOUNDARY_SPEC.md)**: 실제 112페이지 KB 약관에서 추출한 25개 복합 원문 패턴(`P01~P25`) 처리법과 현행 컴파일러 코드의 경계 지점(`B01~B16`) 대응 지침을 확인합니다.

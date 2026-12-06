@@ -37,6 +37,7 @@ Console.WriteLine($"- 순수 원문 소스     : {ResolvePath(opt.SourceFilePath
 Console.WriteLine();
 
 var statuteTemplatePath = Path.Combine(templateDir, "master_statute_template.json");
+var factCollectionSchemaPath = Path.Combine(templateDir, "fact_collection_schema.json");
 var masterPack = new MasterTemplatePack
 {
     TagTemplate = LoadJson<MasterTagTemplateDocument>(Path.Combine(templateDir, "master_tag_template.json")),
@@ -46,6 +47,9 @@ var masterPack = new MasterTemplatePack
     StatuteTemplate = File.Exists(statuteTemplatePath)
         ? LoadJson<MasterStatuteTemplateDocument>(statuteTemplatePath)
         : new MasterStatuteTemplateDocument { DomainId = opt.DomainId },
+    FactCollectionSchema = File.Exists(factCollectionSchemaPath)
+        ? LoadJson<FactCollectionSchemaDocument>(factCollectionSchemaPath)
+        : null,
     TemplateDirectoryPath = templateDir
 };
 var rulesConfig = LoadJson<NormalizationRulesConfig>(Path.Combine(templateDir, "normalization_rules.json"));

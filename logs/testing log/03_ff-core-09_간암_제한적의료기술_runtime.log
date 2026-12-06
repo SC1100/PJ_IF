@@ -1,0 +1,330 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-07 00:34:38)
+  Text Log     : D:\PJ_IF\logs\20261207-00-34-38.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261207-00-34-38.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261207-00-34-38.log
+================================================================
+[00:34:38.916] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261207-00-34-38.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261207-00-34-38.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261207-00-34-38.log
+----------------------------------------------------------------
+[00:34:51.566] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (125자, 상태: Opening -> ContextGathering)
+    | KB개인실손 가입자고 중증 비급여(특별약관1)는 가입했는데 비중증 비급여(특별약관2)는 뺐어요. 간암(C22) 산정특례 등록돼 있는데 대학병원 외래에서 제한적 의료기술로 비급여 시술을 받으려고 합니다. 실손 청구 가능한가요?
+[00:34:51.582] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[00:34:51.615] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 29112
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[00:34:53.215] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1586ms, in=8942 / out=404)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1586ms
+    PromptTokens: 8942
+    CompletionTokens: 404
+    TotalTokens: 9346
+    RawChars: 929
+    ThinkingChars: 0
+[00:34:53.215] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 929자 -> 정제 917자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "간암(C22) 산정특례 상태에서 대학병원 외래를 통해 제한적 의료기술 비급여 시술을 받았을 때 실손 청구 가능 여부 확인",   "situationSummary": "간암(C22)으로 산정특례 등록된 상태이며, 대학병원 외래에서 제한적 ...
+[00:34:53.223] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 5개) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 간암(C22), 산정특례 등록
+    VisitType: 외래 통원
+    TreatmentsAndCost: 제한적 의료기술 비급여 시술 (급여/비급여 미확인(Unknown))
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 통원, 산정특례중증, 비급여, 신의료첨단재생
+    ReadyToPromote: true
+[00:34:53.259] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (Lexical 8개, PositiveFact 5개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: 통원, 외과처치, 계약특칙, 급여, 비급여, 질병, 산정특례중증, 비중증
+    SemanticTags: 질병, 통원, 산정특례중증, 비급여, 신의료첨단재생
+[00:34:53.285] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 30개 ON, 신규 시트항목 6개, Action=AskQuestion)
+    CumulativeTags: 통원, 외과처치, 계약특칙, 급여, 비급여, 질병, 산정특례중증, 비중증, 신의료첨단재생
+    ActiveClauses: base::att1-outpatient(Definition:18), rider_non_severe::art2-mri(Definition:14), base::att1-admission(Definition:9), base::art3-disease-1(Coverage:41), rider_non_severe::art3-disease-2to4(Coverage:39), rider_non_severe::art3-disease-5(Coverage:39), rider_severe::art3-disease-2to4(Coverage:39), rider_severe::art3-disease-8(Coverage:39), base::art3-disease-2(Coverage:32), base::art3-disease-3to5(Coverage:32), rider_severe::art3-3major-7(Coverage:32), rider_severe::art3-3major-8(Coverage:32), rider_non_severe::art3-disease-1(Coverage:30), rider_severe::art3-disease-5to7(Coverage:30), rider_non_severe::art5(Limit:32), rider_severe::art5(Limit:32), base::art5(Limit:25), base::art33(Limit:16), rider_non_severe::art4-disease-3-10(Exclusion:46), rider_non_severe::art4-disease-3-11(Exclusion:46), rider_non_severe::art4-disease-3-12(Exclusion:46), rider_non_severe::art4-disease-3-13(Exclusion:46), rider_non_severe::art4-disease-3-14(Exclusion:46), rider_non_severe::art4-disease-3-15(Exclusion:46), rider_non_severe::art4-disease-3-19(Exclusion:46), rider_severe::art4-disease-3-10-ga(Exclusion:46), rider_severe::art4-disease-3-10-na-to-ra(Exclusion:46), rider_severe::art4-disease-3-11(Exclusion:46), rider_severe::art4-disease-3-12(Exclusion:46), rider_non_severe::art4-common-4-ma(Exclusion:39)
+    NewlyComposedFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_contract_scope_or_special_exclusion
+    PendingFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_contract_scope_or_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[00:34:53.323] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 90971
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[00:34:55.809] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2483ms, in=25821 / out=592)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2483ms
+    PromptTokens: 25821
+    CompletionTokens: 592
+    TotalTokens: 26413
+    RawChars: 1572
+    ThinkingChars: 0
+[00:34:55.810] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1572자 -> 정제 1560자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_admission_stay_details",       "status": "NotApplicable",       "recordedContent": "대학병원 외래 통원 진료로 확인됨", ...
+[00:34:55.821] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 1건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_severe::art4-disease-3-10-na-to-ra
+    DroppedClauseIds: (없음)
+[00:34:55.848] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 6개: Filled 4 / Pending 1 / Unknown 0 / N/A 1 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (6개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 대학병원 외래 통원 진료로 확인됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 간암(C22) 진단으로 산정특례 등록 상태이며, 대학병원 외래에서 제한적 의료기술 비급여 시술을 받을 예정/진행 중임
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 대학병원 외래 통원 진료
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 [면책감지]
+    |                   -> 제한적 의료기술을 이용한 비급여 시술
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 중증 비급여 특별약관1 가입, 비중증 비급여 특별약관2 미가입
+    | 활성 조항 (31개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=12, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-mri (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::art3-disease-1 (Coverage, score=26, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-8 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_severe::art3-3major-7 (Coverage, score=20) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=20) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=16, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-disease-3-10 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호
+    |   - rider_non_severe::art4-disease-3-11 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제11호
+    |   - rider_non_severe::art4-disease-3-12 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제12호
+    |   - rider_non_severe::art4-disease-3-13 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제13호
+    |   - rider_non_severe::art4-disease-3-14 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제14호
+    |   - rider_non_severe::art4-disease-3-15 (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제15호
+    |   - rider_non_severe::art4-disease-3-19 (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제19호
+    |   - rider_severe::art4-disease-3-10-ga (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호 가목
+    |   - rider_severe::art4-disease-3-10-na-to-ra (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호 나목~라목
+    |   - rider_severe::art4-disease-3-11 (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제11호
+    |   - rider_severe::art4-disease-3-12 (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제12호
+    |   - rider_non_severe::art4-common-4-ma (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (4)공통 제4호 마목
+    | 포착 쟁점 (1개):
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-2to4) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[00:34:55.849] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (4280ms, 상태=ActiveExploration, 시트항목 6개)
+    State: ActiveExploration
+    TotalTurnMs: 4280ms
+    FilledFields: 4
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 1
+    ConflictFields: 0
+    LastLlmElapsedMs: 2483ms
+    | 상세한 상황을 알려주셔서 감사합니다. 간암으로 산정특례 적용을 받고 계시고, 중증 비급여 특약에 가입하신 상태시군요.
+    | 
+    | 정확한 보상 여부를 확인하기 위해 한 가지만 더 여쭤보겠습니다. 이번에 받으시는 시술 비용이 병원 영수증상에 '급여' 항목으로 적혀 있는지, 아니면 '비급여' 항목으로 적혀 있는지 확인이 가능하실까요?
+----------------------------------------------------------------
+[00:35:29.359] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (68자, 상태: ActiveExploration -> ActiveExploration)
+    | 네, 병원 안내받기로는 영수증상 '비급여' 항목으로 나오는 시술이고, 국내 대학병원 외래에서 제가 직접 결제할 예정입니다.
+[00:35:29.375] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (3개 태그)
+    MergedContextGathering: false
+    LexicalTags: 통원, 외과처치, 비급여
+[00:35:29.381] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 30194
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[00:35:30.681] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1299ms, in=9139 / out=333)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1299ms
+    PromptTokens: 9139
+    CompletionTokens: 333
+    TotalTokens: 9472
+    RawChars: 755
+    ThinkingChars: 0
+[00:35:30.682] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 755자 -> 정제 743자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "간암(C22) 산정특례 상태에서 대학병원 외래를 통해 제한적 의료기술 비급여 시술을 받았을 때 실손 청구 가능 여부 확인",   "situationSummary": "간암(C22)으로 산정특례 등록된 상태이며, 대학병원 외래에서 제한적 ...
+[00:35:30.684] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 5개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 통원, 외과처치, 비급여, 산정특례중증, 신의료첨단재생
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[00:35:30.685] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 32개 ON, 신규 시트항목 1개, Action=AskQuestion)
+    CumulativeTags: 통원, 외과처치, 계약특칙, 급여, 비급여, 질병, 산정특례중증, 비중증, 신의료첨단재생
+    ActiveClauses: base::att1-outpatient(Definition:18), rider_non_severe::art2-mri(Definition:11), rider_non_severe::art2-severe-disease(Definition:11), rider_severe::art2-severe-disease(Definition:11), base::att1-admission(Definition:9), base::art3-disease-1(Coverage:32,Pin), rider_non_severe::art3-disease-2to4(Coverage:30,Pin), rider_non_severe::art3-disease-5(Coverage:30), rider_severe::art3-disease-2to4(Coverage:30,Pin), rider_severe::art3-disease-8(Coverage:30), rider_severe::art3-3major-7(Coverage:26), rider_severe::art3-3major-8(Coverage:26), rider_non_severe::art3-disease-1(Coverage:24,Pin), rider_severe::art3-disease-1(Coverage:24), rider_severe::art3-disease-5to7(Coverage:24,Pin), base::art3-disease-3to5(Coverage:23,Pin), rider_non_severe::art5(Limit:26), rider_severe::art5(Limit:26), base::art5(Limit:19), base::art33(Limit:10), rider_non_severe::art4-disease-3-10(Exclusion:40,Pin), rider_non_severe::art4-disease-3-11(Exclusion:40,Pin), rider_non_severe::art4-disease-3-12(Exclusion:40,Pin), rider_non_severe::art4-disease-3-13(Exclusion:40,Pin), rider_non_severe::art4-disease-3-14(Exclusion:40,Pin), rider_non_severe::art4-disease-3-15(Exclusion:40,Pin), rider_non_severe::art4-disease-3-19(Exclusion:40,Pin), rider_severe::art4-disease-3-10-ga(Exclusion:40,Pin), rider_severe::art4-disease-3-10-na-to-ra(Exclusion:40,Pin), rider_severe::art4-disease-3-11(Exclusion:40,Pin), rider_severe::art4-disease-3-12(Exclusion:40,Pin), rider_non_severe::art4-common-4-ma(Exclusion:36,Pin)
+    NewlyComposedFields: field_severe_disease_status
+    PendingFields: field_severe_disease_status
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[00:35:30.688] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 104392
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[00:35:32.608] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1917ms, in=29806 / out=260)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1917ms
+    PromptTokens: 29806
+    CompletionTokens: 260
+    TotalTokens: 30066
+    RawChars: 694
+    ThinkingChars: 0
+[00:35:32.608] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 694자 -> 정제 682자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_cost_category",       "status": "Filled",       "recordedContent": "국내 대학병원 외래 진료이며, 병원 안내 결과 영수증상 '비급여' ...
+[00:35:32.610] [Turn 2] [Pipeline] ReadyForBriefingTransitioned — 결격 단락 평가 확정 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: true
+[00:35:32.612] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 110525
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[00:35:35.612] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2998ms, in=31530 / out=721)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2998ms
+    PromptTokens: 31530
+    CompletionTokens: 721
+    TotalTokens: 32251
+    RawChars: 1391
+    ThinkingChars: 0
+[00:35:35.612] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1391자 -> 정제 1379자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_cost_category",       "status": "Filled",       "recordedContent": "국내 대학병원 외래 진료이며, 병원 안내 결과 영수증상 '비급여' ...
+[00:35:35.613] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_severe::art2-severe-disease, rider_severe::art3-disease-1, rider_severe::art4-disease-3-10-na-to-ra
+    DroppedClauseIds: (없음)
+[00:35:35.614] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 6 / Pending 0 / Unknown 0 / N/A 1 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 대학병원 외래 통원 진료로 확인됨
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 간암(C22) 진단으로 산정특례 등록 상태이며, 대학병원 외래에서 제한적 의료기술 비급여 시술을 받을 예정/진행 중임
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 국내 대학병원 외래 진료이며, 병원 안내 결과 영수증상 '비급여' 항목으로 발생하여 이용자가 직접 결제할 예정임
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 대학병원 외래 통원 진료
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 [면책감지]
+    |                   -> 제한적 의료기술을 이용한 비급여 시술
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 중증 비급여 특별약관1 가입, 비중증 비급여 특별약관2 미가입
+    |   [Filled]        field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 간암(C22)으로 산정특례 등록된 상태이며, 해당 질환의 치료를 위해 대학병원 외래 시술을 진행함
+    | 활성 조항 (33개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=12, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-mri (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::art3-disease-1 (Coverage, score=26, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_severe::art3-disease-2to4 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_severe::art3-disease-8 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제8항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_severe::art3-3major-7 (Coverage, score=20) : 제3조(보장종목별 보상내용) (3)3대비급여 제7항
+    |   - rider_severe::art3-3major-8 (Coverage, score=20) : 제3조(보장종목별 보상내용) (3)3대비급여 제8항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-disease-5to7 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항~제7항
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - rider_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=16, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-disease-3-10 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호
+    |   - rider_non_severe::art4-disease-3-11 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제11호
+    |   - rider_non_severe::art4-disease-3-12 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제12호
+    |   - rider_non_severe::art4-disease-3-13 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제13호
+    |   - rider_non_severe::art4-disease-3-14 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제14호
+    |   - rider_non_severe::art4-disease-3-15 (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제15호
+    |   - rider_non_severe::art4-disease-3-19 (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제19호
+    |   - rider_severe::art4-disease-3-10-ga (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호 가목
+    |   - rider_severe::art4-disease-3-10-na-to-ra (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호 나목~라목
+    |   - rider_severe::art4-disease-3-11 (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제11호
+    |   - rider_severe::art4-disease-3-12 (Exclusion, score=34, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제12호
+    |   - rider_non_severe::art4-common-4-ma (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (4)공통 제4호 마목
+    | 포착 쟁점 (1개):
+    |   - issue_severe_disease_causality (rider_severe::art3-disease-2to4) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+[00:35:35.615] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (6255ms, 상태=FinalBriefing, 시트항목 7개)
+    State: FinalBriefing
+    TotalTurnMs: 6255ms
+    FilledFields: 6
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 1
+    ConflictFields: 0
+    LastLlmElapsedMs: 2998ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 결론부터 말씀드리면, 이번에 받으실 **'제한적 의료기술' 비급여 시술 비용은 약관상 보상 대상에서 제외됩니다.**
+    | 
+    | 이용자님은 간암(C22)으로 산정특례 대상 질환(암·뇌혈관·심장·희귀·중증난치질환 등 나라에서 지정한 중증질환)에 해당하시고 '중증 비급여(특별약관1)'에 가입되어 있어, 일반적인 비급여 치료는 보상 대상에 포함됩니다. 약관 [특별약관1 제3조 제1항]에 따라 산정특례 대상 질환의 치료를 위한 비급여 의료비는 보상하도록 정하고 있기 때문입니다.
+    | 
+    | 하지만 **'제한적 의료기술'은 별도의 면책 규정**이 적용됩니다. 약관 [특별약관1 제4조 제3항 제10호 다목]에서는 「신의료기술의 안전성·유효성 평가결과 고시」 [별표2]에 따른 **'제한적 의료기술'과 관련하여 소요된 비용은 보상하지 않는 사항으로 명시**하고 있습니다.
+    | 
+    | 따라서 산정특례 질환 치료 목적이라 하더라도, 해당 시술이 약관에서 정한 '제한적 의료기술'에 해당한다면 보상을 받으실 수 없습니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 보험금 심사 시에는 단순히 '제한적 의료기술'이라는 명칭뿐만 아니라, 해당 시술이 보건복지부 고시 기준에 부합하는지, 그리고 산정특례 대상 질환(간암)의 치료와 직접적인 인과관계가 있는지를 객관적인 기록으로 확인합니다.
+    | 
+    | 청구 전 다음과 같은 서류의 기재 내용을 점검해 보시길 권장합니다.
+    | - **진료비 세부산정내역서**: 시술 명칭과 비급여 항목 분류가 정확히 기재되어 있는지 확인하십시오.
+    | - **의사 소견서 또는 진료기록부**: 해당 시술이 산정특례 대상 질환의 치료를 위해 반드시 필요했다는 의학적 소견이 포함되어 있는지 확인하십시오.
+================================================================
+[00:36:28.481] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

@@ -13,6 +13,7 @@ public sealed class DomainMasterTemplates
     public MasterIssueTemplateDocument MasterIssueTemplate { get; init; } = new();
     public MasterStatuteTemplateDocument MasterStatuteTemplate { get; init; } = new();
     public NormalizationRulesDocument NormalizationRules { get; init; } = new();
+    public FactCollectionSchemaDocument? FactCollectionSchema { get; init; }
 
     [JsonIgnore]
     public IReadOnlyDictionary<string, SheetFieldTemplateItem> SheetFieldsById { get; init; } =
@@ -151,6 +152,84 @@ public sealed class NormalizationRulesDocument
 
     [JsonPropertyName("singleCharKoreanParticles")]
     public List<string> SingleCharKoreanParticles { get; set; } = new();
+
+    [JsonPropertyName("slotFocusRules")]
+    public SlotFocusRulesConfig? SlotFocusRules { get; set; }
+}
+
+public sealed class SlotFocusRulesConfig
+{
+    [JsonPropertyName("enabled")]
+    public bool Enabled { get; set; }
+
+    [JsonPropertyName("mutuallyExclusiveAxisGroups")]
+    public List<List<string>> MutuallyExclusiveAxisGroups { get; set; } = new();
+
+    [JsonPropertyName("specialistCoverageExclusionGates")]
+    public List<SpecialistExclusionGateConfig> SpecialistCoverageExclusionGates { get; set; } = new();
+}
+
+public sealed class SpecialistExclusionGateConfig
+{
+    [JsonPropertyName("matchInCoverageItem")]
+    public string MatchInCoverageItem { get; set; } = string.Empty;
+
+    [JsonPropertyName("requireAnyTags")]
+    public List<string> RequireAnyTags { get; set; } = new();
+}
+
+public sealed class FactCollectionSchemaDocument
+{
+    [JsonPropertyName("domainId")]
+    public string DomainId { get; set; } = string.Empty;
+
+    [JsonPropertyName("version")]
+    public string Version { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("requiredFacts")]
+    public List<FactRequirementItem> RequiredFacts { get; set; } = new();
+
+    [JsonPropertyName("fastTrackExclusions")]
+    public List<FastTrackExclusionRule> FastTrackExclusions { get; set; } = new();
+}
+
+public sealed class FactRequirementItem
+{
+    [JsonPropertyName("factKey")]
+    public string FactKey { get; set; } = string.Empty;
+
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("guide")]
+    public string Guide { get; set; } = string.Empty;
+
+    [JsonPropertyName("questionHint")]
+    public string QuestionHint { get; set; } = string.Empty;
+}
+
+public sealed class FastTrackExclusionRule
+{
+    [JsonPropertyName("ruleId")]
+    public string RuleId { get; set; } = string.Empty;
+
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("triggerTags")]
+    public List<string> TriggerTags { get; set; } = new();
+
+    [JsonPropertyName("skipRemainingFacts")]
+    public bool SkipRemainingFacts { get; set; } = true;
+
+    [JsonPropertyName("forceImmediateBriefing")]
+    public bool ForceImmediateBriefing { get; set; } = true;
 }
 
 public sealed class ScoringRules

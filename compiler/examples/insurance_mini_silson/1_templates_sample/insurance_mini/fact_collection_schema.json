@@ -1,0 +1,27 @@
+{
+  "_comment": "insurance_mini_silson 전용 Phase 1 기초 사실 수집 스키마 견본",
+  "domainId": "insurance_mini",
+  "version": "1.0.0",
+  "description": "실손 미니 예시용 Phase 1 기초 사실 수집 3축 스키마",
+  "requiredFacts": [
+    {
+      "factKey": "causeAndCondition",
+      "title": "내원 원인(상해/질병) 및 진단·증상",
+      "guide": "사고(상해)인지 질환(질병)인지와 주요 증상·진단명을 파악한다.",
+      "questionHint": "어디가 불편하거나 다쳐서 병원에 가셨는지"
+    },
+    {
+      "factKey": "visitType",
+      "title": "진료 형태(입원/외래 통원)",
+      "guide": "입원 치료였는지 당일 외래 통원 방문이었는지 파악한다.",
+      "questionHint": "입원하셨는지 아니면 외래 통원 진료였는지"
+    },
+    {
+      "factKey": "treatmentsAndCost",
+      "title": "실제 받은 처치·약제 및 급여/비급여 구분",
+      "guide": "받은 처치·주사·약제 내역과 급여/비급여 구분을 파악한다.",
+      "questionHint": "어떤 치료나 주사를 받으셨고 급여/비급여인지"
+    }
+  ],
+  "fastTrackExclusions": []
+}

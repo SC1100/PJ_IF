@@ -81,6 +81,9 @@ public sealed class NormalizationRulesConfig
 
     [JsonPropertyName("llmAnnotator")]
     public LlmAnnotatorConfig LlmAnnotator { get; set; } = new();
+
+    [JsonPropertyName("slotFocusRules")]
+    public SlotFocusRulesConfig? SlotFocusRules { get; set; }
 }
 
 public sealed class ProvisoDetectionConfig
@@ -237,4 +240,25 @@ public sealed class LlmAnnotatorConfig
 
     [JsonPropertyName("timeoutSeconds")]
     public int TimeoutSeconds { get; set; } = 60;
+}
+
+public sealed class SlotFocusRulesConfig
+{
+    [JsonPropertyName("enabled")]
+    public bool Enabled { get; set; }
+
+    [JsonPropertyName("mutuallyExclusiveAxisGroups")]
+    public List<List<string>> MutuallyExclusiveAxisGroups { get; set; } = new();
+
+    [JsonPropertyName("specialistCoverageExclusionGates")]
+    public List<SpecialistExclusionGateConfig> SpecialistCoverageExclusionGates { get; set; } = new();
+}
+
+public sealed class SpecialistExclusionGateConfig
+{
+    [JsonPropertyName("matchInCoverageItem")]
+    public string MatchInCoverageItem { get; set; } = string.Empty;
+
+    [JsonPropertyName("requireAnyTags")]
+    public List<string> RequireAnyTags { get; set; } = new();
 }

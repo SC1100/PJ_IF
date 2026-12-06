@@ -266,5 +266,15 @@
     "modelName": "",
     "promptPath": "",
     "timeoutSeconds": 60
+  },
+  "slotFocusRules": {
+    "enabled": true,
+    "mutuallyExclusiveAxisGroups": [
+      [
+        "상해",
+        "질병"
+      ]
+    ],
+    "specialistCoverageExclusionGates": []
   }
 }

@@ -3,7 +3,7 @@
 > **사용법 (사용자용 한 줄 시동 명령어)**
 > 새 세션에서 컴파일할 계약서 PDF와 이 파일만 멘션하여 아래와 같이 지시하세요:
 > ```text
-> @policy/계약서파일.pdf 이 계약서를 @compiler/examples/COMPILE_PROMPT.md 에 적힌 절차대로 컴파일해 줘.
+> @policy/계약서파일.pdf 이 계약서를 @compiler/COMPILE_PROMPT.md 에 적힌 절차대로 컴파일해 줘.
 > ```
 > *(특정 담보·특약만 우선 컴파일할 경우: `"이 중 보통약관과 특별약관1만 먼저 컴파일해 줘"`처럼 범위만 덧붙이시면 됩니다.)*
 
@@ -34,8 +34,8 @@
 1. 작성 표준 및 `V1~V6` 직렬화 규칙: `compiler/examples/AUTHORING_GUIDE.md`
 2. 원문 패턴(`P01~P25`) 및 컴파일러 경계(`B01~B16`): `compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md`
 3. 실작동 미니 견본 참조: `compiler/examples/insurance_mini_silson/2_source_sample/source.json` (신규 도메인 구축 시 `compiler/examples/_skeletons/` 복사 활용)
-4. 대상 도메인 공통 템플릿 6종 확인 (`data/templates/<domain_id>/`):
-   - `master_tag_template.json`, `master_lexicon_template.json`, `sheet_field_template.json`, `master_issue_template.json`, `master_statute_template.json`, `normalization_rules.json`
+4. 대상 도메인 공통 템플릿 7종 확인 (`data/templates/<domain_id>/`):
+   - `master_tag_template.json`, `master_lexicon_template.json`, `sheet_field_template.json`, `master_issue_template.json`, `master_statute_template.json`, `normalization_rules.json`, `fact_collection_schema.json` (Phase 1 기초 사실 수집 및 Fast-Track 규칙)
 
 #### Step 2. 도메인 정책(`articleInclusionPolicy`) 기반 조문 한정 선별 브리핑
 1. **도메인 컴파일 목적 및 조문 선별 기준 로드 (하드코딩 금지)**:
@@ -63,7 +63,7 @@
    - **가산형 느슨한 책갈피 & 깔때기 수렴 원칙 준수 (과잉 포착 > 누락)**:
      - 부정 접두사(`비`/`미`) 부분문자열 충돌(`급여`↔`비급여`, `중증`↔`비중증`)만 원천 차단하되,
      - 수록 대상 조문 내 서류명·예시 병명에 의한 연관 태그 발동(예: 청구서류의 `처방조제비`→`약제투여`, 사기계약의 `HIV`→`감염혈액HIV`), 가산형 다중 태그(`상해`+`질병` 동시 부착), 넓은 실무 쟁점(`issuePatternIds`) 포착 및 초반 다수 스코프 동시 활성화는 **초반에 넓게 켜고 런타임 대화로 좁혀가는 의도된 설계이므로 오류로 간주해 인위적으로 마스킹·제거하지 않는다.**
-     - 런타임 깔때기 수렴을 위한 도메인 제어 메타데이터(`normalization_rules.json`의 `scopePrerequisiteInference`, `sheet_field_template.json`의 `excludeFromStickyPin`, `master_issue_template.json`의 `governingFieldId`) 역시 `source.json`에 수동 기재하지 않고 도메인 템플릿에서만 관리한다.
+     - 런타임 깔때기 수렴 및 3-Phase Fact-First 연동을 위한 도메인 제어 메타데이터(`normalization_rules.json`의 `scopePrerequisiteInference` · `slotFocusRules`, `fact_collection_schema.json`의 `requiredFacts` · `fastTrackExclusions`, `sheet_field_template.json`의 `excludeFromStickyPin`, `master_issue_template.json`의 `governingFieldId`) 역시 `source.json`에 수동 기재하지 않고 도메인 템플릿에서만 관리하며, 컴파일 시 `PolicyPackageValidator`가 마스터 태그·필드 외래 참조 무결성을 자동 검증한다.
 
 #### Step 5. 골든 쿼리 검증 (`maxActiveClauses: 24`, `ExitCode: 0` & 리콜 `100%`) 및 런타임 테스트
 1. 해당 계약의 핵심 담보·단서 면책·세부항목 면책·부정 접두사·질병코드를 검증하는 `compiler/sources/golden_queries_<계약식별자>.json`(`"maxActiveClauses": 24` 기본 기준)을 작성하고 `ExitCode: 0` 및 리콜 `100%` 통과를 확인한다.

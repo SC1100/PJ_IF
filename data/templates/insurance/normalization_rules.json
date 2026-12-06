@@ -35,7 +35,8 @@
       "경우는 제외)",
       "제외)",
       "제외합니다)",
-      "경우에는 제3조"
+      "경우에는 제3조",
+      "맞지 않게 사용된"
     ]
   },
   "exclusionScopeDetection": {
@@ -62,7 +63,10 @@
     {
       "matchInScopeOrParent": "(급여 실손",
       "matchInCoverageItem": null,
-      "onlyForRoles": ["Coverage", "Limit"],
+      "onlyForRoles": [
+        "Coverage",
+        "Limit"
+      ],
       "addTag": "급여"
     },
     {
@@ -92,43 +96,66 @@
     {
       "matchInScopeOrParent": "(중증 비급여",
       "matchInCoverageItem": null,
-      "onlyForRoles": ["Definition", "Coverage", "Exclusion", "Limit"],
+      "onlyForRoles": [
+        "Definition",
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
       "addTag": "산정특례중증"
     },
     {
       "matchInScopeOrParent": "(비중증 비급여",
       "matchInCoverageItem": null,
-      "onlyForRoles": ["Definition", "Coverage", "Exclusion", "Limit"],
+      "onlyForRoles": [
+        "Definition",
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
       "addTag": "비중증"
     },
     {
       "matchInScopeOrParent": "비급여 실손의료비)",
       "matchInCoverageItem": null,
-      "onlyForRoles": ["Definition", "Coverage", "Exclusion", "Limit"],
+      "onlyForRoles": [
+        "Definition",
+        "Coverage",
+        "Exclusion",
+        "Limit"
+      ],
       "addTag": "비급여"
     },
     {
       "matchInScopeOrParent": null,
       "matchInCoverageItem": "자기공명영상진단",
-      "onlyForRoles": ["Coverage"],
+      "onlyForRoles": [
+        "Coverage"
+      ],
       "addTag": "MRI영상"
     },
     {
       "matchInScopeOrParent": null,
       "matchInCoverageItem": "자기공명영상진단",
-      "onlyForRoles": ["Coverage"],
+      "onlyForRoles": [
+        "Coverage"
+      ],
       "addTag": "상해"
     },
     {
       "matchInScopeOrParent": null,
       "matchInCoverageItem": "자기공명영상진단",
-      "onlyForRoles": ["Coverage"],
+      "onlyForRoles": [
+        "Coverage"
+      ],
       "addTag": "질병"
     },
     {
       "matchInScopeOrParent": null,
       "matchInCoverageItem": "자기공명영상진단",
-      "onlyForRoles": ["Exclusion"],
+      "onlyForRoles": [
+        "Exclusion"
+      ],
       "onlyWhenLayer3Empty": true,
       "addTag": "검사촬영"
     }
@@ -321,21 +348,33 @@
   "autoLinkingRules": [
     {
       "ruleId": "link_to_scope_mri_definition",
-      "whenClauseRoleIn": ["Coverage", "Exclusion"],
-      "whenTextContainsAny": ["자기공명영상진단을 받", "(3)비급여 자기공명영상진단"],
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "자기공명영상진단을 받",
+        "(3)비급여 자기공명영상진단"
+      ],
       "targetClauseRole": "Definition",
       "targetTextMustContain": "[자기공명영상진단]",
       "sameScopeOnly": true
     },
     {
       "ruleId": "link_to_scope_limit",
-      "whenTextContainsAny": ["제5조(보험가입금액 한도 등)", "제5조에서 정한", "연간 보험가입금액의 한도"],
+      "whenTextContainsAny": [
+        "제5조(보험가입금액 한도 등)",
+        "제5조에서 정한",
+        "연간 보험가입금액의 한도"
+      ],
       "targetClauseRole": "Limit",
       "sameScopeOnly": true
     },
     {
       "ruleId": "link_conditional_disease_exclusion_to_disease_coverage",
-      "whenClauseRoleIn": ["Exclusion"],
+      "whenClauseRoleIn": [
+        "Exclusion"
+      ],
       "whenTextContainsAny": [
         "(2)질병비급여",
         "(2)질병급여",
@@ -353,7 +392,9 @@
     },
     {
       "ruleId": "link_conditional_injury_exclusion_to_injury_coverage",
-      "whenClauseRoleIn": ["Exclusion"],
+      "whenClauseRoleIn": [
+        "Exclusion"
+      ],
       "whenTextContainsAny": [
         "(1)상해비급여",
         "(1)상해급여",
@@ -366,48 +407,88 @@
     },
     {
       "ruleId": "link_to_scope_severe_disease_definition",
-      "whenClauseRoleIn": ["Coverage", "Exclusion"],
-      "whenTextContainsAny": ["산정특례 대상 질환", "유방암 환자", "건강검진센터 등에서 발생한 추가 의료비용", "호르몬 투여"],
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "산정특례 대상 질환",
+        "유방암 환자",
+        "건강검진센터 등에서 발생한 추가 의료비용",
+        "호르몬 투여"
+      ],
       "targetClauseRole": "Definition",
       "targetTextMustContain": "[산정특례 대상 질환]",
       "sameScopeOnly": true
     },
     {
       "ruleId": "link_to_scope_musculo_definition",
-      "whenClauseRoleIn": ["Coverage", "Exclusion"],
-      "whenTextContainsAny": ["근골격계 이학요법치료", "근골격계이학요법치료", "근골격계 이학요법", "체외충격파"],
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "근골격계 이학요법치료",
+        "근골격계이학요법치료",
+        "근골격계 이학요법",
+        "체외충격파"
+      ],
       "targetClauseRole": "Definition",
       "targetTextMustContain": "[근골격계 이학요법치료]",
       "sameScopeOnly": true
     },
     {
       "ruleId": "link_to_scope_injection_definition",
-      "whenClauseRoleIn": ["Coverage", "Exclusion"],
-      "whenTextContainsAny": ["영양제, 비타민제", "비급여 주사료는", "주사치료를 받아", "항암제, 항생제, 희귀의약품을 제외한 주사치료"],
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "영양제, 비타민제",
+        "비급여 주사료는",
+        "주사치료를 받아",
+        "항암제, 항생제, 희귀의약품을 제외한 주사치료"
+      ],
       "targetClauseRole": "Definition",
       "targetTextMustContain": "[주사료]",
       "sameScopeOnly": true
     },
     {
       "ruleId": "link_injection_cross_coverage",
-      "whenClauseRoleIn": ["Exclusion", "Definition"],
-      "whenTextContainsAny": ["영양제, 비타민제", "[주사료]"],
+      "whenClauseRoleIn": [
+        "Exclusion",
+        "Definition"
+      ],
+      "whenTextContainsAny": [
+        "영양제, 비타민제",
+        "[주사료]"
+      ],
       "targetClauseRole": "Coverage",
       "targetTextMustContain": "비급여 주사료는",
       "sameScopeOnly": true
     },
     {
       "ruleId": "link_to_base_admission_definition",
-      "whenClauseRoleIn": ["Coverage", "Exclusion"],
-      "whenTextContainsAny": ["입원(입원실료", "자의적으로 입원"],
+      "whenClauseRoleIn": [
+        "Coverage",
+        "Exclusion"
+      ],
+      "whenTextContainsAny": [
+        "입원(입원실료",
+        "자의적으로 입원"
+      ],
       "targetClauseRole": "Definition",
       "targetTextMustContain": "[입원]",
       "sameScopeOnly": false
     },
     {
       "ruleId": "link_to_base_outpatient_definition",
-      "whenClauseRoleIn": ["Coverage"],
-      "whenTextContainsAny": ["같은 날 외래 및 처방을 함께 받은 경우"],
+      "whenClauseRoleIn": [
+        "Coverage"
+      ],
+      "whenTextContainsAny": [
+        "같은 날 외래 및 처방을 함께 받은 경우"
+      ],
       "targetClauseRole": "Definition",
       "targetTextMustContain": "[통원]",
       "sameScopeOnly": false
@@ -437,10 +518,22 @@
       "해부‧치료‧화학적 분류(ATC)"
     ],
     "categoryRules": [
-      { "pattern": "시행령$", "category": "시행령" },
-      { "pattern": "시행규칙$|규칙$", "category": "시행규칙" },
-      { "pattern": "고시|기준|규정$|목록표|상대가치점수", "category": "고시_기준" },
-      { "pattern": "법$|법률$", "category": "법률" }
+      {
+        "pattern": "시행령$",
+        "category": "시행령"
+      },
+      {
+        "pattern": "시행규칙$|규칙$",
+        "category": "시행규칙"
+      },
+      {
+        "pattern": "고시|기준|규정$|목록표|상대가치점수",
+        "category": "고시_기준"
+      },
+      {
+        "pattern": "법$|법률$",
+        "category": "법률"
+      }
     ],
     "lawSlugMap": {
       "국민건강보험법": "nhis_act",
@@ -495,9 +588,30 @@
     "sampleKeywordsPerMenuItem": 8
   },
   "singleCharKoreanParticles": [
-    "이", "가", "을", "를", "은", "는", "도", "만", "에", "에서",
-    "으로", "로", "과", "와", "이라", "랑", "이나", "부터", "까지",
-    "조차", "마저", "뿐", "의", "들"
+    "이",
+    "가",
+    "을",
+    "를",
+    "은",
+    "는",
+    "도",
+    "만",
+    "에",
+    "에서",
+    "으로",
+    "로",
+    "과",
+    "와",
+    "이라",
+    "랑",
+    "이나",
+    "부터",
+    "까지",
+    "조차",
+    "마저",
+    "뿐",
+    "의",
+    "들"
   ],
   "llmAnnotator": {
     "enabled": false,
@@ -505,5 +619,32 @@
     "modelName": "gemma4:26b",
     "promptPath": "compiler/prompts/normalizer_tagger.md",
     "timeoutSeconds": 60
+  },
+  "slotFocusRules": {
+    "enabled": true,
+    "mutuallyExclusiveAxisGroups": [
+      [
+        "상해",
+        "질병"
+      ]
+    ],
+    "specialistCoverageExclusionGates": [
+      {
+        "matchInCoverageItem": "자기공명영상진단",
+        "requireAnyTags": [
+          "MRI영상"
+        ]
+      },
+      {
+        "matchInCoverageItem": "3대비급여",
+        "requireAnyTags": [
+          "도수충격파증식",
+          "MRI영상",
+          "상급병실",
+          "영양비타민호르몬",
+          "약제투여"
+        ]
+      }
+    ]
   }
 }

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 using InterFacer.Core.Abstractions;
 using InterFacer.Core.Models;
 using InterFacer.Core.Options;
@@ -8,11 +9,22 @@ namespace InterFacer.Core.Engine;
 /// <summary>
 /// Stage 2 출력 후검증 가드레일.
 /// 1) citedClauseIds가 실제 이번 턴 ON 조항 및 DB clauses.json 내에 실존하는지 검증 (환각 ID 차단)
-/// 2) FinalBriefing 시 LLM 생성 텍스트에 DB 무변형 원문 스트링 + 이어하기 안내 + 외부 disclaimer.txt를
+/// 2) LLM 출력 내 LaTeX 수식 기호($\rightarrow$, \times 등) 및 JSON \r 깨짐을 결정론적 유니코드로 정제
+/// 3) FinalBriefing 시 LLM 생성 텍스트에 DB 무변형 원문 스트링 + 이어하기 안내 + 외부 disclaimer.txt를
 ///    C# 코드 레벨에서 비파괴 결합 (세션 저장본에는 ID만 저장해 이어하기 시 토큰 비대화 방지)
 /// </summary>
 public sealed class ResponseGuardrail
 {
+    private static readonly Regex LatexRightArrowRegex = new(@"\$?\s*(?:\\rightarrow|\\Rightarrow|\\to|\rightarrow|\r?ightarrow)\s*\$?", RegexOptions.Compiled);
+    private static readonly Regex LatexLeftArrowRegex = new(@"\$?\s*(?:\\leftarrow|\\Leftarrow)\s*\$?", RegexOptions.Compiled);
+    private static readonly Regex LatexLeftRightArrowRegex = new(@"\$?\s*(?:\\leftrightarrow|\\Leftrightarrow)\s*\$?", RegexOptions.Compiled);
+    private static readonly Regex LatexTimesRegex = new(@"\$?\s*\\times\s*\$?", RegexOptions.Compiled);
+    private static readonly Regex LatexLeRegex = new(@"\$?\s*\\leq?\b\s*\$?", RegexOptions.Compiled);
+    private static readonly Regex LatexGeRegex = new(@"\$?\s*\\geq?\b\s*\$?", RegexOptions.Compiled);
+    private static readonly Regex LatexPercentRegex = new(@"\$?\s*\\?%\s*\$", RegexOptions.Compiled);
+    private static readonly Regex LatexDollarPercentRegex = new(@"\$\s*(\d+(?:\.\d+)?)\s*\\%\s*\$", RegexOptions.Compiled);
+    private static readonly Regex StrayCarriageReturnRegex = new(@"\r(?!\n)", RegexOptions.Compiled);
+    private static readonly Regex MultiSpaceBeforeArrowRegex = new(@"[ \t]+(→|←|↔)[ \t]+", RegexOptions.Compiled);
     private readonly IPromptProvider _promptProvider;
     private readonly InterFacerSettings _settings;
 
@@ -60,7 +72,7 @@ public sealed class ResponseGuardrail
             }
         }
 
-        var body = (stage2Response.ResponseMessage ?? string.Empty).Trim();
+        var body = SanitizeLatexArtifacts((stage2Response.ResponseMessage ?? string.Empty).Trim());
 
         if (!isFinalBriefing)
         {
@@ -144,5 +156,30 @@ public sealed class ResponseGuardrail
             ValidatedCitedClauseIds = validatedIds,
             DroppedHallucinatedClauseIds = droppedIds
         };
+    }
+
+    /// <summary>
+    /// CD-09: LLM 출력에 간헐 잔존하는 LaTeX 수식 기호($\rightarrow$, \times 등) 및 JSON \r 깨짐을
+    /// 일반 유니코드 기호(→, ×, ≤, ≥ 등)로 결정론적 정제.
+    /// </summary>
+    public static string SanitizeLatexArtifacts(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return string.Empty;
+        }
+
+        var result = text;
+        result = LatexDollarPercentRegex.Replace(result, "$1%");
+        result = LatexRightArrowRegex.Replace(result, " → ");
+        result = LatexLeftArrowRegex.Replace(result, " ← ");
+        result = LatexLeftRightArrowRegex.Replace(result, " ↔ ");
+        result = LatexTimesRegex.Replace(result, " × ");
+        result = LatexLeRegex.Replace(result, " ≤ ");
+        result = LatexGeRegex.Replace(result, " ≥ ");
+        result = LatexPercentRegex.Replace(result, "%");
+        result = StrayCarriageReturnRegex.Replace(result, string.Empty);
+        result = MultiSpaceBeforeArrowRegex.Replace(result, " $1 ");
+        return result.Trim();
     }
 }

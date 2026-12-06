@@ -45,7 +45,7 @@ public sealed class RuleMarkerExtractor : IRuleMarkerExtractor
         return results;
     }
 
-    public string DetermineExclusionMode(string clauseRole, string verbatimText)
+    public string DetermineExclusionMode(string clauseRole, string verbatimText, string? parentLeadText = null)
     {
         if (!string.Equals(clauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase))
         {
@@ -54,7 +54,8 @@ public sealed class RuleMarkerExtractor : IRuleMarkerExtractor
 
         foreach (var marker in _exceptionMarkers)
         {
-            if (verbatimText.Contains(marker, StringComparison.Ordinal))
+            if (verbatimText.Contains(marker, StringComparison.Ordinal) ||
+                (!string.IsNullOrWhiteSpace(parentLeadText) && parentLeadText.Contains(marker, StringComparison.Ordinal)))
             {
                 return "ConditionalWithException";
             }

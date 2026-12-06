@@ -1,0 +1,106 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-07 03:14:47)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261207-03-14-47.log
+  Main Log     : D:\PJ_IF\logs\20261207-03-14-47.log
+================================================================
+
+[03:14:47.235] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_031447_ffc956
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[03:15:04.655] [Turn 1] 사용자 입력: KB개인실손 가입자인데요, 비중증 비급여 특약2는 가입돼 있고 중증 특약1은 없어요. 최근 코골이가 심해서 ...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_031447_ffc956
+  현재 상태 : <FinalBriefing>
+  상담 목적 : <코골이로 인한 비급여 수면다원검사 비용의 실손보험 청구 가능 여부 확인>
+  상황 요약 : <이용자가 코골이 증상으로 수면클리닉 외래를 방문하여 비급여 수면다원검사를 받았으며, 비중증 비급여 특약은 가입되어 있고 중증 특약은 미가입 상태임.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=NotSubscribed>, <rider_non_severe_non_covered=Subscribed>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <통원>, <외과처치>, <검사촬영>, <계약특칙>, <비급여>, <질병>, <산정특례중증>, <비중증>, <수면무호흡코골이>
+  활성 조항 : <29개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 코골이 심함 (수면다원검사)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 수면다원검사(비급여)
+
+[상담 시트 항목 (9개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <수면다원검사 실시>
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <외래 통원 진료로 입원 사실 없음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <코골이 증상이 심하여 수면클리닉 내원>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <비급여 항목 발생>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <수면클리닉 외래 통원 방문>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <검사 위주의 진료로 수술 및 처치 내역 없음>
+  - <[Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+      내용: <코골이 관련 수면다원검사>
+  - <[Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 동네 수면클리닉 이용, 산재/자보 언급 없음>
+  - <[NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)>
+      내용: <검사 비용 청구 건으로 간병비 등 부대비용 발생 가능성 없음>
+
+[포착된 실무 쟁점 (1개)]
+  - <단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)>
+=====================================================
+
+[03:15:45.211] [Turn 2] 사용자 입력: 아, 방금 병원 진단서 확인해 보니 수면무호흡증(G47.3) 진단이 찍혀 있고 의사 소견상 치료 목적 검사라...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_031447_ffc956
+  현재 상태 : FinalBriefing
+  상담 목적 : <수면무호흡증(G47.3) 진단 및 치료 목적 확인에 따른 청구 가능 여부 재확인>
+  상황 요약 : <이용자가 진단서를 통해 '수면무호흡증(G47.3)' 진단을 받았으며, 의사 소견상 '치료 목적'의 검사임이 확인됨.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=NotSubscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 검사촬영, 계약특칙, 비급여, 질병, 산정특례중증, 비중증, 수면무호흡코골이, <부대비진료비용>, <치료목적경계>, <고의자의입원>
+  활성 조항 : 29개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 코골이 심함 (수면다원검사)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 수면다원검사(비급여)
+
+[상담 시트 항목 (9개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 수면다원검사 실시
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 외래 통원 진료로 입원 사실 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <코골이 증상으로 내원하여 수면무호흡증(G47.3) 진단 받음>
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목 발생
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 수면클리닉 외래 통원 방문
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 검사 위주의 진료로 수술 및 처치 내역 없음
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: <수면무호흡증(G47.3) 진단 및 의사 소견상 치료 목적 검사임이 확인됨>
+  - [Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 동네 수면클리닉 이용, 산재/자보 언급 없음
+  - [NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: 검사 비용 청구 건으로 간병비 등 부대비용 발생 가능성 없음
+
+[포착된 실무 쟁점 (1개)]
+  - 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)
+=====================================================
+
+================================================================
+[03:16:27.193] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

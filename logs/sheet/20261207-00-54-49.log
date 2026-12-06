@@ -1,0 +1,238 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-07 00:54:49)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261207-00-54-49.log
+  Main Log     : D:\PJ_IF\logs\20261207-00-54-49.log
+================================================================
+
+[00:54:50.466] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:55:05.162] [Turn 1] 사용자 입력: 병원에 다녀왔어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : <ContextGathering>
+  상담 목적 : <병원 진료 후 보험금 청구 가능 여부 확인>
+  상황 요약 : <이용자가 병원에 다녀온 상황이며, 이에 따른 보험 혜택이나 청구 가능성을 확인하고자 함>
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:55:12.512] [Turn 2] 사용자 입력: 해당 보험이 맞아
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : <FactCollection>
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <KB개인실손의료비보험 가입 사실을 확인하였으며, 병원 진료 후 청구 가능 여부를 확인하고자 함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [미상] (미수집)
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:56:01.480] [Turn 3] 사용자 입력: 입원 했어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : FactCollection
+  상담 목적 : 병원 진료 후 보험금 청구 가능 여부 확인
+  상황 요약 : <KB개인실손의료비보험 가입자이며, 병원에 입원하여 치료를 받은 상황임>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [미상] (미수집)
+  - 진료 형태 : 입원
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:56:41.279] [Turn 4] 사용자 입력: 손이 저려서 목디스크인가 해서 가봤거든, 그래서 목디스크 같다해서 mri 촬영했어 목디스크 맞대
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <목디스크 진단 및 MRI 촬영에 따른 보험금 청구 가능 여부 확인>
+  상황 요약 : <손 저림 증상으로 내원하여 목디스크 진단을 받았으며, 입원하여 MRI 촬영을 진행함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <입원>, <통원>, <외과처치>, <검사촬영>, <급여>, <비급여>, <질병>, <MRI영상>
+  활성 조항 : <27개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 손 저림 증상으로 인한 목디스크 진단
+  - 진료 형태 : 입원
+  - 처치/비용 : MRI 촬영 (급여/비급여 미확인(Unknown))
+
+[상담 시트 항목 (9개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <목디스크 진단을 위해 MRI 촬영을 진행함>
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <손 저림 증상으로 내원하여 목디스크 진단을 받음>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+  - <[NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 치료로 확인됨>
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임>
+  - <[Pending] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)>
+
+[포착된 실무 쟁점 (1개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+=====================================================
+
+[00:57:07.988] [Turn 5] 사용자 입력: 다인실이었고 비급여에 적혀있었어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : ActiveExploration
+  상담 목적 : 목디스크 진단 및 MRI 촬영에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <손 저림 증상으로 내원하여 목디스크 진단을 받았으며, 입원하여 다인실을 이용하고 비급여 항목으로 MRI 촬영을 진행함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 통원, 외과처치, 검사촬영, 급여, 비급여, 질병, MRI영상
+  활성 조항 : <28개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 손 저림 증상으로 인한 목디스크 진단
+  - 진료 형태 : 입원
+  - 처치/비용 : MRI 촬영 (급여/비급여 미확인(Unknown))
+
+[상담 시트 항목 (10개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 목디스크 진단을 위해 MRI 촬영을 진행함
+  - <[Filled]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <다인실 이용함>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 손 저림 증상으로 내원하여 목디스크 진단을 받음
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <MRI 비용이 비급여 항목으로 청구됨>
+  - <[NotApplicable]> 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: <MRI 촬영 외 별도의 수술, 시술 또는 신의료기술 치료 내역이 확인되지 않음>
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료로 확인됨
+  - <[NotApplicable]> 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <MRI 촬영 및 진단 위주의 내원으로, 도수치료나 체외충격파 등 별도의 근골격계 이학요법 언급이 없음>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+  - [Pending] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+  - <[Pending] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+
+[포착된 실무 쟁점 (1개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+
+[00:58:22.665] [Turn 6] 사용자 입력: 내가 결제했어, 진단서 발급비 같은것도 지불한게 있긴 한데 이것도 받을 수 있나? 안되지 않아?
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : ActiveExploration
+  상담 목적 : 목디스크 진단 및 MRI 촬영에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <손 저림 증상으로 내원하여 목디스크 진단을 받았으며, 입원하여 다인실을 이용하고 비급여 항목으로 MRI 촬영을 진행함. 본인이 직접 병원비를 결제하였으며, 진단서 발급비 등 부대비용이 발생함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 통원, 외과처치, 검사촬영, 급여, 비급여, 질병, MRI영상, <부대비진료비용>
+  활성 조항 : 28개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 손 저림 증상으로 인한 목디스크 진단
+  - 진료 형태 : 입원
+  - 처치/비용 : MRI 촬영 (급여/비급여 미확인(Unknown))
+
+[상담 시트 항목 (10개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 목디스크 진단을 위해 MRI 촬영을 진행함
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 다인실 이용함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 손 저림 증상으로 내원하여 목디스크 진단을 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: MRI 비용이 비급여 항목으로 청구됨
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: MRI 촬영 외 별도의 수술, 시술 또는 신의료기술 치료 내역이 확인되지 않음
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료로 확인됨
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 및 진단 위주의 내원으로, 도수치료나 체외충격파 등 별도의 근골격계 이학요법 언급이 없음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+  - <[Filled]> 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs) <[면책감지]>
+      내용: <진단서 발급비 등 부대비용을 지불함>
+  - <[Filled]> 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: <자동차보험이나 산재보험 처리 없이 본인이 직접 병원비를 결제함>
+
+[포착된 실무 쟁점 (1개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+
+[01:00:41.442] [Turn 7] 사용자 입력: 가입 돼있어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_005450_6ea15f
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 목디스크 진단 및 MRI 촬영에 따른 보험금 청구 가능 여부 확인
+  상황 요약 : <손 저림 증상으로 내원하여 목디스크 진단을 받았으며, 입원하여 다인실을 이용하고 비급여 항목으로 MRI 촬영을 진행함. 본인이 직접 병원비를 결제하였으며, 진단서 발급비 등 부대비용이 발생함. 실손의료보험 특별약관2(비중증 비급여 실손의료비) 가입 사실을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 통원, 외과처치, 검사촬영, 급여, 비급여, 질병, MRI영상, 부대비진료비용
+  활성 조항 : 28개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 손 저림 증상으로 인한 목디스크 진단
+  - 진료 형태 : 입원
+  - 처치/비용 : MRI 촬영 (급여/비급여 미확인(Unknown))
+
+[상담 시트 항목 (10개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 목디스크 진단을 위해 MRI 촬영을 진행함
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 다인실 이용함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 손 저림 증상으로 내원하여 목디스크 진단을 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: MRI 비용이 비급여 항목으로 청구됨
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: MRI 촬영 외 별도의 수술, 시술 또는 신의료기술 치료 내역이 확인되지 않음
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료로 확인됨
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 및 진단 위주의 내원으로, 도수치료나 체외충격파 등 별도의 근골격계 이학요법 언급이 없음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+  - [Filled] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs) [면책감지]
+      내용: 진단서 발급비 등 부대비용을 지불함
+  - [Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 자동차보험이나 산재보험 처리 없이 본인이 직접 병원비를 결제함
+
+[포착된 실무 쟁점 (1개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+

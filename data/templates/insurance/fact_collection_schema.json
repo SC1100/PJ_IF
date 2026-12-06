@@ -1,0 +1,47 @@
+{
+  "domainId": "insurance",
+  "version": "1.0.0",
+  "description": "Phase 1(FactCollection)에서 약관 원문 로딩 없이 AI 주도 대화로 먼저 수집할 큰 뼈대 팩트 스키마 및 여지없는 절대 면책 Fast-Track 규칙 (하드코딩 배제)",
+  "requiredFacts": [
+    {
+      "factKey": "causeAndCondition",
+      "title": "내원 원인(상해/질병) 및 진단·증상",
+      "guide": "외부 사고로 다친 것(상해)인지 몸의 질환(질병) 또는 검진인지, 주요 증상이나 진단명이 무엇인지 파악한다.",
+      "questionHint": "어디가 불편하시거나 다쳐서 병원에 가셨는지(사고/질병 구분 및 증상·진단명)"
+    },
+    {
+      "factKey": "visitType",
+      "title": "진료 형태(입원/외래 통원/응급실)",
+      "guide": "입원 치료였는지, 당일 외래(통원) 방문이었는지, 응급실 방문 여부 등을 파악한다.",
+      "questionHint": "입원하셨는지 아니면 당일 외래 진료만 보고 귀가하셨는지"
+    },
+    {
+      "factKey": "treatmentsAndCost",
+      "title": "실제로 받은 처치·검사 및 급여/비급여 구분",
+      "guide": "실제로 받은 검사(MRI, 내시경 등)·처치·수술·약제 내역과 영수증상 급여/비급여 여부(이용자가 모른다고 답한 경우 'Unknown'으로 충족 처리)를 파악한다.",
+      "questionHint": "병원에서 어떤 검사나 치료를 받으셨고, 영수증상 급여·비급여 여부를 알고 계신지"
+    }
+  ],
+  "fastTrackExclusions": [
+    {
+      "ruleId": "overseas_hospital_only",
+      "title": "외국 소재 의료기관 단독 청구",
+      "description": "국내 의료기관 진료 내역 없이 오직 해외(외국) 소재 병원에서 발생한 치료비만 단독으로 실손 청구하려는 경우",
+      "triggerTags": [
+        "해외병원"
+      ],
+      "skipRemainingFacts": true,
+      "forceImmediateBriefing": true
+    },
+    {
+      "ruleId": "pure_cosmetic_only",
+      "title": "단순 외모개선 미용 시술 단독 청구",
+      "description": "질병·상해 치료나 신체 필수 기능 개선(예: 유방암 환자의 환측 유방재건술, 화염상모반 등 예외 사유 제외)과 무관하게 순수 외모개선 미용 시술만 단독 청구하려는 경우",
+      "triggerTags": [
+        "외모미용목적"
+      ],
+      "skipRemainingFacts": true,
+      "forceImmediateBriefing": true
+    }
+  ]
+}

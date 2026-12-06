@@ -19,6 +19,11 @@ public sealed class TurnOrchestrator : IChatSessionService
     private static readonly Regex IsoDateRegex = new(@"\b(?<y>\d{4})(?:[-./년\s]+(?<m>\d{1,2})(?:[-./월\s]+(?<d>\d{1,2}))?)?", RegexOptions.Compiled);
     private static readonly Regex YearOnlyRegex = new(@"(?<y>(?:19|20)\d{2})\s*년?", RegexOptions.Compiled);
     private static readonly Regex YearsAgoRegex = new(@"(?<n>\d{1,2})\s*년\s*전", RegexOptions.Compiled);
+    private static readonly Regex KcdCodeRegex = new(@"\b[A-Z]\d{2}(?:\.\d+)?\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly string[] RiderContextKeywords =
+    {
+        "특약", "담보", "증권", "비급여 특약", "비급여 담보", "3대비급여", "선택특약", "가입했는지", "가입 여부", "들었는지", "넣었는지"
+    };
 
     private readonly ILlmClient _llmClient;
     private readonly IPolicyRepository _policyRepository;
@@ -229,7 +234,7 @@ public sealed class TurnOrchestrator : IChatSessionService
         }
 
         // =====================================================================
-        // Phase B: 본 2-Stage 상담 파이프라인 (ActiveExploration)
+        // Phase B: 계약 확정 이후 (FactCollection -> ActiveExploration)
         // =====================================================================
         var contract = _policyRepository.GetContract(_sheet.ContractContext.ContractGroupId ?? string.Empty)
             ?? throw new InvalidOperationException($"매칭된 계약 패키지를 찾을 수 없습니다: '{_sheet.ContractContext.ContractGroupId}'");
@@ -255,127 +260,292 @@ public sealed class TurnOrchestrator : IChatSessionService
             }
         }
 
-        // 1) 0-토큰 C# KeywordTagMatcher 선매칭 (최초 계약 매칭 턴에는 ContextGathering 누적 발화 전체 사용 — 디테일 ①)
-        progress?.Report("1/2 상담 내용 분석 중");
-        var keywordMatcher = new KeywordTagMatcher(contract.ActiveMenu);
-        var lexicalTags = keywordMatcher.MatchUtterance(analysisUtterance);
+        // =====================================================================
+        // Phase 1 (FactCollection): 약관 원문 로딩 없이 큰 뼈대 사실 선(先)수집 + 절대 면책 Fast-Track
+        // =====================================================================
+        var promotedFromFactCollection = false;
+        FastTrackExclusionRule? matchedFastTrackRule = null;
 
-        _diagnosticSink.Emit(new DiagnosticEvent
+        if (_sheet.State == SessionPhase.FactCollection)
         {
-            SessionId = _sheet.SessionId,
-            TurnNumber = turnNumber,
-            Stage = "KeywordMatcher",
-            EventType = "LexicalTagsMatched",
-            Severity = DiagnosticSeverity.Step,
-            Summary = $"0-토큰 선매칭 완료 ({lexicalTags.Count}개 태그{(isFirstContractMatchTurn ? ", 초반 누적 발화 합산 적용" : string.Empty)})",
-            Metrics = new Dictionary<string, string>
+            progress?.Report("1/2 기초 진료 상황 파악 중");
+            var factMessages = _promptComposer.BuildFactCollectionMessages(
+                _sheet,
+                contract,
+                templates,
+                analysisUtterance,
+                isFirstContractMatchTurn);
+
+            var (factDto, factRaw) = await _llmClient.CompleteStructuredAsync<Stage1FactCollectionResponseDto>(
+                new LlmCompletionRequest
+                {
+                    StageRole = LlmStageRole.Stage1FactCollection,
+                    Messages = factMessages,
+                    RequireJsonObject = true,
+                    SessionId = _sheet.SessionId,
+                    TurnNumber = turnNumber
+                },
+                dto => !dto.ReadyForPolicyLookup &&
+                       string.IsNullOrWhiteSpace(dto.FastTrackExclusionRuleId) &&
+                       string.IsNullOrWhiteSpace(dto.ResponseMessage)
+                    ? "약관 조회 준비(readyForPolicyLookup)가 완료되지 않았을 때는 responseMessage에 이용자에게 보낼 질문이 반드시 포함되어야 합니다."
+                    : null,
+                ct);
+
+            AccumulateTokens(factRaw);
+            UpdateGoalAndSituation(factDto.DetectedGoalSummary, factDto.SituationSummary);
+            MergeCollectedFacts(factDto, contract.ActiveMenu);
+            ApplyStage1ContractClues(contract, factDto.DetectedContractClues, analysisUtterance, turnNumber);
+
+            version = _policyRepository.ResolveVersion(
+                contract.ContractGroupId,
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _settings.Engine.DefaultBaseVersionStrategy) ?? version;
+
+            if (!string.IsNullOrWhiteSpace(factDto.FastTrackExclusionRuleId) &&
+                templates.FactCollectionSchema is not null)
             {
-                ["MergedContextGathering"] = isFirstContractMatchTurn ? "true" : "false",
-                ["LexicalTags"] = lexicalTags.Count > 0 ? string.Join(", ", lexicalTags) : "(없음)"
+                matchedFastTrackRule = templates.FactCollectionSchema.FastTrackExclusions.FirstOrDefault(r =>
+                    string.Equals(r.RuleId, factDto.FastTrackExclusionRuleId.Trim(), StringComparison.OrdinalIgnoreCase));
             }
-        });
 
-        // 2) Stage 1: 경량 분석 및 기존 시트 1차 기입
-        var stage1Messages = _promptComposer.BuildStage1Messages(
-            _sheet,
-            contract,
-            analysisUtterance,
-            isFirstContractMatchTurn);
+            var hasAllThreeCoreFacts =
+                !string.IsNullOrWhiteSpace(_sheet.CollectedFacts.CauseAndCondition) &&
+                !string.IsNullOrWhiteSpace(_sheet.CollectedFacts.VisitType) &&
+                !string.IsNullOrWhiteSpace(_sheet.CollectedFacts.TreatmentsAndCost);
 
-        var (stage1Dto, stage1Raw) = await _llmClient.CompleteStructuredAsync<Stage1AnalyzerResponseDto>(
-            new LlmCompletionRequest
+            var readyToPromote = (matchedFastTrackRule is { SkipRemainingFacts: true }) ||
+                                 factDto.ReadyForPolicyLookup ||
+                                 hasAllThreeCoreFacts;
+
+            _diagnosticSink.Emit(new DiagnosticEvent
             {
-                StageRole = LlmStageRole.Stage1Analyzer,
-                Messages = stage1Messages,
-                RequireJsonObject = true,
                 SessionId = _sheet.SessionId,
-                TurnNumber = turnNumber
-            },
-            customValidator: null,
-            ct);
+                TurnNumber = turnNumber,
+                Stage = "FactCollection",
+                EventType = "FactCollectionEvaluated",
+                Severity = DiagnosticSeverity.Step,
+                Summary = matchedFastTrackRule is not null
+                    ? $"Phase 1 절대 면책 Fast-Track 감지 ({matchedFastTrackRule.RuleId}) -> Phase 2 즉시 승격"
+                    : (readyToPromote
+                        ? $"Phase 1 기초 사실 수집 완료 (긍정 태그 {_sheet.CollectedFacts.PositiveFactTags.Count}개) -> Phase 2 즉시 승격"
+                        : $"Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 {_sheet.CollectedFacts.PositiveFactTags.Count}개)"),
+                Metrics = new Dictionary<string, string>
+                {
+                    ["CauseAxis"] = _sheet.CollectedFacts.CauseAxis ?? "(미확정)",
+                    ["CauseAndCondition"] = _sheet.CollectedFacts.CauseAndCondition ?? "(미수집)",
+                    ["VisitType"] = _sheet.CollectedFacts.VisitType ?? "(미수집)",
+                    ["TreatmentsAndCost"] = _sheet.CollectedFacts.TreatmentsAndCost ?? "(미수집)",
+                    ["FastTrackRuleId"] = matchedFastTrackRule?.RuleId ?? "(없음)",
+                    ["PositiveFactTags"] = _sheet.CollectedFacts.PositiveFactTags.Count > 0
+                        ? string.Join(", ", _sheet.CollectedFacts.PositiveFactTags)
+                        : "(없음)",
+                    ["ReadyToPromote"] = readyToPromote ? "true" : "false"
+                }
+            });
 
-        AccumulateTokens(stage1Raw);
-        UpdateGoalAndSituation(stage1Dto.DetectedGoalSummary, stage1Dto.SituationSummary);
-        ApplyStage1ContractClues(contract, stage1Dto.DetectedContractClues, turnNumber);
-
-        // 가입시기 확정으로 활성 버전이 변경되었을 수 있으므로 버전 재해석
-        version = _policyRepository.ResolveVersion(
-            contract.ContractGroupId,
-            _sheet.ContractContext.ActiveBaseVersionId,
-            _settings.Engine.DefaultBaseVersionStrategy) ?? version;
-
-        var (allowedSemanticTags, droppedSemanticTags) = ActiveMenuWhitelistGuard.FilterAllowedTags(
-            stage1Dto.SelectedTagIds ?? Enumerable.Empty<string>(),
-            contract.ActiveMenu);
-
-        _diagnosticSink.Emit(new DiagnosticEvent
-        {
-            SessionId = _sheet.SessionId,
-            TurnNumber = turnNumber,
-            Stage = "Stage1",
-            EventType = "Stage1Analyzed",
-            Severity = DiagnosticSeverity.Step,
-            Summary = $"Stage 1 분석 완료 (허용 태그 {allowedSemanticTags.Count}개, 차단 {droppedSemanticTags.Count}개, 시트 업데이트 {stage1Dto.FieldUpdates.Count}건)",
-            Metrics = new Dictionary<string, string>
+            if (!readyToPromote)
             {
-                ["AllowedTags"] = allowedSemanticTags.Count > 0 ? string.Join(", ", allowedSemanticTags) : "(없음)",
-                ["DroppedTags"] = droppedSemanticTags.Count > 0 ? string.Join(", ", droppedSemanticTags) : "(없음)",
-                ["FieldUpdates"] = stage1Dto.FieldUpdates.Count.ToString()
-            }
-        });
+                var reply = string.IsNullOrWhiteSpace(factDto.ResponseMessage)
+                    ? "정확히 확인해 드리기 위해 어디가 불편하시거나 다쳐서 병원에 가셨는지, 입원인지 외래인지, 어떤 검사나 치료를 받으셨는지 편하게 말씀해 주실 수 있을까요?"
+                    : factDto.ResponseMessage.Trim();
 
-        // 3) 중간 C# 결정론적 엔진 (토큰 0원)
-        // Stage 1의 기존 시트 업데이트(및 번복/보충)를 먼저 반영해 특약 전제조건 제외·복구가 즉시 활성화에 반영되도록 처리
+                CommitTurnMessages(turnNumber, trimmedInput, reply, citedClauseIds: null);
+                await _sessionRepository.SaveAsync(_sheet, ct);
+                turnStopwatch.Stop();
+
+                _lastTurnDiff = SheetTurnDiff.Compute(beforeTurnSnapshot, _sheet);
+                EmitSheetMirrorDiagnostic(turnNumber, $"사용자 입력: {DiagnosticEventFormatter.TruncatePreview(trimmedInput, 60)}");
+                EmitTurnCompletedDiagnostic(turnNumber, turnStopwatch.ElapsedMilliseconds, factRaw, reply);
+
+                return new ChatTurnResponse
+                {
+                    AssistantMessage = reply,
+                    SessionId = _sheet.SessionId,
+                    StateLabel = StateLabel,
+                    ElapsedMs = turnStopwatch.ElapsedMilliseconds,
+                    ExtractedThinking = factRaw.ExtractedThinking,
+                    PromptTokens = hasTokenMetrics ? totalPromptTokens : null,
+                    CompletionTokens = hasTokenMetrics ? totalCompletionTokens : null
+                };
+            }
+
+            if (matchedFastTrackRule is not null)
+            {
+                _sheet.CollectedFacts.FastTrackExclusionRuleId = matchedFastTrackRule.RuleId;
+            }
+
+            _sheet.CollectedFacts.IsComplete = true;
+            _stateMachine.OnFactCollectionCompleted(_sheet);
+            promotedFromFactCollection = true;
+        }
+
+        // =====================================================================
+        // Phase 2 (ActiveExploration): 시트 기반 약관 원문 조회 및 정밀 검증
+        // =====================================================================
         var prePassPendingFieldIds = _sheet.Fields
             .Where(f => f.Status == SheetFieldStatus.Pending)
             .Select(f => f.FieldId)
             .ToHashSet(StringComparer.Ordinal);
 
-        var stage1FieldInputs = ConvertStage1FieldUpdates(stage1Dto.FieldUpdates);
         var previousActivatedTags = _sheet.ActivatedTags.ToHashSet(StringComparer.Ordinal);
-        var effectiveLexicalTags = lexicalTags.ToList();
-        var effectiveSemanticTags = allowedSemanticTags.ToList();
+        List<string> effectiveLexicalTags;
+        List<string> effectiveSemanticTags;
+        List<SheetFieldUpdateInput> stage1FieldInputs;
+        var stage2UtteranceContext = analysisUtterance;
 
-        // RE-01: 2턴 이후 AI 확인 질문에 대해 이용자가 단순 부정("안 맞았어요" 등)하여
-        // Stage 1이 해당 시트 항목을 즉시 NotApplicable로 닫은 경우, 그 항목의 전용 트리거 태그가
-        // 신규 Layer 3 고득점 태그로 역점화·영구 누적되는 현상을 데이터 기반(sheet_field_template)으로 차단
-        if (turnNumber > 1 && stage1FieldInputs.Count > 0)
+        if (promotedFromFactCollection)
         {
-            var closedToNotApplicableFieldIds = stage1FieldInputs
-                .Where(u => u.Status == SheetFieldStatus.NotApplicable)
-                .Select(u => u.FieldId)
-                .ToHashSet(StringComparer.Ordinal);
+            // Phase 1 -> Phase 2 동일 턴 승격 시 중복 Stage 1 호출 없이 정제된 기초 팩트 시트 + 긍정 태그로 즉시 원문 조회
+            var factLookupText = BuildFactLookupText(_sheet.CollectedFacts, _sheet.UserGoal, _sheet.SituationSummary, analysisUtterance);
+            var keywordMatcher = new KeywordTagMatcher(contract.ActiveMenu);
+            effectiveLexicalTags = keywordMatcher.MatchUtterance(factLookupText).ToList();
 
-            if (closedToNotApplicableFieldIds.Count > 0)
+            var rawSemanticSeed = new List<string>(_sheet.CollectedFacts.PositiveFactTags);
+            if (matchedFastTrackRule is not null)
             {
-                var activeFilledOrPendingTags = _sheet.Fields
-                    .Where(f => !closedToNotApplicableFieldIds.Contains(f.FieldId) &&
-                                f.Status != SheetFieldStatus.NotApplicable)
-                    .SelectMany(f => templates.SheetFieldsById.TryGetValue(f.FieldId, out var tpl)
-                        ? tpl.TriggerAnyTags
-                        : Enumerable.Empty<string>())
-                    .ToHashSet(StringComparer.Ordinal);
+                rawSemanticSeed.AddRange(matchedFastTrackRule.TriggerTags);
+            }
 
-                var suppressedNewTags = closedToNotApplicableFieldIds
-                    .SelectMany(fid => templates.SheetFieldsById.TryGetValue(fid, out var tpl)
-                        ? tpl.TriggerAnyTags
-                        : Enumerable.Empty<string>())
-                    .Where(t => !previousActivatedTags.Contains(t) && !activeFilledOrPendingTags.Contains(t))
-                    .ToHashSet(StringComparer.Ordinal);
+            var (allowedPromotedTags, _) = ActiveMenuWhitelistGuard.FilterAllowedTags(rawSemanticSeed, contract.ActiveMenu);
+            effectiveSemanticTags = allowedPromotedTags.ToList();
+            stage1FieldInputs = new List<SheetFieldUpdateInput>();
+            stage2UtteranceContext = $"{analysisUtterance}\n\n[Phase 1 수집 기초 사실 요약]\n{factLookupText}";
 
-                if (suppressedNewTags.Count > 0)
+            _diagnosticSink.Emit(new DiagnosticEvent
+            {
+                SessionId = _sheet.SessionId,
+                TurnNumber = turnNumber,
+                Stage = "KeywordMatcher",
+                EventType = "LexicalTagsMatched",
+                Severity = DiagnosticSeverity.Step,
+                Summary = $"Phase 1 시트 기반 정제 선매칭 완료 (Lexical {effectiveLexicalTags.Count}개, PositiveFact {effectiveSemanticTags.Count}개)",
+                Metrics = new Dictionary<string, string>
                 {
-                    effectiveLexicalTags.RemoveAll(suppressedNewTags.Contains);
-                    effectiveSemanticTags.RemoveAll(suppressedNewTags.Contains);
+                    ["PromotedFromFactCollection"] = "true",
+                    ["FastTrackRuleId"] = matchedFastTrackRule?.RuleId ?? "(없음)",
+                    ["LexicalTags"] = effectiveLexicalTags.Count > 0 ? string.Join(", ", effectiveLexicalTags) : "(없음)",
+                    ["SemanticTags"] = effectiveSemanticTags.Count > 0 ? string.Join(", ", effectiveSemanticTags) : "(없음)"
                 }
+            });
+        }
+        else
+        {
+            // 1) 0-토큰 C# KeywordTagMatcher 선매칭 (최초 계약 매칭 턴에는 ContextGathering 누적 발화 전체 사용 — 디테일 ①)
+            progress?.Report("1/2 상담 내용 분석 중");
+            var keywordMatcher = new KeywordTagMatcher(contract.ActiveMenu);
+            var lexicalTags = keywordMatcher.MatchUtterance(analysisUtterance);
+
+            _diagnosticSink.Emit(new DiagnosticEvent
+            {
+                SessionId = _sheet.SessionId,
+                TurnNumber = turnNumber,
+                Stage = "KeywordMatcher",
+                EventType = "LexicalTagsMatched",
+                Severity = DiagnosticSeverity.Step,
+                Summary = $"0-토큰 선매칭 완료 ({lexicalTags.Count}개 태그{(isFirstContractMatchTurn ? ", 초반 누적 발화 합산 적용" : string.Empty)})",
+                Metrics = new Dictionary<string, string>
+                {
+                    ["MergedContextGathering"] = isFirstContractMatchTurn ? "true" : "false",
+                    ["LexicalTags"] = lexicalTags.Count > 0 ? string.Join(", ", lexicalTags) : "(없음)"
+                }
+            });
+
+            // 2) Stage 1: 경량 분석 및 기존 시트 1차 기입
+            var stage1Messages = _promptComposer.BuildStage1Messages(
+                _sheet,
+                contract,
+                analysisUtterance,
+                isFirstContractMatchTurn);
+
+            var (stage1Dto, stage1Raw) = await _llmClient.CompleteStructuredAsync<Stage1AnalyzerResponseDto>(
+                new LlmCompletionRequest
+                {
+                    StageRole = LlmStageRole.Stage1Analyzer,
+                    Messages = stage1Messages,
+                    RequireJsonObject = true,
+                    SessionId = _sheet.SessionId,
+                    TurnNumber = turnNumber
+                },
+                customValidator: null,
+                ct);
+
+            AccumulateTokens(stage1Raw);
+            UpdateGoalAndSituation(stage1Dto.DetectedGoalSummary, stage1Dto.SituationSummary);
+            ApplyStage1ContractClues(contract, stage1Dto.DetectedContractClues, analysisUtterance, turnNumber);
+
+            // 가입시기 확정으로 활성 버전이 변경되었을 수 있으므로 버전 재해석
+            version = _policyRepository.ResolveVersion(
+                contract.ContractGroupId,
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _settings.Engine.DefaultBaseVersionStrategy) ?? version;
+
+            var (allowedSemanticTags, droppedSemanticTags) = ActiveMenuWhitelistGuard.FilterAllowedTags(
+                stage1Dto.SelectedTagIds ?? Enumerable.Empty<string>(),
+                contract.ActiveMenu);
+
+            _diagnosticSink.Emit(new DiagnosticEvent
+            {
+                SessionId = _sheet.SessionId,
+                TurnNumber = turnNumber,
+                Stage = "Stage1",
+                EventType = "Stage1Analyzed",
+                Severity = DiagnosticSeverity.Step,
+                Summary = $"Stage 1 분석 완료 (허용 태그 {allowedSemanticTags.Count}개, 차단 {droppedSemanticTags.Count}개, 시트 업데이트 {stage1Dto.FieldUpdates.Count}건)",
+                Metrics = new Dictionary<string, string>
+                {
+                    ["AllowedTags"] = allowedSemanticTags.Count > 0 ? string.Join(", ", allowedSemanticTags) : "(없음)",
+                    ["DroppedTags"] = droppedSemanticTags.Count > 0 ? string.Join(", ", droppedSemanticTags) : "(없음)",
+                    ["FieldUpdates"] = stage1Dto.FieldUpdates.Count.ToString()
+                }
+            });
+
+            stage1FieldInputs = ConvertStage1FieldUpdates(stage1Dto.FieldUpdates);
+            effectiveLexicalTags = lexicalTags.ToList();
+            effectiveSemanticTags = allowedSemanticTags.ToList();
+
+            // RE-01: 2턴 이후 AI 확인 질문에 대해 이용자가 단순 부정("안 맞았어요" 등)하여
+            // Stage 1이 해당 시트 항목을 즉시 NotApplicable로 닫은 경우, 그 항목의 전용 트리거 태그가
+            // 신규 Layer 3 고득점 태그로 역점화·영구 누적되는 현상을 데이터 기반(sheet_field_template)으로 차단
+            if (turnNumber > 1 && stage1FieldInputs.Count > 0)
+            {
+                var closedToNotApplicableFieldIds = stage1FieldInputs
+                    .Where(u => u.Status == SheetFieldStatus.NotApplicable)
+                    .Select(u => u.FieldId)
+                    .ToHashSet(StringComparer.Ordinal);
+
+                if (closedToNotApplicableFieldIds.Count > 0)
+                {
+                    var activeFilledOrPendingTags = _sheet.Fields
+                        .Where(f => !closedToNotApplicableFieldIds.Contains(f.FieldId) &&
+                                    f.Status != SheetFieldStatus.NotApplicable)
+                        .SelectMany(f => templates.SheetFieldsById.TryGetValue(f.FieldId, out var tpl)
+                            ? tpl.TriggerAnyTags
+                            : Enumerable.Empty<string>())
+                        .ToHashSet(StringComparer.Ordinal);
+
+                    var suppressedNewTags = closedToNotApplicableFieldIds
+                        .SelectMany(fid => templates.SheetFieldsById.TryGetValue(fid, out var tpl)
+                            ? tpl.TriggerAnyTags
+                            : Enumerable.Empty<string>())
+                        .Where(t => !previousActivatedTags.Contains(t) && !activeFilledOrPendingTags.Contains(t))
+                        .ToHashSet(StringComparer.Ordinal);
+
+                    if (suppressedNewTags.Count > 0)
+                    {
+                        effectiveLexicalTags.RemoveAll(suppressedNewTags.Contains);
+                        effectiveSemanticTags.RemoveAll(suppressedNewTags.Contains);
+                    }
+                }
+            }
+
+            if (stage1FieldInputs.Count > 0)
+            {
+                SheetRuleEvaluator.ApplyFieldUpdates(_sheet, new SheetEvaluationInput { FieldUpdates = stage1FieldInputs });
             }
         }
 
-        if (stage1FieldInputs.Count > 0)
-        {
-            SheetRuleEvaluator.ApplyFieldUpdates(_sheet, new SheetEvaluationInput { FieldUpdates = stage1FieldInputs });
-        }
-
+        // 3) 중간 C# 결정론적 엔진 (토큰 0원)
         var activationResult = _activationEngine.Activate(
             contract,
             version,
@@ -387,6 +557,97 @@ public sealed class TurnOrchestrator : IChatSessionService
             templates);
 
         var composeResult = _sheetComposer.Compose(_sheet, activationResult.ActiveClauses, templates);
+        var combinedNewlyAddedFieldIds = new List<string>(composeResult.NewlyAddedFieldIds);
+
+        // Phase 1 -> Phase 2 승격 시(Fast-Track 제외): 조립된 정밀 시트 + 특약 목록을 대상으로
+        // Phase 1 누적 발화를 Stage 1 Analyzer로 1회 사전 스윕하여 이미 말한 사실·특약·가입시기를 먼저 채워 넣고 재평가
+        if (promotedFromFactCollection && matchedFastTrackRule is null && _sheet.Fields.Count > 0)
+        {
+            progress?.Report("1/2 기초 사실 시트 사전 기입 중");
+            var accumulatedPhase1Utterance = BuildAccumulatedContextGatheringUtterance(trimmedInput);
+            var sweepUtterance = $"{accumulatedPhase1Utterance}\n\n[Phase 1 수집 기초 사실 요약]\n{BuildFactLookupText(_sheet.CollectedFacts, _sheet.UserGoal, _sheet.SituationSummary, accumulatedPhase1Utterance)}";
+
+            var sweepMessages = _promptComposer.BuildStage1Messages(
+                _sheet,
+                contract,
+                sweepUtterance,
+                isMergedContextGatheringTurn: true);
+
+            var (sweepDto, sweepRaw) = await _llmClient.CompleteStructuredAsync<Stage1AnalyzerResponseDto>(
+                new LlmCompletionRequest
+                {
+                    StageRole = LlmStageRole.Stage1Analyzer,
+                    Messages = sweepMessages,
+                    RequireJsonObject = true,
+                    SessionId = _sheet.SessionId,
+                    TurnNumber = turnNumber
+                },
+                customValidator: null,
+                ct);
+
+            AccumulateTokens(sweepRaw);
+            UpdateGoalAndSituation(sweepDto.DetectedGoalSummary, sweepDto.SituationSummary);
+            ApplyStage1ContractClues(contract, sweepDto.DetectedContractClues, accumulatedPhase1Utterance, turnNumber);
+
+            version = _policyRepository.ResolveVersion(
+                contract.ContractGroupId,
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _settings.Engine.DefaultBaseVersionStrategy) ?? version;
+
+            var sweepFieldInputs = ConvertStage1FieldUpdates(sweepDto.FieldUpdates);
+            if (sweepFieldInputs.Count > 0)
+            {
+                SheetRuleEvaluator.ApplyFieldUpdates(_sheet, new SheetEvaluationInput { FieldUpdates = sweepFieldInputs });
+                stage1FieldInputs = sweepFieldInputs;
+            }
+
+            // 사전 기입된 특약(NotSubscribed)·일반질환(NotApplicable)을 즉시 반영해 무관 조항 제거 후 재조립
+            activationResult = _activationEngine.Activate(
+                contract,
+                version,
+                _sheet,
+                templates.NormalizationRules.Scoring,
+                _settings.Engine,
+                Array.Empty<string>(),
+                Array.Empty<string>(),
+                templates);
+
+            var sweepComposeResult = _sheetComposer.Compose(_sheet, activationResult.ActiveClauses, templates);
+            foreach (var fid in sweepComposeResult.NewlyAddedFieldIds)
+            {
+                if (!combinedNewlyAddedFieldIds.Contains(fid, StringComparer.Ordinal))
+                {
+                    combinedNewlyAddedFieldIds.Add(fid);
+                }
+            }
+
+            _diagnosticSink.Emit(new DiagnosticEvent
+            {
+                SessionId = _sheet.SessionId,
+                TurnNumber = turnNumber,
+                Stage = "Stage1PromotionSweep",
+                EventType = "PromotionSheetPreFilled",
+                Severity = DiagnosticSeverity.Step,
+                Summary = $"Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 {sweepFieldInputs.Count}건, 재평가 후 조항 {activationResult.ActiveClauses.Count}개 ON)",
+                Metrics = new Dictionary<string, string>
+                {
+                    ["PreFilledFieldUpdates"] = sweepFieldInputs.Count.ToString(),
+                    ["RemainingPendingFields"] = _sheet.Fields.Count(f => f.Status == SheetFieldStatus.Pending).ToString(),
+                    ["ActiveClausesAfterSweep"] = activationResult.ActiveClauses.Count.ToString()
+                }
+            });
+        }
+
+        // Phase 1 절대 면책 Fast-Track (Q1-4): 여지없는 절대 면책 감지 시 의미없는 추가 질문 없이 원문 조회 후 즉시 최종 면책 안내
+        List<string>? fastTrackMatchedExclusionClauseIds = null;
+        if (matchedFastTrackRule is { ForceImmediateBriefing: true } && _settings.Engine.EnableShortCircuitExclusion)
+        {
+            fastTrackMatchedExclusionClauseIds = ApplyFastTrackExclusionMarkers(
+                _sheet,
+                activationResult.ActiveClauses,
+                matchedFastTrackRule);
+        }
+
         var scanResult = _versionAndRiderScanner.Scan(contract, _sheet, activationResult.ActiveClauses, _settings.Engine);
 
         var pass1Directive = _ruleEvaluator.Evaluate(
@@ -395,6 +656,24 @@ public sealed class TurnOrchestrator : IChatSessionService
             scanResult,
             templates,
             _settings.Engine);
+
+        if (matchedFastTrackRule is { ForceImmediateBriefing: true } &&
+            fastTrackMatchedExclusionClauseIds is { Count: > 0 } &&
+            pass1Directive.ActionMode != TurnActionMode.FinalBriefing)
+        {
+            _sheet.ShortCircuitExcluded = true;
+            _sheet.ShortCircuitBlockedByProviso = false;
+            _sheet.ExcludesEntireGoal = true;
+            pass1Directive = pass1Directive with
+            {
+                ActionMode = TurnActionMode.FinalBriefing,
+                ShortCircuitExcluded = true,
+                ShortCircuitBlockedByProviso = false,
+                ShortCircuitReason = $"Phase 1 Fast-Track 절대 면책 확정 ({matchedFastTrackRule.RuleId})",
+                ShortCircuitClauseIds = fastTrackMatchedExclusionClauseIds,
+                DecisiveUnknownFieldIds = Array.Empty<string>()
+            };
+        }
 
         EmitDeterministicEngineDiagnostics(turnNumber, activationResult, composeResult, scanResult, pass1Directive);
 
@@ -413,7 +692,7 @@ public sealed class TurnOrchestrator : IChatSessionService
         var scopeLockedFieldIds = _sheet.Fields
             .Where(f => f.Status != SheetFieldStatus.Conflict &&
                         (f.Status == SheetFieldStatus.Pending ||
-                         composeResult.NewlyAddedFieldIds.Contains(f.FieldId, StringComparer.Ordinal) ||
+                         combinedNewlyAddedFieldIds.Contains(f.FieldId, StringComparer.Ordinal) ||
                          prePassPendingFieldIds.Contains(f.FieldId) ||
                          stage1NonConflictFieldIds.Contains(f.FieldId)))
             .Select(f => f.FieldId)
@@ -425,132 +704,141 @@ public sealed class TurnOrchestrator : IChatSessionService
             contract,
             templates,
             activeDirective,
-            composeResult.NewlyAddedFieldIds,
+            combinedNewlyAddedFieldIds,
             scopeLockedFieldIds,
-            analysisUtterance,
+            stage2UtteranceContext,
             turnNumber,
             retryGuidance: null,
             ct);
         AccumulateTokens(stage2Raw);
 
-        // Stage 2의 신규 시트 항목 기입 + ExcludesEntireGoal을 C# 엔진(Pass 2)에 반영 및 검증
-        var stage2FieldInputs = ConvertStage2FieldUpdates(stage2Dto.NewFieldUpdates, scopeLockedFieldIds, _sheet);
-        if (stage2FieldInputs.Count > 0)
-        {
-            // Stage 2가 이번 턴에 NotApplicable/Filled로 갱신한 시트 내용을 먼저 반영한 뒤 특약 스캐너 및 규칙 엔진 평가
-            _ruleEvaluator.Evaluate(
-                _sheet,
-                activationResult.ActiveClauses,
-                scanResult,
-                templates,
-                _settings.Engine,
-                new SheetEvaluationInput
-                {
-                    FieldUpdates = stage2FieldInputs,
-                    ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal
-                });
-        }
+        // Fast-Track으로 이미 최종 브리핑을 직접 생성한 경우 Pass 2 재평가로 브리핑이 덮이지 않도록 유지
+        var isFastTrackDirectBriefing = matchedFastTrackRule is { ForceImmediateBriefing: true } &&
+                                        activeDirective.ActionMode == TurnActionMode.FinalBriefing;
 
-        // 시트 갱신으로 특약 전제조건이 제외/복구되었을 수 있으므로 재활성화 및 재스캔
-        var pass2Activation = _activationEngine.Activate(
-            contract,
-            version,
-            _sheet,
-            templates.NormalizationRules.Scoring,
-            _settings.Engine,
-            Array.Empty<string>(),
-            Array.Empty<string>(),
-            templates);
-
-        var pass2Scan = _versionAndRiderScanner.Scan(contract, _sheet, pass2Activation.ActiveClauses, _settings.Engine);
-        var pass2Directive = _ruleEvaluator.Evaluate(
-            _sheet,
-            pass2Activation.ActiveClauses,
-            pass2Scan,
-            templates,
-            _settings.Engine,
-            stage2FieldInputs.Count == 0
-                ? new SheetEvaluationInput { ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal }
-                : null);
-
-        // 5) 디테일 ②: mode_questionize 호출 후 ReadyForBriefing / 잔여 Pending 0 / 결격 확정 시
-        //    같은 턴 내에 즉시 mode_final_briefing으로 전환 (무한루프 방지를 위해 턴당 최대 1회)
         var finalStage2Dto = stage2Dto;
         var finalStage2Raw = stage2Raw;
-        var finalDirective = pass2Directive;
+        var finalDirective = activeDirective;
 
-        if (activeDirective.ActionMode == TurnActionMode.AskQuestion)
+        if (!isFastTrackDirectBriefing)
         {
-            var llmRequestedBriefing = string.Equals(stage2Dto.NextAction, Stage2NextActions.ReadyForBriefing, StringComparison.OrdinalIgnoreCase) ||
-                                       string.Equals(stage2Dto.NextAction, Stage2NextActions.FinalBriefing, StringComparison.OrdinalIgnoreCase);
-
-            if (pass2Directive.ActionMode == TurnActionMode.FinalBriefing)
+            // Stage 2의 신규 시트 항목 기입 + ExcludesEntireGoal을 C# 엔진(Pass 2)에 반영 및 검증
+            var stage2FieldInputs = ConvertStage2FieldUpdates(stage2Dto.NewFieldUpdates, scopeLockedFieldIds, _sheet);
+            if (stage2FieldInputs.Count > 0)
             {
-                // C# 결정론적 엔진이 종료 조건(전 항목 마감 또는 3대 가드 통과 단락 평가)을 확인 -> 즉시 같은 턴 브리핑 전환!
-                _diagnosticSink.Emit(new DiagnosticEvent
-                {
-                    SessionId = _sheet.SessionId,
-                    TurnNumber = turnNumber,
-                    Stage = "Pipeline",
-                    EventType = "ReadyForBriefingTransitioned",
-                    Severity = DiagnosticSeverity.Step,
-                    Summary = pass2Directive.ShortCircuitExcluded
-                        ? "결격 단락 평가 확정 — 동일 턴 내 mode_final_briefing 즉시 전환"
-                        : "전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환",
-                    Metrics = new Dictionary<string, string>
+                // Stage 2가 이번 턴에 NotApplicable/Filled로 갱신한 시트 내용을 먼저 반영한 뒤 특약 스캐너 및 규칙 엔진 평가
+                _ruleEvaluator.Evaluate(
+                    _sheet,
+                    activationResult.ActiveClauses,
+                    scanResult,
+                    templates,
+                    _settings.Engine,
+                    new SheetEvaluationInput
                     {
-                        ["LlmNextAction"] = stage2Dto.NextAction,
-                        ["ShortCircuitExcluded"] = pass2Directive.ShortCircuitExcluded ? "true" : "false"
-                    }
-                });
-
-                progress?.Report("2/2 최종 원문 브리핑 작성 중");
-                var (briefingDto, briefingRaw) = await InvokeStage2Async(
-                    contract,
-                    templates,
-                    pass2Directive,
-                    Array.Empty<string>(),
-                    Array.Empty<string>(),
-                    analysisUtterance,
-                    turnNumber,
-                    retryGuidance: null,
-                    ct);
-                AccumulateTokens(briefingRaw);
-
-                finalStage2Dto = briefingDto;
-                finalStage2Raw = briefingRaw;
-                finalDirective = pass2Directive;
+                        FieldUpdates = stage2FieldInputs,
+                        ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal
+                    });
             }
-            else if (llmRequestedBriefing || string.IsNullOrWhiteSpace(stage2Dto.ResponseMessage))
+
+            // 시트 갱신으로 특약 전제조건이 제외/복구되었을 수 있으므로 재활성화 및 재스캔
+            var pass2Activation = _activationEngine.Activate(
+                contract,
+                version,
+                _sheet,
+                templates.NormalizationRules.Scoring,
+                _settings.Engine,
+                Array.Empty<string>(),
+                Array.Empty<string>(),
+                templates);
+
+            var pass2Scan = _versionAndRiderScanner.Scan(contract, _sheet, pass2Activation.ActiveClauses, _settings.Engine);
+            var pass2Directive = _ruleEvaluator.Evaluate(
+                _sheet,
+                pass2Activation.ActiveClauses,
+                pass2Scan,
+                templates,
+                _settings.Engine,
+                stage2FieldInputs.Count == 0
+                    ? new SheetEvaluationInput { ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal }
+                    : null);
+
+            finalDirective = pass2Directive;
+
+            // 5) 디테일 ②: mode_questionize 호출 후 ReadyForBriefing / 잔여 Pending 0 / 결격 확정 시
+            //    같은 턴 내에 즉시 mode_final_briefing으로 전환 (무한루프 방지를 위해 턴당 최대 1회)
+            if (activeDirective.ActionMode == TurnActionMode.AskQuestion)
             {
-                // LLM이 조기 ReadyForBriefing을 요청했으나 C# 단서 보호/미해결 항목 가드가 차단한 경우 -> 1회 재질문 생성
-                var blockReason = BuildEarlyBriefingBlockGuidance(pass2Directive);
-                _diagnosticSink.Emit(new DiagnosticEvent
+                var llmRequestedBriefing = string.Equals(stage2Dto.NextAction, Stage2NextActions.ReadyForBriefing, StringComparison.OrdinalIgnoreCase) ||
+                                           string.Equals(stage2Dto.NextAction, Stage2NextActions.FinalBriefing, StringComparison.OrdinalIgnoreCase);
+
+                if (pass2Directive.ActionMode == TurnActionMode.FinalBriefing)
                 {
-                    SessionId = _sheet.SessionId,
-                    TurnNumber = turnNumber,
-                    Stage = "Pipeline",
-                    EventType = "EarlyBriefingBlockedByCSharpGuard",
-                    Severity = DiagnosticSeverity.Warning,
-                    Summary = "C# 가드가 조기 브리핑 전환을 차단하여 질문 생성으로 보정 호출",
-                    DetailText = blockReason
-                });
+                    // C# 결정론적 엔진이 종료 조건(전 항목 마감 또는 3대 가드 통과 단락 평가)을 확인 -> 즉시 같은 턴 브리핑 전환!
+                    _diagnosticSink.Emit(new DiagnosticEvent
+                    {
+                        SessionId = _sheet.SessionId,
+                        TurnNumber = turnNumber,
+                        Stage = "Pipeline",
+                        EventType = "ReadyForBriefingTransitioned",
+                        Severity = DiagnosticSeverity.Step,
+                        Summary = pass2Directive.ShortCircuitExcluded
+                            ? "결격 단락 평가 확정 — 동일 턴 내 mode_final_briefing 즉시 전환"
+                            : "전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환",
+                        Metrics = new Dictionary<string, string>
+                        {
+                            ["LlmNextAction"] = stage2Dto.NextAction,
+                            ["ShortCircuitExcluded"] = pass2Directive.ShortCircuitExcluded ? "true" : "false"
+                        }
+                    });
 
-                var (questionDto, questionRaw) = await InvokeStage2Async(
-                    contract,
-                    templates,
-                    pass2Directive,
-                    Array.Empty<string>(),
-                    scopeLockedFieldIds,
-                    analysisUtterance,
-                    turnNumber,
-                    retryGuidance: blockReason,
-                    ct);
-                AccumulateTokens(questionRaw);
+                    progress?.Report("2/2 최종 원문 브리핑 작성 중");
+                    var (briefingDto, briefingRaw) = await InvokeStage2Async(
+                        contract,
+                        templates,
+                        pass2Directive,
+                        Array.Empty<string>(),
+                        Array.Empty<string>(),
+                        stage2UtteranceContext,
+                        turnNumber,
+                        retryGuidance: null,
+                        ct);
+                    AccumulateTokens(briefingRaw);
 
-                finalStage2Dto = questionDto;
-                finalStage2Raw = questionRaw;
-                finalDirective = pass2Directive;
+                    finalStage2Dto = briefingDto;
+                    finalStage2Raw = briefingRaw;
+                    finalDirective = pass2Directive;
+                }
+                else if (llmRequestedBriefing || string.IsNullOrWhiteSpace(stage2Dto.ResponseMessage))
+                {
+                    // LLM이 조기 ReadyForBriefing을 요청했으나 C# 단서 보호/미해결 항목 가드가 차단한 경우 -> 1회 재질문 생성
+                    var blockReason = BuildEarlyBriefingBlockGuidance(pass2Directive);
+                    _diagnosticSink.Emit(new DiagnosticEvent
+                    {
+                        SessionId = _sheet.SessionId,
+                        TurnNumber = turnNumber,
+                        Stage = "Pipeline",
+                        EventType = "EarlyBriefingBlockedByCSharpGuard",
+                        Severity = DiagnosticSeverity.Warning,
+                        Summary = "C# 가드가 조기 브리핑 전환을 차단하여 질문 생성으로 보정 호출",
+                        DetailText = blockReason
+                    });
+
+                    var (questionDto, questionRaw) = await InvokeStage2Async(
+                        contract,
+                        templates,
+                        pass2Directive,
+                        Array.Empty<string>(),
+                        scopeLockedFieldIds,
+                        stage2UtteranceContext,
+                        turnNumber,
+                        retryGuidance: blockReason,
+                        ct);
+                    AccumulateTokens(questionRaw);
+
+                    finalStage2Dto = questionDto;
+                    finalStage2Raw = questionRaw;
+                    finalDirective = pass2Directive;
+                }
             }
         }
 
@@ -722,6 +1010,29 @@ public sealed class TurnOrchestrator : IChatSessionService
             : (_sheet.ShortCircuitBlockedByProviso ? "단서 보호 차단" : "해당없음");
         sb.AppendLine($"  단락 결격 : {WrapIfChanged(shortCircuitText, diff?.ShortCircuitChanged == true)}");
 
+        if (_sheet.CollectedFacts.HasAnyData)
+        {
+            sb.AppendLine();
+            sb.AppendLine($"[기초 사실 수집 (Phase 1, 완료={(_sheet.CollectedFacts.IsComplete ? "Y" : "N")})]");
+            if (!string.IsNullOrWhiteSpace(_sheet.CollectedFacts.CauseAxis) || !string.IsNullOrWhiteSpace(_sheet.CollectedFacts.CauseAndCondition))
+            {
+                var axis = string.IsNullOrWhiteSpace(_sheet.CollectedFacts.CauseAxis) ? string.Empty : $"[{_sheet.CollectedFacts.CauseAxis}] ";
+                sb.AppendLine($"  - 원인/증상 : {axis}{_sheet.CollectedFacts.CauseAndCondition ?? "(미수집)"}");
+            }
+            if (!string.IsNullOrWhiteSpace(_sheet.CollectedFacts.VisitType))
+            {
+                sb.AppendLine($"  - 진료 형태 : {_sheet.CollectedFacts.VisitType}");
+            }
+            if (!string.IsNullOrWhiteSpace(_sheet.CollectedFacts.TreatmentsAndCost))
+            {
+                sb.AppendLine($"  - 처치/비용 : {_sheet.CollectedFacts.TreatmentsAndCost}");
+            }
+            if (!string.IsNullOrWhiteSpace(_sheet.CollectedFacts.FastTrackExclusionRuleId))
+            {
+                sb.AppendLine($"  - FastTrack : {_sheet.CollectedFacts.FastTrackExclusionRuleId}");
+            }
+        }
+
         sb.AppendLine();
         sb.AppendLine($"[상담 시트 항목 ({_sheet.Fields.Count}개)]");
         if (_sheet.Fields.Count == 0)
@@ -838,7 +1149,179 @@ public sealed class TurnOrchestrator : IChatSessionService
             _sheet,
             contract,
             _settings.Engine.DefaultBaseVersionStrategy);
-        _stateMachine.OnContractMatched(_sheet);
+
+        var templates = _policyRepository.GetDomainTemplates(contract.DomainId);
+        var enterFactCollection = _settings.Engine.EnableFactFirstPhase &&
+                                  templates.FactCollectionSchema is { RequiredFacts.Count: > 0 } &&
+                                  !_sheet.CollectedFacts.IsComplete;
+
+        _stateMachine.OnContractMatched(_sheet, enterFactCollection);
+    }
+
+    private void MergeCollectedFacts(Stage1FactCollectionResponseDto dto, ContractActiveMenuDocument activeMenu)
+    {
+        if (!string.IsNullOrWhiteSpace(dto.CauseAndCondition))
+        {
+            _sheet.CollectedFacts.CauseAndCondition = dto.CauseAndCondition.Trim();
+        }
+
+        if (!string.IsNullOrWhiteSpace(dto.CauseAxis))
+        {
+            _sheet.CollectedFacts.CauseAxis = dto.CauseAxis.Trim();
+        }
+
+        if (!string.IsNullOrWhiteSpace(dto.VisitType))
+        {
+            _sheet.CollectedFacts.VisitType = dto.VisitType.Trim();
+        }
+
+        if (!string.IsNullOrWhiteSpace(dto.TreatmentsAndCost))
+        {
+            _sheet.CollectedFacts.TreatmentsAndCost = dto.TreatmentsAndCost.Trim();
+        }
+
+        if (!string.IsNullOrWhiteSpace(dto.FastTrackExclusionRuleId))
+        {
+            _sheet.CollectedFacts.FastTrackExclusionRuleId = dto.FastTrackExclusionRuleId.Trim();
+        }
+
+        var (allowedTags, _) = ActiveMenuWhitelistGuard.FilterAllowedTags(
+            dto.PositiveFactTags ?? Enumerable.Empty<string>(),
+            activeMenu);
+
+        foreach (var tag in allowedTags)
+        {
+            if (!_sheet.CollectedFacts.PositiveFactTags.Contains(tag, StringComparer.Ordinal))
+            {
+                _sheet.CollectedFacts.PositiveFactTags.Add(tag);
+            }
+        }
+    }
+
+    private static string BuildFactLookupText(
+        CollectedFactSheet facts,
+        string userGoal,
+        string situationSummary,
+        string rawUtterance)
+    {
+        var parts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(facts.CauseAxis))
+        {
+            parts.Add($"원인 구분: {facts.CauseAxis}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(facts.CauseAndCondition))
+        {
+            parts.Add($"진단·증상: {facts.CauseAndCondition}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(facts.VisitType))
+        {
+            parts.Add($"진료 형태: {facts.VisitType}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(facts.TreatmentsAndCost))
+        {
+            parts.Add($"처치·비용: {facts.TreatmentsAndCost}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(situationSummary))
+        {
+            parts.Add($"상황 요약: {situationSummary}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(userGoal))
+        {
+            parts.Add($"청구 목적: {userGoal}");
+        }
+
+        // 원 발화에 명시된 KCD 코드(예: G47.3, C22 등)는 Phase 1 요약에서 생략되더라도 100% 보존
+        if (!string.IsNullOrWhiteSpace(rawUtterance))
+        {
+            var kcdCodes = KcdCodeRegex.Matches(rawUtterance)
+                .Select(m => m.Value.ToUpperInvariant())
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+            if (kcdCodes.Count > 0)
+            {
+                parts.Add($"진단코드: {string.Join(", ", kcdCodes)}");
+            }
+        }
+
+        return string.Join("\n", parts);
+    }
+
+    private static List<string> ApplyFastTrackExclusionMarkers(
+        ConsultationSheet sheet,
+        IReadOnlyList<ActiveClauseContext> activeClauses,
+        FastTrackExclusionRule rule)
+    {
+        var triggerSet = rule.TriggerTags
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .ToHashSet(StringComparer.Ordinal);
+
+        var strictMatchedIds = activeClauses
+            .Where(c => string.Equals(c.Bookmark.ExclusionMode, ExclusionModes.StrictShortCircuit, StringComparison.OrdinalIgnoreCase) &&
+                        (c.Bookmark.TagLayers.Layer3.Any(triggerSet.Contains) || c.Bookmark.TagLayers.Layer2.Any(triggerSet.Contains)))
+            .Select(c => c.Clause.ClauseId)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        var matchedIds = strictMatchedIds.Count > 0
+            ? strictMatchedIds
+            : activeClauses
+                .Where(c => string.Equals(c.Clause.ClauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase) &&
+                            (c.Bookmark.TagLayers.Layer3.Any(triggerSet.Contains) || c.Bookmark.TagLayers.Layer2.Any(triggerSet.Contains)))
+                .Select(c => c.Clause.ClauseId)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+
+        if (matchedIds.Count == 0)
+        {
+            return matchedIds;
+        }
+
+        var matchedSet = matchedIds.ToHashSet(StringComparer.Ordinal);
+        sheet.ExcludesEntireGoal = true;
+
+        var summaryContent = !string.IsNullOrWhiteSpace(sheet.SituationSummary)
+            ? $"{rule.Title} ({sheet.SituationSummary})"
+            : rule.Title;
+
+        foreach (var field in sheet.Fields)
+        {
+            if (!field.SourceClauseIds.Any(matchedSet.Contains))
+            {
+                continue;
+            }
+
+            field.Status = SheetFieldStatus.Filled;
+            if (string.IsNullOrWhiteSpace(field.RecordedContent))
+            {
+                field.RecordedContent = summaryContent;
+            }
+
+            field.TriggersExclusion = true;
+            foreach (var cid in field.SourceClauseIds.Where(matchedSet.Contains))
+            {
+                if (!field.TriggeredExclusionClauseIds.Contains(cid, StringComparer.Ordinal))
+                {
+                    field.TriggeredExclusionClauseIds.Add(cid);
+                }
+            }
+        }
+
+        return matchedIds;
+    }
+
+    private static bool UtteranceMentionsRiderContext(string? utterance)
+    {
+        if (string.IsNullOrWhiteSpace(utterance))
+        {
+            return false;
+        }
+
+        return RiderContextKeywords.Any(kw => utterance.Contains(kw, StringComparison.Ordinal));
     }
 
     private string BuildAccumulatedContextGatheringUtterance(string currentUserMessage)
@@ -873,6 +1356,7 @@ public sealed class TurnOrchestrator : IChatSessionService
     private void ApplyStage1ContractClues(
         ContractPolicyPackage contract,
         Stage1ContractCluesDto? clues,
+        string userUtterance,
         int turnNumber)
     {
         if (clues is null)
@@ -932,12 +1416,20 @@ public sealed class TurnOrchestrator : IChatSessionService
                     continue;
                 }
 
-                // 묻지도 않은 자격 특약(부부/가족/건보미가입 등)까지 Unknown으로 일괄 오염시키는 현상 방어
+                // RE-04: 묻지도 않은 특약(EligibilityRider / OptionalRider)을 이용자가 특약·담보 맥락을 언급하지 않았는데
+                // 선제적으로 Unknown 처리하여 특약 질문 자체를 생략시켜 버리는 현상 차단
                 if (parsedState == RiderSubscriptionState.Unknown &&
-                    string.Equals(scope.ScopeType, "EligibilityRider", StringComparison.OrdinalIgnoreCase) &&
                     !askedSet.Contains(scope.ScopeId))
                 {
-                    continue;
+                    if (string.Equals(scope.ScopeType, "EligibilityRider", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    if (!UtteranceMentionsRiderContext(userUtterance))
+                    {
+                        continue;
+                    }
                 }
 
                 _sheet.ContractContext.RiderStates[scope.ScopeId] = parsedState;

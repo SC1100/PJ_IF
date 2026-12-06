@@ -46,6 +46,46 @@ public sealed class Stage1AnalyzerResponseDto
     public List<Stage1FieldUpdateDto> FieldUpdates { get; set; } = new();
 }
 
+// =========================================================================
+// Phase 1 (FactCollection — 원문 로딩 전 기초 상담 팩트 수집) JSON 출력 DTO
+// =========================================================================
+
+public sealed class Stage1FactCollectionResponseDto
+{
+    [JsonPropertyName("detectedGoalSummary")]
+    public string? DetectedGoalSummary { get; set; }
+
+    [JsonPropertyName("situationSummary")]
+    public string? SituationSummary { get; set; }
+
+    [JsonPropertyName("causeAndCondition")]
+    public string? CauseAndCondition { get; set; }
+
+    [JsonPropertyName("causeAxis")]
+    public string? CauseAxis { get; set; }
+
+    [JsonPropertyName("visitType")]
+    public string? VisitType { get; set; }
+
+    [JsonPropertyName("treatmentsAndCost")]
+    public string? TreatmentsAndCost { get; set; }
+
+    [JsonPropertyName("fastTrackExclusionRuleId")]
+    public string? FastTrackExclusionRuleId { get; set; }
+
+    [JsonPropertyName("positiveFactTags")]
+    public List<string> PositiveFactTags { get; set; } = new();
+
+    [JsonPropertyName("detectedContractClues")]
+    public Stage1ContractCluesDto? DetectedContractClues { get; set; }
+
+    [JsonPropertyName("readyForPolicyLookup")]
+    public bool ReadyForPolicyLookup { get; set; }
+
+    [JsonPropertyName("responseMessage")]
+    public string ResponseMessage { get; set; } = string.Empty;
+}
+
 public sealed class Stage1ContractCluesDto
 {
     [JsonPropertyName("mentionedProductName")]

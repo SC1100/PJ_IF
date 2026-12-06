@@ -19,7 +19,7 @@ public sealed class TurnOrchestratorE2ETests
     private readonly WorkspacePathResolver _resolver = new();
 
     private (TurnOrchestrator Orchestrator, JsonPolicyRepository PolicyRepo, JsonSessionRepository SessionRepo, string TempDir)
-        CreateTestRig(ILlmClient mockLlm, InterFacerSettings? customSettings = null)
+        CreateTestRig(ILlmClient mockLlm, InterFacerSettings? customSettings = null, bool enableFactFirstPhase = false)
     {
         var tempDir = Path.Combine(Path.GetTempPath(), $"interfacer_e2e_{Guid.NewGuid():N}");
         Directory.CreateDirectory(tempDir);
@@ -28,6 +28,8 @@ public sealed class TurnOrchestratorE2ETests
         {
             Engine = new EngineSettings
             {
+                EnableFactFirstPhase = enableFactFirstPhase,
+                FactCollectionPromptPath = "data/prompts/stage1_fact_collection.md",
                 MaxActiveClauses = 24,
                 MaxActivatedClausesHardCap = 48,
                 EnableLazyVersionResolution = true,
@@ -1483,6 +1485,178 @@ public sealed class TurnOrchestratorE2ETests
         finally
         {
             Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// 3-Phase Fact-First + Fast-Track + RE-04 통합 E2E 검증:
+    /// 1) 단답형("병원 다녀왔어" -> "kb실손이야") 진입 시 Phase 1(FactCollection)에 머물며 활성 조항 0개·시트 항목 0개로 가볍게 질문
+    /// 2) 3가지 기초 사실 완료 시 동일 턴에 Phase 2로 승격하며 중복 Stage 1 호출 없이 정제된 사실 기반 원문 조회
+    /// 3) 절대 면책 Fast-Track(해외병원 단독) 감지 시 추가 질문 0회로 동일 턴 즉시 FinalBriefing 출력
+    /// 4) RE-04: 묻지도 언급하지도 않은 OptionalRider에 대한 선제적 Unknown 오염 차단
+    /// </summary>
+    [Fact]
+    public async Task Scenario_FactFirst_ShortAnswerZeroClauses_FastTrackImmediateBriefing_AndRE04UnknownGuard()
+    {
+        // Case A: 단답형 Phase 1 (0 clauses) -> Phase 2 동일 턴 승격 + RE-04 선제 Unknown 차단
+        var factCallCount = 0;
+        var stage1AnalyzerCalls = 0;
+        var shortMockLlm = new ScriptedLlmClient(req =>
+        {
+            if (req.StageRole == LlmStageRole.Stage0Context)
+            {
+                return new Stage0ContextResponseDto
+                {
+                    DetectedGoalSummary = "병원 방문 실손 청구 문의",
+                    SituationSummary = "이용자가 병원에 다녀옴",
+                    ResponseMessage = "어떤 보험 상품에 가입되어 있으신가요?"
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage1FactCollection)
+            {
+                factCallCount++;
+                if (factCallCount == 1)
+                {
+                    return new Stage1FactCollectionResponseDto
+                    {
+                        DetectedGoalSummary = "병원 방문 실손 청구 문의",
+                        SituationSummary = "KB개인실손 가입자, 구체적 진료 상황 확인 전",
+                        CauseAxis = "미상",
+                        ReadyForPolicyLookup = false,
+                        DetectedContractClues = new Stage1ContractCluesDto
+                        {
+                            // RE-04: 이용자가 특약 언급도 안 했는데 LLM이 임의로 Unknown을 넣어도 C#이 차단해야 함
+                            RiderUpdates = new List<Stage1RiderUpdateDto>
+                            {
+                                new() { ScopeId = "rider_non_severe_non_covered", State = "Unknown" }
+                            }
+                        },
+                        ResponseMessage = "KB개인실손으로 확인했습니다! 어디가 불편하시거나 다쳐서 병원에 가셨는지, 입원인지 외래인지와 받으신 검사·치료를 편하게 말씀해 주시겠어요?"
+                    };
+                }
+
+                return new Stage1FactCollectionResponseDto
+                {
+                    DetectedGoalSummary = "목디스크 외래 비급여 MRI 실손 청구 여부",
+                    SituationSummary = "손 저림으로 외래 방문, 목디스크 진단 후 비급여 MRI 촬영",
+                    CauseAxis = "질병",
+                    CauseAndCondition = "손 저림 증상으로 목디스크 진단(질병)",
+                    VisitType = "외래 통원",
+                    TreatmentsAndCost = "비급여 MRI 촬영",
+                    PositiveFactTags = new List<string> { "질병", "외래", "MRI영상", "비급여" },
+                    ReadyForPolicyLookup = true,
+                    ResponseMessage = string.Empty
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage1Analyzer)
+            {
+                stage1AnalyzerCalls++;
+                return new Stage1AnalyzerResponseDto
+                {
+                    DetectedGoalSummary = "목디스크 외래 비급여 MRI 실손 청구 여부",
+                    SituationSummary = "손 저림으로 외래 방문, 목디스크 진단 후 비급여 MRI 촬영",
+                    FieldUpdates = new List<Stage1FieldUpdateDto>
+                    {
+                        new() { FieldId = "field_cost_category", Status = "Filled", RecordedContent = "비급여 MRI 촬영" },
+                        new() { FieldId = "field_severe_disease_status", Status = "NotApplicable", RecordedContent = "목디스크 일반 질환으로 산정특례 아님" }
+                    }
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage2Reasoner)
+            {
+                // Phase 2 스윕이 이미 field_cost_category를 Filled로 채우고 rider_severe를 보류시켰는지 Stage 2 입력 시점에서 검증
+                var promptContent = req.Messages.Last().Content;
+                Assert.DoesNotContain("rider_severe_non_covered\",\n      \"displayName\": \"실손의료보험 특별약관1", promptContent, StringComparison.Ordinal);
+                return new Stage2ReasonerResponseDto
+                {
+                    NextAction = Stage2NextActions.AskQuestion,
+                    CitedClauseIds = new List<string>(),
+                    ResponseMessage = "가입하신 KB개인실손에 '비중증 비급여 실손의료비(특별약관2)'가 포함되어 있는지 아시나요?"
+                };
+            }
+
+            throw new InvalidOperationException($"Unexpected role: {req.StageRole}");
+        });
+
+        var (shortOrch, _, _, tempDirA) = CreateTestRig(shortMockLlm, enableFactFirstPhase: true);
+        try
+        {
+            var t1 = await shortOrch.ProcessTurnAsync("병원 다녀왔어");
+            Assert.Equal("ContextGathering", t1.StateLabel);
+
+            var t2 = await shortOrch.ProcessTurnAsync("kb실손이야");
+            Assert.Equal("FactCollection", t2.StateLabel);
+            Assert.Empty(shortOrch.CurrentSheet.ActivatedClauseIds);
+            Assert.Empty(shortOrch.CurrentSheet.Fields);
+            // RE-04 검증: 묻지 않은 OptionalRider가 Unknown으로 오염되지 않고 Unasked 유지
+            Assert.Equal(RiderSubscriptionState.Unasked, shortOrch.CurrentSheet.ContractContext.RiderStates["rider_non_severe_non_covered"]);
+
+            var t3 = await shortOrch.ProcessTurnAsync("손이 저려서 외래로 목디스크 진단받고 비급여 MRI 찍었어요");
+            Assert.Equal("ActiveExploration", t3.StateLabel);
+            Assert.True(shortOrch.CurrentSheet.CollectedFacts.IsComplete);
+            Assert.Equal(1, stage1AnalyzerCalls); // Phase 2 시트 조립 직후 사전 스윕 1회 실행
+            Assert.Equal(SheetFieldStatus.Filled, shortOrch.CurrentSheet.Fields.Single(f => f.FieldId == "field_cost_category").Status);
+            Assert.Equal(SheetFieldStatus.NotApplicable, shortOrch.CurrentSheet.Fields.Single(f => f.FieldId == "field_severe_disease_status").Status);
+            Assert.NotEmpty(shortOrch.CurrentSheet.ActivatedClauseIds);
+            Assert.DoesNotContain(shortOrch.CurrentSheet.ActivatedClauseIds, id => id.Contains("injury", StringComparison.OrdinalIgnoreCase));
+        }
+        finally
+        {
+            Directory.Delete(tempDirA, recursive: true);
+        }
+
+        // Case B: 절대 면책 Fast-Track (Core-06 해외병원 단독 -> 1턴 즉시 FinalBriefing, 추가 질문 0회)
+        var fastTrackStage2Modes = new List<string>();
+        var fastMockLlm = new ScriptedLlmClient(req =>
+        {
+            if (req.StageRole == LlmStageRole.Stage1FactCollection)
+            {
+                return new Stage1FactCollectionResponseDto
+                {
+                    DetectedGoalSummary = "도쿄 현지 병원 손목 상해 치료비 80만원 청구 가능 여부",
+                    SituationSummary = "도쿄 여행 중 넘어져 손목 골절로 해외 현지 병원에서 치료비 80만원 단독 발생",
+                    CauseAxis = "상해",
+                    CauseAndCondition = "도쿄 여행 중 낙상으로 손목 골절(상해)",
+                    VisitType = "해외 현지 병원 진료",
+                    TreatmentsAndCost = "해외 병원 치료비 80만원 단독 청구",
+                    FastTrackExclusionRuleId = "overseas_hospital_only",
+                    PositiveFactTags = new List<string> { "상해", "외래", "해외병원" },
+                    ReadyForPolicyLookup = true,
+                    ResponseMessage = string.Empty
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage2Reasoner)
+            {
+                var isFinalMode = req.Messages[0].Content.Contains("mode_final_briefing", StringComparison.Ordinal);
+                fastTrackStage2Modes.Add(isFinalMode ? "FinalBriefing" : "Other");
+                return new Stage2ReasonerResponseDto
+                {
+                    NextAction = Stage2NextActions.FinalBriefing,
+                    CitedClauseIds = new List<string> { "rider_non_severe::art4-injury-3-7" },
+                    ResponseMessage = "### [약관 원문 기준 안내]\n해외(외국) 소재 의료기관에서 발생한 의료비는 약관 [비중증 비급여 제4조 제3항 제7호]상 보상 제외 사유로 명시되어 있습니다."
+                };
+            }
+
+            throw new InvalidOperationException($"Unexpected role: {req.StageRole}");
+        });
+
+        var (fastOrch, _, _, tempDirB) = CreateTestRig(fastMockLlm, enableFactFirstPhase: true);
+        try
+        {
+            var t1 = await fastOrch.ProcessTurnAsync("KB개인실손인데 도쿄 여행 중에 넘어져서 손목이 부러져 현지 병원에서 치료비만 80만원 냈어요.");
+            Assert.Equal("FinalBriefing", t1.StateLabel);
+            Assert.True(fastOrch.CurrentSheet.ShortCircuitExcluded);
+            Assert.Equal(new[] { "FinalBriefing" }, fastTrackStage2Modes); // 질문 모드 거치지 않고 즉시 최종 브리핑!
+            Assert.Contains("rider_non_severe::art4-injury-3-7", fastOrch.CurrentSheet.ActivatedClauseIds);
+            Assert.Contains("보상 제외 사유로 명시", t1.AssistantMessage, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(tempDirB, recursive: true);
         }
     }
 

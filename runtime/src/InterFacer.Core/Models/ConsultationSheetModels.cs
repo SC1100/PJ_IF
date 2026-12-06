@@ -6,8 +6,9 @@ public enum SessionPhase
 {
     Opening = 0,
     ContextGathering = 1,
-    ActiveExploration = 2,
-    FinalBriefing = 3
+    FactCollection = 2,
+    ActiveExploration = 3,
+    FinalBriefing = 4
 }
 
 public enum VersionResolutionState
@@ -56,6 +57,9 @@ public sealed class ConsultationSheet
 
     [JsonPropertyName("contractContext")]
     public ContractContext ContractContext { get; set; } = new();
+
+    [JsonPropertyName("collectedFacts")]
+    public CollectedFactSheet CollectedFacts { get; set; } = new();
 
     [JsonPropertyName("activatedTags")]
     public List<string> ActivatedTags { get; set; } = new();
@@ -126,6 +130,39 @@ public sealed class ContractContext
 
     [JsonPropertyName("lastAskedRiderScopeIds")]
     public List<string> LastAskedRiderScopeIds { get; set; } = new();
+}
+
+public sealed class CollectedFactSheet
+{
+    [JsonPropertyName("causeAndCondition")]
+    public string? CauseAndCondition { get; set; }
+
+    [JsonPropertyName("causeAxis")]
+    public string? CauseAxis { get; set; }
+
+    [JsonPropertyName("visitType")]
+    public string? VisitType { get; set; }
+
+    [JsonPropertyName("treatmentsAndCost")]
+    public string? TreatmentsAndCost { get; set; }
+
+    [JsonPropertyName("fastTrackExclusionRuleId")]
+    public string? FastTrackExclusionRuleId { get; set; }
+
+    [JsonPropertyName("positiveFactTags")]
+    public List<string> PositiveFactTags { get; set; } = new();
+
+    [JsonPropertyName("isComplete")]
+    public bool IsComplete { get; set; }
+
+    [JsonIgnore]
+    public bool HasAnyData =>
+        !string.IsNullOrWhiteSpace(CauseAndCondition) ||
+        !string.IsNullOrWhiteSpace(CauseAxis) ||
+        !string.IsNullOrWhiteSpace(VisitType) ||
+        !string.IsNullOrWhiteSpace(TreatmentsAndCost) ||
+        !string.IsNullOrWhiteSpace(FastTrackExclusionRuleId) ||
+        PositiveFactTags.Count > 0;
 }
 
 public sealed class SheetField

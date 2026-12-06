@@ -1,0 +1,56 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-07 00:32:20)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261207-00-32-20.log
+  Main Log     : D:\PJ_IF\logs\20261207-00-32-20.log
+================================================================
+
+[00:32:20.717] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_003220_16ba1b
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:32:36.256] [Turn 1] 사용자 입력: KB개인실손 가입자인데 도쿄 여행 중에 길에서 넘어져서 손목이 부러져 현지 병원에서 치료비만 80만원 냈어요...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261207_003220_16ba1b
+  현재 상태 : <FinalBriefing>
+  상담 목적 : <일본 도쿄 여행 중 상해(손목 골절)로 인한 해외 병원 치료비 청구 가능 여부 확인>
+  상황 요약 : <도쿄 여행 중 길에서 넘어져 손목이 부러지는 사고가 발생하여 현지 병원에서 80만원의 치료비를 지불함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <외과처치>, <치료재료보조기>, <상해>, <해외병원>, <계약특칙>
+  활성 조항 : <31개>
+  단락 결격 : <확정>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [상해] 길에서 넘어져 손목이 부러짐 (상해)
+  - 처치/비용 : 현지 병원 치료비 80만원
+  - FastTrack : overseas_hospital_only
+
+[상담 시트 항목 (7개)]
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas) [면책감지]>
+      내용: <외국 소재 의료기관 단독 청구 (도쿄 여행 중 길에서 넘어져 손목이 부러지는 사고가 발생하여 현지 병원에서 80만원의 치료비를 지불함)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-severe-disease)>
+=====================================================
+
+================================================================
+[00:33:45.370] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

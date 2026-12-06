@@ -823,3 +823,78 @@
   - **Contract Compiler (`CC-05 ~ CC-07`)**: `rider_severe::art4-*-10-na-to-ra` 조건부 신의료기술 면책 과잉 `StrictShortCircuit`(`CC-05`, P1), `"비만"` 2음절 키워드의 `"치료비만"` 오매칭(`CC-06`, P2), 해외병원 보통약관 원문 매핑 보강(`CC-07`, P3).
   - **Runtime Engine (`RE-04 ~ RE-06`)**: 미질의 특약 `Unknown` 무단 전이 방어 및 `Unknown` 특약 분기·`base::art4bis` 보호 누락(`RE-04`, P1), 동점 슬롯 알파벳 편중(`rider_non_severe` < `rider_severe`)으로 중증 정의·질병 조항 탈락(`RE-05`, P1), `RE-01` 부정 응답 억제 우회(`RE-06`, P2).
   - **Chat Design (`CD-07 ~ CD-11`)**: Stage 1 미질의 `Unknown` 오추출 + Stage 2 `Unknown` 특약 단정 브리핑(`CD-07`, P1), 원문 목 오기(`다목`→`나목`)·상위 조건문 생략(`CD-08`, P1), LaTeX `$\rightarrow$` 노출 및 `\r` 깨짐(`CD-09`, P2), 1턴 기명시 `비급여`·`특약 가입` 선기입 누락(`CD-10`, P2), 무관 조항 혼재 인용·공제비율 본문 요약 누락(`CD-11`, P3).
+
+
+
+---
+
+## 2026-12-07 — 3-Phase Fact-First(`FactCollection` → `ActiveExploration`) · 절대 면책 Fast-Track · `SlotFocusRules` 구현 및 Round 3 블라인드 검증 완료
+
+### 작업 배경 및 결정 경위
+- 앞서 실험했던 2-트랙(Option A+) 시제품이 단답형 초반 진입(`"병원 다녀왔어" → "kb실손이야"`) 시 51개 조항을 일괄 활성화하여 대화·질문 품질을 저하시킨 문제를 사용자 피드백으로 확인·롤백하고, 소거법 중심 구조 대신 **시트 작성 + AI 주도 질문** 강점을 극대화하는 **3-Phase Fact-First (`Fact-First, Law-Second`) + Phase 2 `SlotFocusRules` + Q1-4 절대 면책 Fast-Track** 아키텍처로 정식 전환.
+
+### 주요 구현 내역 (전 항목 외부 JSON/MD 분리 · 하드코딩 배제)
+1. **외부 도메인 템플릿 및 정규화 패키지 갱신 (`data/templates/insurance/`)**:
+   - [fact_collection_schema.json](../data/templates/insurance/fact_collection_schema.json) 신설: Phase 1 필수 기초 사실 3축(`causeAndCondition`, `visitType`, `treatmentsAndCost`) 및 여지없는 절대 면책 Fast-Track 규칙(`overseas_hospital_only`, `pure_cosmetic_only`, `forceImmediateBriefing: true`) 외부화.
+   - [normalization_rules.json](../data/templates/insurance/normalization_rules.json): `slotFocusRules` 추가(단일 확정 상호배타 축 `["상해", "질병"]` 반대 축 배제 + 특화 면책 게이트 `자기공명영상진단`/`3대비급여`).
+   - [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json): `CC-06` 교정(`비만요실금`의 2음절 `"비만"` → `"비만치료"`, `"비만증"`, `"고도비만"`, `"체중감량"`).
+   - `InterFacer.Normalizer` 재컴파일 완료 (`kb_personal_silson` 20/20 PASS, `insurance_mini_silson` 10/10 PASS).
+2. **런타임 엔진 3-Phase Fact-First · `SlotFocusRules` · `RE-04`/`RE-05` 구현 (`runtime/src/`)**:
+   - [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [JsonPolicyRepository.cs](../runtime/src/InterFacer.Infrastructure/Storage/Json/JsonPolicyRepository.cs), [ConsultationSheetModels.cs](../runtime/src/InterFacer.Core/Models/ConsultationSheetModels.cs), [AppSettingsOptions.cs](../runtime/src/InterFacer.Core/Options/AppSettingsOptions.cs), [SessionStateMachine.cs](../runtime/src/InterFacer.Core/Engine/SessionStateMachine.cs): `SessionPhase.FactCollection`, `CollectedFactSheet`, `LlmStageRole.Stage1FactCollection`, `Engine.EnableFactFirstPhase`(`appsettings.json` 활성 / C# 기본값 `false` 하위호환) 추가.
+   - [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): Phase 1(원문 0개 경량 수집) → 조건 충족 또는 Fast-Track 감지 시 동일 턴 Phase 2 승격(중복 Stage 1 호출 생략), Fast-Track 절대 면책 시 추가 질문 0회 즉시 `FinalBriefing` 출력, `RE-04` 미질문·미언급 `OptionalRider` 선제 `Unknown` 차단.
+   - [ClauseActivationEngine.cs](../runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs): `SlotFocusRules`(`Layer 1/2` 단일 확정 상호배타 축 배제 + 특화 면책 게이트), `RE-05` `OrderWithScopeFairTieBreak`(`ScopeId` 라운드로빈 공정 분배), `RE-04` `Unknown` 특약 `base::art4bis` 자동 보호.
+   - [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs): `BuildFactCollectionMessages` 신설 및 Stage 2 `collectedFacts` · `unknownRiderScopes` 주입.
+3. **프롬프트 신설 및 개선 (`data/prompts/`)**:
+   - [stage1_fact_collection.md](../data/prompts/stage1_fact_collection.md) 신설, [stage1_analyzer.md](../data/prompts/stage1_analyzer.md), [00_common_rules.md](../data/prompts/stage2/00_common_rules.md), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md) 갱신 (`CD-01`, `CD-07`, `CD-08`, `CD-09`).
+
+### 검증 결과 및 실대화 로그 아카이브
+- **빌드 & 자동 테스트**: `dotnet build InterFacer.sln` 경고 0개·오류 0개 / `dotnet test InterFacer.sln` **50 / 50 PASS (100%)** / `runtime/dist/` 단일 실행 파일 재배포(`CLI_EXIT=0`, `INSP_EXIT=0`).
+- **Round 3 순차 블라인드 실사용자 검증 (`ff-short`, `ff-core-06`, `ff-core-09`, `ff-core-10`, `ff-core-05`)**:
+  - 5개 케이스 실제 대화 전문(`*_conversation.md`) + 런타임 로그(`*_runtime.log`) + 시트 미러 로그(`*_sheet.log`) **총 15개 파일**을 `logs/testing log/`에 아카이브.
+  - 종합 채점 리포트([round3_factfirst_report.md](../testing/round3_factfirst_report.md)) 및 아키텍처 설계서([architecture.md](architecture.md)) 최신화 완료.
+  - 단답형 Turn 2 원문 0개 경량 질문 복원(`ff-short`), 도쿄 해외병원 1턴 무질문 즉시 면책(`ff-core-06`), 간암 제한적 의료기술 `다목` 원문 활성화(`ff-core-09`), 산재 어깨 특약2 `Unknown` 양쪽 분기(`ff-core-10`), `G47.3` `U-Resume` 결론 전환(`ff-core-05`) 확인. (후속 소규모 보강 후보 3건: `ResponseGuardrail` LaTeX 정규식 치환, `CC-05` 제한적 의료기술 조건부 전환, Phase 1 `riderUpdates` 스키마 예시 보강 기록.)
+
+
+
+---
+
+## 2026-12-07 — Round 3 v2 정교화 3종(`CD-09` LaTeX 정제 · `CC-05` 조건부 면책 · Phase 2 시트 조립 후 `Stage 1` 사전 스윕) 구현 및 v1 vs v2 5종 비교 검증 완료
+
+### 주요 변경 내역
+1. **`ResponseGuardrail` 결정론적 LaTeX 정제 (`CD-09`)**:
+   - [ResponseGuardrail.cs](../runtime/src/InterFacer.Core/Engine/ResponseGuardrail.cs): `SanitizeLatexArtifacts()` 신설(`$\rightarrow$`·JSON `\r` 깨짐 → `→`, `\times` → `×`, `\le`/`\ge` → `≤`/`≥`, `$50\%$` → `50%`, 달러 금액 `$100` 보존).
+2. **신의료기술 조건부 면책 전환 (`CC-05`)**:
+   - [INormalizerComponents.cs](../compiler/src/InterFacer.Normalizer/Abstractions/INormalizerComponents.cs), [RuleMarkerExtractor.cs](../compiler/src/InterFacer.Normalizer/Pipeline/RuleMarkerExtractor.cs), [PolicyNormalizationPipeline.cs](../compiler/src/InterFacer.Normalizer/Pipeline/PolicyNormalizationPipeline.cs), [normalization_rules.json](../data/templates/insurance/normalization_rules.json), [golden_queries_kb_silson.json](../compiler/sources/golden_queries_kb_silson.json): `DetermineExclusionMode`가 `parentLeadText`까지 검사하도록 확장하고 외부 규칙에 `"맞지 않게 사용된"` 추가 → `art4-*-3-10-na-to-ra` 3개 조항 `ConditionalWithException` 전환(`79→82개`, `KB 20/20`, `Mini 10/10 PASS`).
+3. **Phase 2 승격 시트 조립 직후 `Stage 1` 사전 스윕 및 프롬프트 보강**:
+   - [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): Phase 1 → Phase 2 승격 시(Fast-Track 제외) `Activate → SheetComposer` 직후 Phase 1 누적 발화 전체를 `Stage 1 Analyzer`로 1회 사전 스윕하여 이미 말한 사실·특약·가입시기를 먼저 반영한 뒤 C# 재평가 후 `Stage 2` 호출.
+   - [stage1_fact_collection.md](../data/prompts/stage1_fact_collection.md) & [stage1_analyzer.md](../data/prompts/stage1_analyzer.md): `riderUpdates` 객체 예시 명시, 기언급 `"비급여"`의 `"미확인(Unknown)"` 꼬리표 금지, 사전 기입 지침 보강.
+
+### 검증 및 v1 vs v2 비교 결과
+- **자동 테스트 & 배포**: `InterFacer.Core.Tests` **`50/50 PASS`**, `runtime/dist/` 재배포 완료(`CLI_EXIT=0`, `INSP_EXIT=0`).
+- **5종 블라인드 v2 재검증 (`logs/testing log/v2/` 15개 파일 저장) 및 비교 분석 ([round3_v1_vs_v2_comparison.md](../testing/round3_v1_vs_v2_comparison.md))**:
+  - **총 대화 턴**: `16턴 → 11턴 (-31.3%)` / **총 LLM 호출**: `33회 → 26회 (-21.2%)` / **총 입력 토큰**: `633,169 → 434,827 (-31.3%)` / **총 처리 시간**: `72.7초 → 51.6초 (-29.0%)`.
+  - **중복 재질문(`급여/비급여`·`특약`)**: `4/5 케이스 → 0/5 케이스 (0건)`, **LaTeX / `\r` 깨짐**: `6건 → 0건`, **`Core-09` 무조건 면책 오판**: 해소.
+
+
+
+---
+
+## 2026-12-07 — 컨트랙트 컴파일러(`InterFacer.Normalizer`) · 스켈레톤 · 미니 예제 · `COMPILE_PROMPT.md` 3-Phase Fact-First & `SlotFocusRules` 완전 동기화
+
+### 작업 배경 및 목적
+- 런타임에 도입된 3-Phase Fact-First(`fact_collection_schema.json`) · `SlotFocusRules` · `ScopeId` 라운드로빈 동점 분배(`RE-05`) · `parentLeadText` 조건부 면책 판별(`CC-05`)을 컴파일러 시뮬레이터·검증기·스켈레톤·지시서에 1:1 동기화하여, 향후 타 계약서/타 도메인 컴파일 시 즉시 동일한 현행 구조로 생성·검증되도록 완결.
+
+### 주요 변경 내역
+1. **컴파일러 C# 동기화 (`compiler/src/InterFacer.Normalizer/`)**:
+   - [NormalizerOptions.cs](../compiler/src/InterFacer.Normalizer/Options/NormalizerOptions.cs), [DomainModels.cs](../compiler/src/InterFacer.Normalizer/Models/DomainModels.cs), [Program.cs](../compiler/src/InterFacer.Normalizer/Program.cs): `SlotFocusRulesConfig` 및 `FactCollectionSchemaDocument` 모델·로더 추가.
+   - [RecallSimulator.cs](../compiler/src/InterFacer.Normalizer/Validation/RecallSimulator.cs): 런타임 `ClauseActivationEngine`과 동일한 `SlotFocusRules`(단일 확정 상호배타 축 `Layer 1/2` 배제 + 특화 면책 게이트) 및 `OrderWithScopeFairTieBreak`(`ScopeId` 라운드로빈) 적용.
+   - [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): `[단락평가 위험]` 검사를 `parentLeadText`까지 확장하고, `slotFocusRules` · `fact_collection_schema.json` 태그 외래 참조 무결성 검증 및 리포트 요약(`SlotFocusRules`, `FactCollectionSchema`) 추가.
+2. **스켈레톤 · 미니 예제 · 시동 지시서 · 문서 동기화**:
+   - [fact_collection_schema.json (스켈레톤)](../compiler/examples/_skeletons/templates/__domain_id__/fact_collection_schema.json) 및 [fact_collection_schema.json (미니 예제)](../compiler/examples/insurance_mini_silson/1_templates_sample/insurance_mini/fact_collection_schema.json) 생성, 양쪽 `normalization_rules.json`에 `slotFocusRules` 추가.
+   - [COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md) (도메인 공통 템플릿 7종 반영), [policy_normalization.md](policy_normalization.md), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md) (영문 enum 표기 제거) 동기화.
+
+### 검증 결과
+- `dotnet build InterFacer.sln`: 경고 0개 · 오류 0개.
+- `kb_personal_silson` 재컴파일: `ExitCode: 0` (`SlotFocusRules` PASS, `FactCollectionSchema` PASS, 골든 **`20/20 (100%)`**).
+- `insurance_mini_silson` 재컴파일: `ExitCode: 0` (`SlotFocusRules` PASS, `FactCollectionSchema` PASS, 골든 **`10/10 (100%)`**).
+- 스켈레톤 JSON 파싱: **`11/11` 유효**, `InterFacer.Core.Tests`: **`50/50 PASS`**.

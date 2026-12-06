@@ -66,11 +66,12 @@ flowchart TB
 
 ```text
 compiler/                                   # [오프라인 컨트랙트 컴파일러 전용 공간]
+├── COMPILE_PROMPT.md                       # [시동 모터 프롬프트] 새 세션에서 PDF 1개와 함께 던져 전 과정을 수행시키는 실행 지시서
 ├── src/InterFacer.Normalizer/              # 6-Stage 약관 정규화 · 시트 매핑 · 메뉴판 컴파일러 C# 본체
 ├── prompts/normalizer_tagger.md            # 정규화 보조 태거 프롬프트 (마스터 템플릿 내 닫힌 집합 선택 강제)
 ├── sources/                                # 순수 약관 원문 입력(source.json) 및 리콜 테스트셋(golden_queries)
 ├── candidates/<domain_id>/                 # 컴파일 시 자동 수집된 미등록 후보 큐 (lexicon_candidates / statute_candidates)
-└── examples/                               # 신규 계약·도메인 작성 정본(SSOT) 가이드 · 스켈레톤 · 시동 프롬프트(COMPILE_PROMPT.md)
+└── examples/                               # 신규 계약·도메인 작성 정본(SSOT) 가이드 · 스켈레톤 · 미니 검증 세트
 
 data/                                       # [실제 런타임 구동에 필요한 100% 정제 완료 데이터 전용 공간]
 ├── prompts/                                # 런타임 상담 전용 프롬프트 (stage0, stage1, stage2/*, disclaimer.txt)
@@ -102,7 +103,7 @@ data/                                       # [실제 런타임 구동에 필요
 
 실운영 데이터(`data/`)와 물리적으로 분리된 `compiler/examples/` 디렉토리에 신규 계약·도메인 작성의 단일 정본(SSOT) 가이드와 시동 프롬프트, 자급자족 미니 검증 세트를 유지한다.
 
-- [compiler/examples/COMPILE_PROMPT.md](../compiler/examples/COMPILE_PROMPT.md): 신규 계약서 PDF를 한 줄 지시로 구간 분할 발췌·컴파일·후보 보고까지 수행시키는 시동 모터 실행 지시서
+- [compiler/COMPILE_PROMPT.md](../compiler/COMPILE_PROMPT.md): 신규 계약서 PDF를 한 줄 지시로 구간 분할 발췌·컴파일·후보 보고까지 수행시키는 시동 모터 실행 지시서
 - [compiler/examples/README.md](../compiler/examples/README.md): 온보딩 순서, 런타임·실데이터 격리 원칙 및 원커맨드 검증 실행법
 - [compiler/examples/AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md): 원문 허용 변환 규칙(`V1~V6`), `zone`/`clauseRole` 결정 트리, 블록 동질성 분할 규칙, 제출 체크리스트 및 오답 반례 10종
 - [compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md](../compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md): 실제 112p 약관 원문 패턴(`P01~P25`) 및 현행 컴파일러 기술 경계(`B01~B16`) 대응 명세
@@ -190,7 +191,7 @@ data/                                       # [실제 런타임 구동에 필요
 }
 ```
 
-### 4.3 자연어 분석 및 시트 조립 흐름 요약
-1. **C# `KeywordTagMatcher` (토큰 0원)**: `active_menu.json`의 `matcherTerms`(단일 명사 + 1글자 어절 경계 검사 + 부정 접두사 `'비'/'미'` 구분)와 `codePatterns`를 선매칭한다.
-2. **Stage 1 API AI**: `stage1_analyzer.md`에 따라 `active_menu.json` 보기 안에서만 관련 주제 `tagId`를 선택하고(긍·부정 발화 구분 없이 관련 주제 선택), 이미 열려 있는 시트 항목의 답변 내용을 서술 기입한다.
-3. **`ActiveMenuWhitelistGuard` + C# `ClauseActivationEngine` + `SheetComposer`**: 메뉴판 밖의 임의 문자열을 차단하고 `implies`를 확장한 뒤, 배타 강제 소거 없이 상위 책갈피 조항들을 ON 하고 해당 조항들의 `requiredFieldIds` 합집합으로 최소 상담 시트를 즉시 조립한다.
+### 4.3 자연어 분석 · 3-Phase Fact-First · `SlotFocusRules` 연동 요약
+1. **도메인 공통 템플릿 7종 검증 (`PolicyPackageValidator`)**: 기존 6종(`master_tag`, `master_lexicon`, `sheet_field`, `master_issue`, `master_statute`, `normalization_rules`)에 더해 **`fact_collection_schema.json`**(Phase 1 기초 사실 3축 + 절대 면책 Fast-Track)과 `normalization_rules.json`의 **`slotFocusRules`**(상호배타 축·특화 면책 게이트)를 컴파일 단계에서 자동 로드하고 마스터 태그 외래 참조 무결성을 검증한다. 또한 `RuleMarkerExtractor`와 `PolicyPackageValidator` 모두 원문(`text`)뿐 아니라 상위 리드문(`parentLeadText`)의 조건부 전제(`"맞지 않게 사용된"` 등)까지 함께 검사한다.
+2. **C# `KeywordTagMatcher` (토큰 0원)**: `active_menu.json`의 `matcherTerms`(단일 명사 + 1글자 어절 경계 검사 + 부정 접두사 `'비'/'미'` 구분)와 `codePatterns`를 선매칭한다.
+3. **런타임·시뮬레이터 1:1 정합 (`ClauseActivationEngine` ↔ `RecallSimulator`)**: `ActiveMenuWhitelistGuard` 화이트리스트 검증과 `implies` 확장 후, `slotFocusRules`(단일 확정 상호배타 축 배제·미언급 특화 면책 게이트) 및 `ScopeId` 라운드로빈 동점 분배(`RE-05`)를 거쳐 상위 책갈피 조항들을 ON 하고 `requiredFieldIds` 합집합으로 최소 상담 시트를 조립한다.

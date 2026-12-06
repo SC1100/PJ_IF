@@ -41,7 +41,7 @@ public interface IStatuteCitationExtractor
 public interface IRuleMarkerExtractor
 {
     IReadOnlyList<string> ExtractKcdCodes(string text);
-    string DetermineExclusionMode(string clauseRole, string verbatimText);
+    string DetermineExclusionMode(string clauseRole, string verbatimText, string? parentLeadText = null);
     string DetermineExclusionScope(string clauseRole, string verbatimText);
 }
 

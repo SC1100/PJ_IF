@@ -128,5 +128,22 @@
     "modelName": "",
     "promptPath": "",
     "timeoutSeconds": 60
+  },
+  "slotFocusRules": {
+    "enabled": true,
+    "mutuallyExclusiveAxisGroups": [
+      [
+        "__MUTUALLY_EXCLUSIVE_AXIS_A__",
+        "__MUTUALLY_EXCLUSIVE_AXIS_B__"
+      ]
+    ],
+    "specialistCoverageExclusionGates": [
+      {
+        "matchInCoverageItem": "__SPECIALIST_COVERAGE_ITEM_SUBSTRING__",
+        "requireAnyTags": [
+          "__REQUIRED_SPECIALIST_TAG__"
+        ]
+      }
+    ]
   }
 }

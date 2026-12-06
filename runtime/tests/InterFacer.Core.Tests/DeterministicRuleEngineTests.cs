@@ -738,6 +738,101 @@ public sealed class DeterministicRuleEngineTests
         Assert.DoesNotContain(riderAct.ActiveClauses, c => c.Clause.ScopeId == "rider_severe_non_covered" && c.Clause.ClauseRole == "Coverage");
     }
 
+    [Fact]
+    public void FactFirstAndSlotFocusRegressions_AxisPruning_SpecialistGates_ScopeFairTieBreak_UnknownBasePin_AndObesityFix()
+    {
+        var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
+        var activationEngine = new ClauseActivationEngine();
+        var engineSettings = new EngineSettings
+        {
+            MaxActiveClauses = 24,
+            MaxActivatedClausesHardCap = 48,
+            EnableLazyRiderResolution = true
+        };
+
+        // 1) CC-06 + SlotFocusRules (Core-06 도쿄 손목 상해):
+        //    - "치료비만"에서 '비만요실금' 오탐 0건
+        //    - 단일 축('상해') 잠금 시 순수 '질병' 조항 및 미언급 '자기공명영상진단' 면책 조항 0건
+        const string tokyoUtterance = "KB개인실손인데 도쿄 여행 중에 넘어져서 손목이 부러져 현지 병원에서 치료비만 80만원 냈어요.";
+        var tokyoLex = matcher.MatchUtterance(tokyoUtterance);
+        Assert.DoesNotContain("비만요실금", tokyoLex);
+
+        var tokyoSheet = ConsultationSheet.CreateNew("sess_ff_core06");
+        ContractCatalogMatcher.InitializeContractContext(tokyoSheet, _kbContract);
+        var tokyoAct = activationEngine.Activate(
+            _kbContract,
+            _kbVersion,
+            tokyoSheet,
+            _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings,
+            tokyoLex,
+            new[] { "상해", "외래", "해외병원" },
+            _insuranceTemplates);
+
+        Assert.Contains(tokyoAct.ActiveClauses, c => c.Clause.ClauseId == "rider_non_severe::art4-injury-3-7");
+        Assert.DoesNotContain(tokyoAct.ActiveClauses, c =>
+            (c.Bookmark.TagLayers.Layer1.Contains("질병") || c.Bookmark.TagLayers.Layer2.Contains("질병")) &&
+            !(c.Bookmark.TagLayers.Layer1.Contains("상해") || c.Bookmark.TagLayers.Layer2.Contains("상해")));
+        Assert.DoesNotContain(tokyoAct.ActiveClauses, c =>
+            string.Equals(c.Clause.ClauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase) &&
+            c.Clause.CoverageItem.Contains("자기공명영상진단", StringComparison.Ordinal));
+
+        // 2) RE-05 (Core-09 간암 산정특례 제한적 의료기술):
+        //    - 동점 구간 ScopeId 라운드로빈 + SlotFocusRules로 rider_severe::art4-disease-3-10-na-to-ra(다목) 확실히 활성화
+        var cancerSheet = ConsultationSheet.CreateNew("sess_ff_core09");
+        ContractCatalogMatcher.InitializeContractContext(cancerSheet, _kbContract);
+        cancerSheet.ContractContext.RiderStates["rider_severe_non_covered"] = RiderSubscriptionState.Subscribed;
+        cancerSheet.ContractContext.RiderStates["rider_non_severe_non_covered"] = RiderSubscriptionState.NotSubscribed;
+        const string cancerUtterance = "간암 산정특례 등록된 상태에서 대학병원 외래로 제한적 의료기술 비급여 시술을 받으려고 해요.";
+        var cancerAct = activationEngine.Activate(
+            _kbContract,
+            _kbVersion,
+            cancerSheet,
+            _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings,
+            matcher.MatchUtterance(cancerUtterance),
+            new[] { "질병", "외래", "비급여", "산정특례중증", "신의료임상" },
+            _insuranceTemplates);
+
+        Assert.Contains(cancerAct.ActiveClauses, c => c.Clause.ClauseId == "rider_severe::art4-disease-3-10-na-to-ra");
+        // CC-05: parentLeadText의 '맞지 않게 사용된' 조건부 전제 반영 -> ConditionalWithException 검증
+        var limitedTechClause = cancerAct.ActiveClauses.Single(c => c.Clause.ClauseId == "rider_severe::art4-disease-3-10-na-to-ra");
+        Assert.Equal(ExclusionModes.ConditionalWithException, limitedTechClause.Bookmark.ExclusionMode);
+
+        // CD-09: ResponseGuardrail 결정론적 LaTeX 정제(JSON \r 깨짐 포함) 검증
+        var sanitized = ResponseGuardrail.SanitizeLatexArtifacts(
+            "가입된 경우 $\\rightarrow$ 청구 가능 / 미가입된 경우 $\rightarrow$ 보상 제외 / 1회 $50\\%$ 한도 (비용 $100)");
+        Assert.DoesNotContain("\\rightarrow", sanitized, StringComparison.Ordinal);
+        Assert.DoesNotContain("\r", sanitized, StringComparison.Ordinal);
+        Assert.Contains("가입된 경우 → 청구 가능", sanitized, StringComparison.Ordinal);
+        Assert.Contains("미가입된 경우 → 보상 제외", sanitized, StringComparison.Ordinal);
+        Assert.Contains("50%", sanitized, StringComparison.Ordinal);
+        Assert.Contains("$100", sanitized, StringComparison.Ordinal);
+
+        // 3) RE-04 (Core-10 특약2 Unknown 시 base::art4bis 자동 보호):
+        var unknownRiderSheet = ConsultationSheet.CreateNew("sess_ff_core10");
+        ContractCatalogMatcher.InitializeContractContext(unknownRiderSheet, _kbContract);
+        unknownRiderSheet.ContractContext.RiderStates["rider_non_severe_non_covered"] = RiderSubscriptionState.Unknown;
+        unknownRiderSheet.Fields.Add(new SheetField
+        {
+            FieldId = "field_severe_disease_status",
+            Title = "산정특례 중증질환",
+            Status = SheetFieldStatus.NotApplicable,
+            RecordedContent = "일반 산재 어깨 부상으로 산정특례 아님"
+        });
+        var unknownRiderAct = activationEngine.Activate(
+            _kbContract,
+            _kbVersion,
+            unknownRiderSheet,
+            _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings,
+            new[] { "상해", "산재자보", "MRI영상", "급여", "비급여" },
+            Array.Empty<string>(),
+            _insuranceTemplates);
+
+        Assert.Contains(unknownRiderAct.ActiveClauses, c => c.Clause.ClauseId == "base::art4bis");
+    }
+
     private sealed class GoldenSuiteDto
     {
         [JsonPropertyName("maxActiveClauses")]

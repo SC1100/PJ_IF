@@ -62,7 +62,7 @@ public sealed class PolicyNormalizationPipeline
         foreach (var clause in clauses)
         {
             clauseToKcd[clause.ClauseId] = _ruleMarkerExtractor.ExtractKcdCodes(clause.Text);
-            clauseToExclusionMode[clause.ClauseId] = _ruleMarkerExtractor.DetermineExclusionMode(clause.ClauseRole, clause.Text);
+            clauseToExclusionMode[clause.ClauseId] = _ruleMarkerExtractor.DetermineExclusionMode(clause.ClauseRole, clause.Text, clause.ParentLeadText);
             clauseToExclusionScope[clause.ClauseId] = _ruleMarkerExtractor.DetermineExclusionScope(clause.ClauseRole, clause.Text);
         }
 

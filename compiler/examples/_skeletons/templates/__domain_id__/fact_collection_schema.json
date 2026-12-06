@@ -1,0 +1,38 @@
+{
+  "_comment": "신규 도메인 Phase 1(FactCollection) 기초 사실 수집 스키마 및 절대 면책 Fast-Track 스켈레톤. fastTrackExclusions[].triggerTags는 반드시 master_tag_template.json에 등록된 tagId여야 합니다.",
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "Phase 1에서 약관 원문 로딩 없이 먼저 수집할 기초 뼈대 사실 및 여지없는 절대 면책 Fast-Track 규칙",
+  "requiredFacts": [
+    {
+      "factKey": "__PRIMARY_FACT_KEY_1__",
+      "title": "__PRIMARY_FACT_TITLE_1__",
+      "guide": "__PRIMARY_FACT_COLLECTION_GUIDE_1__",
+      "questionHint": "__EVERYDAY_QUESTION_HINT_1__"
+    },
+    {
+      "factKey": "__PRIMARY_FACT_KEY_2__",
+      "title": "__PRIMARY_FACT_TITLE_2__",
+      "guide": "__PRIMARY_FACT_COLLECTION_GUIDE_2__",
+      "questionHint": "__EVERYDAY_QUESTION_HINT_2__"
+    },
+    {
+      "factKey": "__PRIMARY_FACT_KEY_3__",
+      "title": "__PRIMARY_FACT_TITLE_3__",
+      "guide": "__PRIMARY_FACT_COLLECTION_GUIDE_3__",
+      "questionHint": "__EVERYDAY_QUESTION_HINT_3__"
+    }
+  ],
+  "fastTrackExclusions": [
+    {
+      "ruleId": "__FAST_TRACK_RULE_ID__",
+      "title": "__FAST_TRACK_EXCLUSION_TITLE__",
+      "description": "__UNCONDITIONAL_STANDALONE_EXCLUSION_DESCRIPTION__",
+      "triggerTags": [
+        "__L3_EXCLUSION_TAG__"
+      ],
+      "skipRemainingFacts": true,
+      "forceImmediateBriefing": true
+    }
+  ]
+}

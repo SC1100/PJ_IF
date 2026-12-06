@@ -162,6 +162,72 @@ public sealed class PromptBlockComposer
         return messages;
     }
 
+    public IReadOnlyList<LlmChatMessage> BuildFactCollectionMessages(
+        ConsultationSheet sheet,
+        ContractPolicyPackage contract,
+        DomainMasterTemplates templates,
+        string utteranceToAnalyze,
+        bool isMergedContextGatheringTurn)
+    {
+        var templatePath = !string.IsNullOrWhiteSpace(_settings.Engine.FactCollectionPromptPath)
+            ? _settings.Engine.FactCollectionPromptPath
+            : "data/prompts/stage1_fact_collection.md";
+
+        var schemaJson = templates.FactCollectionSchema is not null
+            ? JsonSerializer.Serialize(templates.FactCollectionSchema, PromptJsonOptions)
+            : "{}";
+        var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(contract.ActiveMenu);
+
+        var rawTemplate = _promptProvider.LoadPrompt(templatePath);
+        var systemPrompt = rawTemplate
+            .Replace("{{FACT_COLLECTION_SCHEMA_JSON}}", schemaJson)
+            .Replace("{{ACTIVE_CONTRACT_MENU_JSON}}", compactMenuJson);
+
+        var messages = new List<LlmChatMessage>
+        {
+            LlmChatMessage.System(systemPrompt)
+        };
+
+        AppendRecentHistory(messages, sheet);
+
+        var availableRiders = contract.Manifest.Scopes
+            .Where(s => !s.IsMandatory)
+            .Select(s => new
+            {
+                scopeId = s.ScopeId,
+                displayName = s.DisplayName,
+                currentState = sheet.ContractContext.RiderStates.TryGetValue(s.ScopeId, out var st)
+                    ? st.ToString()
+                    : RiderSubscriptionState.Unasked.ToString()
+            });
+
+        var payload = new
+        {
+            userGoal = sheet.UserGoal,
+            situationSummary = sheet.SituationSummary,
+            contract = new
+            {
+                contractGroupId = contract.ContractGroupId,
+                displayName = contract.Manifest.DisplayName,
+                confirmedSubscriptionDate = sheet.ContractContext.ConfirmedSubscriptionDate,
+                availableRiders
+            },
+            collectedFacts = sheet.CollectedFacts
+        };
+
+        var sb = new StringBuilder();
+        sb.AppendLine("## 현재 기초 사실 수집 상태 (`[FACT_COLLECTION_STATE]`)");
+        sb.AppendLine(JsonSerializer.Serialize(payload, PromptJsonOptions));
+        sb.AppendLine();
+        sb.AppendLine(isMergedContextGatheringTurn
+            ? "## 분석 대상 이용자 누적 발화 (초반 상황 수집 + 계약 확정 통합 컨텍스트)"
+            : "## 분석 대상 이용자 최신 발화");
+        sb.AppendLine(utteranceToAnalyze);
+
+        messages.Add(LlmChatMessage.User(sb.ToString().TrimEnd()));
+        return messages;
+    }
+
     public IReadOnlyList<LlmChatMessage> BuildStage2Messages(
         ConsultationSheet sheet,
         ContractPolicyPackage contract,
@@ -252,10 +318,25 @@ public sealed class PromptBlockComposer
             displayName = contract.ScopesById.TryGetValue(scopeId, out var def) ? def.DisplayName : scopeId
         });
 
+        var suppressedForUnknown = ScopePrerequisiteEvaluator.GetSuppressedScopeViolatedFieldIds(
+            contract,
+            sheet,
+            null);
+
+        var unknownRiderScopes = sheet.ContractContext.RiderStates
+            .Where(kvp => kvp.Value == RiderSubscriptionState.Unknown && !suppressedForUnknown.ContainsKey(kvp.Key))
+            .Select(kvp => new
+            {
+                scopeId = kvp.Key,
+                displayName = contract.ScopesById.TryGetValue(kvp.Key, out var def) ? def.DisplayName : kvp.Key
+            })
+            .ToList();
+
         var sheetPayload = new
         {
             userGoal = sheet.UserGoal,
             situationSummary = sheet.SituationSummary,
+            collectedFacts = sheet.CollectedFacts.HasAnyData ? sheet.CollectedFacts : null,
             contractContext = new
             {
                 contractGroupId = contract.ContractGroupId,
@@ -306,6 +387,7 @@ public sealed class PromptBlockComposer
             }),
             requireRiderResolution = directive.RequireRiderResolution,
             pendingRiderScopes,
+            unknownRiderScopes,
             conflictFieldIds = directive.ConflictFieldIds,
             pendingFieldIds = directive.PendingFieldIds,
             decisiveUnknownFieldIds = directive.DecisiveUnknownFieldIds,
