@@ -1,0 +1,177 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-03 02:35:38)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-02-35-38.log
+  Main Log     : D:\PJ_IF\logs\20261203-02-35-38.log
+================================================================
+
+[02:35:38.853] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_023538_b8423a
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[02:35:57.879] [Turn 1] 사용자 입력: KB개인실손 보험(중증·비중증 특약 다 있음) 가입자인데요, 어제 가슴이 조이듯 아파서 대학병원 외래로 잠깐...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_023538_b8423a
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <대학병원 외래 진료, 검사 및 간병인 비용, 진단서 발급비의 보험금 청구 가능 여부 확인>
+  상황 요약 : <가슴 통증으로 대학병원 외래 방문하여 진료 및 검사를 받았으며, 입원은 하지 않음. 병원비 외에 간병인 비용과 진단서 발급비가 발생한 상황임.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Subscribed>, <rider_non_severe_non_covered=Subscribed>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <입원>, <통원>, <검사촬영>, <부대비진료비용>, <계약특칙>, <산정특례중증>, <비중증>, <질병>
+  활성 조항 : <26개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (6개)]
+  - <[Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <입원하지 않고 외래 진료 및 검사 후 즉시 귀가함.>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <가슴 통증(조이는 느낌) 증상으로 대학병원 외래 방문하여 진료 및 검사 받음.>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 없이 대학병원 외래 방문하여 진료 및 검사만 받은 통원 치료임.>
+  - <[Filled] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs) [면책감지]>
+      내용: <청구 항목에 일일 간병인 비용과 진단서 발급비가 포함되어 있음.>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-2to4)>
+=====================================================
+
+[02:36:31.172] [Turn 2] 사용자 입력: 아, 영수증에는 급여 항목이랑 비급여 항목 둘 다 찍혀 있어요! 그리고 죄송해요, 제가 어제 너무 정신이 없...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_023538_b8423a
+  현재 상태 : ActiveExploration
+  상담 목적 : <대학병원 응급실 진료, 검사(MRI 등) 및 부대비용의 보험금 청구 가능 여부 확인>
+  상황 요약 : <가슴 통증으로 대학병원 응급실에 내원하여 협심증 진단을 받았으며, 산정특례 중증 대상으로 등록됨. 응급 처치 후 약 5시간 동안 관찰 후 퇴실하였으며, 피검사와 비급여 포함 심장 MRI 촬영을 진행함. 영수증상 급여와 비급여 항목이 모두 발생함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 통원, 검사촬영, 부대비진료비용, 계약특칙, 산정특례중증, 비중증, 질병, <외과처치>, <급여>, <비급여>, <응급진료>, <MRI영상>
+  활성 조항 : <39개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (11개)]
+  - <[Conflict]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원하지 않고 외래 진료 및 검사 후 즉시 귀가함.
+      충돌: <응급실 내원 후 병실 침대에서 약 5시간 동안 관찰 후 퇴실함 (6시간 미만 체류).>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <가슴 통증(조이는 느낌) 증상으로 대학병원 응급실 방문하여 협심증 진단 및 산정특례 중증 등록됨.>
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <영수증상 급여 항목과 비급여 항목이 모두 발생함.>
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <대학병원 응급실 방문하여 진료 및 피검사, 심장 MRI 촬영(비급여 포함)을 받음.>
+  - [Filled] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs) [면책감지]
+      내용: 청구 항목에 일일 간병인 비용과 진단서 발급비가 포함되어 있음.
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+  - <[Pending] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Pending] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)>
+
+[포착된 실무 쟁점 (4개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-2to4)
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)>
+  - <상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_severe::art4-disease-3-9)>
+=====================================================
+
+[02:37:09.929] [Turn 3] 사용자 입력: 네, 맞아요! 처음에 제가 경황이 없어서 잘못 말했는데, 대학병원 응급실로 가서 병실 침대에 5시간 정도 누...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_023538_b8423a
+  현재 상태 : ActiveExploration
+  상담 목적 : 대학병원 응급실 진료, 검사(MRI 등) 및 부대비용의 보험금 청구 가능 여부 확인
+  상황 요약 : <가슴 통증으로 대학병원 응급실에 내원하여 협심증 진단을 받았으며, 산정특례 중증 대상으로 등록됨. 응급 처치 후 병실 침대에서 약 5시간 동안 관찰 후 퇴실하였으며(6시간 미만), 피검사와 비급여 포함 심장 MRI 촬영을 진행함. 영수증상 급여와 비급여 항목이 모두 발생함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 통원, 검사촬영, 부대비진료비용, 계약특칙, 산정특례중증, 비중증, 질병, 외과처치, 급여, 비급여, 응급진료, MRI영상
+  활성 조항 : <40개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (11개)]
+  - <[Filled]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <대학병원 응급실 내원 후 병실 침대에서 약 5시간 동안 의사 관찰 후 퇴실함 (6시간 미만 체류로 입원 처리 여부 확인 필요).>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 가슴 통증(조이는 느낌) 증상으로 대학병원 응급실 방문하여 협심증 진단 및 산정특례 중증 등록됨.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 영수증상 급여 항목과 비급여 항목이 모두 발생함.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 대학병원 응급실 방문하여 진료 및 피검사, 심장 MRI 촬영(비급여 포함)을 받음.
+  - [Filled] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs) [면책감지]
+      내용: 청구 항목에 일일 간병인 비용과 진단서 발급비가 포함되어 있음.
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[Filled]> 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: <피검사 및 심장 MRI 촬영(비급여 포함)을 진행함.>
+  - <[NotApplicable]> 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: <수술이나 시술, 장기이식 등의 내역이 확인되지 않음.>
+  - <[NotApplicable]> 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <근골격계 이학요법(도수·충격파 등) 치료 내역이 없음.>
+  - <[Filled]> 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <협심증 진단으로 산정특례 중증 대상으로 등록되어 치료를 받음.>
+  - [Pending] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)
+
+[포착된 실무 쟁점 (4개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-2to4)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_severe::art4-disease-3-9)
+=====================================================
+
+[02:37:54.959] [Turn 4] 사용자 입력: 네, 갑자기 가슴이 심하게 조이듯 아프고 숨이 차서 급하게 들어갔고 도착해서 바로 응급 처치까지 받았고 협심...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_023538_b8423a
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 대학병원 응급실 진료, 검사(MRI 등) 및 부대비용의 보험금 청구 가능 여부 확인
+  상황 요약 : <가슴 통증 및 호흡곤란으로 대학병원 응급실에 내원하여 응급 처치를 받았으며, 협심증 진단으로 산정특례 중증 대상으로 등록됨. 응급실 내 5시간 관찰 후 퇴실하였고, 피검사와 비급여 심장 MRI 촬영을 진행함. 급여/비급여 비용이 모두 발생했으며, 산재/자보 처리 없이 본인 카드로 결제함. 2026년 6월에 보험 가입함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 통원, 검사촬영, 부대비진료비용, 계약특칙, 산정특례중증, 비중증, 질병, 외과처치, 급여, 비급여, 응급진료, MRI영상, <산재자보>
+  활성 조항 : <48개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 대학병원 응급실 내원 후 병실 침대에서 약 5시간 동안 의사 관찰 후 퇴실함 (6시간 미만 체류로 입원 처리 여부 확인 필요).
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 가슴 통증(조이는 느낌) 증상으로 대학병원 응급실 방문하여 협심증 진단 및 산정특례 중증 등록됨.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 영수증상 급여 항목과 비급여 항목이 모두 발생함.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 대학병원 응급실 방문하여 진료 및 피검사, 심장 MRI 촬영(비급여 포함)을 받음.
+  - [Filled] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs) [면책감지]
+      내용: 청구 항목에 일일 간병인 비용과 진단서 발급비가 포함되어 있음.
+  - <[Filled]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <건강보험 가입자이며, 산재보험 및 자동차보험 처리 없이 본인 직접 결제함.>
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 피검사 및 심장 MRI 촬영(비급여 포함)을 진행함.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술, 장기이식 등의 내역이 확인되지 않음.
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 근골격계 이학요법(도수·충격파 등) 치료 내역이 없음.
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 협심증 진단으로 산정특례 중증 대상으로 등록되어 치료를 받음.
+  - <[Filled]> 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)
+      내용: <가슴 통증 및 호흡곤란으로 급하게 내원하여 즉시 응급 처치를 받았으며, 협심증 진단을 받은 응급 환자 분류 대상임.>
+  - <[Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 의료기관 이용자이며, 산재보험이나 자동차보험 처리 없이 본인 카드로 전액 직접 결제함.>
+
+[포착된 실무 쟁점 (4개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art3-disease-2to4)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_severe::art2-injection)
+  - 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_severe::art4-disease-3-9)
+=====================================================
+
+================================================================
+[02:38:22.064] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

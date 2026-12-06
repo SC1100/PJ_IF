@@ -1,0 +1,91 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-03 20:26:44)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-20-26-44.log
+  Main Log     : D:\PJ_IF\logs\20261203-20-26-44.log
+================================================================
+
+[20:26:44.243] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202644_a49f4d
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[20:27:03.030] [Turn 1] 사용자 입력: KB개인실손 보험에 중증·비중증 특약 둘 다 가입돼 있는데요, 제가 유방암 수술하고 항암 끝나서 완전관해 판...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202644_a49f4d
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <유방암 추적관찰 중 비급여 호르몬제 처방 및 유방재건술 입원 치료의 실손 보상 여부 확인>
+  상황 요약 : <유방암 수술 및 항암 치료 후 완전관해 판정을 받고 추적관찰 중인 상태임. 재발방지 목적의 비급여 호르몬제를 처방받았으며, 향후 입원하여 유방재건술을 받을 예정임. 중증 및 비중증 비급여 특약에 모두 가입되어 있다고 밝힘.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Subscribed>, <rider_non_severe_non_covered=Subscribed>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <입원>, <약제투여>, <외과처치>, <계약특칙>, <비급여>, <산정특례중증>, <비중증>, <영양비타민호르몬>, <유방재건성형>
+  활성 조항 : <40개>
+  단락 결격 : <단서 보호 차단>
+
+[상담 시트 항목 (7개)]
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]>
+      내용: <유방암 재발 방지 목적으로 비급여 호르몬제를 처방받음.>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <유방암 수술 및 항암 치료 후 완전관해 판정을 받고 현재 추적관찰 중인 상태임.>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <유방암(산정특례 대상 질환) 진단 및 치료 이력이 있으며, 현재 추적관찰 및 재발방지 치료 단계임.>
+  - <[Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <유방암으로 절제한 부위에 대해 유방재건술을 받을 예정임.>
+
+[포착된 실무 쟁점 (4개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-injection)>
+  - <외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계 (issue_cosmetic_vs_functional <- rider_non_severe::art4-common-2-ah)>
+=====================================================
+
+[20:27:41.953] [Turn 2] 사용자 입력: 네, 호르몬제는 영수증에 비급여 항목으로 되어 있고요. 유방재건술은 3일 정도 입원할 예정인데, 1인실 같은...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202644_a49f4d
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 유방암 추적관찰 중 비급여 호르몬제 처방 및 유방재건술 입원 치료의 실손 보상 여부 확인
+  상황 요약 : <유방암 완전관해 후 추적관찰 중이며, 비급여 항목의 호르몬제를 처방받음. 유방재건술을 위해 3일간 일반 병실로 입원할 예정임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 약제투여, 외과처치, 계약특칙, 비급여, 산정특례중증, 비중증, 영양비타민호르몬, 유방재건성형, <상급병실>
+  활성 조항 : <41개>
+  단락 결격 : <해당없음>
+
+[상담 시트 항목 (7개)]
+  - <[Filled]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <유방재건술을 위해 3일간 입원 예정이며, 상급병실 이용 계획 없이 일반 병실을 이용할 예정임.>
+  - [Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]
+      내용: 유방암 재발 방지 목적으로 비급여 호르몬제를 처방받음.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 유방암 수술 및 항암 치료 후 완전관해 판정을 받고 현재 추적관찰 중인 상태임.
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <처방받은 호르몬제가 영수증상 비급여 항목으로 확인됨.>
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <추적관찰을 위해 외래 방문하여 비급여 호르몬제를 처방받아 약국에서 조제함.>
+  - [Filled] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 유방암(산정특례 대상 질환) 진단 및 치료 이력이 있으며, 현재 추적관찰 및 재발방지 치료 단계임.
+  - [Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 유방암으로 절제한 부위에 대해 유방재건술을 받을 예정임.
+
+[포착된 실무 쟁점 (4개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_non_severe::art2-injection)
+  - 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-injection)
+  - 외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계 (issue_cosmetic_vs_functional <- rider_non_severe::art4-common-2-ah)
+=====================================================
+
+================================================================
+[20:28:25.719] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

@@ -254,7 +254,7 @@ public sealed class DeterministicRuleEngineTests
                 {
                     new SheetFieldUpdateInput
                     {
-                        FieldId = "field_institution_and_special_exclusion",
+                        FieldId = "field_other_insurance_and_overseas",
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "미국 현지 해외병원에서 진료받음",
                         TriggersExclusion = true,
@@ -296,7 +296,7 @@ public sealed class DeterministicRuleEngineTests
                 {
                     new SheetFieldUpdateInput
                     {
-                        FieldId = "field_institution_and_special_exclusion",
+                        FieldId = "field_non_medical_incidental_costs",
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "입원 기간 간병인 비용 발생",
                         TriggersExclusion = true,
@@ -431,7 +431,7 @@ public sealed class DeterministicRuleEngineTests
         var sheet = ConsultationSheet.CreateNew("sess_conflict");
         sheet.Fields.Add(new SheetField
         {
-            FieldId = "field_institution_and_special_exclusion",
+            FieldId = "field_other_insurance_and_overseas",
             Title = "방문 의료기관 성격",
             SourceClauseIds = new List<string> { "rider_severe::art4-disease-3-8" },
             Status = SheetFieldStatus.Filled,
@@ -459,7 +459,7 @@ public sealed class DeterministicRuleEngineTests
                 {
                     new SheetFieldUpdateInput
                     {
-                        FieldId = "field_institution_and_special_exclusion",
+                        FieldId = "field_other_insurance_and_overseas",
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "국내 서울 소재 대학병원 외래 진료"
                     }
@@ -481,7 +481,7 @@ public sealed class DeterministicRuleEngineTests
                 {
                     new SheetFieldUpdateInput
                     {
-                        FieldId = "field_institution_and_special_exclusion",
+                        FieldId = "field_other_insurance_and_overseas",
                         Status = SheetFieldStatus.Conflict,
                         ConflictingContent = "사실 해외 출장 중 일본 병원에서 진료받음",
                         TriggersExclusion = true,
@@ -509,7 +509,7 @@ public sealed class DeterministicRuleEngineTests
                 {
                     new SheetFieldUpdateInput
                     {
-                        FieldId = "field_institution_and_special_exclusion",
+                        FieldId = "field_other_insurance_and_overseas",
                         Status = SheetFieldStatus.Filled,
                         RecordedContent = "국내 서울 소재 대학병원 외래 진료 확정",
                         TriggersExclusion = false
@@ -641,6 +641,101 @@ public sealed class DeterministicRuleEngineTests
         Assert.Contains(turn4Act.ActiveClauses, c => c.Clause.ScopeId == "rider_severe_non_covered");
         Assert.Contains("rider_severe_non_covered", turn4Scan.PendingRiderScopeIds);
         Assert.Contains("rider_non_severe_non_covered", turn4Scan.PendingRiderScopeIds);
+    }
+
+    [Fact]
+    public void PilotRound1Regressions_EmergencyLayer3_NotSubscribedBaseRouting_AndSubscribedDefinitionPreservation()
+    {
+        var matcher = new KeywordTagMatcher(_kbContract.ActiveMenu);
+        var activationEngine = new ClauseActivationEngine();
+        var sheetComposer = new SheetComposer();
+        var evaluator = new SheetRuleEvaluator();
+        var scanner = new VersionAndRiderScanner();
+        var engineSettings = new EngineSettings
+        {
+            MaxActiveClauses = 24,
+            MaxActivatedClausesHardCap = 48,
+            EnableLazyRiderResolution = true
+        };
+
+        // 1) CC-01 + CC-03: 협심증 산정특례 대학병원 응급실 + 심장 MRI + 간병비 발화에서
+        //    응급진료(Layer 3) 기반 rider_severe::art4-disease-3-9 및 issue_emergency_status가 확실히 활성화되고,
+        //    주사 미언급 시 field_medication_injection_purpose는 조립되지 않아야 함.
+        var erSheet = ConsultationSheet.CreateNew("sess_pilot_er");
+        ContractCatalogMatcher.InitializeContractContext(erSheet, _kbContract);
+        erSheet.ContractContext.RiderStates["rider_severe_non_covered"] = RiderSubscriptionState.Subscribed;
+        erSheet.ContractContext.RiderStates["rider_non_severe_non_covered"] = RiderSubscriptionState.Subscribed;
+
+        const string erUtterance = "KB개인실손 특약 다 있고요, 협심증 산정특례로 대학병원 응급실 가서 심장 MRI 찍고 병실 5시간 있었고 간병비랑 진단서 발급비도 냈어요.";
+        var erAct = activationEngine.Activate(
+            _kbContract, _kbVersion, erSheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings,
+            matcher.MatchUtterance(erUtterance),
+            new[] { "응급진료", "MRI영상", "산정특례중증", "비급여", "질병", "부대비진료비용" },
+            _insuranceTemplates);
+        sheetComposer.Compose(erSheet, erAct.ActiveClauses, _insuranceTemplates);
+        evaluator.Evaluate(erSheet, erAct.ActiveClauses, scanner.Scan(_kbContract, erSheet, erAct.ActiveClauses, engineSettings), _insuranceTemplates, engineSettings);
+
+        Assert.Contains(erAct.ActiveClauses, c => c.Clause.ClauseId == "rider_severe::art4-disease-3-9");
+        Assert.Contains(erSheet.Fields, f => f.FieldId == "field_emergency_room_status");
+        Assert.Contains(erSheet.Fields, f => f.FieldId == "field_non_medical_incidental_costs");
+        Assert.DoesNotContain(erSheet.Fields, f => f.FieldId == "field_medication_injection_purpose");
+        Assert.Contains(erSheet.DetectedIssues, i => i.IssueId == "issue_emergency_status");
+
+        // 2) CC-04: 응급실 언급 없는 종합건강검진 내시경 질의에서 art4-mri-4-9 및 issue_emergency_status 미혼입 검증
+        var checkupSheet = ConsultationSheet.CreateNew("sess_pilot_checkup");
+        ContractCatalogMatcher.InitializeContractContext(checkupSheet, _kbContract);
+        const string checkupUtterance = "KB개인실손 가입자인데 종합건강검진 내시경 중에 작은 혹이 보여서 떼어내고 조직검사했어요.";
+        var checkupAct = activationEngine.Activate(
+            _kbContract, _kbVersion, checkupSheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings,
+            matcher.MatchUtterance(checkupUtterance),
+            new[] { "예방검진목적", "외과처치", "검사촬영" },
+            _insuranceTemplates);
+        sheetComposer.Compose(checkupSheet, checkupAct.ActiveClauses, _insuranceTemplates);
+        evaluator.Evaluate(checkupSheet, checkupAct.ActiveClauses, scanner.Scan(_kbContract, checkupSheet, checkupAct.ActiveClauses, engineSettings), _insuranceTemplates, engineSettings);
+
+        Assert.DoesNotContain(checkupAct.ActiveClauses, c => c.Clause.ClauseId == "rider_non_severe::art4-mri-4-9");
+        Assert.DoesNotContain(checkupSheet.Fields, f => f.FieldId == "field_emergency_room_status");
+        Assert.DoesNotContain(checkupSheet.DetectedIssues, i => i.IssueId == "issue_emergency_status");
+
+        // 3) RE-02 + RE-03: 특약2 미가입(NotSubscribed) + 특약1 가입(Subscribed) + 일반 허리 염좌(NotApplicable)일 때:
+        //    - 구형 rider_non_severe TriggeredExclusionClauseIds 정리
+        //    - 기본형 비급여 미보장 근거 조항(base::art4bis) 자동 활성화
+        //    - 가입된 특약1의 비해당 근거 정의 조항(rider_severe::art2-severe-disease) 보존
+        var riderSheet = ConsultationSheet.CreateNew("sess_pilot_riders");
+        ContractCatalogMatcher.InitializeContractContext(riderSheet, _kbContract);
+        riderSheet.ContractContext.RiderStates["rider_severe_non_covered"] = RiderSubscriptionState.Subscribed;
+        riderSheet.ContractContext.RiderStates["rider_non_severe_non_covered"] = RiderSubscriptionState.NotSubscribed;
+        riderSheet.ActivatedTags = new List<string> { "재활물리치료", "도수충격파증식", "통원", "상해", "급여", "비급여" };
+        riderSheet.Fields.Add(new SheetField
+        {
+            FieldId = "field_severe_disease_status",
+            Title = "산정특례 중증질환",
+            Status = SheetFieldStatus.NotApplicable,
+            RecordedContent = "허리 염좌는 일반 상병으로 산정특례 비해당"
+        });
+        riderSheet.Fields.Add(new SheetField
+        {
+            FieldId = "field_rehab_musculoskeletal",
+            Title = "도수치료 내역",
+            Status = SheetFieldStatus.Filled,
+            RecordedContent = "비급여 도수치료 시행",
+            TriggersExclusion = true,
+            TriggeredExclusionClauseIds = new List<string> { "rider_non_severe::art4-injury-3-16" }
+        });
+
+        var riderAct = activationEngine.Activate(
+            _kbContract, _kbVersion, riderSheet, _insuranceTemplates.NormalizationRules.Scoring,
+            engineSettings, Array.Empty<string>(), Array.Empty<string>(), _insuranceTemplates);
+
+        var rehabField = riderSheet.Fields.Single(f => f.FieldId == "field_rehab_musculoskeletal");
+        Assert.Empty(rehabField.TriggeredExclusionClauseIds);
+        Assert.False(rehabField.TriggersExclusion);
+        Assert.Contains(riderAct.ActiveClauses, c => c.Clause.ClauseId == "base::art4bis");
+        Assert.Contains(riderAct.ActiveClauses, c => c.Clause.ClauseId == "rider_severe::art2-severe-disease");
+        Assert.DoesNotContain(riderAct.ActiveClauses, c => c.Clause.ScopeId == "rider_non_severe_non_covered");
+        Assert.DoesNotContain(riderAct.ActiveClauses, c => c.Clause.ScopeId == "rider_severe_non_covered" && c.Clause.ClauseRole == "Coverage");
     }
 
     private sealed class GoldenSuiteDto

@@ -782,3 +782,44 @@
 3. [runtime engine feedback.md](../testing/feedback/runtime%20engine%20feedback.md) (`runtime/src/InterFacer.Core/` C# 결정론적 엔진 층 — 총 3건 `RE-01 ~ RE-03`):
    - 직전 AI 확인 질문에 대한 단순 부정 답변 단어가 `KeywordTagMatcher`를 통해 Layer 3 고득점 태그를 역점화하는 현상(`RE-01`), `NotSubscribed` 스코프 제거 시 `base::art4bis` 공급 및 기존 `triggeredExclusionClauseIds` 가드레일 충돌 정리(`RE-02`), 동일 턴 `ReadyForBriefing` 전환 시 `rider_severe` 조항 일괄 증발(`RE-03`).
 - 모든 항목에 해당 현상이 관측된 `Main Log` · `Sheet Log` · `JSONL` · `Session JSON` 파일 링크 및 정확한 턴·라인 위치를 함께 명기함.
+
+
+---
+
+## 2026-12-03 — Pilot Round 1 3대 층위 피드백 13건 수정 · 재컴파일 · 재배포 및 Round 1.5 Before/After 블라인드 재검증 완료
+
+### 주요 수정 내역
+1. **Contract Compiler & 도메인 템플릿 (`CC-01 ~ CC-04`)**:
+   - [master_tag_template.json](../data/templates/insurance/master_tag_template.json): `응급진료`를 `Layer 1 → Layer 3`로 승격(`CC-01`, `CC-04` 동시 해결).
+   - [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json): `계약특칙.policySignals`의 `"용어의 뜻은"` → `"용어의 뜻은 <붙임1>"` 정밀화로 `art2-injection`/`art2-musculo` 오태깅 제거(`CC-03`).
+   - [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json) & [master_issue_template.json](../data/templates/insurance/master_issue_template.json): `field_institution_and_special_exclusion`을 3개 항목(`field_emergency_room_status`, `field_non_medical_incidental_costs`, `field_other_insurance_and_overseas`)으로 분리(`12→14종`, `CC-02`) 및 `issue_emergency_status.governingFieldId` 동기화.
+   - `InterFacer.Normalizer` 재컴파일: `kb_personal_silson` (`349/349` 무변형, 골든 **`20/20 PASS`**) 및 `insurance_mini_silson` (**`10/10 PASS`**) `ExitCode: 0`.
+2. **Runtime Engine (`RE-01 ~ RE-03`)**:
+   - [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs) & [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): `SheetFieldTemplateItem.TriggerAnyTags` 바인딩 및 2턴 이후 Stage 1이 `NotApplicable`로 닫은 항목 전용 트리거 태그의 신규 `ActivatedTags` 역점화 차단(`RE-01`).
+   - [ScopePrerequisiteEvaluator.cs](../runtime/src/InterFacer.Core/Engine/ScopePrerequisiteEvaluator.cs) & [ClauseActivationEngine.cs](../runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs): `NotSubscribed` 구형 `TriggeredExclusionClauseIds` 정리 + 적용 가능 선택특약이 없을 때 필수 계약 라우팅 면책 조항(`base::art4bis`) 자동 보호(`RE-02`) + `Subscribed` 특약의 전제조건 미충족 시 해당 `Definition` 조항(`rider_severe::art2-severe-disease` 등) 인용 보존(`RE-03`).
+   - 회귀 단위 테스트 2건 추가(`DeterministicRuleEngineTests`, `TurnOrchestratorE2ETests`).
+3. **Chat Design (`CD-01 ~ CD-06`)**:
+   - [stage1_analyzer.md](../data/prompts/stage1_analyzer.md), [00_common_rules.md](../data/prompts/stage2/00_common_rules.md), [mode_questionize.md](../data/prompts/stage2/mode_questionize.md), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md): 복합 특약 전수 추출, 기언급 사실 재질문 금지, 문맥 무관 항목 적극 `NotApplicable`, 종료 예고 상투어 금지, 미가입 특약 역추측 금지, 무번호 브리핑 소제목 반영.
+
+### 검증 결과
+- **빌드 & 자동 테스트**: `dotnet build InterFacer.sln` 경고·오류 0개 / `dotnet test InterFacer.sln` **`48 / 48 통과 (100%)`** / `runtime/publish.ps1` 단일 실행 파일 재배포 완료.
+- **Pilot Round 1.5 라이브 블라인드 재검증 (`retest-1~3`, `Gemini 4 Neon High`, `fresh`)**:
+  - 로그: `20261203-02-34-23` (`retest-1`, 4턴→**3턴**), `20261203-02-35-01` (`retest-2`, 4턴→**2턴**, 가드레일 차단 2→**0건**, `base::art4bis` + `rider_severe::art2-severe-disease` 정상 첨부), `20261203-02-35-38` (`retest-3`, 응급관리료 정상 안내·영양제 오질문 0건·무번호 소제목 정상).
+  - 총 13건 중 **12건 `[RESOLVED]`**, 1건(`CD-01`) `[PARTIAL]` — 상세 비교표: [pilot_round1_5_retest_report.md](../testing/pilot_round1_5_retest_report.md).
+
+
+---
+
+## 2026-12-03 — Core Round 2 확장 블라인드 테스트 (`Core-04 ~ Core-10`) 실행 및 3층위 피드백 분류
+
+### 작업 목적 및 수행 내용
+- Pilot Round 1.5 수정·재배포 빌드(`runtime/dist/InterFacer.Cli.exe`, 단위 테스트 `48/48 PASS`)를 대상으로 4축 케이스 매트릭스의 잔여 코어 7개 시나리오(`Core-04 ~ Core-10`)에 대한 출제·채점 기준서([core_round2_cases.md](file:///d:/PJ_IF/testing/core_round2_cases.md))를 작성하고, 신규 블라인드 `fresh` 워커 7기(`core-04`~`core-10`, `Gemini 4 Neon (High)`)를 시차 순차 실행하여 실사용 검증 수행.
+- 생성된 7개 세션 로그 4종(`20261203-20-25-47` ~ `20261203-20-27-10`)을 전수 감사하여 종합 채점 리포트([core_round2_report.md](file:///d:/PJ_IF/testing/core_round2_report.md))를 작성하고, 발견된 11건의 신규 이슈를 책임 층위별 피드백 트래커에 분리 등록.
+
+### 핵심 결과 요약
+- **통과/강점 (`5 PASS / 1 WARN / 1 FAIL`, 최종 브리핑 Guardrail 차단 `0/8건`)**:
+  - `Core-04` (`R-None` 기본형 단독 `base::art4bis` 분리, 3턴 PASS), `Core-05` (**`U-Resume` 최종 브리핑 직후 진단서 `G47.3` 추가 입력 → 1턴 즉시 확정 재브리핑 완벽 동작**, PASS), `Core-06` (**`U-OneShot` + `StrictShortCircuit` 1턴 즉시 단락**, PASS), `Core-07` (폐암 한방병원 급여/양방 의사/한의사 3분할 판별, PASS), `Core-08` (유방암 환측 유방재건술 예외 보상 단서 & 완전관해 재발방지 호르몬제 면책 동시 적중, 2턴 PASS).
+- **신규 등록 이슈 (총 11건, P1 4건 / P2 5건 / P3 2건)**:
+  - **Contract Compiler (`CC-05 ~ CC-07`)**: `rider_severe::art4-*-10-na-to-ra` 조건부 신의료기술 면책 과잉 `StrictShortCircuit`(`CC-05`, P1), `"비만"` 2음절 키워드의 `"치료비만"` 오매칭(`CC-06`, P2), 해외병원 보통약관 원문 매핑 보강(`CC-07`, P3).
+  - **Runtime Engine (`RE-04 ~ RE-06`)**: 미질의 특약 `Unknown` 무단 전이 방어 및 `Unknown` 특약 분기·`base::art4bis` 보호 누락(`RE-04`, P1), 동점 슬롯 알파벳 편중(`rider_non_severe` < `rider_severe`)으로 중증 정의·질병 조항 탈락(`RE-05`, P1), `RE-01` 부정 응답 억제 우회(`RE-06`, P2).
+  - **Chat Design (`CD-07 ~ CD-11`)**: Stage 1 미질의 `Unknown` 오추출 + Stage 2 `Unknown` 특약 단정 브리핑(`CD-07`, P1), 원문 목 오기(`다목`→`나목`)·상위 조건문 생략(`CD-08`, P1), LaTeX `$\rightarrow$` 노출 및 `\r` 깨짐(`CD-09`, P2), 1턴 기명시 `비급여`·`특약 가입` 선기입 누락(`CD-10`, P2), 무관 조항 혼재 인용·공제비율 본문 요약 누락(`CD-11`, P3).

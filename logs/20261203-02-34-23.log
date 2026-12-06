@@ -1,0 +1,462 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-03 02:34:23)
+  Text Log     : D:\PJ_IF\logs\20261203-02-34-23.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261203-02-34-23.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-02-34-23.log
+================================================================
+[02:34:24.023] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261203-02-34-23.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261203-02-34-23.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261203-02-34-23.log
+----------------------------------------------------------------
+[02:34:40.458] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (83자, 상태: Opening -> ContextGathering)
+    | 제가 KB개인실손 보험에 들어있는데요, 어제 종합건강검진 받다가 내시경 중에 작은 혹이 보여서 떼어내고 조직검사까지 했는데 이것도 실손 청구 되나요?
+[02:34:40.477] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[02:34:40.515] [Turn 1] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (3개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: 외과처치, 검사촬영, 예방검진목적
+[02:34:40.538] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 26699
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[02:34:41.678] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1133ms, in=8192 / out=178)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1133ms
+    PromptTokens: 8192
+    CompletionTokens: 178
+    TotalTokens: 8370
+    RawChars: 428
+    ThinkingChars: 0
+[02:34:41.679] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 428자 -> 정제 416자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "종합건강검진 중 내시경 용종 제거 및 조직검사 비용의 실손보험 청구 가능 여부 확인",   "situationSummary": "이용자가 어제 종합건강검진을 받던 중 내시경을 통해 작은 혹을 제거하고 조직검사를 시행함.",   "sele...
+[02:34:41.685] [Turn 1] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 3개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 검사촬영, 외과처치, 예방검진목적
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[02:34:41.705] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 33개 ON, 신규 시트항목 10개, Action=AskQuestion)
+    CumulativeTags: 외과처치, 검사촬영, 예방검진목적
+    ActiveClauses: base::att1-admission(Definition:18), base::att1-outpatient(Definition:18), rider_non_severe::art1(Definition:9), rider_non_severe::art2-mri(Definition:9), rider_non_severe::art2-severe-disease(Definition:0), rider_severe::art2-severe-disease(Definition:0), base::art3-disease-1(Coverage:18), base::art3-injury-1(Coverage:18), base::art3-disease-9(Coverage:9), base::art3-injury-9(Coverage:9), rider_non_severe::art3-disease-1(Coverage:9), rider_non_severe::art3-injury-1(Coverage:9), rider_severe::art3-disease-1(Coverage:9), rider_severe::art3-injury-1(Coverage:9), base::art33(Limit:0), base::art5(Limit:0), rider_non_severe::art4-common-3-da(Exclusion:16), rider_non_severe::art4-common-3-ga(Exclusion:16), rider_non_severe::art4-common-3-na(Exclusion:16), rider_severe::art4-common-3-da(Exclusion:16), rider_severe::art4-common-3-ga(Exclusion:16), rider_severe::art4-common-3-na(Exclusion:16), rider_non_severe::art4-disease-3-5(Exclusion:9), rider_non_severe::art4-injury-3-5(Exclusion:9), rider_non_severe::art4-mri-1-4(Exclusion:9), rider_non_severe::art4-mri-2-1(Exclusion:9), rider_non_severe::art4-mri-2-2(Exclusion:9), rider_non_severe::art4-mri-2-3(Exclusion:9), rider_non_severe::art4-mri-4-1(Exclusion:9), rider_non_severe::art4-mri-4-5(Exclusion:9), rider_severe::art4-3major-4-5(Exclusion:9), rider_severe::art4-disease-3-5(Exclusion:9), rider_severe::art4-injury-3-5(Exclusion:9)
+    NewlyComposedFields: field_admission_stay_details, field_exam_imaging_checkup, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_severe_disease_status, field_contract_scope_or_special_exclusion, field_non_medical_incidental_costs, field_specific_disease_kcd_exception
+    PendingFields: field_admission_stay_details, field_exam_imaging_checkup, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_severe_disease_status, field_contract_scope_or_special_exclusion, field_non_medical_incidental_costs, field_specific_disease_kcd_exception
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_severe_disease_causality, issue_checkup_abnormal_followup, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[02:34:41.736] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 111015
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[02:34:44.592] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2852ms, in=31922 / out=619)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2852ms
+    PromptTokens: 31922
+    CompletionTokens: 619
+    TotalTokens: 32541
+    RawChars: 1498
+    ThinkingChars: 0
+[02:34:44.592] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1498자 -> 정제 1486자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "종합건강검진 중 내시경을 통해 용종(작은 혹)을 제거하고 조...
+[02:34:44.606] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 1건, 차단 1건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-common-3-ga
+    DroppedClauseIds: rider_severe::art4-common-3-ga
+[02:34:44.642] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 2 / Pending 6 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [Pending]       field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> (미작성)
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 본인 희망 종합건강검진 중 내시경 검사를 시행하였으며, 검사 중 발견된 용종 제거 및 조직검사라는 추가 처치가 이루어짐.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 종합건강검진 중 내시경을 통해 용종(작은 혹)을 제거하고 조직검사를 시행함.
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [Pending]       field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> (미작성)
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 내시경 용종 제거 및 조직검사는 일반적인 검진 중 처치로, 암·뇌혈관·심장 등 산정특례 중증질환에 해당하지 않음.
+    |   [Pending]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> (미작성)
+    |   [Pending]       field_non_medical_incidental_costs | 간병비·제증명료 등 직접 진료 외 부대비용 내역
+    |                   -> (미작성)
+    |   [NotApplicable] field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 치과·한방·정신질환 등 세부 면책 대상 질환과 무관한 내시경 처치임.
+    | 활성 조항 (28개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=12, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=12) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art1 (Definition, score=6, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-cost-terms (Definition, score=6) : 제2조(용어의 정의) 제1항 — 입원의료비·보장대상의료비·상급병실료 차액
+    |   - rider_non_severe::art2-mri (Definition, score=6, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=0, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=12, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-9 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art3-injury-9 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제9항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=6, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-7 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해비급여 제7항
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art4-common-3-da (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 다목
+    |   - rider_non_severe::art4-common-3-ga (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 가목
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - rider_non_severe::art4-disease-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제5호
+    |   - rider_non_severe::art4-injury-3-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제5호
+    |   - rider_non_severe::art4-mri-1-4 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제1항 제4호
+    |   - rider_non_severe::art4-mri-2-1 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제1호
+    |   - rider_non_severe::art4-mri-2-2 (Exclusion, score=6, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제2호
+    |   - rider_non_severe::art4-mri-2-3 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제3호
+    |   - rider_non_severe::art4-mri-4-1 (Exclusion, score=6, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제1호
+    |   - rider_non_severe::art4-mri-4-5 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제5호
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_checkup_abnormal_followup (rider_non_severe::art4-common-3-ga) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[02:34:44.644] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (4180ms, 상태=ActiveExploration, 시트항목 10개)
+    State: ActiveExploration
+    TotalTurnMs: 4180ms
+    FilledFields: 2
+    PendingFields: 6
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2852ms
+    | 검진 중에 발견된 혹을 제거하고 조직검사까지 받으셨군요. 갑작스러운 처치에 놀라셨을 텐데 고생 많으셨습니다.
+    | 
+    | 정확한 보상 가능 여부를 확인하기 위해 두 가지만 더 여쭤볼게요.
+    | 
+    | 1. 혹시 어제 병원에 입원해서 6시간 이상 머무르며 치료를 받으셨나요, 아니면 입원 없이 검진만 받고 바로 귀가하셨나요?
+    | 2. 병원 영수증을 확인했을 때, 이번에 내신 비용이 '급여' 항목에 적혀 있는지, 아니면 '비급여' 항목에 적혀 있는지 알 수 있을까요? (두 곳 모두에 적혀 있을 수도 있습니다.)
+----------------------------------------------------------------
+[02:35:12.711] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (98자, 상태: ActiveExploration -> ActiveExploration)
+    | 입원은 안 했고 당일 외래로 검사랑 시술 마치고 바로 집에 왔어요. 그리고 지금 영수증을 안 가지고 있어서 그 비용이 급여 칸에 찍혔는지 비급여 칸에 찍혔는지는 잘 모르겠네요.
+[02:35:12.724] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그)
+    MergedContextGathering: false
+    LexicalTags: 입원, 통원, 외과처치, 검사촬영, 급여, 비급여
+[02:35:12.726] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 30545
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[02:35:14.148] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1421ms, in=9240 / out=398)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1421ms
+    PromptTokens: 9240
+    CompletionTokens: 398
+    TotalTokens: 9638
+    RawChars: 1023
+    ThinkingChars: 0
+[02:35:14.149] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1023자 -> 정제 1011자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "종합건강검진 중 내시경 용종 제거 및 조직검사 비용의 실손보험 청구 가능 여부 확인",   "situationSummary": "이용자가 종합건강검진 중 내시경을 통해 용종 제거 및 조직검사를 받았으며, 입원 없이 당일 외래로 진료를 마...
+[02:35:14.150] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 5개, 차단 0개, 시트 업데이트 3건)
+    AllowedTags: 통원, 검사촬영, 외과처치, 급여, 비급여
+    DroppedTags: (없음)
+    FieldUpdates: 3
+[02:35:14.152] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 34개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 외과처치, 검사촬영, 예방검진목적, 통원, 급여, 비급여
+    ActiveClauses: base::att1-outpatient(Definition:27), base::att1-admission(Definition:18), rider_non_severe::art1(Definition:16,Pin), rider_non_severe::art2-mri(Definition:16,Pin), rider_non_severe::art2-severe-disease(Definition:7), base::art3-disease-1(Coverage:34,Pin), base::art3-injury-1(Coverage:34,Pin), base::art3-disease-2(Coverage:16), base::art3-disease-3to5(Coverage:16), base::art3-disease-6to8(Coverage:16), base::art3-disease-9(Coverage:16,Pin), base::art3-injury-3(Coverage:16), base::art3-injury-4to6(Coverage:16), base::art3-injury-7to8(Coverage:16), base::art3-injury-9(Coverage:16,Pin), rider_non_severe::art3-disease-1(Coverage:16,Pin), rider_non_severe::art3-disease-2to4(Coverage:16), rider_non_severe::art3-disease-5(Coverage:16), rider_non_severe::art3-injury-1(Coverage:16,Pin), rider_non_severe::art3-injury-3to5(Coverage:16), rider_non_severe::art3-injury-6(Coverage:16), base::art5(Limit:16), rider_non_severe::art5(Limit:16), base::art33(Limit:7), rider_non_severe::art4-common-3-da(Exclusion:20,Pin), rider_non_severe::art4-common-3-ga(Exclusion:20,Pin), rider_non_severe::art4-common-3-na(Exclusion:20,Pin), base::art4-disease-3-7(Exclusion:16), base::art4-injury-3-5(Exclusion:16), rider_non_severe::art4-disease-3-5(Exclusion:16,Pin), rider_non_severe::art4-injury-3-5(Exclusion:16,Pin), rider_non_severe::art4-mri-1-4(Exclusion:16), rider_non_severe::art4-mri-2-1(Exclusion:16), rider_non_severe::art4-mri-4-5(Exclusion:16,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: field_surgical_functional_purpose, field_contract_scope_or_special_exclusion, field_non_medical_incidental_costs
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered
+    DetectedIssues: issue_checkup_abnormal_followup
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[02:35:14.154] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 113535
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[02:35:17.296] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3139ms, in=32453 / out=493)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3139ms
+    PromptTokens: 32453
+    CompletionTokens: 493
+    TotalTokens: 32946
+    RawChars: 1309
+    ThinkingChars: 0
+[02:35:17.296] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1309자 -> 정제 1297자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_admission_stay_details",       "status": "NotApplicable",       "recordedContent": "입원하지 않고 당일 외래로 진료를 마침...
+[02:35:17.296] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 1건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-common-3-ga
+    DroppedClauseIds: (없음)
+[02:35:17.316] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 4 / Pending 1 / Unknown 1 / N/A 4 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하지 않고 당일 외래로 진료를 마침.
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 본인 희망 종합건강검진 중 내시경 검사를 시행하였으며, 검사 중 발견된 용종 제거 및 조직검사라는 추가 처치가 이루어짐.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 종합건강검진 중 내시경을 통해 용종(작은 혹)을 제거하고 조직검사를 시행함.
+    |   [Unknown]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 이용자가 현재 영수증을 보유하고 있지 않아 급여/비급여 구분 여부를 확인하지 못함.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 당일 외래 방문하여 검사 및 시술을 진행함.
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 건강검진 중 발견된 용종 제거 및 조직검사를 시행하였으며, 이는 질병 치료를 위한 처치임.
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 내시경 용종 제거 및 조직검사는 일반적인 검진 중 처치로, 암·뇌혈관·심장 등 산정특례 중증질환에 해당하지 않음.
+    |   [Pending]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> (미작성)
+    |   [NotApplicable] field_non_medical_incidental_costs | 간병비·제증명료 등 직접 진료 외 부대비용 내역
+    |                   -> 단순 외래 검사 및 시술로 간병비 등 부대비용 발생 가능성 없음.
+    |   [NotApplicable] field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 치과·한방·정신질환 등 세부 면책 대상 질환과 무관한 내시경 처치임.
+    | 활성 조항 (33개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=12) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art1 (Definition, score=10, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=10, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=22, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=22, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-6to8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art3-injury-3 (Coverage, score=10) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-injury-7to8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - base::art3-injury-9 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제9항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=10) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - base::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=10, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=4, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-3-da (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 다목
+    |   - rider_non_severe::art4-common-3-ga (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 가목
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - base::art4-disease-3-7 (Exclusion, score=10, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-injury-3-5 (Exclusion, score=10, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    |   - rider_non_severe::art4-disease-3-5 (Exclusion, score=10, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제5호
+    |   - rider_non_severe::art4-injury-3-5 (Exclusion, score=10, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제5호
+    |   - rider_non_severe::art4-mri-1-4 (Exclusion, score=10, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제1항 제4호
+    |   - rider_non_severe::art4-mri-2-1 (Exclusion, score=10, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제1호
+    | 포착 쟁점 (1개):
+    |   - issue_checkup_abnormal_followup (rider_non_severe::art4-common-3-ga) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[02:35:17.317] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (4605ms, 상태=ActiveExploration, 시트항목 10개)
+    State: ActiveExploration
+    TotalTurnMs: 4605ms
+    FilledFields: 4
+    PendingFields: 1
+    UnknownFields: 1
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3139ms
+    | 네, 확인 감사합니다. 입원 없이 외래로 처치를 받으셨고, 영수증 내용은 나중에 확인이 가능하시겠네요.
+    | 
+    | 마지막으로 보장 범위를 정확히 확인하기 위해, 가입하신 보험에 '비급여' 관련 특별약관(비중증 비급여 실손의료비 등)이 포함되어 있는지 혹시 알고 계신가요? 잘 모르셔도 괜찮으니 생각나시는 대로 말씀해 주세요.
+----------------------------------------------------------------
+[02:35:39.577] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (65자, 상태: ActiveExploration -> ActiveExploration)
+    | 올해 6월에 직접 가입하긴 했는데, 그때 비급여 특약들을 따로 넣었는지 안 넣었는지는 잘 기억이 안 나서 모르겠어요.
+[02:35:39.596] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (2개 태그)
+    MergedContextGathering: false
+    LexicalTags: 계약특칙, 비급여
+[02:35:39.597] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 31927
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[02:35:40.885] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1287ms, in=9568 / out=322)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1287ms
+    PromptTokens: 9568
+    CompletionTokens: 322
+    TotalTokens: 9890
+    RawChars: 763
+    ThinkingChars: 0
+[02:35:40.885] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 763자 -> 정제 751자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "종합건강검진 중 내시경 용종 제거 및 조직검사 비용의 실손보험 청구 가능 여부 확인",   "situationSummary": "이용자가 종합건강검진 중 내시경을 통해 용종 제거 및 조직검사를 받았으며, 입원 없이 당일 외래로 진료를 마...
+[02:35:41.130] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=올해 6월 (단일버전 유지), Rider[rider_non_severe_non_covered]=Unknown)
+[02:35:41.130] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 계약특칙
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[02:35:41.130] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 35개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 외과처치, 검사촬영, 예방검진목적, 통원, 급여, 비급여, 계약특칙
+    ActiveClauses: base::att1-outpatient(Definition:18), rider_non_severe::art1(Definition:16,Pin), rider_non_severe::art2-2(Definition:16), rider_non_severe::art2-mri(Definition:13,Pin), base::att1-admission(Definition:12), rider_non_severe::art2-severe-disease(Definition:7), base::art3-disease-1(Coverage:31,Pin), base::art3-injury-1(Coverage:31,Pin), rider_non_severe::art3-disease-2to4(Coverage:22,Pin), rider_non_severe::art3-disease-5(Coverage:22), rider_non_severe::art3-injury-3to5(Coverage:22,Pin), rider_non_severe::art3-injury-6(Coverage:22), base::art3-disease-2(Coverage:19), base::art3-disease-3to5(Coverage:19,Pin), base::art3-injury-3(Coverage:19), base::art3-injury-4to6(Coverage:19,Pin), rider_non_severe::art3-disease-1(Coverage:16,Pin), rider_non_severe::art3-injury-1(Coverage:16,Pin), base::art3-disease-6to8(Coverage:10,Pin), base::art3-disease-9(Coverage:10,Pin), base::art3-injury-7to8(Coverage:10,Pin), base::art3-injury-9(Coverage:10,Pin), rider_non_severe::art5(Limit:22), base::art5(Limit:19), base::art33(Limit:13), rider_non_severe::art4-mri-1-4(Exclusion:22), rider_non_severe::art4-mri-2-1(Exclusion:22), rider_non_severe::art4-mri-2-2(Exclusion:22), rider_non_severe::art4-mri-2-3(Exclusion:22), rider_non_severe::art4-common-3-da(Exclusion:17,Pin), rider_non_severe::art4-common-3-ga(Exclusion:17,Pin), rider_non_severe::art4-common-3-na(Exclusion:17,Pin), base::art4bis(Exclusion:16), rider_non_severe::art4-injury-1-5(Exclusion:16), rider_non_severe::art4-injury-2-1(Exclusion:16)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_checkup_abnormal_followup
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[02:35:41.132] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 116569
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[02:35:44.754] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (3612ms, in=33117 / out=855)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3612ms
+    PromptTokens: 33117
+    CompletionTokens: 855
+    TotalTokens: 33972
+    RawChars: 1685
+    ThinkingChars: 0
+[02:35:44.754] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1685자 -> 정제 1673자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_contract_scope_or_special_exclusion",       "status": "Unknown",       "recordedContent": "올해 6월에 가입하였으나,...
+[02:35:44.755] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 1건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-disease-1, rider_non_severe::art3-disease-1, rider_non_severe::art4-common-3-ga
+    DroppedClauseIds: base::art4bis
+[02:35:44.757] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 4 / Pending 0 / Unknown 2 / N/A 4 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unknown, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하지 않고 당일 외래로 진료를 마침.
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 본인 희망 종합건강검진 중 내시경 검사를 시행하였으며, 검사 중 발견된 용종 제거 및 조직검사라는 추가 처치가 이루어짐.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 종합건강검진 중 내시경을 통해 용종(작은 혹)을 제거하고 조직검사를 시행함.
+    |   [Unknown]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 이용자가 현재 영수증을 보유하고 있지 않아 급여/비급여 구분 여부를 확인하지 못함.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 당일 외래 방문하여 검사 및 시술을 진행함.
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 건강검진 중 발견된 용종 제거 및 조직검사를 시행하였으며, 이는 질병 치료를 위한 처치임.
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 내시경 용종 제거 및 조직검사는 일반적인 검진 중 처치로, 암·뇌혈관·심장 등 산정특례 중증질환에 해당하지 않음.
+    |   [Unknown]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 올해 6월에 가입하였으나, 비급여 관련 특별약관 가입 여부는 기억나지 않는다고 답함.
+    |   [NotApplicable] field_non_medical_incidental_costs | 간병비·제증명료 등 직접 진료 외 부대비용 내역
+    |                   -> 단순 외래 검사 및 시술로 간병비 등 부대비용 발생 가능성 없음.
+    |   [NotApplicable] field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 치과·한방·정신질환 등 세부 면책 대상 질환과 무관한 내시경 처치임.
+    | 활성 조항 (31개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=12) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art1 (Definition, score=10, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=10, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=28, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=28, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-injury-3 (Coverage, score=16) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=16) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - base::art3-disease-6to8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art3-injury-7to8 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - base::art3-injury-9 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제9항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art5 (Limit, score=16) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=16) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-mri-1-4 (Exclusion, score=16, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제1항 제4호
+    |   - rider_non_severe::art4-mri-2-1 (Exclusion, score=16, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제1호
+    |   - rider_non_severe::art4-mri-2-2 (Exclusion, score=16, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제2호
+    |   - rider_non_severe::art4-mri-2-3 (Exclusion, score=16, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제3호
+    |   - rider_non_severe::art4-common-3-da (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 다목
+    |   - rider_non_severe::art4-common-3-ga (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 가목
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    | 포착 쟁점 (1개):
+    |   - issue_checkup_abnormal_followup (rider_non_severe::art4-common-3-ga) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[02:35:44.757] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (5179ms, 상태=FinalBriefing, 시트항목 10개)
+    State: FinalBriefing
+    TotalTurnMs: 5179ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 2
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3612ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | **결론부터 말씀드리면, 건강검진 중 발견된 용종 제거와 조직검사 비용은 약관상 보상 대상에 포함됩니다.**
+    | 
+    | 약관 [특별약관2 제4조 공통 제3호 가목]에 따르면, 본인이 희망해서 받은 일반적인 건강검진 비용은 보상에서 제외되지만, **검사 결과 의사의 이상 소견에 따라 추가로 발생한 의료비용은 보상한다**고 명시되어 있습니다. 따라서 검진 중 혹(용종)이 발견되어 이를 제거하고 조직검사를 진행하신 상황은 보상 대상이 됩니다.
+    | 
+    | 다만, 실제 보상 범위는 가입하신 담보 구성과 영수증 항목에 따라 다음과 같이 달라집니다.
+    | 
+    | 1. **급여 항목으로 청구되는 경우**: 보통약관 [제3조 질병급여]에 따라, 외래 통원 시 정해진 공제금액을 제외한 금액을 보상받으실 수 있습니다.
+    | 2. **비급여 항목으로 청구되는 경우**: 
+    |    - **'비중증 비급여 특별약관'에 가입하신 경우**: [특별약관2 제3조 질병비급여]에 따라 비급여 의료비에 대해서도 보상이 가능합니다.
+    |    - **해당 특약에 가입하지 않으신 경우**: 보통약관 [제4조의2]에 따라 기본형 실손보험에서는 비급여 의료비를 보상하지 않습니다.
+    | 
+    | ### [추가 확인이 필요한 사항]
+    | 
+    | 정확한 보상 금액을 확인하시려면 다음 두 가지를 체크해 보시길 권합니다.
+    | 
+    | - **비급여 특약 가입 여부**: 보험증권을 통해 '비중증 비급여 실손의료비' 특약이 포함되어 있는지 확인해 보세요. 가입되어 있다면 비급여 비용까지 보상받으실 수 있고, 없다면 급여 항목만 보상됩니다.
+    | - **영수증 항목 구분**: 병원 영수증에서 이번 처치 비용이 '급여' 칸에 있는지 '비급여' 칸에 있는지 확인하시어 청구하시기 바랍니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 심사에서는 **'단순 검진'**인지 **'이상 소견에 따른 치료'**인지가 중요합니다. 원활한 지급을 위해 아래 서류를 함께 준비하시는 것이 좋습니다.
+    | 
+    | - **건강검진 결과통보서 또는 진료기록부**: 의사가 용종 발견 및 제거가 필요하다고 판단한 '이상 소견'이 기록되어 있어야 합니다.
+    | - **진료비 세부산정내역서**: 기본 검진 비용과 용종 제거·조직검사 비용이 각각 분리되어 기재되어 있어야 정확한 보상 금액 산출이 가능합니다.
+================================================================
+[02:36:10.774] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

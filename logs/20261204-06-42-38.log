@@ -1,0 +1,667 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-04 06:42:38)
+  Text Log     : D:\PJ_IF\logs\20261204-06-42-38.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261204-06-42-38.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261204-06-42-38.log
+================================================================
+[06:42:38.704] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261204-06-42-38.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261204-06-42-38.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261204-06-42-38.log
+----------------------------------------------------------------
+[06:42:52.147] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (105자, 상태: Opening -> ContextGathering)
+    | KB개인실손 보험에 중증·비중증 특약까지 다 들어있는데요, 제가 밤에 코를 너무 심하게 골아서 어제 이비인후과 수면 클리닉 외래 가서 비급여 검사랑 진료를 받고 왔는데 이것도 청구 되나요?
+[06:42:52.160] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[06:42:52.192] [Turn 1] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그, 2-트랙 축/KCD 모드, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    TwoTrackMode: true
+    LexicalTags: 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증
+[06:42:52.213] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 28243
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:42:53.429] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1208ms, in=8611 / out=295)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1208ms
+    PromptTokens: 8611
+    CompletionTokens: 295
+    TotalTokens: 8906
+    RawChars: 719
+    ThinkingChars: 0
+[06:42:53.429] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 719자 -> 정제 707자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "수면무호흡/코골이 관련 비급여 검사 및 진료비 청구 가능 여부 확인",   "situationSummary": "이용자가 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사와 진료를 받았으며, 중증 및 비중증 비급여 특약...
+[06:42:53.440] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Subscribed, Rider[rider_non_severe_non_covered]=Subscribed)
+[06:42:53.441] [Turn 1] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 통원, 검사촬영, 비급여, 질병, 비중증, 수면무호흡코골이
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[06:42:53.450] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1ExclusionCheck, gemma4:31b-cloud)
+    StageRole: Stage1ExclusionCheck
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 27723
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:42:54.202] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (750ms, in=8596 / out=56)
+    StageRole: Stage1ExclusionCheck
+    Model: gemma4:31b-cloud
+    ElapsedMs: 750ms
+    PromptTokens: 8596
+    CompletionTokens: 56
+    TotalTokens: 8652
+    RawChars: 131
+    ThinkingChars: 0
+[06:42:54.202] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 131자 -> 정제 119자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "checkedExclusionClauseIds": [     "rider_non_severe::art4-common-1-ra",     "rider_severe::art4-common-1-ra"   ] }
+[06:42:54.203] [Turn 1] [TwoTrackChecker] TwoTrackExclusionChecked — 2-트랙 신규 서랍 면책 점검 완료 (신규 서랍 3개, 스캔 120줄, 선별 2건)
+    OpenDrawers: base::질병급여, rider_non_severe_non_covered::질병비급여, rider_severe_non_covered::질병비급여
+    NewlyOpenedDrawers: base::질병급여, rider_non_severe_non_covered::질병비급여, rider_severe_non_covered::질병비급여
+    ChecklistScanned: 120
+    NewlyCheckedExclusions: rider_non_severe::art4-common-1-ra, rider_severe::art4-common-1-ra
+    KcdMatchedExclusions: (없음)
+[06:42:54.219] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 38개 ON, 신규 시트항목 8개, Action=AskQuestion)
+    CumulativeTags: 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 질병, 수면무호흡코골이
+    ActiveClauses: rider_non_severe::art2-2(Definition:23), rider_non_severe::art2-mri(Definition:23), rider_severe::art1(Definition:23), rider_severe::art2-2(Definition:23), base::att1-outpatient(Definition:18), rider_non_severe::art2-severe-disease(Definition:14), rider_severe::art2-severe-disease(Definition:14), base::art1(Definition:9), base::art2(Definition:9), base::att1-admission(Definition:9), base::att1-contract-terms(Definition:9), base::att1-nhis-benefits(Definition:9), base::att1-payout-and-multi(Definition:9), base::att1-copay-cap(Definition:0), base::att1-injury-and-providers(Definition:0), rider_non_severe::art3-disease-2to4(Coverage:36), rider_non_severe::art3-disease-5(Coverage:36), rider_severe::art3-disease-2to4(Coverage:36), rider_severe::art3-disease-8(Coverage:36), base::art3-disease-1(Coverage:31), rider_non_severe::art3-disease-1(Coverage:27), rider_non_severe::art3-disease-6(Coverage:27), rider_severe::art3-disease-1(Coverage:27), rider_severe::art3-disease-5to7(Coverage:27), rider_severe::art3-disease-9(Coverage:27), rider_non_severe::art3-injury-1(Coverage:23), rider_severe::art3-injury-1(Coverage:23), base::art3-disease-2(Coverage:22), base::art3-disease-3to5(Coverage:22), base::art3-disease-6to8(Coverage:13), base::art3-disease-9(Coverage:13), base::art3-disease-10(Coverage:4), rider_non_severe::art5(Limit:32), rider_severe::art5(Limit:32), base::art5(Limit:18), base::art33(Limit:9), rider_non_severe::art4-common-1-ra(Exclusion:34,Pin), rider_severe::art4-common-1-ra(Exclusion:34,Pin)
+    NewlyComposedFields: field_exam_imaging_checkup, field_severe_disease_status, field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_specific_disease_kcd_exception
+    PendingFields: field_exam_imaging_checkup, field_severe_disease_status, field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_specific_disease_kcd_exception
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_severe_disease_causality, issue_voluntary_admission, issue_snoring_vs_sleep_apnea
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[06:42:54.241] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 119649
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:42:57.090] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2848ms, in=34215 / out=552)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2848ms
+    PromptTokens: 34215
+    CompletionTokens: 552
+    TotalTokens: 34767
+    RawChars: 1490
+    ThinkingChars: 0
+[06:42:57.091] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1490자 -> 정제 1478자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여...
+[06:42:57.098] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[06:42:57.123] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 2 / Pending 3 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [Pending]       field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> (미작성)
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 코골이 및 수면 관련 진료로 산정특례 대상 중증질환과 무관함
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 방문하여 진료 및 검사 진행
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사 및 진료 단계로 수술·시술 내역 없음
+    |   [Pending]       field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> (미작성)
+    | 활성 조항 (29개, 논리 정렬 순):
+    |   - rider_non_severe::art2-2 (Definition, score=14) : 제2조(용어의 정의) 제2항
+    |   - rider_non_severe::art2-mri (Definition, score=14) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_severe::art1 (Definition, score=14, Pin) : 제1조(보장종목)
+    |   - base::att1-outpatient (Definition, score=12) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목)
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의)
+    |   - base::att1-admission (Definition, score=6) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-contract-terms (Definition, score=6) : <붙임1> 용어의 정의 — 계약 일반 용어
+    |   - base::att1-nhis-benefits (Definition, score=6) : <붙임1> 용어의 정의 — 요양급여·의료급여
+    |   - base::att1-payout-and-multi (Definition, score=6) : <붙임1> 용어의 정의 — 보장대상의료비·보장책임액·다수보험
+    |   - base::att1-copay-cap (Definition, score=0) : <붙임1> 용어의 정의 — 본인부담금 상한제·보상제
+    |   - base::att1-injury-and-providers (Definition, score=0) : <붙임1> 용어의 정의 — 상해·의사·약사·의료기관·약국
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - base::art3-disease-1 (Coverage, score=22) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - base::art3-disease-2 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-6to8 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art3-disease-10 (Coverage, score=4) : 제3조(보장종목별 보상내용) (2)질병급여 제10항
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=12) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=6) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-1-ra (Exclusion, score=28, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제1호 라목
+    | 포착 쟁점 (1개):
+    |   - issue_snoring_vs_sleep_apnea (rider_non_severe::art4-common-1-ra) : 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계
+[06:42:57.124] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (4973ms, 상태=ActiveExploration, 시트항목 8개)
+    State: ActiveExploration
+    TotalTurnMs: 4973ms
+    FilledFields: 2
+    PendingFields: 3
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2848ms
+    | 이비인후과 수면 클리닉에서 검사와 진료를 받으셨군요. 정확한 보상 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.
+    | 
+    | 먼저, 병원에서 '단순 코골이'인지 아니면 '수면무호흡증'이라는 진단을 받으셨는지 기억하시나요? 그리고 이번에 내신 비용이 영수증상에 '급여' 항목으로 되어 있는지, 아니면 '비급여' 항목으로 되어 있는지도 함께 확인 부탁드립니다.
+----------------------------------------------------------------
+[06:43:22.801] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (127자, 상태: ActiveExploration -> ActiveExploration)
+    | 진단서를 집에 두고 나와서 정확한 병명이나 질병코드가 단순 코골이인지 수면무호흡증인지 지금은 잘 모르겠어요. 영수증을 보니까 급여 진료비도 일부 있긴 한데, 검사랑 처치 비용은 비급여 칸에 찍혀 있고 전액 제 카드로 결제했어요.
+[06:43:22.808] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그, 2-트랙 축/KCD 모드)
+    MergedContextGathering: false
+    TwoTrackMode: true
+    LexicalTags: 외과처치, 검사촬영, 부대비진료비용, 급여, 비급여, 질병
+[06:43:22.811] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 46592
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:43:24.399] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1587ms, in=14254 / out=436)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1587ms
+    PromptTokens: 14254
+    CompletionTokens: 436
+    TotalTokens: 14690
+    RawChars: 978
+    ThinkingChars: 0
+[06:43:24.399] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 978자 -> 정제 966자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "수면무호흡/코골이 관련 비급여 검사 및 진료비 청구 가능 여부 확인",   "situationSummary": "이용자가 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 진료를 받았으며, 영수증상 급여 항목과 비급여 항목(검사 및...
+[06:43:24.400] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 7개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 통원, 검사촬영, 비급여, 급여, 질병, 비중증, 수면무호흡코골이
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[06:43:24.402] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 29개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 질병, 수면무호흡코골이, 외과처치, 부대비진료비용, 급여
+    ActiveClauses: base::att1-outpatient(Definition:24), rider_non_severe::art2-mri(Definition:20), base::att1-admission(Definition:18), rider_non_severe::art2-2(Definition:17), rider_severe::art1(Definition:17,Pin), rider_non_severe::art2-severe-disease(Definition:11), rider_severe::art2-severe-disease(Definition:11,Pin), base::art1(Definition:6), base::art2(Definition:6), base::att1-contract-terms(Definition:6), base::att1-nhis-benefits(Definition:6), base::att1-payout-and-multi(Definition:6), base::att1-copay-cap(Definition:0), base::att1-injury-and-providers(Definition:0), base::art3-disease-1(Coverage:44), rider_non_severe::art3-disease-2to4(Coverage:30), rider_non_severe::art3-disease-5(Coverage:30), rider_non_severe::art3-disease-1(Coverage:27), rider_non_severe::art3-disease-6(Coverage:27), base::art3-disease-2(Coverage:26), base::art3-disease-3to5(Coverage:26), base::art3-disease-9(Coverage:23), base::art3-disease-6to8(Coverage:20), rider_non_severe::art3-injury-1(Coverage:20), base::art3-disease-10(Coverage:14), rider_non_severe::art5(Limit:23), base::art5(Limit:19), base::art33(Limit:13), rider_non_severe::art4-common-1-ra(Exclusion:34,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: field_exam_imaging_checkup
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_snoring_vs_sleep_apnea
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[06:43:24.404] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 100540
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:43:27.008] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2602ms, in=28719 / out=349)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2602ms
+    PromptTokens: 28719
+    CompletionTokens: 349
+    TotalTokens: 29068
+    RawChars: 856
+    ThinkingChars: 0
+[06:43:27.008] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 856자 -> 정제 844자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_cost_category",       "status": "Filled",       "recordedContent": "영수증상 급여 진료비가 일부 포함되어 있으며, 검사 및 처치 비용은...
+[06:43:27.008] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 1건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-common-1-ra
+    DroppedClauseIds: (없음)
+[06:43:27.010] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 3 / Pending 1 / Unknown 1 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [Pending]       field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> (미작성)
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 코골이 및 수면 관련 진료로 산정특례 대상 중증질환과 무관함
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 영수증상 급여 진료비가 일부 포함되어 있으며, 검사 및 처치 비용은 비급여 항목으로 발생하여 전액 본인 결제함
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 방문하여 진료 및 검사 진행
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사 및 진료 단계로 수술·시술 내역 없음
+    |   [Unknown]       field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 진단서를 지참하지 않아 단순 코골이인지 수면무호흡증(G47.3)인지 정확한 병명 및 질병코드를 알지 못함
+    | 활성 조항 (29개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-2 (Definition, score=14) : 제2조(용어의 정의) 제2항
+    |   - rider_non_severe::art2-mri (Definition, score=14) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_severe::art1 (Definition, score=14, Pin) : 제1조(보장종목)
+    |   - base::att1-admission (Definition, score=12) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목)
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의)
+    |   - base::att1-contract-terms (Definition, score=6) : <붙임1> 용어의 정의 — 계약 일반 용어
+    |   - base::att1-nhis-benefits (Definition, score=6) : <붙임1> 용어의 정의 — 요양급여·의료급여
+    |   - base::att1-payout-and-multi (Definition, score=6) : <붙임1> 용어의 정의 — 보장대상의료비·보장책임액·다수보험
+    |   - base::att1-copay-cap (Definition, score=0) : <붙임1> 용어의 정의 — 본인부담금 상한제·보상제
+    |   - base::att1-injury-and-providers (Definition, score=0) : <붙임1> 용어의 정의 — 상해·의사·약사·의료기관·약국
+    |   - base::art3-disease-1 (Coverage, score=32) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - base::art3-disease-6to8 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-10 (Coverage, score=8) : 제3조(보장종목별 보상내용) (2)질병급여 제10항
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=16) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-1-ra (Exclusion, score=28, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제1호 라목
+    | 포착 쟁점 (1개):
+    |   - issue_snoring_vs_sleep_apnea (rider_non_severe::art4-common-1-ra) : 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계
+[06:43:27.010] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (4208ms, 상태=ActiveExploration, 시트항목 8개)
+    State: ActiveExploration
+    TotalTurnMs: 4208ms
+    FilledFields: 3
+    PendingFields: 1
+    UnknownFields: 1
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2602ms
+    | 정확한 병명은 나중에 진단서를 통해 확인해 보셔도 괜찮습니다. 마지막으로 한 가지만 더 여쭤볼게요.
+    | 
+    | 이번에 받으신 검사가 혹시 MRI나 MRA 같은 영상 촬영이었나요? 아니면 수면다원검사처럼 잠을 자면서 측정하는 방식의 검사였는지 알려주시면 더 정확하게 안내해 드릴 수 있습니다.
+----------------------------------------------------------------
+[06:43:51.903] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (137자, 상태: ActiveExploration -> ActiveExploration)
+    | MRI나 MRA 같은 영상 촬영은 아니었고요, 수면 클리닉에서 잠 자는 거랑 관련된 수면 검사랑 외래 진료를 받았어요. 입원이나 응급실은 아니었고 산재·자동차보험이나 암·심장 같은 중증 질환도 아니며, 보험은 올해 2026년 6월에 가입했습니다.
+[06:43:51.925] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (5개 태그, 2-트랙 축/KCD 모드)
+    MergedContextGathering: false
+    TwoTrackMode: true
+    LexicalTags: 입원, 통원, 검사촬영, 질병, 산정특례중증
+[06:43:51.926] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 47844
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:43:53.736] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1809ms, in=14554 / out=543)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1809ms
+    PromptTokens: 14554
+    CompletionTokens: 543
+    TotalTokens: 15097
+    RawChars: 1270
+    ThinkingChars: 0
+[06:43:53.736] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1270자 -> 정제 1258자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "수면무호흡/코골이 관련 비급여 검사 및 진료비 청구 가능 여부 확인",   "situationSummary": "이용자가 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 수면 검사 및 진료를 받았으며, 영수증상 급여와 비급여 항목...
+[06:43:53.992] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026-06 -> Version=2026-05)
+[06:43:53.992] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 7개, 차단 0개, 시트 업데이트 3건)
+    AllowedTags: 통원, 검사촬영, 비중증, 비급여, 급여, 질병, 수면무호흡코골이
+    DroppedTags: (없음)
+    FieldUpdates: 3
+[06:43:53.993] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1ExclusionCheck, gemma4:31b-cloud)
+    StageRole: Stage1ExclusionCheck
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 12992
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:43:54.581] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (587ms, in=3926 / out=38)
+    StageRole: Stage1ExclusionCheck
+    Model: gemma4:31b-cloud
+    ElapsedMs: 587ms
+    PromptTokens: 3926
+    CompletionTokens: 38
+    TotalTokens: 3964
+    RawChars: 89
+    ThinkingChars: 0
+[06:43:54.581] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 89자 -> 정제 77자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "checkedExclusionClauseIds": [     "rider_severe::art4-common-1-ra"   ] }
+[06:43:54.581] [Turn 3] [TwoTrackChecker] TwoTrackExclusionChecked — 2-트랙 신규 서랍 면책 점검 완료 (신규 서랍 1개, 스캔 48줄, 선별 1건)
+    OpenDrawers: base::질병급여, rider_non_severe_non_covered::질병비급여, rider_severe_non_covered::질병비급여
+    NewlyOpenedDrawers: rider_severe_non_covered::질병비급여
+    ChecklistScanned: 48
+    NewlyCheckedExclusions: rider_severe::art4-common-1-ra
+    KcdMatchedExclusions: (없음)
+[06:43:54.581] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 38개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 질병, 수면무호흡코골이, 외과처치, 부대비진료비용, 급여, 입원
+    ActiveClauses: base::att1-admission(Definition:24), base::att1-outpatient(Definition:24), rider_non_severe::art2-mri(Definition:17), rider_severe::art1(Definition:17), rider_severe::art2-2(Definition:17), rider_non_severe::art2-2(Definition:14), rider_severe::art2-severe-disease(Definition:11), rider_non_severe::art2-severe-disease(Definition:8), base::art1(Definition:6), base::art2(Definition:6), base::att1-contract-terms(Definition:6), base::att1-nhis-benefits(Definition:6), base::att1-payout-and-multi(Definition:6), base::att1-copay-cap(Definition:0), base::att1-injury-and-providers(Definition:0), base::art3-disease-1(Coverage:50), rider_severe::art3-disease-2to4(Coverage:42), rider_non_severe::art3-disease-2to4(Coverage:39), base::art3-disease-3to5(Coverage:35), rider_severe::art3-disease-8(Coverage:33), rider_non_severe::art3-disease-5(Coverage:30), rider_severe::art3-disease-1(Coverage:27), rider_severe::art3-disease-5to7(Coverage:27), rider_severe::art3-disease-9(Coverage:27), base::art3-disease-2(Coverage:26), rider_non_severe::art3-disease-1(Coverage:24), rider_non_severe::art3-disease-6(Coverage:24), base::art3-disease-6to8(Coverage:20), base::art3-disease-9(Coverage:20), rider_severe::art3-injury-1(Coverage:20), rider_non_severe::art3-injury-1(Coverage:17), base::art3-disease-10(Coverage:11), rider_severe::art5(Limit:35), base::art5(Limit:28), rider_non_severe::art5(Limit:23), base::art33(Limit:10), rider_severe::art4-common-1-ra(Exclusion:34,Pin), rider_non_severe::art4-common-1-ra(Exclusion:31,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: field_severe_disease_status
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_snoring_vs_sleep_apnea, issue_severe_disease_causality
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[06:43:54.583] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 121014
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:43:56.366] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1782ms, in=34487 / out=205)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1782ms
+    PromptTokens: 34487
+    CompletionTokens: 205
+    TotalTokens: 34692
+    RawChars: 544
+    ThinkingChars: 0
+[06:43:56.367] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 544자 -> 정제 532자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_severe_disease_status",       "status": "NotApplicable",       "recordedContent": "이용자가 암, 심장 등 산정특례 대상 중...
+[06:43:56.367] [Turn 3] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[06:43:56.368] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 104158
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:43:59.773] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (3401ms, in=29688 / out=897)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3401ms
+    PromptTokens: 29688
+    CompletionTokens: 897
+    TotalTokens: 30585
+    RawChars: 1650
+    ThinkingChars: 0
+[06:43:59.774] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1650자 -> 정제 1638자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_specific_disease_kcd_exception",       "status": "Unknown",       "recordedContent": "진단서를 지참하지 않아 단순 코골이...
+[06:43:59.774] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-disease-1, rider_non_severe::art3-disease-1, rider_non_severe::art4-common-1-ra
+    DroppedClauseIds: (없음)
+[06:43:59.776] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 4 / Pending 0 / Unknown 1 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> MRI나 MRA 같은 영상 촬영은 아니며, 수면 클리닉에서 수면 관련 검사를 진행함
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 이용자가 암, 심장 등 산정특례 대상 중증 질환이 아님을 명시적으로 밝힘
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 영수증상 급여 진료비가 일부 포함되어 있으며, 검사 및 처치 비용은 비급여 항목으로 발생하여 전액 본인 결제함
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 방문하여 진료 및 검사 진행
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사 및 진료 단계로 수술·시술 내역 없음
+    |   [Unknown]       field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 진단서를 지참하지 않아 단순 코골이인지 수면무호흡증(G47.3)인지 정확한 병명 및 질병코드를 알지 못함
+    | 활성 조항 (29개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=18) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-2 (Definition, score=14) : 제2조(용어의 정의) 제2항
+    |   - rider_non_severe::art2-mri (Definition, score=14) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_severe::art1 (Definition, score=14, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목)
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의)
+    |   - base::att1-contract-terms (Definition, score=6) : <붙임1> 용어의 정의 — 계약 일반 용어
+    |   - base::att1-nhis-benefits (Definition, score=6) : <붙임1> 용어의 정의 — 요양급여·의료급여
+    |   - base::att1-payout-and-multi (Definition, score=6) : <붙임1> 용어의 정의 — 보장대상의료비·보장책임액·다수보험
+    |   - base::att1-copay-cap (Definition, score=0) : <붙임1> 용어의 정의 — 본인부담금 상한제·보상제
+    |   - base::att1-injury-and-providers (Definition, score=0) : <붙임1> 용어의 정의 — 상해·의사·약사·의료기관·약국
+    |   - base::art3-disease-1 (Coverage, score=38) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=30) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - base::art3-disease-3to5 (Coverage, score=26) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - base::art3-disease-6to8 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-10 (Coverage, score=8) : 제3조(보장종목별 보상내용) (2)질병급여 제10항
+    |   - base::art5 (Limit, score=22) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-1-ra (Exclusion, score=28, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제1호 라목
+    | 포착 쟁점 (1개):
+    |   - issue_snoring_vs_sleep_apnea (rider_non_severe::art4-common-1-ra) : 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계
+[06:43:59.776] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (7872ms, 상태=FinalBriefing, 시트항목 8개)
+    State: FinalBriefing
+    TotalTurnMs: 7872ms
+    FilledFields: 4
+    PendingFields: 0
+    UnknownFields: 1
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 3401ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | **결론부터 말씀드리면, 이번 진료비 중 '급여' 항목은 보상 대상에 포함되지만, '비급여' 항목은 최종 진단 결과(병명)에 따라 보상 여부가 결정됩니다.**
+    | 
+    | **1. 급여 진료비: 보상 대상입니다.**
+    | 약관 [보통약관 제3조 (2)질병급여 제1항]에 따라, 질병 치료를 위해 의료기관에 통원하여 발생한 급여 의료비는 정해진 공제금액을 제외하고 보상 대상으로 명시되어 있습니다.
+    | 
+    | **2. 비급여 검사 및 진료비: 진단명에 따라 달라집니다.**
+    | 이용자님께서 가입하신 '비중증 비급여(특별약관2)' 기준으로는 진단 결과에 따라 보상 여부가 갈립니다.
+    | - **수면무호흡증(질병코드 G47.3)으로 진단받은 경우**: 약관 [특별약관2 제4조 (4)공통 제1호 라목]의 단서 조항에 따라 **보상 대상에 포함됩니다.**
+    | - **단순 코골음으로 진단받은 경우**: 약관 [특별약관2 제4조 (4)공통 제1호 라목]에서 업무나 일상생활에 지장이 없는 '단순 코골음' 치료로 인한 비급여 의료비는 **보상 제외 사유로 명시되어 있습니다.**
+    | 
+    | ### [추가 확인이 필요한 사항]
+    | 
+    | 현재 정확한 병명과 질병코드를 모르시는 상태이므로, **진단서상에 '수면무호흡증(G47.3)'이라는 진단명이 기재되어 있는지 확인**하시는 것이 가장 중요합니다.
+    | - **G47.3 코드가 있는 경우**: 비급여 검사비와 진료비를 약관 기준에 따라 청구하실 수 있습니다.
+    | - **단순 코골이로 기재된 경우**: 급여 항목은 보상되지만, 비급여 항목은 보상에서 제외됩니다.
+    | 
+    | 따라서 가지고 계신 **진단서나 진료확인서의 질병분류코드**를 꼭 확인해 보시길 권합니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 보험금 심사 시에는 이용자님의 기억보다 **객관적인 의료 기록**이 우선됩니다. 특히 비급여 비용의 보상 여부는 '단순 코골이'와 '수면무호흡증'의 경계에서 결정되므로, 아래 서류를 함께 준비하시면 정확한 심사가 가능합니다.
+    | - **필수 서류**: 진단서(질병분류코드 G47.3 기재 여부 확인), 진료비 계산서·영수증, 진료비 세부산정내역서
+    | - **보조 서류**: 수면다원검사 결과지 등 의사가 수면무호흡증으로 진단한 객관적 근거 기록
+----------------------------------------------------------------
+[06:44:25.991] [Turn 4] [Input] UserInputReceived — 사용자 입력 수신 (128자, 상태: FinalBriefing -> ActiveExploration)
+    | 아, 방금 가족한테 집에 있는 진단서 사진 찍어 보내달라고 해서 확인해봤어요! 병명이 '수면무호흡증'이고 질병분류코드에 'G47.3'이라고 정확히 적혀 있네요. 그럼 아까 받은 비급여 검사랑 진료비 이제 보상받을 수 있는 건가요?
+[06:44:26.002] [Turn 4] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (5개 태그, 2-트랙 축/KCD 모드)
+    MergedContextGathering: false
+    TwoTrackMode: true
+    LexicalTags: 검사촬영, 부대비진료비용, 비급여, 질병, 수면무호흡코골이
+[06:44:26.003] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 50968
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:44:27.304] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1300ms, in=15384 / out=336)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1300ms
+    PromptTokens: 15384
+    CompletionTokens: 336
+    TotalTokens: 15720
+    RawChars: 753
+    ThinkingChars: 0
+[06:44:27.304] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 753자 -> 정제 741자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "수면무호흡/코골이 관련 비급여 검사 및 진료비 청구 가능 여부 확인",   "situationSummary": "이용자가 이비인후과 수면 클리닉 외래에서 받은 비급여 검사 및 진료비의 보상 여부를 확인 중이며, 최종적으로 진단서상 병명이...
+[06:44:27.304] [Turn 4] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 통원, 검사촬영, 비급여, 질병, 비중증, 수면무호흡코골이
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[06:44:27.305] [Turn 4] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 29개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 질병, 수면무호흡코골이, 외과처치, 부대비진료비용, 급여, 입원
+    ActiveClauses: base::att1-admission(Definition:21), base::att1-outpatient(Definition:21), rider_non_severe::art2-mri(Definition:20), rider_non_severe::art2-2(Definition:17), rider_severe::art1(Definition:17,Pin), rider_non_severe::art2-severe-disease(Definition:11), rider_severe::art2-severe-disease(Definition:11,Pin), base::art1(Definition:6), base::art2(Definition:6), base::att1-contract-terms(Definition:6), base::att1-nhis-benefits(Definition:6), base::att1-payout-and-multi(Definition:6), base::att1-copay-cap(Definition:0), base::att1-injury-and-providers(Definition:0), base::art3-disease-1(Coverage:44), rider_non_severe::art3-disease-2to4(Coverage:36), rider_non_severe::art3-disease-5(Coverage:30), base::art3-disease-3to5(Coverage:29), rider_non_severe::art3-disease-1(Coverage:27), rider_non_severe::art3-disease-6(Coverage:27), base::art3-disease-2(Coverage:23), base::art3-disease-9(Coverage:20), rider_non_severe::art3-injury-1(Coverage:20), base::art3-disease-6to8(Coverage:17), base::art3-disease-10(Coverage:11), rider_non_severe::art5(Limit:23), base::art5(Limit:22), base::art33(Limit:10), rider_non_severe::art4-common-1-ra(Exclusion:37,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_snoring_vs_sleep_apnea
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[06:44:27.306] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 106854
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:44:30.151] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (2843ms, in=30408 / out=683)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2843ms
+    PromptTokens: 30408
+    CompletionTokens: 683
+    TotalTokens: 31091
+    RawChars: 1294
+    ThinkingChars: 0
+[06:44:30.151] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1294자 -> 정제 1282자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_specific_disease_kcd_exception",       "status": "Filled",       "recordedContent": "진단서 확인 결과, 병명은 '수면무호...
+[06:44:30.151] [Turn 4] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-disease-1, rider_non_severe::art3-disease-1, rider_non_severe::art4-common-1-ra
+    DroppedClauseIds: (없음)
+[06:44:30.153] [Turn 4] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 5 / Pending 0 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> MRI나 MRA 같은 영상 촬영은 아니며, 수면 클리닉에서 수면 관련 검사를 진행함
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 이용자가 암, 심장 등 산정특례 대상 중증 질환이 아님을 명시적으로 밝힘
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 영수증상 급여 진료비가 일부 포함되어 있으며, 검사 및 처치 비용은 비급여 항목으로 발생하여 전액 본인 결제함
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 방문하여 진료 및 검사 진행
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사 및 진료 단계로 수술·시술 내역 없음
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 진단서 확인 결과, 병명은 '수면무호흡증'이며 질병분류코드는 'G47.3'으로 확인됨
+    | 활성 조항 (29개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=18) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-2 (Definition, score=14) : 제2조(용어의 정의) 제2항
+    |   - rider_non_severe::art2-mri (Definition, score=14) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_severe::art1 (Definition, score=14, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목)
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의)
+    |   - base::att1-contract-terms (Definition, score=6) : <붙임1> 용어의 정의 — 계약 일반 용어
+    |   - base::att1-nhis-benefits (Definition, score=6) : <붙임1> 용어의 정의 — 요양급여·의료급여
+    |   - base::att1-payout-and-multi (Definition, score=6) : <붙임1> 용어의 정의 — 보장대상의료비·보장책임액·다수보험
+    |   - base::att1-copay-cap (Definition, score=0) : <붙임1> 용어의 정의 — 본인부담금 상한제·보상제
+    |   - base::att1-injury-and-providers (Definition, score=0) : <붙임1> 용어의 정의 — 상해·의사·약사·의료기관·약국
+    |   - base::art3-disease-1 (Coverage, score=38) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=30) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - base::art3-disease-3to5 (Coverage, score=26) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - base::art3-disease-6to8 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-10 (Coverage, score=8) : 제3조(보장종목별 보상내용) (2)질병급여 제10항
+    |   - base::art5 (Limit, score=22) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-1-ra (Exclusion, score=28, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제1호 라목
+    | 포착 쟁점 (1개):
+    |   - issue_snoring_vs_sleep_apnea (rider_non_severe::art4-common-1-ra) : 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계
+[06:44:30.153] [Turn 4] [Pipeline] TurnCompleted — 턴 완료 (4161ms, 상태=FinalBriefing, 시트항목 8개)
+    State: FinalBriefing
+    TotalTurnMs: 4161ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2843ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | **네, 확인하신 진단 결과에 따라 이번에 지불하신 급여 및 비급여 진료비 모두 약관상 보상 대상에 해당합니다.**
+    | 
+    | **1. 비급여 검사 및 진료비: 보상 대상입니다.**
+    | 약관 [특별약관2 제4조 (4)공통 제1호 라목]에서는 단순 코골음 치료로 인한 비급여 비용은 보상하지 않는다고 정하고 있지만, **'수면무호흡증(G47.3)'은 예외적으로 보상한다고 명시**하고 있습니다. 이용자님께서 진단서상 '수면무호흡증(G47.3)'임을 확인하셨으므로, 해당 비급여 비용은 약관 [특별약관2 제3조 (2)질병비급여 제1항]에 따라 보상받으실 수 있습니다.
+    | 
+    | **2. 급여 진료비: 보상 대상입니다.**
+    | 약관 [보통약관 제3조 (2)질병급여 제1항]에 따라, 질병 치료를 위해 외래 방문하여 발생한 급여 의료비는 정해진 공제금액을 제외하고 보상 대상으로 명시되어 있습니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 보험금 심사 시에는 이용자님이 확인하신 **'질병분류코드 G47.3'이 기재된 서류**가 가장 핵심적인 판단 기준이 됩니다. 청구 시 아래 서류들을 함께 제출하시어 원활하게 심사를 받으시길 권장합니다.
+    | 
+    | - **필수 제출 서류**: 질병분류코드(G47.3)가 명시된 진단서 또는 진료확인서, 진료비 계산서·영수증, 진료비 세부산정내역서
+    | - **보조 확인 서류**: 수면무호흡증 진단의 근거가 되는 '수면다원검사 결과지' 등을 함께 준비하시면 심사 과정에서 더욱 정확하고 빠르게 보상 여부가 확정될 수 있습니다.
+================================================================
+[06:44:55.557] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

@@ -1,0 +1,328 @@
+{
+  "sessionId": "sess_20261203_202644_a49f4d",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-03T20:26:44.1651748+09:00",
+  "updatedAt": "2026-12-03T20:27:41.9518435+09:00",
+  "userGoal": "유방암 추적관찰 중 비급여 호르몬제 처방 및 유방재건술 입원 치료의 실손 보상 여부 확인",
+  "situationSummary": "유방암 완전관해 후 추적관찰 중이며, 비급여 항목의 호르몬제를 처방받음. 유방재건술을 위해 3일간 일반 병실로 입원할 예정임.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "입원",
+    "약제투여",
+    "외과처치",
+    "계약특칙",
+    "비급여",
+    "산정특례중증",
+    "비중증",
+    "영양비타민호르몬",
+    "유방재건성형",
+    "상급병실"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-cost-terms",
+    "rider_severe::art2-cost-terms",
+    "base::att1-admission",
+    "rider_non_severe::art2-injection",
+    "rider_severe::art2-injection",
+    "rider_non_severe::art2-mri",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-injury-1",
+    "rider_severe::art3-disease-1",
+    "rider_severe::art3-injury-1",
+    "base::art3-disease-1",
+    "base::art3-injury-1",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_severe::art3-3major-2",
+    "rider_severe::art5",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-common-2-ah",
+    "rider_non_severe::art4-common-2-ga",
+    "rider_non_severe::art4-common-2-ma",
+    "rider_non_severe::art4-common-2-ra",
+    "rider_non_severe::art4-disease-3-2",
+    "rider_non_severe::art4-disease-3-3",
+    "rider_non_severe::art4-injury-3-2",
+    "rider_non_severe::art4-injury-3-3",
+    "rider_non_severe::art4-mri-4-2",
+    "rider_non_severe::art4-mri-4-3",
+    "rider_severe::art4-3major-4-2",
+    "rider_severe::art4-3major-4-3",
+    "rider_severe::art4-common-2-ah",
+    "rider_severe::art4-common-2-ga",
+    "rider_severe::art4-common-2-ma",
+    "rider_severe::art4-common-2-ra",
+    "rider_severe::art4-disease-3-2",
+    "rider_severe::art4-disease-3-3",
+    "rider_severe::art4-injury-3-2",
+    "rider_severe::art4-injury-3-3"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art2-cost-terms",
+        "rider_severe::art2-cost-terms"
+      ],
+      "status": "Filled",
+      "recordedContent": "유방재건술을 위해 3일간 입원 예정이며, 상급병실 이용 계획 없이 일반 병실을 이용할 예정임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_medication_injection_purpose",
+      "title": "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-injection",
+        "rider_severe::art2-injection",
+        "rider_severe::art3-3major-2",
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-disease-3-3",
+        "rider_non_severe::art4-injury-3-2",
+        "rider_non_severe::art4-injury-3-3",
+        "rider_non_severe::art4-mri-4-2",
+        "rider_non_severe::art4-mri-4-3",
+        "rider_severe::art4-3major-4-2",
+        "rider_severe::art4-3major-4-3",
+        "rider_severe::art4-disease-3-2",
+        "rider_severe::art4-disease-3-3",
+        "rider_severe::art4-injury-3-2",
+        "rider_severe::art4-injury-3-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "유방암 재발 방지 목적으로 비급여 호르몬제를 처방받음.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-injury-3-2",
+        "rider_non_severe::art4-mri-4-2",
+        "rider_severe::art4-disease-3-2",
+        "rider_severe::art4-injury-3-2"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "유방암 수술 및 항암 치료 후 완전관해 판정을 받고 현재 추적관찰 중인 상태임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-3major-2",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art4-common-2-ga",
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-injury-3-2",
+        "rider_non_severe::art4-mri-4-2",
+        "rider_severe::art4-3major-4-2",
+        "rider_severe::art4-common-2-ga",
+        "rider_severe::art4-disease-3-2",
+        "rider_severe::art4-injury-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "처방받은 호르몬제가 영수증상 비급여 항목으로 확인됨.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "추적관찰을 위해 외래 방문하여 비급여 호르몬제를 처방받아 약국에서 조제함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "유방암(산정특례 대상 질환) 진단 및 치료 이력이 있으며, 현재 추적관찰 및 재발방지 치료 단계임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-2-ah",
+        "rider_non_severe::art4-common-2-ga",
+        "rider_non_severe::art4-common-2-ma",
+        "rider_non_severe::art4-common-2-ra",
+        "rider_severe::art4-common-2-ah",
+        "rider_severe::art4-common-2-ga",
+        "rider_severe::art4-common-2-ma",
+        "rider_severe::art4-common-2-ra"
+      ],
+      "status": "Filled",
+      "recordedContent": "유방암으로 절제한 부위에 대해 유방재건술을 받을 예정임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_non_severe::art2-injection",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::art2-injection",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    },
+    {
+      "issueId": "issue_cosmetic_vs_functional",
+      "sourceClauseId": "rider_non_severe::art4-common-2-ah",
+      "title": "외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계",
+      "summary": "성형·피부·시각계·턱얼굴·반흔·다리정맥류 관련 비급여 처치는 외모개선 목적일 때 면책되고 신체 필수 기능 개선 목적(또는 유방암 환자의 환측 유방재건술, 태아 가입 선천성 비신생물성모반 Q82.5 등)일 때만 보상되므로 의학적 기능 장해 입증이 핵심 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "의사 소견서 및 수술기록지(필수 기능 장해 정도 및 기능 개선 목적 명시)",
+        "진단서(정확한 한국표준질병사인분류 코드 기재)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 보험에 중증·비중증 특약 둘 다 가입돼 있는데요, 제가 유방암 수술하고 항암 끝나서 완전관해 판정 받고 지금은 추적관찰 중이거든요. 이번에 추적관찰하면서 재발방지용 비급여 호르몬제를 처방받았고, 조만간 유방암으로 절제했던 쪽 가슴 유방재건술도 입원해서 받으려는데 이 두 가지 다 실손 보상 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-03T20:27:02.9994577+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "상세히 말씀해 주셔서 감사합니다. 유방암 치료 후 재건술과 호르몬제 처방에 대해 문의하셨는데요. 정확한 보상 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.\n\n먼저, 처방받으신 비급여 호르몬제가 병원 영수증상에 '비급여' 항목으로 되어 있는지 확인이 필요합니다. 그리고 예정 중인 유방재건술의 경우, 입원하시게 되면 며칠 정도 머무르실 예정인지와 1인실 같은 상급병실을 이용하실 계획이 있으신지 알려주실 수 있을까요?",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-2",
+        "rider_severe::art4-disease-3-2",
+        "rider_non_severe::art4-common-2-ga",
+        "rider_severe::art4-common-2-ga"
+      ],
+      "timestamp": "2026-12-03T20:27:02.9994577+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "네, 호르몬제는 영수증에 비급여 항목으로 되어 있고요. 유방재건술은 3일 정도 입원할 예정인데, 1인실 같은 상급병실은 따로 쓸 계획 없고 일반 병실로 입원하려고 해요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-03T20:27:41.9518199+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n**1. 유방재건술 입원 치료: 약관상 보상 대상에 포함됩니다.**\n보통 성형수술이나 유방 확대/축소술은 외모 개선 목적으로 보아 보상에서 제외되지만, **약관 [특별약관1·2 제4조 공통 제2호 가목]에서는 '유방암 환자의 환측 유방재건술'을 명백한 보상 예외 대상으로 규정하여 보장**하고 있습니다. 따라서 일반 병실 입원비와 수술비 등은 가입하신 실손보험 기준에 따라 보상받으실 수 있습니다.\n\n**2. 비급여 호르몬제 처방: 약관상 보상에서 제외됩니다.**\n안타깝게도 처방받으신 비급여 호르몬제는 보상이 어렵습니다. 그 이유는 다음과 같습니다.\n- **호르몬제 면책 규정**: 약관 [특별약관1·2 제4조 제3항 제3호]에서는 '호르몬 투여'와 관련하여 소요된 비용을 보상하지 않는 사항으로 명시하고 있습니다.\n- **산정특례 치료 범위 제외**: 현재 완전관해 후 추적관찰 중이신 상황인데, 약관 [특별약관1·2 제2조]의 '산정특례 대상 질환 치료' 정의에 따르면 **항암수술 후 암 조직이 없는 상태에서 재발 방지 목적으로 이루어지는 호르몬 치료는 산정특례 대상 질환 치료에 해당하지 않는 예시**로 명시되어 있습니다.\n\n결과적으로 재건술 비용은 보상 대상이지만, 재발 방지용 비급여 호르몬제 비용은 약관상 면책 사유에 해당하여 보상이 제한됩니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n**유방재건술 청구 시 다음 서류를 꼼꼼히 준비하시어 심사 지연을 방지하시길 권합니다.**\n- **의사 소견서 및 수술기록지**: 단순히 '미용 목적'이 아니라, 유방암 절제 후 신체 기능 회복 및 재건을 위한 치료 목적임이 명시되어야 합니다.\n- **진단서**: 정확한 질병분류코드(C코드 등)가 기재되어 있어야 유방암 환자임을 증빙하여 면책 예외(보상) 적용을 받을 수 있습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-common-2-ga",
+        "rider_severe::art4-common-2-ga",
+        "rider_non_severe::art4-disease-3-3",
+        "rider_severe::art4-disease-3-3",
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-severe-disease"
+      ],
+      "timestamp": "2026-12-03T20:27:41.9518199+09:00"
+    }
+  ]
+}

@@ -533,7 +533,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -559,7 +559,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -585,7 +585,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -668,7 +668,7 @@
       },
       "requiredFieldIds": [
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -699,7 +699,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -849,7 +849,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -875,7 +875,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -932,7 +932,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -958,7 +958,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -984,7 +984,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -1012,7 +1012,7 @@
       },
       "requiredFieldIds": [
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -1043,7 +1043,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -1296,7 +1296,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -1349,7 +1349,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -2165,8 +2165,7 @@
       "clauseId": "rider_severe::art2-musculo",
       "tagLayers": {
         "layer1": [
-          "재활물리치료",
-          "계약특칙"
+          "재활물리치료"
         ],
         "layer2": [
           "산정특례중증",
@@ -2196,8 +2195,7 @@
       "clauseId": "rider_severe::art2-injection",
       "tagLayers": {
         "layer1": [
-          "약제투여",
-          "계약특칙"
+          "약제투여"
         ],
         "layer2": [
           "산정특례중증",
@@ -2232,8 +2230,7 @@
       "clauseId": "rider_severe::art2-mri",
       "tagLayers": {
         "layer1": [
-          "검사촬영",
-          "계약특칙"
+          "검사촬영"
         ],
         "layer2": [
           "산정특례중증",
@@ -2263,8 +2260,7 @@
       "clauseId": "rider_severe::art2-severe-disease",
       "tagLayers": {
         "layer1": [
-          "재활물리치료",
-          "계약특칙"
+          "재활물리치료"
         ],
         "layer2": [
           "산정특례중증",
@@ -2304,8 +2300,7 @@
         "layer1": [
           "입원",
           "외과처치",
-          "검사촬영",
-          "계약특칙"
+          "검사촬영"
         ],
         "layer2": [
           "산정특례중증",
@@ -3026,7 +3021,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -3053,7 +3048,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -3080,7 +3075,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -3162,7 +3157,7 @@
       },
       "requiredFieldIds": [
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -3194,7 +3189,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -3421,7 +3416,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -3449,7 +3444,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -3478,7 +3473,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -3494,18 +3489,18 @@
     {
       "clauseId": "rider_severe::art4-injury-3-8",
       "tagLayers": {
-        "layer1": [
-          "응급진료"
-        ],
+        "layer1": [],
         "layer2": [
           "상해",
           "산정특례중증",
           "비급여"
         ],
-        "layer3": []
+        "layer3": [
+          "응급진료"
+        ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -3660,7 +3655,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -3687,7 +3682,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -3714,7 +3709,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -3743,7 +3738,7 @@
       },
       "requiredFieldIds": [
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -3775,7 +3770,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -4120,7 +4115,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -4148,7 +4143,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -4205,7 +4200,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -4221,18 +4216,18 @@
     {
       "clauseId": "rider_severe::art4-disease-3-9",
       "tagLayers": {
-        "layer1": [
-          "응급진료"
-        ],
+        "layer1": [],
         "layer2": [
           "질병",
           "산정특례중증",
           "비급여"
         ],
-        "layer3": []
+        "layer3": [
+          "응급진료"
+        ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -4386,7 +4381,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -4412,7 +4407,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -4438,7 +4433,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -4488,7 +4483,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -4903,7 +4898,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -4930,7 +4925,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -4984,7 +4979,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -5000,17 +4995,17 @@
     {
       "clauseId": "rider_severe::art4-3major-4-9",
       "tagLayers": {
-        "layer1": [
-          "응급진료"
-        ],
+        "layer1": [],
         "layer2": [
           "산정특례중증",
           "비급여"
         ],
-        "layer3": []
+        "layer3": [
+          "응급진료"
+        ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -5978,8 +5973,7 @@
       "clauseId": "rider_non_severe::art2-musculo",
       "tagLayers": {
         "layer1": [
-          "재활물리치료",
-          "계약특칙"
+          "재활물리치료"
         ],
         "layer2": [
           "비중증",
@@ -6007,8 +6001,7 @@
       "clauseId": "rider_non_severe::art2-injection",
       "tagLayers": {
         "layer1": [
-          "약제투여",
-          "계약특칙"
+          "약제투여"
         ],
         "layer2": [
           "비중증",
@@ -6040,8 +6033,7 @@
       "clauseId": "rider_non_severe::art2-mri",
       "tagLayers": {
         "layer1": [
-          "검사촬영",
-          "계약특칙"
+          "검사촬영"
         ],
         "layer2": [
           "비중증",
@@ -6069,8 +6061,7 @@
       "clauseId": "rider_non_severe::art2-severe-disease",
       "tagLayers": {
         "layer1": [
-          "재활물리치료",
-          "계약특칙"
+          "재활물리치료"
         ],
         "layer2": [
           "비중증",
@@ -6107,8 +6098,7 @@
         "layer1": [
           "입원",
           "외과처치",
-          "검사촬영",
-          "계약특칙"
+          "검사촬영"
         ],
         "layer2": [
           "비중증",
@@ -6710,7 +6700,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -6737,7 +6727,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -6764,7 +6754,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -6846,7 +6836,7 @@
       },
       "requiredFieldIds": [
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -6878,7 +6868,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -7106,7 +7096,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -7134,7 +7124,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -7163,7 +7153,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -7179,18 +7169,18 @@
     {
       "clauseId": "rider_non_severe::art4-injury-3-8",
       "tagLayers": {
-        "layer1": [
-          "응급진료"
-        ],
+        "layer1": [],
         "layer2": [
           "상해",
           "비중증",
           "비급여"
         ],
-        "layer3": []
+        "layer3": [
+          "응급진료"
+        ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -7520,7 +7510,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -7547,7 +7537,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -7574,7 +7564,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -7603,7 +7593,7 @@
       },
       "requiredFieldIds": [
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -7635,7 +7625,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -7980,7 +7970,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -8008,7 +7998,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -8065,7 +8055,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -8081,18 +8071,18 @@
     {
       "clauseId": "rider_non_severe::art4-disease-3-9",
       "tagLayers": {
-        "layer1": [
-          "응급진료"
-        ],
+        "layer1": [],
         "layer2": [
           "질병",
           "비중증",
           "비급여"
         ],
-        "layer3": []
+        "layer3": [
+          "응급진료"
+        ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -8420,7 +8410,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -8446,7 +8436,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -8472,7 +8462,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -8523,7 +8513,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -8943,7 +8933,7 @@
         "layer3": []
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",
@@ -8970,7 +8960,7 @@
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -9024,7 +9014,7 @@
         ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "EncounterWide",
@@ -9040,18 +9030,17 @@
     {
       "clauseId": "rider_non_severe::art4-mri-4-9",
       "tagLayers": {
-        "layer1": [
-          "응급진료",
-          "검사촬영"
-        ],
+        "layer1": [],
         "layer2": [
           "비중증",
           "비급여"
         ],
-        "layer3": []
+        "layer3": [
+          "응급진료"
+        ]
       },
       "requiredFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "exclusionMode": "StrictShortCircuit",
       "exclusionScope": "ItemSpecific",

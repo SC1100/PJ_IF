@@ -332,6 +332,45 @@ public sealed class TurnOrchestrator : IChatSessionService
             .ToHashSet(StringComparer.Ordinal);
 
         var stage1FieldInputs = ConvertStage1FieldUpdates(stage1Dto.FieldUpdates);
+        var previousActivatedTags = _sheet.ActivatedTags.ToHashSet(StringComparer.Ordinal);
+        var effectiveLexicalTags = lexicalTags.ToList();
+        var effectiveSemanticTags = allowedSemanticTags.ToList();
+
+        // RE-01: 2턴 이후 AI 확인 질문에 대해 이용자가 단순 부정("안 맞았어요" 등)하여
+        // Stage 1이 해당 시트 항목을 즉시 NotApplicable로 닫은 경우, 그 항목의 전용 트리거 태그가
+        // 신규 Layer 3 고득점 태그로 역점화·영구 누적되는 현상을 데이터 기반(sheet_field_template)으로 차단
+        if (turnNumber > 1 && stage1FieldInputs.Count > 0)
+        {
+            var closedToNotApplicableFieldIds = stage1FieldInputs
+                .Where(u => u.Status == SheetFieldStatus.NotApplicable)
+                .Select(u => u.FieldId)
+                .ToHashSet(StringComparer.Ordinal);
+
+            if (closedToNotApplicableFieldIds.Count > 0)
+            {
+                var activeFilledOrPendingTags = _sheet.Fields
+                    .Where(f => !closedToNotApplicableFieldIds.Contains(f.FieldId) &&
+                                f.Status != SheetFieldStatus.NotApplicable)
+                    .SelectMany(f => templates.SheetFieldsById.TryGetValue(f.FieldId, out var tpl)
+                        ? tpl.TriggerAnyTags
+                        : Enumerable.Empty<string>())
+                    .ToHashSet(StringComparer.Ordinal);
+
+                var suppressedNewTags = closedToNotApplicableFieldIds
+                    .SelectMany(fid => templates.SheetFieldsById.TryGetValue(fid, out var tpl)
+                        ? tpl.TriggerAnyTags
+                        : Enumerable.Empty<string>())
+                    .Where(t => !previousActivatedTags.Contains(t) && !activeFilledOrPendingTags.Contains(t))
+                    .ToHashSet(StringComparer.Ordinal);
+
+                if (suppressedNewTags.Count > 0)
+                {
+                    effectiveLexicalTags.RemoveAll(suppressedNewTags.Contains);
+                    effectiveSemanticTags.RemoveAll(suppressedNewTags.Contains);
+                }
+            }
+        }
+
         if (stage1FieldInputs.Count > 0)
         {
             SheetRuleEvaluator.ApplyFieldUpdates(_sheet, new SheetEvaluationInput { FieldUpdates = stage1FieldInputs });
@@ -343,8 +382,8 @@ public sealed class TurnOrchestrator : IChatSessionService
             _sheet,
             templates.NormalizationRules.Scoring,
             _settings.Engine,
-            lexicalTags,
-            allowedSemanticTags,
+            effectiveLexicalTags,
+            effectiveSemanticTags,
             templates);
 
         var composeResult = _sheetComposer.Compose(_sheet, activationResult.ActiveClauses, templates);

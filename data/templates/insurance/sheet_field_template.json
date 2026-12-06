@@ -96,13 +96,34 @@
       "triggerTextKeywords": []
     },
     {
-      "fieldId": "field_institution_and_special_exclusion",
-      "title": "방문 의료기관 성격·응급 분류 및 타 보험·부대비용 확인",
-      "writingGuide": "해외 의료기관 여부, 상급종합병원·권역응급센터 방문 시 응급환자 해당 여부, 산재·자동차보험 보상 여부, 간병비·제증명료 등 진료 무관 비용이나 고의·지시불이행 해당 여부를 서술 기입",
-      "questionHint": "방문 병원 종류(해외병원·대학병원 응급실 등), 산재·자보 처리 여부 또는 청구하려는 비용 항목 확인",
-      "defaultDocHint": "진료비 계산서·영수증, 세부산정내역서 및 응급실 진료기록부",
+      "fieldId": "field_emergency_room_status",
+      "title": "응급실 방문 기관 등급 및 응급환자 분류 확인",
+      "writingGuide": "권역응급의료센터 또는 상급종합병원(대학병원 등) 응급실을 방문했는지와 내원 당시 응급의료법상 응급환자 해당 여부·응급의료관리료 발생 내역을 서술 기입",
+      "questionHint": "방문하신 응급실이 대학병원·상급종합병원(또는 권역응급센터)이었는지 및 내원 당시 응급 처치가 필요한 응급 상황이었는지 경험 사실 확인",
+      "defaultDocHint": "응급실 진료기록부 및 진료비 세부산정내역서(응급의료관리료 구분)",
       "triggerClauseRoles": ["Exclusion"],
-      "triggerAnyTags": ["해외병원", "응급진료", "산재자보", "부대비진료비용", "고의자의입원"],
+      "triggerAnyTags": ["응급진료"],
+      "triggerTextKeywords": []
+    },
+    {
+      "fieldId": "field_non_medical_incidental_costs",
+      "title": "간병비·제증명료 등 직접 진료 외 부대비용 내역",
+      "writingGuide": "청구 대상에 사설 간병인 비용, 진단서·소견서 등 제증명 발급비, TV시청료, 의사의 임상적 소견과 무관한 검사비용 등 진료 외 부대비용이 포함되어 있는지 서술 기입",
+      "questionHint": "청구하시려는 비용에 간병인 비용이나 진단서·서류 발급비 같은 부대비용이 포함되어 있는지 확인",
+      "defaultDocHint": "진료비 계산서·영수증 및 세부산정내역서",
+      "triggerClauseRoles": ["Exclusion"],
+      "triggerAnyTags": ["부대비진료비용"],
+      "triggerTextKeywords": []
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "writingGuide": "국내 요양기관이 아닌 해외 소재 병원 진료인지, 산재보험·자동차보험에서 이미 보상받은 비용인지(본인 직접 부담금 여부), 또는 고의 자해·정당한 이유 없는 의사 지시 불이행에 해당하는지 서술 기입",
+      "questionHint": "해외 병원 진료이거나 산재보험·자동차보험으로 처리된 내역이 있는지(본인이 직접 결제한 건인지) 현재 상황에 맞는 내용만 확인",
+      "defaultDocHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)",
+      "excludeFromStickyPin": true,
+      "triggerClauseRoles": ["Exclusion"],
+      "triggerAnyTags": ["해외병원", "산재자보", "고의자의입원"],
       "triggerTextKeywords": []
     },
     {

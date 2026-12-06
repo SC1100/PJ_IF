@@ -23,7 +23,8 @@
    - 이용자가 가입일자·가입연도·상대 시점을 언급하면 원문 표현 그대로 `mentionedSubscriptionDate`에 기재(예: `"2026-06-15"`, `"2023년"`, `"작년"`, `"올해"`), 가입시기를 모른다고 답하면 `isSubscriptionDateUnknown: true`로 표시하십시오.
    - 선택특약(`riderUpdates`) 기입 시:
      - 이용자가 특정 특약의 가입(`"Subscribed"`), 미가입(`"NotSubscribed"`), 모름(`"Unknown"`)을 언급하면 해당 `scopeId`를 정확히 기입하십시오(`"아마 있을 거예요"`처럼 불확실한 추측은 `"Unknown"`으로 기입).
-     - 직전 턴에 질문한 특약 목록(`currentlyAskedRiderScopeIds`)이 있는 상태에서 이용자가 *"특약은 잘 모르겠어요"*, *"비급여 약관 아마 있었을걸요"*처럼 포괄적으로 답했다면, **`currentlyAskedRiderScopeIds`에 포함된 특약들만 빠짐없이 갱신**하고, 묻지도 않은 자격 특약(`rider_couple`, `rider_family`, `rider_nhis_non_subscriber` 등)은 절대 임의로 건드리지 마십시오.
+     - **복합 특약 동시 언급 전수 추출**: 이용자가 한 문장에서 특정 특약은 가입하고 다른 특약은 미가입했다고 함께 밝힌 경우(예: *"중증 비급여(특별약관1)만 넣고 비중증 비급여(특별약관2)는 뺐어요"*), 직전 질문 대상이 아니더라도 언급된 **모든 특약(`rider_severe_non_covered=Subscribed`, `rider_non_severe_non_covered=NotSubscribed`)을 빠짐없이 `riderUpdates` 배열에 함께 기록**하십시오.
+     - 직전 턴에 질문한 특약 목록(`currentlyAskedRiderScopeIds`)이 있는 상태에서 이용자가 *"특약은 잘 모르겠어요"*, *"비급여 약관 아마 있었을걸요"*처럼 포괄적으로 답했다면, **`currentlyAskedRiderScopeIds`에 포함된 특약들만 빠짐없이 갱신**하고, 묻지도 언급하지도 않은 자격 특약(`rider_couple`, `rider_family`, `rider_nhis_non_subscriber` 등)은 절대 임의로 건드리지 마십시오.
 5. **출력 형식**: 마크다운 설명이나 코드블록 없이 아래 순수 JSON 스키마만 출력하십시오.
 
 ---

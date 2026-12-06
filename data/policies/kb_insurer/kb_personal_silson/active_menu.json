@@ -1,7 +1,7 @@
 {
   "contractGroupId": "kb_insurer::kb_personal_silson",
   "domainId": "insurance",
-  "compiledAt": "2026-12-02T08:59:47+09:00",
+  "compiledAt": "2026-12-04T06:30:51+09:00",
   "compiledFromVersionIds": [
     "2026-05"
   ],
@@ -248,27 +248,6 @@
       "codePatterns": [
         "K00-K08"
       ]
-    },
-    {
-      "tagId": "응급진료",
-      "layer": 1,
-      "implies": [],
-      "description": "야간·긴급 상황 등으로 병원 응급실을 방문해 진료받는 행위 전반",
-      "sampleKeywordsForAi": [
-        "응급실",
-        "응급",
-        "응급환자",
-        "구급차",
-        "야간진료"
-      ],
-      "matcherTerms": [
-        "응급실",
-        "응급",
-        "응급환자",
-        "구급차",
-        "야간진료"
-      ],
-      "codePatterns": []
     },
     {
       "tagId": "치료재료보조기",
@@ -617,6 +596,27 @@
         "만기",
         "갱신",
         "본인부담상한제"
+      ],
+      "codePatterns": []
+    },
+    {
+      "tagId": "응급진료",
+      "layer": 3,
+      "implies": [],
+      "description": "상급종합병원·권역응급의료센터 등 병원 응급실 방문 및 비응급 응급의료관리료 특칙",
+      "sampleKeywordsForAi": [
+        "응급실",
+        "응급",
+        "응급환자",
+        "구급차",
+        "야간진료"
+      ],
+      "matcherTerms": [
+        "응급실",
+        "응급",
+        "응급환자",
+        "구급차",
+        "야간진료"
       ],
       "codePatterns": []
     },

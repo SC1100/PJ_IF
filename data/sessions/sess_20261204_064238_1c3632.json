@@ -1,0 +1,320 @@
+{
+  "sessionId": "sess_20261204_064238_1c3632",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-04T06:42:38.6385932+09:00",
+  "updatedAt": "2026-12-04T06:44:30.1520473+09:00",
+  "userGoal": "수면무호흡/코골이 관련 비급여 검사 및 진료비 청구 가능 여부 확인",
+  "situationSummary": "이용자가 이비인후과 수면 클리닉 외래에서 받은 비급여 검사 및 진료비의 보상 여부를 확인 중이며, 최종적으로 진단서상 병명이 '수면무호흡증'이고 질병분류코드가 'G47.3'임을 확인하였습니다.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026-06",
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "통원",
+    "검사촬영",
+    "계약특칙",
+    "비급여",
+    "산정특례중증",
+    "비중증",
+    "질병",
+    "수면무호흡코골이",
+    "외과처치",
+    "부대비진료비용",
+    "급여",
+    "입원"
+  ],
+  "activatedClauseIds": [
+    "base::att1-admission",
+    "base::att1-outpatient",
+    "rider_non_severe::art2-2",
+    "rider_non_severe::art2-mri",
+    "rider_severe::art1",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "base::art1",
+    "base::art2",
+    "base::att1-contract-terms",
+    "base::att1-nhis-benefits",
+    "base::att1-payout-and-multi",
+    "base::att1-copay-cap",
+    "base::att1-injury-and-providers",
+    "base::art3-disease-1",
+    "rider_non_severe::art3-disease-2to4",
+    "base::art3-disease-3to5",
+    "rider_non_severe::art3-disease-5",
+    "base::art3-disease-2",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-disease-6",
+    "base::art3-disease-6to8",
+    "base::art3-disease-9",
+    "rider_non_severe::art3-injury-1",
+    "base::art3-disease-10",
+    "base::art5",
+    "rider_non_severe::art5",
+    "base::art33",
+    "rider_non_severe::art4-common-1-ra"
+  ],
+  "openDrawerIds": [
+    "base::질병급여",
+    "rider_non_severe_non_covered::질병비급여"
+  ],
+  "checkedExclusionClauseIds": [
+    "rider_non_severe::art4-common-1-ra",
+    "rider_severe::art4-common-1-ra"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-mri"
+      ],
+      "status": "Filled",
+      "recordedContent": "MRI나 MRA 같은 영상 촬영은 아니며, 수면 클리닉에서 수면 관련 검사를 진행함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "이용자가 암, 심장 등 산정특례 대상 중증 질환이 아님을 명시적으로 밝힘",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "외래 방문 진료로 확인되어 입원 관련 항목 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-disease-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "rider_non_severe::art4-common-1-ra",
+        "rider_severe::art4-common-1-ra"
+      ],
+      "status": "Filled",
+      "recordedContent": "영수증상 급여 진료비가 일부 포함되어 있으며, 검사 및 처치 비용은 비급여 항목으로 발생하여 전액 본인 결제함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-5to7",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8"
+      ],
+      "status": "Filled",
+      "recordedContent": "입원 없이 외래 방문하여 진료 및 검사 진행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-6",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "검사 및 진료 단계로 수술·시술 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-1-ra",
+        "rider_severe::art4-common-1-ra"
+      ],
+      "status": "Filled",
+      "recordedContent": "진단서 확인 결과, 병명은 '수면무호흡증'이며 질병분류코드는 'G47.3'으로 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_snoring_vs_sleep_apnea",
+      "sourceClauseId": "rider_non_severe::art4-common-1-ra",
+      "title": "단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계",
+      "summary": "단순 코골음 치료 비급여는 보상 제외이나 수면무호흡증(G47.3) 진단 치료는 보상 대상으로 명시되어 있어 객관적 검사 결과 및 진단 코드 기재 여부가 기준이 됩니다.",
+      "documentCheckPoints": [
+        "진단서(질병분류코드 G47.3 기재 여부)",
+        "수면다원검사 결과지 등 진단 근거 기록"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 보험에 중증·비중증 특약까지 다 들어있는데요, 제가 밤에 코를 너무 심하게 골아서 어제 이비인후과 수면 클리닉 외래 가서 비급여 검사랑 진료를 받고 왔는데 이것도 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:42:57.0992165+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "이비인후과 수면 클리닉에서 검사와 진료를 받으셨군요. 정확한 보상 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.\n\n먼저, 병원에서 '단순 코골이'인지 아니면 '수면무호흡증'이라는 진단을 받으셨는지 기억하시나요? 그리고 이번에 내신 비용이 영수증상에 '급여' 항목으로 되어 있는지, 아니면 '비급여' 항목으로 되어 있는지도 함께 확인 부탁드립니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:42:57.0992165+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "진단서를 집에 두고 나와서 정확한 병명이나 질병코드가 단순 코골이인지 수면무호흡증인지 지금은 잘 모르겠어요. 영수증을 보니까 급여 진료비도 일부 있긴 한데, 검사랑 처치 비용은 비급여 칸에 찍혀 있고 전액 제 카드로 결제했어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:43:27.0088929+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "정확한 병명은 나중에 진단서를 통해 확인해 보셔도 괜찮습니다. 마지막으로 한 가지만 더 여쭤볼게요.\n\n이번에 받으신 검사가 혹시 MRI나 MRA 같은 영상 촬영이었나요? 아니면 수면다원검사처럼 잠을 자면서 측정하는 방식의 검사였는지 알려주시면 더 정확하게 안내해 드릴 수 있습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-common-1-ra"
+      ],
+      "timestamp": "2026-12-04T06:43:27.0088929+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "MRI나 MRA 같은 영상 촬영은 아니었고요, 수면 클리닉에서 잠 자는 거랑 관련된 수면 검사랑 외래 진료를 받았어요. 입원이나 응급실은 아니었고 산재·자동차보험이나 암·심장 같은 중증 질환도 아니며, 보험은 올해 2026년 6월에 가입했습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:43:59.7748616+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n**결론부터 말씀드리면, 이번 진료비 중 '급여' 항목은 보상 대상에 포함되지만, '비급여' 항목은 최종 진단 결과(병명)에 따라 보상 여부가 결정됩니다.**\n\n**1. 급여 진료비: 보상 대상입니다.**\n약관 [보통약관 제3조 (2)질병급여 제1항]에 따라, 질병 치료를 위해 의료기관에 통원하여 발생한 급여 의료비는 정해진 공제금액을 제외하고 보상 대상으로 명시되어 있습니다.\n\n**2. 비급여 검사 및 진료비: 진단명에 따라 달라집니다.**\n이용자님께서 가입하신 '비중증 비급여(특별약관2)' 기준으로는 진단 결과에 따라 보상 여부가 갈립니다.\n- **수면무호흡증(질병코드 G47.3)으로 진단받은 경우**: 약관 [특별약관2 제4조 (4)공통 제1호 라목]의 단서 조항에 따라 **보상 대상에 포함됩니다.**\n- **단순 코골음으로 진단받은 경우**: 약관 [특별약관2 제4조 (4)공통 제1호 라목]에서 업무나 일상생활에 지장이 없는 '단순 코골음' 치료로 인한 비급여 의료비는 **보상 제외 사유로 명시되어 있습니다.**\n\n### [추가 확인이 필요한 사항]\n\n현재 정확한 병명과 질병코드를 모르시는 상태이므로, **진단서상에 '수면무호흡증(G47.3)'이라는 진단명이 기재되어 있는지 확인**하시는 것이 가장 중요합니다.\n- **G47.3 코드가 있는 경우**: 비급여 검사비와 진료비를 약관 기준에 따라 청구하실 수 있습니다.\n- **단순 코골이로 기재된 경우**: 급여 항목은 보상되지만, 비급여 항목은 보상에서 제외됩니다.\n\n따라서 가지고 계신 **진단서나 진료확인서의 질병분류코드**를 꼭 확인해 보시길 권합니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사 시에는 이용자님의 기억보다 **객관적인 의료 기록**이 우선됩니다. 특히 비급여 비용의 보상 여부는 '단순 코골이'와 '수면무호흡증'의 경계에서 결정되므로, 아래 서류를 함께 준비하시면 정확한 심사가 가능합니다.\n- **필수 서류**: 진단서(질병분류코드 G47.3 기재 여부 확인), 진료비 계산서·영수증, 진료비 세부산정내역서\n- **보조 서류**: 수면다원검사 결과지 등 의사가 수면무호흡증으로 진단한 객관적 근거 기록",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art4-common-1-ra"
+      ],
+      "timestamp": "2026-12-04T06:43:59.7748616+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "아, 방금 가족한테 집에 있는 진단서 사진 찍어 보내달라고 해서 확인해봤어요! 병명이 '수면무호흡증'이고 질병분류코드에 'G47.3'이라고 정확히 적혀 있네요. 그럼 아까 받은 비급여 검사랑 진료비 이제 보상받을 수 있는 건가요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:44:30.1520336+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n**네, 확인하신 진단 결과에 따라 이번에 지불하신 급여 및 비급여 진료비 모두 약관상 보상 대상에 해당합니다.**\n\n**1. 비급여 검사 및 진료비: 보상 대상입니다.**\n약관 [특별약관2 제4조 (4)공통 제1호 라목]에서는 단순 코골음 치료로 인한 비급여 비용은 보상하지 않는다고 정하고 있지만, **'수면무호흡증(G47.3)'은 예외적으로 보상한다고 명시**하고 있습니다. 이용자님께서 진단서상 '수면무호흡증(G47.3)'임을 확인하셨으므로, 해당 비급여 비용은 약관 [특별약관2 제3조 (2)질병비급여 제1항]에 따라 보상받으실 수 있습니다.\n\n**2. 급여 진료비: 보상 대상입니다.**\n약관 [보통약관 제3조 (2)질병급여 제1항]에 따라, 질병 치료를 위해 외래 방문하여 발생한 급여 의료비는 정해진 공제금액을 제외하고 보상 대상으로 명시되어 있습니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n보험금 심사 시에는 이용자님이 확인하신 **'질병분류코드 G47.3'이 기재된 서류**가 가장 핵심적인 판단 기준이 됩니다. 청구 시 아래 서류들을 함께 제출하시어 원활하게 심사를 받으시길 권장합니다.\n\n- **필수 제출 서류**: 질병분류코드(G47.3)가 명시된 진단서 또는 진료확인서, 진료비 계산서·영수증, 진료비 세부산정내역서\n- **보조 확인 서류**: 수면무호흡증 진단의 근거가 되는 '수면다원검사 결과지' 등을 함께 준비하시면 심사 과정에서 더욱 정확하고 빠르게 보상 여부가 확정될 수 있습니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art4-common-1-ra"
+      ],
+      "timestamp": "2026-12-04T06:44:30.1520336+09:00"
+    }
+  ]
+}

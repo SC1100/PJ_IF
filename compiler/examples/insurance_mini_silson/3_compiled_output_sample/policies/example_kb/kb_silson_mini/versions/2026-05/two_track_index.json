@@ -1,0 +1,147 @@
+{
+  "versionId": "2026-05",
+  "compiledAt": "2026-12-04T06:30:09+09:00",
+  "mutuallyExclusiveAxisGroups": [],
+  "drawers": [
+    {
+      "drawerId": "base::상해급여",
+      "scopeId": "base",
+      "coverageItem": "상해급여",
+      "displayLabel": "KB개인실손의료비보험 보통약관 (급여 실손의료비) — 상해급여",
+      "axisTags": [],
+      "specialistRequireAnyTags": [],
+      "track1ClauseIds": [
+        "base::art3-injury-1"
+      ],
+      "exclusionChecklist": []
+    },
+    {
+      "drawerId": "base::질병급여",
+      "scopeId": "base",
+      "coverageItem": "질병급여",
+      "displayLabel": "KB개인실손의료비보험 보통약관 (급여 실손의료비) — 질병급여",
+      "axisTags": [],
+      "specialistRequireAnyTags": [],
+      "track1ClauseIds": [],
+      "exclusionChecklist": [
+        {
+          "clauseId": "base::art4-disease-3-6",
+          "sourceGroup": "Direct",
+          "exclusionMode": "StrictShortCircuit",
+          "exclusionScope": "ItemSpecific",
+          "hasParentLeadPrecondition": false,
+          "kcdCodes": [],
+          "issuePatternIds": [],
+          "oneLineSummary": "6. 간병비"
+        }
+      ]
+    },
+    {
+      "drawerId": "rider_non_severe::질병비급여",
+      "scopeId": "rider_non_severe",
+      "coverageItem": "질병비급여",
+      "displayLabel": "실손의료보험 특별약관2(비중증 비급여 실손의료비) — 질병비급여",
+      "axisTags": [],
+      "specialistRequireAnyTags": [],
+      "track1ClauseIds": [],
+      "exclusionChecklist": [
+        {
+          "clauseId": "rider_non_severe::art4-disease-3-17",
+          "sourceGroup": "Direct",
+          "exclusionMode": "StrictShortCircuit",
+          "exclusionScope": "ItemSpecific",
+          "hasParentLeadPrecondition": false,
+          "kcdCodes": [],
+          "issuePatternIds": [],
+          "oneLineSummary": "17. 근골격계 이학요법치료 치료행위에 수반된 일체의 의료비(행위료, 치료재료대, 약제 및 주사비 등)"
+        }
+      ]
+    },
+    {
+      "drawerId": "rider_severe::3대비급여",
+      "scopeId": "rider_severe",
+      "coverageItem": "3대비급여",
+      "displayLabel": "실손의료보험 특별약관1(중증 비급여 실손의료비) — 3대비급여",
+      "axisTags": [],
+      "specialistRequireAnyTags": [],
+      "track1ClauseIds": [
+        "rider_severe::art3-3major-1"
+      ],
+      "exclusionChecklist": []
+    },
+    {
+      "drawerId": "rider_severe::공통",
+      "scopeId": "rider_severe",
+      "coverageItem": "공통",
+      "displayLabel": "실손의료보험 특별약관1(중증 비급여 실손의료비) — 공통",
+      "axisTags": [],
+      "specialistRequireAnyTags": [],
+      "track1ClauseIds": [],
+      "exclusionChecklist": [
+        {
+          "clauseId": "rider_severe::art4-common-1-sleep",
+          "sourceGroup": "Direct",
+          "exclusionMode": "ConditionalWithException",
+          "exclusionScope": "EncounterWide",
+          "hasParentLeadPrecondition": false,
+          "kcdCodes": [
+            "G47.3"
+          ],
+          "issuePatternIds": [
+            "issue_sleep_apnea_g473"
+          ],
+          "oneLineSummary": "라. 단순 코골음(수면무호흡증(G47.3)은 보상합니다)"
+        },
+        {
+          "clauseId": "rider_severe::art4-common-3-vaccine",
+          "sourceGroup": "Direct",
+          "exclusionMode": "ConditionalWithException",
+          "exclusionScope": "EncounterWide",
+          "hasParentLeadPrecondition": false,
+          "kcdCodes": [],
+          "issuePatternIds": [],
+          "oneLineSummary": "나. 예방접종(파상풍 혈청주사 등 치료목적으로 사용하는 예방주사 제외)"
+        }
+      ]
+    },
+    {
+      "drawerId": "rider_severe::질병비급여",
+      "scopeId": "rider_severe",
+      "coverageItem": "질병비급여",
+      "displayLabel": "실손의료보험 특별약관1(중증 비급여 실손의료비) — 질병비급여",
+      "axisTags": [],
+      "specialistRequireAnyTags": [],
+      "track1ClauseIds": [],
+      "exclusionChecklist": [
+        {
+          "clauseId": "rider_severe::art4-disease-3-2",
+          "sourceGroup": "Direct",
+          "exclusionMode": "ConditionalWithException",
+          "exclusionScope": "ItemSpecific",
+          "hasParentLeadPrecondition": false,
+          "kcdCodes": [],
+          "issuePatternIds": [
+            "issue_nutrient_offlabel_purpose"
+          ],
+          "oneLineSummary": "2. 영양제, 비타민제 등의 약제와 관련하여 소요된 비용. 다만 약관상 보상하는 질병을 치료함에 있어 아래 각 목에 해당하는 경우는 치료 목적으로 보아 보상합니다. 가. 약사법령에 의하여 약제별 허가사..."
+        }
+      ]
+    }
+  ],
+  "scopeSharedClauseIds": {
+    "base": [
+      "base::att1-admission",
+      "base::art5-1to3"
+    ],
+    "rider_severe": [
+      "rider_severe::art2-musculo",
+      "rider_severe::art2-injection",
+      "rider_severe::art2-2-junyong"
+    ]
+  },
+  "procedureClauseIds": [],
+  "routingExclusionClauseIds": [
+    "base::art4bis-1",
+    "addendum_y2k::art1to2"
+  ]
+}

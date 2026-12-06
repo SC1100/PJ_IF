@@ -17,7 +17,7 @@ public sealed class PolicyRepositoryAndMatcherTests
         var repo = new JsonPolicyRepository(new StorageSettings(), resolver);
 
         var templates = repo.GetDomainTemplates("insurance");
-        Assert.Equal(12, templates.SheetFieldsById.Count);
+        Assert.Equal(14, templates.SheetFieldsById.Count);
         Assert.Equal(8, templates.IssuePlaybooksById.Count);
         Assert.Equal(6, templates.NormalizationRules.Scoring.Layer1Weight);
         Assert.Equal(16, templates.NormalizationRules.Scoring.Layer3Weight);

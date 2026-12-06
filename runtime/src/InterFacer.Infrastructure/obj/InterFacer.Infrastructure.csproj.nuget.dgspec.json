@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "d:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj": {}
+    "D:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj": {}
   },
   "projects": {
-    "d:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj": {
+    "D:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "d:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj",
+        "projectUniqueName": "D:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj",
         "projectName": "InterFacer.Core",
-        "projectPath": "d:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj",
+        "projectPath": "D:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "d:\\PJ_IF\\runtime\\src\\InterFacer.Core\\obj\\",
+        "outputPath": "D:\\PJ_IF\\runtime\\src\\InterFacer.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -45,6 +45,14 @@
         "net8.0": {
           "framework": "net8.0",
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.34, )",
+              "autoReferenced": true
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -62,11 +70,23 @@
               "version": "[8.0.34, 8.0.34]"
             },
             {
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
               "name": "Microsoft.NETCore.App.Ref",
               "version": "[8.0.34, 8.0.34]"
             },
             {
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
               "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
               "version": "[8.0.34, 8.0.34]"
             }
           ],
@@ -77,16 +97,21 @@
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
         }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
+        }
       }
     },
-    "d:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj": {
+    "D:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "d:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj",
+        "projectUniqueName": "D:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj",
         "projectName": "InterFacer.Infrastructure",
-        "projectPath": "d:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj",
+        "projectPath": "D:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\InterFacer.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "d:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\obj\\",
+        "outputPath": "D:\\PJ_IF\\runtime\\src\\InterFacer.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -102,8 +127,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "d:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj": {
-                "projectPath": "d:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj"
+              "D:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj": {
+                "projectPath": "D:\\PJ_IF\\runtime\\src\\InterFacer.Core\\InterFacer.Core.csproj"
               }
             }
           }
@@ -124,6 +149,14 @@
         "net8.0": {
           "framework": "net8.0",
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.34, )",
+              "autoReferenced": true
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -141,11 +174,23 @@
               "version": "[8.0.34, 8.0.34]"
             },
             {
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
               "name": "Microsoft.NETCore.App.Ref",
               "version": "[8.0.34, 8.0.34]"
             },
             {
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
               "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
               "version": "[8.0.34, 8.0.34]"
             }
           ],
@@ -155,6 +200,11 @@
             }
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
         }
       }
     }

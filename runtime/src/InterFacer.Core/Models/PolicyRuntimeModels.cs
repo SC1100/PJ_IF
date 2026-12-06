@@ -100,6 +100,9 @@ public sealed class SheetFieldTemplateItem
 
     [JsonPropertyName("excludeFromStickyPin")]
     public bool ExcludeFromStickyPin { get; set; }
+
+    [JsonPropertyName("triggerAnyTags")]
+    public List<string> TriggerAnyTags { get; set; } = new();
 }
 
 public sealed class MasterIssueTemplateDocument

@@ -1,0 +1,346 @@
+{
+  "sessionId": "sess_20261203_023423_ad1b5d",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-03T02:34:23.9776334+09:00",
+  "updatedAt": "2026-12-03T02:35:44.7559154+09:00",
+  "userGoal": "종합건강검진 중 내시경 용종 제거 및 조직검사 비용의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "이용자가 종합건강검진 중 내시경을 통해 용종 제거 및 조직검사를 받았으며, 입원 없이 당일 외래로 진료를 마치고 귀가함. 진료비의 급여/비급여 구분 여부는 현재 알지 못하며, 올해 6월에 보험에 가입했으나 비급여 특약 가입 여부는 기억하지 못함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "올해 6월",
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unknown",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "외과처치",
+    "검사촬영",
+    "예방검진목적",
+    "통원",
+    "급여",
+    "비급여",
+    "계약특칙"
+  ],
+  "activatedClauseIds": [
+    "base::att1-outpatient",
+    "base::att1-admission",
+    "rider_non_severe::art1",
+    "rider_non_severe::art2-mri",
+    "rider_non_severe::art2-severe-disease",
+    "base::art3-disease-1",
+    "base::art3-injury-1",
+    "base::art3-disease-2",
+    "base::art3-disease-3to5",
+    "base::art3-injury-3",
+    "base::art3-injury-4to6",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_non_severe::art3-injury-6",
+    "base::art3-disease-6to8",
+    "base::art3-disease-9",
+    "base::art3-injury-7to8",
+    "base::art3-injury-9",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-injury-1",
+    "base::art5",
+    "rider_non_severe::art5",
+    "base::art33",
+    "rider_non_severe::art4-mri-1-4",
+    "rider_non_severe::art4-mri-2-1",
+    "rider_non_severe::art4-mri-2-2",
+    "rider_non_severe::art4-mri-2-3",
+    "rider_non_severe::art4-common-3-da",
+    "rider_non_severe::art4-common-3-ga",
+    "rider_non_severe::art4-common-3-na"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-3to5",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원하지 않고 당일 외래로 진료를 마침.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art1",
+        "rider_non_severe::art2-mri",
+        "rider_non_severe::art4-common-3-da",
+        "rider_non_severe::art4-common-3-ga",
+        "rider_non_severe::art4-common-3-na",
+        "rider_severe::art4-common-3-ga",
+        "rider_severe::art4-common-3-na"
+      ],
+      "status": "Filled",
+      "recordedContent": "본인 희망 종합건강검진 중 내시경 검사를 시행하였으며, 검사 중 발견된 용종 제거 및 조직검사라는 추가 처치가 이루어짐.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "base::art3-disease-9",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6"
+      ],
+      "status": "Filled",
+      "recordedContent": "종합건강검진 중 내시경을 통해 용종(작은 혹)을 제거하고 조직검사를 시행함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "base::art3-disease-9",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art4-common-3-ga",
+        "rider_severe::art4-common-3-ga",
+        "rider_non_severe::art4-mri-2-2",
+        "rider_non_severe::art4-mri-4-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "base::art4-disease-3-7",
+        "base::art4-injury-3-5"
+      ],
+      "status": "Unknown",
+      "recordedContent": "이용자가 현재 영수증을 보유하고 있지 않아 급여/비급여 구분 여부를 확인하지 못함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "당일 외래 방문하여 검사 및 시술을 진행함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "base::art3-injury-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "건강검진 중 발견된 용종 제거 및 조직검사를 시행하였으며, 이는 질병 치료를 위한 처치임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "내시경 용종 제거 및 조직검사는 일반적인 검진 중 처치로, 암·뇌혈관·심장 등 산정특례 중증질환에 해당하지 않음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-3-da",
+        "rider_severe::art4-common-3-da",
+        "rider_non_severe::art4-mri-1-4",
+        "rider_non_severe::art4-mri-2-1",
+        "rider_non_severe::art4-mri-2-2",
+        "rider_non_severe::art4-mri-2-3",
+        "base::art4bis",
+        "rider_non_severe::art4-injury-1-5",
+        "rider_non_severe::art4-injury-2-1"
+      ],
+      "status": "Unknown",
+      "recordedContent": "올해 6월에 가입하였으나, 비급여 관련 특별약관 가입 여부는 기억나지 않는다고 답함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_non_medical_incidental_costs",
+      "title": "간병비·제증명료 등 직접 진료 외 부대비용 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-3-5",
+        "rider_non_severe::art4-injury-3-5",
+        "rider_non_severe::art4-mri-4-5",
+        "rider_severe::art4-3major-4-5",
+        "rider_severe::art4-disease-3-5",
+        "rider_severe::art4-injury-3-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 외래 검사 및 시술로 간병비 등 부대비용 발생 가능성 없음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 세부산정내역서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-mri-4-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "치과·한방·정신질환 등 세부 면책 대상 질환과 무관한 내시경 처치임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_checkup_abnormal_followup",
+      "sourceClauseId": "rider_non_severe::art4-common-3-ga",
+      "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "summary": "본인 희망에 의한 건강검진 기본 비용은 보상 제외되지만, 검진 결과 의사 이상 소견에 따라 건강검진센터 등에서 추가로 발생한 검사·처치(예: 용종 절제, 조직검사 등) 비용은 보상 대상으로 명시되어 있어 비용 항목 구분이 핵심입니다.",
+      "documentCheckPoints": [
+        "건강검진 결과통보서 또는 진료기록부(의사 이상 소견 기재 내역)",
+        "진료비 세부산정내역서(기본 검진비와 추가 처치·조직검사 비용의 분리 산정 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "제가 KB개인실손 보험에 들어있는데요, 어제 종합건강검진 받다가 내시경 중에 작은 혹이 보여서 떼어내고 조직검사까지 했는데 이것도 실손 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-03T02:34:44.606684+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "검진 중에 발견된 혹을 제거하고 조직검사까지 받으셨군요. 갑작스러운 처치에 놀라셨을 텐데 고생 많으셨습니다.\n\n정확한 보상 가능 여부를 확인하기 위해 두 가지만 더 여쭤볼게요.\n\n1. 혹시 어제 병원에 입원해서 6시간 이상 머무르며 치료를 받으셨나요, 아니면 입원 없이 검진만 받고 바로 귀가하셨나요?\n2. 병원 영수증을 확인했을 때, 이번에 내신 비용이 '급여' 항목에 적혀 있는지, 아니면 '비급여' 항목에 적혀 있는지 알 수 있을까요? (두 곳 모두에 적혀 있을 수도 있습니다.)",
+      "citedClauseIds": [
+        "rider_non_severe::art4-common-3-ga"
+      ],
+      "timestamp": "2026-12-03T02:34:44.606684+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "입원은 안 했고 당일 외래로 검사랑 시술 마치고 바로 집에 왔어요. 그리고 지금 영수증을 안 가지고 있어서 그 비용이 급여 칸에 찍혔는지 비급여 칸에 찍혔는지는 잘 모르겠네요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-03T02:35:17.2969577+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "네, 확인 감사합니다. 입원 없이 외래로 처치를 받으셨고, 영수증 내용은 나중에 확인이 가능하시겠네요.\n\n마지막으로 보장 범위를 정확히 확인하기 위해, 가입하신 보험에 '비급여' 관련 특별약관(비중증 비급여 실손의료비 등)이 포함되어 있는지 혹시 알고 계신가요? 잘 모르셔도 괜찮으니 생각나시는 대로 말씀해 주세요.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-common-3-ga"
+      ],
+      "timestamp": "2026-12-03T02:35:17.2969577+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "올해 6월에 직접 가입하긴 했는데, 그때 비급여 특약들을 따로 넣었는지 안 넣었는지는 잘 기억이 안 나서 모르겠어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-03T02:35:44.7558922+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n**결론부터 말씀드리면, 건강검진 중 발견된 용종 제거와 조직검사 비용은 약관상 보상 대상에 포함됩니다.**\n\n약관 [특별약관2 제4조 공통 제3호 가목]에 따르면, 본인이 희망해서 받은 일반적인 건강검진 비용은 보상에서 제외되지만, **검사 결과 의사의 이상 소견에 따라 추가로 발생한 의료비용은 보상한다**고 명시되어 있습니다. 따라서 검진 중 혹(용종)이 발견되어 이를 제거하고 조직검사를 진행하신 상황은 보상 대상이 됩니다.\n\n다만, 실제 보상 범위는 가입하신 담보 구성과 영수증 항목에 따라 다음과 같이 달라집니다.\n\n1. **급여 항목으로 청구되는 경우**: 보통약관 [제3조 질병급여]에 따라, 외래 통원 시 정해진 공제금액을 제외한 금액을 보상받으실 수 있습니다.\n2. **비급여 항목으로 청구되는 경우**: \n   - **'비중증 비급여 특별약관'에 가입하신 경우**: [특별약관2 제3조 질병비급여]에 따라 비급여 의료비에 대해서도 보상이 가능합니다.\n   - **해당 특약에 가입하지 않으신 경우**: 보통약관 [제4조의2]에 따라 기본형 실손보험에서는 비급여 의료비를 보상하지 않습니다.\n\n### [추가 확인이 필요한 사항]\n\n정확한 보상 금액을 확인하시려면 다음 두 가지를 체크해 보시길 권합니다.\n\n- **비급여 특약 가입 여부**: 보험증권을 통해 '비중증 비급여 실손의료비' 특약이 포함되어 있는지 확인해 보세요. 가입되어 있다면 비급여 비용까지 보상받으실 수 있고, 없다면 급여 항목만 보상됩니다.\n- **영수증 항목 구분**: 병원 영수증에서 이번 처치 비용이 '급여' 칸에 있는지 '비급여' 칸에 있는지 확인하시어 청구하시기 바랍니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 심사에서는 **'단순 검진'**인지 **'이상 소견에 따른 치료'**인지가 중요합니다. 원활한 지급을 위해 아래 서류를 함께 준비하시는 것이 좋습니다.\n\n- **건강검진 결과통보서 또는 진료기록부**: 의사가 용종 발견 및 제거가 필요하다고 판단한 '이상 소견'이 기록되어 있어야 합니다.\n- **진료비 세부산정내역서**: 기본 검진 비용과 용종 제거·조직검사 비용이 각각 분리되어 기재되어 있어야 정확한 보상 금액 산출이 가능합니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art4-common-3-ga"
+      ],
+      "timestamp": "2026-12-03T02:35:44.7558922+09:00"
+    }
+  ]
+}

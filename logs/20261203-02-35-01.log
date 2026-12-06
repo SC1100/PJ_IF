@@ -1,0 +1,316 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-03 02:35:01)
+  Text Log     : D:\PJ_IF\logs\20261203-02-35-01.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261203-02-35-01.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-02-35-01.log
+================================================================
+[02:35:01.663] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261203-02-35-01.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261203-02-35-01.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261203-02-35-01.log
+----------------------------------------------------------------
+[02:35:22.564] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (99자, 상태: Opening -> ContextGathering)
+    | KB개인실손 보험 가입자인데요, 어제 허리가 삐끗해서 동네 정형외과 가서 물리치료랑 도수치료 받고 비타민 수액 맞고 약도 타왔는데 실손 청구 되나요? 입원이나 수술은 안 했어요.
+[02:35:22.577] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[02:35:22.610] [Turn 1] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: 입원, 약제투여, 외과처치, 재활물리치료, 영양비타민호르몬, 도수충격파증식
+[02:35:22.632] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 26735
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[02:35:23.764] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1123ms, in=8207 / out=240)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1123ms
+    PromptTokens: 8207
+    CompletionTokens: 240
+    TotalTokens: 8447
+    RawChars: 508
+    ThinkingChars: 0
+[02:35:23.765] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 508자 -> 정제 496자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인",   "situationSummary": "어제 허리 부상(염좌)으로 정형외과에 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받...
+[02:35:23.772] [Turn 1] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 7개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 통원, 재활물리치료, 도수충격파증식, 약제투여, 영양비타민호르몬, 상해, 비중증
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[02:35:23.792] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 34개 ON, 신규 시트항목 8개, Action=AskQuestion)
+    CumulativeTags: 입원, 약제투여, 외과처치, 재활물리치료, 영양비타민호르몬, 도수충격파증식, 통원, 상해, 비중증, 비급여
+    ActiveClauses: rider_non_severe::art2-musculo(Definition:36), rider_non_severe::art2-severe-disease(Definition:36), rider_severe::art2-musculo(Definition:32), rider_severe::art2-severe-disease(Definition:32), base::att1-admission(Definition:27), rider_non_severe::art2-injection(Definition:17), rider_severe::art2-injection(Definition:13), rider_severe::art2-mri(Definition:4), rider_severe::art3-3major-4to6(Coverage:50), rider_severe::art3-3major-1(Coverage:41), base::art3-injury-1(Coverage:37), base::art3-disease-1(Coverage:33), rider_non_severe::art3-injury-1(Coverage:21), rider_non_severe::art3-disease-1(Coverage:17), rider_severe::art3-injury-1(Coverage:17), rider_severe::art3-3major-2(Coverage:13), base::art5(Limit:15), base::art33(Limit:0), rider_non_severe::art4-injury-3-16(Exclusion:40), rider_non_severe::art4-injury-3-17(Exclusion:40), rider_non_severe::art4-injury-3-2(Exclusion:40), rider_non_severe::art4-injury-3-3(Exclusion:40), rider_non_severe::art4-disease-3-17(Exclusion:36), rider_non_severe::art4-disease-3-18(Exclusion:36), rider_non_severe::art4-disease-3-2(Exclusion:36), rider_non_severe::art4-disease-3-3(Exclusion:36), rider_non_severe::art4-mri-4-17(Exclusion:36), rider_non_severe::art4-mri-4-18(Exclusion:36), rider_non_severe::art4-mri-4-2(Exclusion:36), rider_non_severe::art4-mri-4-3(Exclusion:36), rider_severe::art4-injury-3-2(Exclusion:36), rider_severe::art4-injury-3-3(Exclusion:36), rider_severe::art4-3major-4-2(Exclusion:32), rider_severe::art4-3major-4-3(Exclusion:32)
+    NewlyComposedFields: field_rehab_musculoskeletal, field_severe_disease_status, field_admission_stay_details, field_medication_injection_purpose, field_exam_imaging_checkup, field_cost_category, field_treatment_context, field_outpatient_visit_prescription
+    PendingFields: field_rehab_musculoskeletal, field_severe_disease_status, field_admission_stay_details, field_medication_injection_purpose, field_exam_imaging_checkup, field_cost_category, field_treatment_context, field_outpatient_visit_prescription
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_severe_non_covered,rider_non_severe_non_covered
+    DetectedIssues: issue_severe_disease_causality, issue_voluntary_admission, issue_nutrient_offlabel_purpose
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[02:35:23.823] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 109491
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[02:35:27.605] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (3778ms, in=31123 / out=774)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3778ms
+    PromptTokens: 31123
+    CompletionTokens: 774
+    TotalTokens: 31897
+    RawChars: 2059
+    ThinkingChars: 0
+[02:35:27.605] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 2059자 -> 정제 2047자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "어제 허리 염좌(삐끗함) 증상으로 동네 정형외과에 내원하여 ...
+[02:35:27.619] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[02:35:27.659] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 4 / Pending 1 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [Filled]        field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 물리치료와 도수치료를 함께 받음.
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 허리 염좌라는 일반 상병이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 이용자가 입원이나 수술을 하지 않았음을 명시함.
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 비타민 수액을 투여받음.
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 영상 검사나 건강검진에 대한 언급이 없으며, 단순 염좌 치료 내역만 확인됨.
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어제 허리 염좌(삐끗함) 증상으로 동네 정형외과에 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.
+    | 활성 조항 (29개, 논리 정렬 순):
+    |   - rider_non_severe::art2-musculo (Definition, score=30, Pin) : 제2조(용어의 정의) 제1항 — 근골격계 이학요법치료·체외충격파치료
+    |   - rider_non_severe::art2-severe-disease (Definition, score=30, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=18) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - base::art3-injury-1 (Coverage, score=28, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=24) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_non_severe::art3-injury-7 (Coverage, score=18) : 제3조(보장종목별 보상내용) (1)상해비급여 제7항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art5 (Limit, score=14, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=12, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-injury-3-16 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제16호
+    |   - rider_non_severe::art4-injury-3-17 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제17호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=34, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_non_severe::art4-injury-3-3 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-disease-3-17 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제17호
+    |   - rider_non_severe::art4-disease-3-18 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제18호
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-mri-4-17 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제17호
+    |   - rider_non_severe::art4-mri-4-18 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제18호
+    |   - rider_non_severe::art4-mri-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제2호
+    |   - rider_non_severe::art4-mri-4-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제3호
+    |   - base::art4-disease-3-3 (Exclusion, score=22, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    | 포착 쟁점 (1개):
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+[02:35:27.661] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (5090ms, 상태=ActiveExploration, 시트항목 8개)
+    State: ActiveExploration
+    TotalTurnMs: 5090ms
+    FilledFields: 4
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 3778ms
+    | 허리를 다치셔서 고생이 많으셨겠네요. 말씀해주신 내용을 바탕으로 확인해 보니, 치료받으신 항목들이 각각 어떻게 처리되는지 정확히 살펴봐야 할 것 같습니다.
+    | 
+    | 우선 병원 영수증을 확인해 보시면 비용이 '급여' 칸에 적혀 있는지, 아니면 '비급여' 칸에 적혀 있는지 알 수 있는데요. 혹시 이 두 가지 항목이 모두 포함되어 있었나요?
+    | 
+    | 그리고 가입하신 보험의 세부 보장 내용을 확인하기 위해, '중증 비급여'나 '비중증 비급여' 같은 특별약관에 가입되어 있으신지 혹시 알고 계실까요? 모르셔도 괜찮으니 편하게 말씀해 주세요.
+----------------------------------------------------------------
+[02:35:55.015] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (187자, 상태: ActiveExploration -> ActiveExploration)
+    | 네, 영수증 보니까 둘 다 들어있어요. 의사 진료랑 기본 전기·온열 물리치료, 그리고 약국에서 타온 진통소염제 약값은 급여 칸에 적혀 있고요, 도수치료랑 비타민 영양수액 비용은 비급여 칸에 꽤 크게 적혀 있더라고요. 그리고 특약은 가입할 때 보험료 아끼려고 중증 비급여(특별약관1)만 넣고 비중증 비급여(특별약관2)는 빼고 가입했어요.
+[02:35:55.027] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (10개 태그)
+    MergedContextGathering: false
+    LexicalTags: 약제투여, 검사촬영, 재활물리치료, 계약특칙, 급여, 비급여, 산정특례중증, 비중증, 영양비타민호르몬, 도수충격파증식
+[02:35:55.029] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 30686
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[02:35:57.022] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1992ms, in=9278 / out=447)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1992ms
+    PromptTokens: 9278
+    CompletionTokens: 447
+    TotalTokens: 9725
+    RawChars: 960
+    ThinkingChars: 0
+[02:35:57.022] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 960자 -> 정제 948자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "허리 염좌로 인한 물리치료, 도수치료, 수액 및 약제비의 실손보험 청구 가능 여부 확인",   "situationSummary": "어제 허리 부상(염좌)으로 정형외과에 내원하여 급여 항목(진료비, 전기·온열 물리치료, 약제비)과 비급여...
+[02:35:57.023] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Subscribed, Rider[rider_non_severe_non_covered]=NotSubscribed)
+[02:35:57.023] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 10개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 통원, 약제투여, 재활물리치료, 급여, 비급여, 상해, 비중증, 영양비타민호르몬, 도수충격파증식, 계약특칙
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[02:35:57.025] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 31개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 입원, 약제투여, 외과처치, 재활물리치료, 영양비타민호르몬, 도수충격파증식, 통원, 상해, 비중증, 비급여, 검사촬영, 계약특칙, 급여, 산정특례중증
+    ActiveClauses: rider_severe::art2-musculo(Definition:42,Pin), rider_severe::art2-severe-disease(Definition:42,Pin), base::att1-admission(Definition:30), base::att1-outpatient(Definition:30), rider_severe::art2-injection(Definition:23,Pin), rider_severe::art2-mri(Definition:23), rider_severe::art3-3major-1(Coverage:69,Pin), rider_severe::art3-3major-4to6(Coverage:66,Pin), base::art3-injury-1(Coverage:56,Pin), base::art3-disease-1(Coverage:52,Pin), rider_severe::art3-injury-3to5(Coverage:39), rider_severe::art3-disease-2to4(Coverage:35), rider_severe::art3-injury-6to7(Coverage:33), rider_severe::art3-injury-8(Coverage:33), base::art3-injury-4to6(Coverage:32), rider_severe::art3-3major-7(Coverage:29), rider_severe::art3-3major-8(Coverage:29), rider_severe::art3-injury-1(Coverage:27,Pin), rider_severe::art3-3major-2(Coverage:23,Pin), rider_severe::art3-disease-1(Coverage:23), rider_severe::art5(Limit:35), base::art5(Limit:28), base::art33(Limit:16), rider_severe::art4-injury-3-2(Exclusion:46,Pin), rider_severe::art4-injury-3-3(Exclusion:46,Pin), rider_severe::art4-3major-4-2(Exclusion:42,Pin), rider_severe::art4-3major-4-3(Exclusion:42,Pin), rider_severe::art4-disease-3-2(Exclusion:42), rider_severe::art4-disease-3-3(Exclusion:42), base::art4-disease-3-3(Exclusion:35), rider_severe::art4-common-3-na(Exclusion:32)
+    NewlyComposedFields: (없음)
+    PendingFields: field_severe_disease_status
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_severe_disease_causality, issue_nutrient_offlabel_purpose
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[02:35:57.028] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 109057
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[02:35:58.893] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1861ms, in=30961 / out=186)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1861ms
+    PromptTokens: 30961
+    CompletionTokens: 186
+    TotalTokens: 31147
+    RawChars: 497
+    ThinkingChars: 0
+[02:35:58.893] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 497자 -> 정제 485자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_severe_disease_status",       "status": "NotApplicable",       "recordedContent": "허리 염좌라는 일반 상병이 확인되어 산정...
+[02:35:58.894] [Turn 2] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[02:35:58.895] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 87721
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[02:36:02.124] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3227ms, in=24933 / out=597)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3227ms
+    PromptTokens: 24933
+    CompletionTokens: 597
+    TotalTokens: 25530
+    RawChars: 1064
+    ThinkingChars: 0
+[02:36:02.124] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1064자 -> 정제 1052자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "base::art3-injury-1",     "base::art4bis",...
+[02:36:02.124] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 4건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-injury-1, base::art4bis, rider_severe::art1, rider_severe::art2-severe-disease
+    DroppedClauseIds: (없음)
+[02:36:02.125] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 5 / Pending 0 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=NotSubscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [Filled]        field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 물리치료와 도수치료를 함께 받음.
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 허리 염좌라는 일반 상병이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 이용자가 입원이나 수술을 하지 않았음을 명시함.
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 비타민 수액을 투여받음.
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 영상 검사나 건강검진에 대한 언급이 없으며, 단순 염좌 치료 내역만 확인됨.
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 급여 항목(의사 진료, 전기·온열 물리치료, 약제비)과 비급여 항목(도수치료, 비타민 영양수액)이 모두 발생함.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 어제 허리 염좌(삐끗함) 증상으로 동네 정형외과에 내원하여 물리치료, 도수치료, 비타민 수액 투여 및 약제 처방을 받음.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 통원 진료를 받았으며, 처방전을 통해 약국에서 약을 조제함.
+    | 활성 조항 (26개, 논리 정렬 순):
+    |   - rider_severe::art2-severe-disease (Definition, score=30, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=24) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=24) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_severe::art1 (Definition, score=14, Pin) : 제1조(보장종목)
+    |   - base::art3-injury-1 (Coverage, score=44, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=40, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-4to6 (Coverage, score=26, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - base::art3-disease-3to5 (Coverage, score=22) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-injury-3 (Coverage, score=20) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-disease-2 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-injury-7to8 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - base::art3-injury-9 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해급여 제9항
+    |   - base::art5 (Limit, score=22) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=10, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-disease-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - base::art4-injury-1-1 (Exclusion, score=14, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제1호
+    |   - base::art4-injury-1-2 (Exclusion, score=14, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제2호
+    |   - base::art4-injury-1-3 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제3호
+    |   - base::art4-injury-1-5 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제5호
+    |   - base::art4-injury-1-6 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제6호
+    |   - base::art4-injury-1-7 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제7호
+    |   - base::art4-injury-2-1 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제1호
+    |   - base::art4-injury-2-2 (Exclusion, score=14, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제2호
+    |   - base::art4-injury-2-3 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제3호
+    |   - base::art4-injury-3-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제5호
+    |   - base::art4bis (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조의2(특별약관에서 보상하는 사항)
+[02:36:02.126] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (7110ms, 상태=FinalBriefing, 시트항목 8개)
+    State: FinalBriefing
+    TotalTurnMs: 7110ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 3227ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | **1. 급여 항목(진료비, 일반 물리치료, 약제비)은 약관상 보상 대상에 포함됩니다.**
+    | 말씀하신 의사 진료비, 전기·온열 물리치료, 약국 약제비는 국민건강보험이 적용되는 '급여' 항목입니다. 약관 [제3조(보장종목별 보상내용)]에 따라 상해로 인한 통원 의료비(외래제비용 및 처방조제비)로 명시되어 있어, 가입하신 기본형 실손보험에서 공제금액을 제외하고 보상받으실 수 있습니다.
+    | 
+    | **2. 비급여 항목(도수치료, 비타민 수액)은 약관상 보상 대상에서 제외됩니다.**
+    | 안타깝게도 도수치료와 비타민 영양수액 비용은 이번 청구에서 보상받기 어렵습니다. 그 이유는 다음과 같습니다.
+    | 
+    | *   **기본형 약관의 제한**: 약관 [제4조의2(특별약관에서 보상하는 사항)]에 따라, 기본형 실손보험에서는 '비급여 의료비'를 보상하지 않습니다. 비급여 항목을 보장받으려면 별도의 비급여 특별약관에 가입되어 있어야 합니다.
+    | *   **가입 특약의 범위 제한**: 고객님께서는 '중증 비급여(특별약관1)'에만 가입하셨습니다. 약관 [특별약관1 제1조 및 제2조]에 따르면, 이 특약은 암, 뇌혈관, 심장질환 등 나라에서 지정한 '산정특례 대상 중증질환'으로 인한 비급여 치료만 보상합니다. 이번 치료의 원인인 '허리 염좌'는 일반 상해에 해당하여 중증 비급여 특약의 보장 범위에 포함되지 않습니다.
+    | *   **미가입 특약**: 도수치료나 일반 영양제와 같은 비중증 비급여 항목을 보장하는 '비중증 비급여(특별약관2)'에는 가입하지 않으셨으므로, 해당 비용은 보상 대상에서 제외됩니다.
+================================================================
+[02:36:24.591] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

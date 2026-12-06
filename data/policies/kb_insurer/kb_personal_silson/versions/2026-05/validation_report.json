@@ -1,5 +1,5 @@
 {
-  "validatedAt": "2026-12-02T08:59:47+09:00",
+  "validatedAt": "2026-12-04T06:30:51+09:00",
   "contractGroupId": "kb_insurer::kb_personal_silson",
   "versionId": "2026-05",
   "isIntegrityValid": true,
@@ -14,8 +14,8 @@
     "ArticleInclusionPolicy": "조문 한정 도메인 선별 기준 검증 PASS (applyOnlyTo=ArticleClausesOnly, 수록 범주 6종 / 패스 범주 4종)",
     "TotalNormalizedClauses": "349개 (비규범 제외 블록: 7개)",
     "VerbatimExactMatch": "349/349 (원문 변형 0건)",
-    "ActiveContractMenuCompiled": "마스터 47종 -> 계약 메뉴판 44종 (L1:11, L2:11, L3:22) / 불용 3종 자동 제거 [치아보철임플란트, 운전자형사합의, 화재누수배상]",
-    "SheetFieldSingleMapping": "표준 시트 항목 풀 12종(핀제외 공유칸 3종) 연동 / 310개 조항 requiredFieldIds 단일 매핑 완료",
+    "ActiveContractMenuCompiled": "마스터 47종 -> 계약 메뉴판 44종 (L1:10, L2:11, L3:23) / 불용 3종 자동 제거 [치아보철임플란트, 운전자형사합의, 화재누수배상]",
+    "SheetFieldSingleMapping": "표준 시트 항목 풀 14종(핀제외 공유칸 4종) 연동 / 310개 조항 requiredFieldIds 단일 매핑 완료",
     "ScopePrerequisiteRules": "선택특약 전제조건 규칙 3종 -> 현재 계약 3개 스코프에 총 4건 부착 검증 PASS",
     "ClosedSetWhitelistGuard": "PASS (임의 생성 키워드 및 미사용 소거 태그 100% 차단 확인)",
     "ExclusionModeBreakdown": "단서보호형(ConditionalWithException): 79개, 절대면책(StrictShortCircuit): 170개",
@@ -83,7 +83,7 @@
         "field_cost_category",
         "field_outpatient_visit_prescription",
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion",
+        "field_other_insurance_and_overseas",
         "field_exam_imaging_checkup",
         "field_severe_disease_status"
       ],
@@ -197,7 +197,7 @@
         "field_cost_category",
         "field_outpatient_visit_prescription",
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion",
+        "field_other_insurance_and_overseas",
         "field_exam_imaging_checkup",
         "field_severe_disease_status"
       ],
@@ -576,7 +576,6 @@
         "rider_non_severe::art3-disease-5",
         "rider_non_severe::art4-disease-3-1",
         "rider_non_severe::art4-disease-3-5",
-        "rider_non_severe::art4-disease-3-9",
         "rider_non_severe::art2-injection",
         "rider_non_severe::art3-disease-1",
         "rider_non_severe::art3-disease-6",
@@ -584,6 +583,7 @@
         "rider_non_severe::art3-mri-2",
         "rider_non_severe::art3-mri-3to5",
         "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
         "rider_severe::art2-mri",
         "rider_severe::art2-injection",
         "rider_non_severe::art5",
@@ -601,7 +601,6 @@
       "detectedIssuePatternIds": [
         "issue_severe_disease_causality",
         "issue_dental_oriental_doctor_scope",
-        "issue_emergency_status",
         "issue_nutrient_offlabel_purpose",
         "issue_voluntary_admission"
       ],
@@ -627,9 +626,6 @@
         "statute::medical_aid_act::art17",
         "statute::nhis_care_rule::general",
         "statute::medical_service_act::art2",
-        "statute::emergency_medical_act::art26",
-        "statute::emergency_medical_rule::general",
-        "statute::medical_service_act::art3-4",
         "statute::drug_class_reg::general",
         "statute::orphan_drug_reg::general",
         "statute::medical_service_act::art3-2",
@@ -716,7 +712,7 @@
         "field_severe_disease_status",
         "field_rehab_musculoskeletal",
         "field_outpatient_visit_prescription",
-        "field_institution_and_special_exclusion",
+        "field_non_medical_incidental_costs",
         "field_contract_scope_or_special_exclusion"
       ],
       "missingExpectedClauseIds": [],
@@ -808,7 +804,6 @@
         "rider_severe::art3-disease-8",
         "rider_severe::art4-disease-3-1",
         "rider_severe::art4-disease-3-5",
-        "rider_severe::art4-disease-3-9",
         "rider_severe::art2-injection",
         "rider_severe::art3-3major-2",
         "rider_severe::art3-disease-1",
@@ -825,6 +820,7 @@
         "rider_severe::art4-disease-1-4",
         "rider_severe::art4-disease-1-5",
         "rider_severe::art4-disease-2-1",
+        "rider_severe::art4-disease-2-2",
         "rider_severe::art3-injury-1",
         "rider_non_severe::art2-mri",
         "rider_non_severe::art3-disease-1",
@@ -843,7 +839,6 @@
         "issue_snoring_vs_sleep_apnea",
         "issue_severe_disease_causality",
         "issue_dental_oriental_doctor_scope",
-        "issue_emergency_status",
         "issue_nutrient_offlabel_purpose",
         "issue_voluntary_admission"
       ],
@@ -861,9 +856,6 @@
         "statute::independence_merit_act::general",
         "statute::civil_act::art768",
         "statute::medical_service_act::art2",
-        "statute::emergency_medical_act::art26",
-        "statute::emergency_medical_rule::general",
-        "statute::medical_service_act::art3-4",
         "statute::drug_class_reg::general",
         "statute::orphan_drug_reg::general",
         "statute::nhis_act::art42-1",
@@ -963,7 +955,7 @@
         "field_severe_disease_status",
         "field_rehab_musculoskeletal",
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_non_medical_incidental_costs"
       ],
       "missingExpectedClauseIds": [],
       "detectedIssuePatternIds": [
@@ -1064,7 +1056,7 @@
         "field_contract_scope_or_special_exclusion",
         "field_cost_category",
         "field_exam_imaging_checkup",
-        "field_institution_and_special_exclusion",
+        "field_non_medical_incidental_costs",
         "field_admission_stay_details",
         "field_severe_disease_status",
         "field_rehab_musculoskeletal",
@@ -1173,7 +1165,8 @@
         "field_cost_category",
         "field_outpatient_visit_prescription",
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion",
+        "field_non_medical_incidental_costs",
+        "field_other_insurance_and_overseas",
         "field_exam_imaging_checkup",
         "field_severe_disease_status"
       ],
@@ -1385,7 +1378,6 @@
         "rider_non_severe::art4-mri-4-8",
         "rider_severe::art3-disease-2to4",
         "rider_severe::art3-disease-8",
-        "rider_severe::art2-injection",
         "rider_severe::art3-disease-1",
         "rider_severe::art4-disease-1-1",
         "rider_severe::art4-disease-1-2",
@@ -1396,33 +1388,31 @@
         "rider_severe::art3-disease-5to7",
         "rider_severe::art4-disease-3-1",
         "rider_severe::art4-disease-3-5",
-        "rider_severe::art4-disease-3-9",
+        "rider_severe::art2-injection",
         "rider_severe::art3-3major-2",
         "rider_severe::art3-disease-9",
         "rider_severe::art4-3major-3-1",
         "rider_severe::art4-3major-3-4",
+        "rider_severe::art4-3major-3-5",
         "rider_severe::art5",
         "rider_severe::art2-severe-disease",
         "base::att1-admission",
         "base::att1-outpatient"
       ],
       "assembledSheetFieldIds": [
-        "field_institution_and_special_exclusion",
+        "field_other_insurance_and_overseas",
         "field_treatment_context",
         "field_cost_category",
         "field_admission_stay_details",
         "field_outpatient_visit_prescription",
-        "field_medication_injection_purpose",
-        "field_severe_disease_status",
-        "field_rehab_musculoskeletal"
+        "field_severe_disease_status"
       ],
       "missingExpectedClauseIds": [],
       "detectedIssuePatternIds": [
         "issue_severe_disease_causality",
-        "issue_nutrient_offlabel_purpose",
         "issue_voluntary_admission",
         "issue_dental_oriental_doctor_scope",
-        "issue_emergency_status"
+        "issue_nutrient_offlabel_purpose"
       ],
       "triggeredStatuteRefs": [
         "statute::nhis_act::art42",
@@ -1436,13 +1426,10 @@
         "statute::national_merit_act::general",
         "statute::independence_merit_act::general",
         "statute::civil_act::art768",
-        "statute::drug_class_reg::general",
-        "statute::orphan_drug_reg::general",
         "statute::nhis_act::art42-1",
         "statute::medical_service_act::art2",
-        "statute::emergency_medical_act::art26",
-        "statute::emergency_medical_rule::general",
-        "statute::medical_service_act::art3-4",
+        "statute::drug_class_reg::general",
+        "statute::orphan_drug_reg::general",
         "statute::organ_transplant_act::art4",
         "statute::organ_transplant_act::art42",
         "statute::copay_special_criteria::art4_to_art5-3",
@@ -1461,7 +1448,7 @@
         "상해",
         "한도공제연장",
         "건보미적용감면",
-        "항암항생희귀약제"
+        "상급병실"
       ],
       "shortCircuitBlockedByProviso": false,
       "topExclusionMode": "StrictShortCircuit",
@@ -1524,7 +1511,7 @@
       "assembledSheetFieldIds": [
         "field_cost_category",
         "field_specific_disease_kcd_exception",
-        "field_institution_and_special_exclusion",
+        "field_non_medical_incidental_costs",
         "field_treatment_context",
         "field_severe_disease_status",
         "field_admission_stay_details",
@@ -1694,24 +1681,26 @@
       "userUtterance": "암 산정특례 질병으로 상급종합병원 응급실에 방문해서 비급여 응급의료관리료가 나왔어요.",
       "passed": true,
       "lexicalMatchedTags": [
-        "응급진료",
         "비급여",
         "질병",
-        "산정특례중증"
+        "산정특례중증",
+        "응급진료"
       ],
       "droppedArbitraryStage1Tags": [],
       "impliedAddedTags": [],
       "combinedTags": [
-        "응급진료",
         "비급여",
         "질병",
-        "산정특례중증"
+        "산정특례중증",
+        "응급진료"
       ],
       "activatedClauseIds": [
         "rider_severe::art4-disease-3-9",
         "rider_non_severe::art4-disease-3-9",
         "rider_severe::art4-3major-4-9",
         "rider_severe::art4-injury-3-8",
+        "rider_non_severe::art4-injury-3-8",
+        "rider_non_severe::art4-mri-4-9",
         "rider_severe::art3-disease-2to4",
         "rider_severe::art3-disease-5to7",
         "rider_severe::art3-disease-8",
@@ -1730,8 +1719,6 @@
         "rider_severe::art4-common-1-ra",
         "rider_severe::art4-disease-1-1",
         "rider_severe::art4-disease-1-2",
-        "rider_severe::art4-disease-1-3",
-        "rider_severe::art4-disease-1-4",
         "rider_non_severe::art3-disease-1",
         "base::att1-outpatient",
         "rider_severe::art5",
@@ -1740,7 +1727,7 @@
         "rider_severe::art3-injury-1"
       ],
       "assembledSheetFieldIds": [
-        "field_institution_and_special_exclusion"
+        "field_emergency_room_status"
       ],
       "missingExpectedClauseIds": [],
       "detectedIssuePatternIds": [
@@ -1856,7 +1843,7 @@
         "field_treatment_context",
         "field_outpatient_visit_prescription",
         "field_admission_stay_details",
-        "field_institution_and_special_exclusion"
+        "field_other_insurance_and_overseas"
       ],
       "missingExpectedClauseIds": [],
       "detectedIssuePatternIds": [
@@ -1972,7 +1959,7 @@
         "field_outpatient_visit_prescription",
         "field_admission_stay_details",
         "field_surgical_functional_purpose",
-        "field_institution_and_special_exclusion",
+        "field_other_insurance_and_overseas",
         "field_severe_disease_status"
       ],
       "missingExpectedClauseIds": [],
@@ -2187,7 +2174,7 @@
         "field_severe_disease_status",
         "field_rehab_musculoskeletal",
         "field_specific_disease_kcd_exception",
-        "field_institution_and_special_exclusion",
+        "field_non_medical_incidental_costs",
         "field_outpatient_visit_prescription",
         "field_contract_scope_or_special_exclusion"
       ],

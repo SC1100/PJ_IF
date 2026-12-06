@@ -64,10 +64,38 @@ public sealed class ClauseActivationEngine
             .ToHashSet(StringComparer.Ordinal);
 
         var directTurnSet = directTurnTags.ToHashSet(StringComparer.Ordinal);
-        var suppressedScopes = ScopePrerequisiteEvaluator.GetTemporarilySuppressedScopes(
+        var suppressedScopeViolations = ScopePrerequisiteEvaluator.GetSuppressedScopeViolatedFieldIds(
             contract,
             sheet,
             directTurnSet);
+
+        // RE-03: 이용자가 명시적으로 가입(Subscribed)한 특약이 전제조건 미충족으로 일시 보류된 경우,
+        // 최종 브리핑에서 비해당 근거 원문으로 인용할 수 있도록 위반 전제 항목에 대응하는 Definition 조항만 보존
+        var preservedSubscribedDefinitionIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (scopeId, violatedFieldIds) in suppressedScopeViolations)
+        {
+            if (!sheet.ContractContext.RiderStates.TryGetValue(scopeId, out var riderState) ||
+                riderState != RiderSubscriptionState.Subscribed ||
+                violatedFieldIds.Count == 0)
+            {
+                continue;
+            }
+
+            foreach (var bm in version.MetadataDocument.ClauseBookmarks)
+            {
+                if (!version.ClausesById.TryGetValue(bm.ClauseId, out var c) ||
+                    !string.Equals(c.ScopeId, scopeId, StringComparison.Ordinal) ||
+                    !string.Equals(c.ClauseRole, "Definition", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (bm.RequiredFieldIds.Any(violatedFieldIds.Contains))
+                {
+                    preservedSubscribedDefinitionIds.Add(bm.ClauseId);
+                }
+            }
+        }
 
         var excludedByNotSubscribed = new List<string>();
         bool IsEligibleClause(string clauseId, out NormalizedClause? clause, out ClauseBookmarkGuide? bookmark)
@@ -90,7 +118,8 @@ public sealed class ClauseActivationEngine
                 return false;
             }
 
-            if (suppressedScopes.Contains(clause.ScopeId))
+            if (suppressedScopeViolations.ContainsKey(clause.ScopeId) &&
+                !preservedSubscribedDefinitionIds.Contains(clauseId))
             {
                 return false;
             }
@@ -145,10 +174,65 @@ public sealed class ClauseActivationEngine
         }
 
         // 3) Sticky Pin 슬림화:
+        //    - RE-02: NotSubscribed 확정 특약에 속했던 구형 TriggeredExclusionClauseIds는 시트에서 사전 정리
         //    - 실제 면책이 마킹된 TriggeredExclusionClauseIds는 항상 고정 보호
         //    - 범용 공유 항목(excludeFromStickyPin == true: 내원경위·급여구분 등)으로 인한 무차별 전 조항 고정은 배제하고,
         //      개별 구체 쟁점 항목(excludeFromStickyPin == false)의 sourceClauseIds만 고정하여 깔때기 수렴 보장
+        PruneNotSubscribedExclusionMarkers(sheet, version, notSubscribedScopes);
+
         var stickyPinnedIds = new HashSet<string>(StringComparer.Ordinal);
+
+        // RE-03: Subscribed 특약의 비해당 근거 Definition 조항 고정 보호
+        foreach (var preservedDefId in preservedSubscribedDefinitionIds)
+        {
+            stickyPinnedIds.Add(preservedDefId);
+        }
+
+        // RE-02: 미가입(NotSubscribed) 특약의 핵심 전제 태그(예: '비급여')가 활성 상태이면서
+        // 해당 태그를 담당하는 적용 가능한 선택특약이 하나도 남아있지 않을 때(모두 NotSubscribed 또는 Suppressed),
+        // 필수 계약(isMandatory) 내 해당 태그를 다루는 면책·라우팅 조항(예: 기본형 제4조의2)을 원문 근거로 자동 보호
+        if (notSubscribedScopes.Count > 0)
+        {
+            var remainingEligibleRiderTags = contract.Manifest.Scopes
+                .Where(s => !s.IsMandatory &&
+                            !notSubscribedScopes.Contains(s.ScopeId) &&
+                            !suppressedScopeViolations.ContainsKey(s.ScopeId))
+                .SelectMany(s => s.Prerequisites)
+                .SelectMany(p => p.ReopenWhenDirectTagIn)
+                .ToHashSet(StringComparer.Ordinal);
+
+            var uncoveredNotSubscribedTags = contract.Manifest.Scopes
+                .Where(s => notSubscribedScopes.Contains(s.ScopeId))
+                .SelectMany(s => s.Prerequisites)
+                .SelectMany(p => p.ReopenWhenDirectTagIn)
+                .Where(t => cumulativeSet.Contains(t) && !remainingEligibleRiderTags.Contains(t))
+                .ToHashSet(StringComparer.Ordinal);
+
+            if (uncoveredNotSubscribedTags.Count > 0)
+            {
+                var mandatoryScopeIds = contract.Manifest.Scopes
+                    .Where(s => s.IsMandatory)
+                    .Select(s => s.ScopeId)
+                    .ToHashSet(StringComparer.Ordinal);
+
+                foreach (var bm in version.MetadataDocument.ClauseBookmarks)
+                {
+                    if (!version.ClausesById.TryGetValue(bm.ClauseId, out var c) ||
+                        !mandatoryScopeIds.Contains(c.ScopeId) ||
+                        !string.Equals(c.ClauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    if (bm.TagLayers.Layer2.Any(uncoveredNotSubscribedTags.Contains) ||
+                        bm.TagLayers.Layer3.Any(uncoveredNotSubscribedTags.Contains))
+                    {
+                        stickyPinnedIds.Add(bm.ClauseId);
+                    }
+                }
+            }
+        }
+
         foreach (var field in sheet.Fields)
         {
             if (field.Status == SheetFieldStatus.NotApplicable)
@@ -368,6 +452,34 @@ public sealed class ClauseActivationEngine
             .Take(remainingSlots);
 
         return protectedIds.Concat(keptTrimmable).ToList();
+    }
+
+    private static void PruneNotSubscribedExclusionMarkers(
+        ConsultationSheet sheet,
+        PolicyVersionPackage version,
+        HashSet<string> notSubscribedScopes)
+    {
+        if (notSubscribedScopes.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var field in sheet.Fields)
+        {
+            if (field.TriggeredExclusionClauseIds.Count == 0)
+            {
+                continue;
+            }
+
+            var removedCount = field.TriggeredExclusionClauseIds.RemoveAll(cid =>
+                version.ClausesById.TryGetValue(cid, out var clause) &&
+                notSubscribedScopes.Contains(clause.ScopeId));
+
+            if (removedCount > 0 && field.TriggeredExclusionClauseIds.Count == 0)
+            {
+                field.TriggersExclusion = false;
+            }
+        }
     }
 
     private static List<string> AutoCloseExclusiveNotSubscribedPendingFields(

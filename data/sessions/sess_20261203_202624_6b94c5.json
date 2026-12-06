@@ -1,0 +1,249 @@
+{
+  "sessionId": "sess_20261203_202624_6b94c5",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-03T20:26:24.1235215+09:00",
+  "updatedAt": "2026-12-03T20:26:43.3752991+09:00",
+  "userGoal": "일본 현지 병원에서 상해로 인해 발생한 외래 진료비(X-ray, 깁스)의 실손 보상 여부 확인",
+  "situationSummary": "일본 도쿄 여행 중 낙상으로 팔목 부상을 입어 현지 병원에서 외래 진료(X-ray 촬영 및 깁스 처치)를 받았으며, 본인 카드로 전액 결제함. 산재 및 자동차보험 적용 대상이 아님을 밝힘.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "통원",
+    "외과처치",
+    "치료재료보조기",
+    "계약특칙",
+    "산정특례중증",
+    "비중증",
+    "비만요실금",
+    "산재자보",
+    "검사촬영",
+    "상해",
+    "해외병원",
+    "질병"
+  ],
+  "activatedClauseIds": [
+    "base::att1-outpatient",
+    "base::att1-admission",
+    "rider_non_severe::art2-mri",
+    "rider_severe::art1",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "base::art3-disease-1",
+    "base::art3-injury-1",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_non_severe::art3-injury-6",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-3to5",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-injury-1",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-disease-3-6",
+    "rider_non_severe::art4-disease-3-8",
+    "rider_non_severe::art4-injury-3-6",
+    "rider_non_severe::art4-injury-3-7",
+    "base::art4-disease-3-4",
+    "base::art4-injury-3-3",
+    "rider_non_severe::art4-mri-4-6",
+    "rider_non_severe::art4-mri-4-8",
+    "rider_non_severe::art4-disease-2-5",
+    "rider_non_severe::art4-disease-2-6",
+    "rider_non_severe::art4-mri-3-5",
+    "rider_non_severe::art4-mri-3-6",
+    "base::art4-disease-2-5"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "외래 진료로 확인되어 입원 체류 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "일본 도쿄 여행 중 낙상으로 인한 팔목 부상으로 현지 병원에서 X-ray 촬영 및 깁스 처치 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1",
+        "rider_non_severe::art4-disease-3-6",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_severe::art4-disease-3-6",
+        "rider_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6",
+        "rider_severe::art4-3major-4-6",
+        "base::art4-disease-3-4",
+        "base::art4-injury-3-3"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "입원 없이 외래로 진료 및 처치 받음 (약국 처방 내역은 미확인)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 낙상으로 인한 팔목 부상으로 산정특례 중증질환과 무관함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-3-6",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_severe::art4-disease-3-6",
+        "rider_severe::art4-injury-3-6",
+        "rider_non_severe::art4-disease-3-8",
+        "rider_non_severe::art4-injury-3-7",
+        "rider_severe::art4-disease-3-8",
+        "rider_severe::art4-injury-3-7",
+        "rider_non_severe::art4-mri-4-6",
+        "rider_severe::art4-3major-4-6",
+        "base::art4-disease-3-4",
+        "base::art4-injury-3-3",
+        "rider_non_severe::art4-mri-4-8",
+        "rider_severe::art4-3major-4-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "일본 현지 의료기관 이용. 산재 및 자동차보험 적용 대상 아님을 이용자가 명시함",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-8",
+        "rider_non_severe::art4-injury-3-7",
+        "rider_severe::art4-disease-3-8",
+        "rider_severe::art4-injury-3-7",
+        "rider_non_severe::art4-mri-4-8",
+        "rider_severe::art4-3major-4-8"
+      ],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-2-5",
+        "rider_non_severe::art4-disease-2-6",
+        "rider_non_severe::art4-mri-3-5",
+        "rider_non_severe::art4-mri-3-6",
+        "rider_severe::art4-3major-3-5",
+        "rider_severe::art4-3major-3-6",
+        "rider_severe::art4-disease-2-5",
+        "rider_severe::art4-disease-2-6"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "상해로 인한 골절/염좌 추정으로 세부 면책 질병(비만, 요실금 등)에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 보험(중증·비중증 특약 전부 가입) 가입자인데요, 어제 일본 도쿄 여행 중에 길에서 넘어져 팔목을 다쳐서 일본 현지 병원에서 외래로 X-ray 찍고 깁스 처치받고 전액 제 카드로 결제했어요. 국내 병원은 안 갔고 오직 일본 현지 병원 치료비만 실손 청구하려고 하는데 보상 되나요? 산재나 자동차보험은 아닙니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-03T20:26:43.3746612+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n안타깝게도 말씀하신 **일본 현지 병원 진료비는 약관상 보상 대상에서 제외됩니다.**\n\n가입하신 계약의 약관 [특별약관2 제4조(보상하지 않는 사항)]에 따르면, **국민건강보험법에서 정한 요양기관이 아닌 외국에 있는 의료기관에서 발생한 의료비는 보상하지 않는 사항**으로 명시되어 있습니다. \n\n이 규정은 상해비급여, 질병비급여, 비급여 MRI 등 모든 비급여 항목에 공통적으로 적용되며, 보통약관의 급여 의료비 또한 국내 요양기관 이용을 전제로 하므로 일본 현지에서 결제하신 외래 진료비(X-ray, 깁스 처치 등)는 보상받으실 수 없습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-injury-3-7",
+        "rider_non_severe::art4-disease-3-8",
+        "rider_non_severe::art4-mri-4-8"
+      ],
+      "timestamp": "2026-12-03T20:26:43.3746612+09:00"
+    }
+  ]
+}

@@ -172,7 +172,7 @@ public sealed class TurnOrchestratorE2ETests
                         {
                             new()
                             {
-                                FieldId = "field_institution_and_special_exclusion",
+                                FieldId = "field_non_medical_incidental_costs",
                                 Status = "Filled",
                                 RecordedContent = "입원 기간 간병인 비용 및 진단서 발급비 단독 청구 문의",
                                 TriggersExclusion = true,
@@ -366,7 +366,9 @@ public sealed class TurnOrchestratorE2ETests
                         new() { FieldId = "field_exam_imaging_checkup", Status = "NotApplicable", RecordedContent = "검사·검진 해당 없음" },
                         new() { FieldId = "field_surgical_functional_purpose", Status = "NotApplicable", RecordedContent = "수술·성형 해당 없음" },
                         new() { FieldId = "field_specific_disease_kcd_exception", Status = "NotApplicable", RecordedContent = "특정 면책 질환 해당 없음" },
-                        new() { FieldId = "field_institution_and_special_exclusion", Status = "NotApplicable", RecordedContent = "국내 일반 의료기관 진료" },
+                        new() { FieldId = "field_emergency_room_status", Status = "NotApplicable", RecordedContent = "응급실 방문 해당 없음" },
+                        new() { FieldId = "field_non_medical_incidental_costs", Status = "NotApplicable", RecordedContent = "간병비·제증명료 해당 없음" },
+                        new() { FieldId = "field_other_insurance_and_overseas", Status = "NotApplicable", RecordedContent = "국내 일반 의료기관 진료" },
                         new() { FieldId = "field_rehab_musculoskeletal", Status = "NotApplicable", RecordedContent = "도수·재활치료 해당 없음" },
                         new() { FieldId = "field_contract_scope_or_special_exclusion", Status = "NotApplicable", RecordedContent = "특수 면책 해당 없음" }
                     }
@@ -1393,6 +1395,94 @@ public sealed class TurnOrchestratorE2ETests
         finally
         {
             Directory.Delete(tempDirB, recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// RE-01 회귀 검증: 2턴 이후 AI 확인 질문에 대해 이용자가 단순 부정("영양제나 비타민 주사 안 맞았어요")으로 답해
+    /// Stage 1이 해당 항목을 NotApplicable로 닫을 때, 신규 Layer 3 태그(영양비타민호르몬)가 ActivatedTags에 역점화되지 않는지 검증.
+    /// </summary>
+    [Fact]
+    public async Task Scenario_PilotRE01_SecondTurnNegativeAnswerToAiQuestion_SuppressesNewLayer3TagIgnition()
+    {
+        var turnNum = 0;
+        var mockLlm = new ScriptedLlmClient(req =>
+        {
+            if (req.StageRole == LlmStageRole.Stage1Analyzer)
+            {
+                turnNum++;
+                if (turnNum == 1)
+                {
+                    return new Stage1AnalyzerResponseDto
+                    {
+                        DetectedGoalSummary = "심장 MRI 및 응급실 진료비 청구 확인",
+                        SituationSummary = "협심증 산정특례로 대학병원 응급실 방문 및 심장 MRI 촬영",
+                        SelectedTagIds = new List<string> { "응급진료", "MRI영상", "산정특례중증", "비급여", "질병" },
+                        DetectedContractClues = new Stage1ContractCluesDto
+                        {
+                            RiderUpdates = new List<Stage1RiderUpdateDto>
+                            {
+                                new() { ScopeId = "rider_severe_non_covered", State = "Subscribed" },
+                                new() { ScopeId = "rider_non_severe_non_covered", State = "Subscribed" }
+                            }
+                        }
+                    };
+                }
+
+                return new Stage1AnalyzerResponseDto
+                {
+                    DetectedGoalSummary = "심장 MRI 및 응급실 진료비 청구 확인",
+                    SituationSummary = "영양제·비타민 주사 투여 없음 확인",
+                    SelectedTagIds = new List<string> { "영양비타민호르몬", "약제투여" },
+                    FieldUpdates = new List<Stage1FieldUpdateDto>
+                    {
+                        new()
+                        {
+                            FieldId = "field_medication_injection_purpose",
+                            Status = "NotApplicable",
+                            RecordedContent = "영양제 및 비타민 주사 투여 없음"
+                        }
+                    }
+                };
+            }
+
+            if (req.StageRole == LlmStageRole.Stage2Reasoner)
+            {
+                return new Stage2ReasonerResponseDto
+                {
+                    NextAction = Stage2NextActions.AskQuestion,
+                    CitedClauseIds = new List<string>(),
+                    ResponseMessage = "추가 확인 질문입니다."
+                };
+            }
+
+            throw new InvalidOperationException($"Unexpected role: {req.StageRole}");
+        });
+
+        var (orchestrator, _, _, tempDir) = CreateTestRig(mockLlm);
+        try
+        {
+            await orchestrator.ProcessTurnAsync("KB실손 특약 다 있고 협심증 산정특례로 대학병원 응급실 가서 심장 MRI 찍었어요.");
+            // 테스트 목적으로 주사 항목이 Pending으로 열려 있는 상태 구성
+            if (!orchestrator.CurrentSheet.Fields.Any(f => f.FieldId == "field_medication_injection_purpose"))
+            {
+                orchestrator.CurrentSheet.Fields.Add(new SheetField
+                {
+                    FieldId = "field_medication_injection_purpose",
+                    Title = "약제·주사 투여 종류",
+                    Status = SheetFieldStatus.Pending
+                });
+            }
+
+            await orchestrator.ProcessTurnAsync("아니요, 영양제나 비타민 주사 같은 건 전혀 맞은 적 없어요.");
+
+            Assert.DoesNotContain("영양비타민호르몬", orchestrator.CurrentSheet.ActivatedTags);
+            Assert.Contains("응급진료", orchestrator.CurrentSheet.ActivatedTags);
+            Assert.Contains("rider_severe::art4-disease-3-9", orchestrator.CurrentSheet.ActivatedClauseIds);
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
         }
     }
 

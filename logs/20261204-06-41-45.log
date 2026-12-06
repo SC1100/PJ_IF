@@ -1,0 +1,209 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-04 06:41:45)
+  Text Log     : D:\PJ_IF\logs\20261204-06-41-45.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261204-06-41-45.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261204-06-41-45.log
+================================================================
+[06:41:45.282] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261204-06-41-45.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261204-06-41-45.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261204-06-41-45.log
+----------------------------------------------------------------
+[06:41:58.606] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (180자, 상태: Opening -> ContextGathering)
+    | KB개인실손 보험(중증·비중증 특약 전부 가입) 가입자인데요, 어제 일본 도쿄 여행 중에 길에서 넘어져 팔목을 다쳐서 일본 현지 병원에서 외래로 X-ray 찍고 깁스 처치받고 전액 제 카드로 결제했어요. 국내 병원은 안 갔고 오직 일본 현지 병원 치료비만 실손 청구하려고 하는데 보상 되나요? 산재나 자동차보험은 아닙니다.
+[06:41:58.619] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[06:41:58.654] [Turn 1] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그, 2-트랙 축/KCD 모드, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    TwoTrackMode: true
+    LexicalTags: 통원, 외과처치, 치료재료보조기, 계약특칙, 산정특례중증, 비중증
+[06:41:58.677] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 28414
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:42:00.019] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1334ms, in=8653 / out=284)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1334ms
+    PromptTokens: 8653
+    CompletionTokens: 284
+    TotalTokens: 8937
+    RawChars: 720
+    ThinkingChars: 0
+[06:42:00.019] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 720자 -> 정제 708자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "일본 여행 중 상해로 인한 현지 병원 치료비 보상 여부 확인",   "situationSummary": "이용자가 일본 도쿄 여행 중 낙상 사고로 팔목 부상을 입어 현지 병원에서 외래 진료(X-ray 촬영 및 깁스 처치)를 받았으며, 전...
+[06:42:00.028] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Subscribed, Rider[rider_non_severe_non_covered]=Subscribed)
+[06:42:00.029] [Turn 1] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 5개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 통원, 검사촬영, 치료재료보조기, 상해, 해외병원
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[06:42:00.035] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1ExclusionCheck, gemma4:31b-cloud)
+    StageRole: Stage1ExclusionCheck
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 27803
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[06:42:00.821] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (785ms, in=8293 / out=90)
+    StageRole: Stage1ExclusionCheck
+    Model: gemma4:31b-cloud
+    ElapsedMs: 785ms
+    PromptTokens: 8293
+    CompletionTokens: 90
+    TotalTokens: 8383
+    RawChars: 207
+    ThinkingChars: 0
+[06:42:00.821] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 207자 -> 정제 195자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "checkedExclusionClauseIds": [     "rider_non_severe::art4-injury-3-7",     "rider_severe::art4-injury-3-7",     "rider_non_severe::art4-injury-3-4",     "r...
+[06:42:00.822] [Turn 1] [TwoTrackChecker] TwoTrackExclusionChecked — 2-트랙 신규 서랍 면책 점검 완료 (신규 서랍 3개, 스캔 112줄, 선별 4건)
+    OpenDrawers: base::상해급여, rider_non_severe_non_covered::상해비급여, rider_severe_non_covered::상해비급여
+    NewlyOpenedDrawers: base::상해급여, rider_non_severe_non_covered::상해비급여, rider_severe_non_covered::상해비급여
+    ChecklistScanned: 112
+    NewlyCheckedExclusions: rider_non_severe::art4-injury-3-7, rider_severe::art4-injury-3-7, rider_non_severe::art4-injury-3-4, rider_severe::art4-injury-3-4
+    KcdMatchedExclusions: (없음)
+[06:42:00.837] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 40개 ON, 신규 시트항목 7개, Action=AskQuestion)
+    CumulativeTags: 통원, 외과처치, 치료재료보조기, 계약특칙, 산정특례중증, 비중증, 검사촬영, 상해, 해외병원
+    ActiveClauses: base::att1-outpatient(Definition:24), rider_non_severe::art2-2(Definition:16), rider_severe::art1(Definition:16), rider_severe::art2-2(Definition:16), base::att1-admission(Definition:15), base::art1(Definition:9), base::art2(Definition:9), base::att1-contract-terms(Definition:9), base::att1-nhis-benefits(Definition:9), base::att1-payout-and-multi(Definition:9), rider_non_severe::art2-severe-disease(Definition:7), rider_severe::art2-severe-disease(Definition:7), base::att1-injury-and-providers(Definition:4), base::att1-copay-cap(Definition:0), base::art3-injury-1(Coverage:37), rider_non_severe::art3-injury-3to5(Coverage:29), rider_non_severe::art3-injury-6(Coverage:29), rider_severe::art3-injury-3to5(Coverage:29), rider_severe::art3-injury-8(Coverage:29), base::art3-injury-3(Coverage:22), base::art3-injury-4to6(Coverage:22), rider_non_severe::art3-injury-1(Coverage:20), rider_non_severe::art3-injury-7(Coverage:20), rider_severe::art3-injury-1(Coverage:20), rider_severe::art3-injury-6to7(Coverage:20), rider_severe::art3-injury-9(Coverage:20), base::art3-injury-7to8(Coverage:13), base::art3-injury-9(Coverage:13), rider_non_severe::art3-injury-2(Coverage:11), rider_severe::art3-injury-2(Coverage:11), base::art3-injury-10(Coverage:4), base::art3-injury-2(Coverage:4), rider_non_severe::art5(Limit:25), rider_severe::art5(Limit:25), base::art5(Limit:18), base::art33(Limit:9), rider_non_severe::art4-injury-3-7(Exclusion:36,Pin), rider_severe::art4-injury-3-7(Exclusion:36,Pin), rider_non_severe::art4-injury-3-4(Exclusion:20,Pin), rider_severe::art4-injury-3-4(Exclusion:20,Pin)
+    NewlyComposedFields: field_severe_disease_status, field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_other_insurance_and_overseas
+    PendingFields: field_severe_disease_status, field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_other_insurance_and_overseas
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_severe_disease_causality, issue_voluntary_admission
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[06:42:00.859] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 111741
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:42:03.284] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2423ms, in=31919 / out=538)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2423ms
+    PromptTokens: 31919
+    CompletionTokens: 538
+    TotalTokens: 32457
+    RawChars: 1517
+    ThinkingChars: 0
+[06:42:03.284] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1517자 -> 정제 1505자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_severe_disease_status",       "status": "NotApplicable",       "recordedContent": "낙상으로 인한 팔목 부상이라는 일반 상해...
+[06:42:03.291] [Turn 1] [Pipeline] ReadyForBriefingTransitioned — 결격 단락 평가 확정 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: true
+[06:42:03.293] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 96398
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[06:42:05.962] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2666ms, in=27524 / out=407)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2666ms
+    PromptTokens: 27524
+    CompletionTokens: 407
+    TotalTokens: 27931
+    RawChars: 951
+    ThinkingChars: 0
+[06:42:05.962] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 951자 -> 정제 939자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_cost_category",       "status": "NotApplicable",       "recordedContent": "해외 의료기관 진료비로, 국내 건강보험 급여/비급여 구...
+[06:42:05.964] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 1건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_non_severe::art4-injury-3-7
+    DroppedClauseIds: (없음)
+[06:42:05.989] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 3 / Pending 2 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 낙상으로 인한 팔목 부상이라는 일반 상해임이 확인되어 산정특례 대상 질환과 무관함
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 진료로 확인되어 입원 체류 내역 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 일본 도쿄 여행 중 낙상 사고로 팔목 부상을 입어 현지 병원에서 X-ray 촬영 및 깁스 처치를 받음
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래로 진료받았으며, 약국 처방조제 여부는 아직 확인되지 않음
+    |   [Pending]       field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> (미작성)
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 [면책감지]
+    |                   -> 일본 현지 의료기관을 이용하였으며, 산재 및 자동차보험 해당 사항 없이 본인이 전액 결제함
+    | 활성 조항 (30개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=18) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=12) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-2 (Definition, score=10) : 제2조(용어의 정의) 제2항
+    |   - rider_severe::art1 (Definition, score=10, Pin) : 제1조(보장종목)
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목)
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의)
+    |   - base::att1-contract-terms (Definition, score=6) : <붙임1> 용어의 정의 — 계약 일반 용어
+    |   - base::att1-nhis-benefits (Definition, score=6) : <붙임1> 용어의 정의 — 요양급여·의료급여
+    |   - base::att1-payout-and-multi (Definition, score=6) : <붙임1> 용어의 정의 — 보장대상의료비·보장책임액·다수보험
+    |   - base::att1-injury-and-providers (Definition, score=4) : <붙임1> 용어의 정의 — 상해·의사·약사·의료기관·약국
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=4, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-copay-cap (Definition, score=0) : <붙임1> 용어의 정의 — 본인부담금 상한제·보상제
+    |   - base::art3-injury-1 (Coverage, score=28) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=20) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=20) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - base::art3-injury-3 (Coverage, score=16) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=16) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-7 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해비급여 제7항
+    |   - base::art3-injury-7to8 (Coverage, score=10) : 제3조(보장종목별 보상내용) (1)상해급여 제7항~제8항
+    |   - base::art3-injury-9 (Coverage, score=10) : 제3조(보장종목별 보상내용) (1)상해급여 제9항
+    |   - rider_non_severe::art3-injury-2 (Coverage, score=8) : 제3조(보장종목별 보상내용) (1)상해비급여 제2항
+    |   - base::art3-injury-10 (Coverage, score=4) : 제3조(보장종목별 보상내용) (1)상해급여 제10항
+    |   - base::art3-injury-2 (Coverage, score=4) : 제3조(보장종목별 보상내용) (1)상해급여 제2항
+    |   - rider_non_severe::art5 (Limit, score=16) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=12) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=6) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-injury-3-7 (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제7호
+    |   - rider_non_severe::art4-injury-3-4 (Exclusion, score=14, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제4호
+[06:42:05.990] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (7380ms, 상태=FinalBriefing, 시트항목 7개)
+    State: FinalBriefing
+    TotalTurnMs: 7380ms
+    FilledFields: 3
+    PendingFields: 2
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2666ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 안타깝게도 말씀하신 일본 현지 병원 치료비는 **약관상 보상 대상에서 제외됩니다.**
+    | 
+    | 가입하신 실손의료보험의 [실손의료보험 특별약관2(비중증 비급여 실손의료비) 제4조 제3항 제7호]에 따르면, **국민건강보험법상 요양기관이 아닌 외국에 있는 의료기관에서 발생한 의료비는 보상하지 않는 사항**으로 명시되어 있습니다.
+    | 
+    | 이번 청구 건은 일본 도쿄 소재의 현지 병원을 이용하신 것이므로, 해당 면책 규정에 따라 보상이 되지 않습니다.
+================================================================
+[06:42:32.204] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

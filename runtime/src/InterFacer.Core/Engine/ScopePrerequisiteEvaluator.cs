@@ -16,13 +16,28 @@ public static class ScopePrerequisiteEvaluator
         ConsultationSheet sheet,
         IReadOnlySet<string>? currentTurnDirectTags = null)
     {
+        return GetSuppressedScopeViolatedFieldIds(contract, sheet, currentTurnDirectTags)
+            .Keys
+            .ToHashSet(StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// 일시 보류(Suppressed)된 특약 scopeId별 위반 전제조건 fieldId 목록을 반환합니다.
+    /// (이용자가 이미 가입(Subscribed)한 특약이 전제조건 미충족으로 보류된 경우,
+    /// 최종 브리핑에서 비해당 근거 원문(Definition)을 인용할 수 있도록 보존 판단에 활용됩니다.)
+    /// </summary>
+    public static Dictionary<string, HashSet<string>> GetSuppressedScopeViolatedFieldIds(
+        ContractPolicyPackage contract,
+        ConsultationSheet sheet,
+        IReadOnlySet<string>? currentTurnDirectTags = null)
+    {
         ArgumentNullException.ThrowIfNull(contract);
         ArgumentNullException.ThrowIfNull(sheet);
 
-        var suppressed = new HashSet<string>(StringComparer.Ordinal);
+        var suppressedByScope = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         if (sheet.Fields.Count == 0)
         {
-            return suppressed;
+            return suppressedByScope;
         }
 
         var fieldsById = sheet.Fields.ToDictionary(f => f.FieldId, StringComparer.Ordinal);
@@ -65,13 +80,21 @@ public static class ScopePrerequisiteEvaluator
             {
                 if (IsRuleViolated(rule, fieldsById, currentTurnDirectTags))
                 {
-                    suppressed.Add(scope.ScopeId);
-                    break;
+                    if (!suppressedByScope.TryGetValue(scope.ScopeId, out var violatedFields))
+                    {
+                        violatedFields = new HashSet<string>(StringComparer.Ordinal);
+                        suppressedByScope[scope.ScopeId] = violatedFields;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(rule.FieldId))
+                    {
+                        violatedFields.Add(rule.FieldId);
+                    }
                 }
             }
         }
 
-        return suppressed;
+        return suppressedByScope;
     }
 
     private static bool IsRuleViolated(

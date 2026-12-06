@@ -1,0 +1,435 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-03 20:27:10)
+  Text Log     : D:\PJ_IF\logs\20261203-20-27-10.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261203-20-27-10.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-20-27-10.log
+================================================================
+[20:27:10.467] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261203-20-27-10.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261203-20-27-10.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261203-20-27-10.log
+----------------------------------------------------------------
+[20:27:23.466] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (136자, 상태: Opening -> ContextGathering)
+    | KB개인실손 보험 가입자인데요, 회사에서 일하다 어깨를 다쳐서 산재보험 승인을 받아 치료받았어요. 산재에서 보상받은 금액 말고 제가 직접 낸 본인부담금(급여 본인부담금이랑 비급여 어깨 MRI 비용)이 남았는데 이것도 실손으로 청구할 수 있나요?
+[20:27:23.482] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[20:27:23.521] [Turn 1] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (5개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: 급여, 비급여, 한도공제연장, MRI영상, 산재자보
+[20:27:23.549] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 26824
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[20:27:24.615] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1058ms, in=8226 / out=219)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1058ms
+    PromptTokens: 8226
+    CompletionTokens: 219
+    TotalTokens: 8445
+    RawChars: 510
+    ThinkingChars: 0
+[20:27:24.615] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 510자 -> 정제 498자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 치료받았으며, 산재 보상 외에 본인이 직...
+[20:27:24.622] [Turn 1] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 상해, 산재자보, 검사촬영, MRI영상, 급여, 비급여
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[20:27:24.642] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 36개 ON, 신규 시트항목 9개, Action=AskQuestion)
+    CumulativeTags: 급여, 비급여, 한도공제연장, MRI영상, 산재자보, 상해, 검사촬영, 계약특칙
+    ActiveClauses: rider_non_severe::art1(Definition:38), rider_non_severe::art2-mri(Definition:32), rider_severe::art2-mri(Definition:32), rider_non_severe::art2-severe-disease(Definition:7), rider_severe::art2-injection(Definition:7), rider_severe::art2-musculo(Definition:7), rider_severe::art2-severe-disease(Definition:7), base::att1-admission(Definition:6), rider_non_severe::art3-mri-1(Coverage:49), rider_severe::art3-3major-1(Coverage:45), rider_non_severe::art3-mri-3to5(Coverage:43), rider_non_severe::art3-mri-6(Coverage:42), rider_non_severe::art3-mri-7(Coverage:42), rider_severe::art3-3major-4to6(Coverage:39), rider_non_severe::art3-mri-2(Coverage:36), rider_non_severe::art3-mri-8(Coverage:36), base::art3-injury-1(Coverage:30), base::art3-disease-1(Coverage:26), base::art3-injury-3(Coverage:24), base::art3-injury-4to6(Coverage:24), rider_non_severe::art3-injury-1(Coverage:24), rider_non_severe::art3-injury-3to5(Coverage:24), rider_severe::art3-injury-1(Coverage:24), rider_non_severe::art3-disease-1(Coverage:20), rider_severe::art3-disease-1(Coverage:20), base::art33(Limit:20), base::art5(Limit:20), rider_non_severe::art5(Limit:20), base::art4-injury-3-3(Exclusion:36), rider_non_severe::art4-injury-3-6(Exclusion:36), rider_severe::art4-injury-3-6(Exclusion:36), base::art4-disease-3-4(Exclusion:32), rider_non_severe::art4-disease-3-6(Exclusion:32), rider_non_severe::art4-mri-4-6(Exclusion:32), rider_severe::art4-3major-4-6(Exclusion:32), rider_severe::art4-disease-3-6(Exclusion:32)
+    NewlyComposedFields: field_exam_imaging_checkup, field_admission_stay_details, field_cost_category, field_severe_disease_status, field_rehab_musculoskeletal, field_treatment_context, field_surgical_functional_purpose, field_outpatient_visit_prescription, field_other_insurance_and_overseas
+    PendingFields: field_exam_imaging_checkup, field_admission_stay_details, field_cost_category, field_severe_disease_status, field_rehab_musculoskeletal, field_treatment_context, field_surgical_functional_purpose, field_outpatient_visit_prescription, field_other_insurance_and_overseas
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered,rider_severe_non_covered
+    DetectedIssues: issue_severe_disease_causality, issue_nutrient_offlabel_purpose, issue_voluntary_admission
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[20:27:24.677] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 122868
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[20:27:27.507] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2827ms, in=34865 / out=657)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2827ms
+    PromptTokens: 34865
+    CompletionTokens: 657
+    TotalTokens: 35522
+    RawChars: 1704
+    ThinkingChars: 0
+[20:27:27.507] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1704자 -> 정제 1692자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받...
+[20:27:27.518] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 1건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::art4-injury-3-3, rider_non_severe::art4-injury-3-6
+    DroppedClauseIds: rider_severe::art4-injury-3-6
+[20:27:27.547] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 3 / Pending 4 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 어깨 부위 비급여 MRI 촬영을 시행함.
+    |   [Pending]       field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> (미작성)
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 어깨 부상이라는 일반 상해 상황이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+    |   [Pending]       field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> (미작성)
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받음.
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 단순 부상 및 MRI 촬영 외에 장기이식 등 특수 수술/처치 언급 없음.
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 산재보험으로 처리되었으며, 산재 보상 외에 본인이 직접 부담한 급여 및 비급여 비용이 발생함.
+    | 활성 조항 (30개, 논리 정렬 순):
+    |   - rider_non_severe::art1 (Definition, score=32, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=26, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - base::att1-admission (Definition, score=6, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_non_severe::art3-mri-1 (Coverage, score=40, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제1항
+    |   - rider_non_severe::art3-mri-6 (Coverage, score=36) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제6항
+    |   - rider_non_severe::art3-mri-7 (Coverage, score=36) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제7항
+    |   - rider_non_severe::art3-mri-3to5 (Coverage, score=34, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제3항~제5항
+    |   - rider_non_severe::art3-mri-2 (Coverage, score=30) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제2항
+    |   - rider_non_severe::art3-mri-8 (Coverage, score=30) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제8항
+    |   - base::art3-injury-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=18) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - base::art3-disease-2 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art33 (Limit, score=14, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=14, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=14, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art4-injury-3-3 (Exclusion, score=30, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-6 (Exclusion, score=30, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제6호
+    |   - base::art4-disease-3-4 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제4호
+    |   - rider_non_severe::art4-disease-3-6 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제6호
+    |   - rider_non_severe::art4-mri-4-6 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제6호
+    |   - rider_non_severe::art4-mri-1-4 (Exclusion, score=16, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제1항 제4호
+    |   - rider_non_severe::art4-mri-2-1 (Exclusion, score=16, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제1호
+    |   - rider_non_severe::art4-mri-2-2 (Exclusion, score=16, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제2호
+    |   - rider_non_severe::art4-mri-2-3 (Exclusion, score=16, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제2항 제3호
+    | 포착 쟁점 (1개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+[20:27:27.548] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (4078ms, 상태=ActiveExploration, 시트항목 9개)
+    State: ActiveExploration
+    TotalTurnMs: 4078ms
+    FilledFields: 3
+    PendingFields: 4
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2827ms
+    | 업무 중 어깨 부상으로 고생이 많으셨겠습니다. 산재보험 처리 후 본인이 직접 부담하신 비용에 대해 문의주셨는데요.
+    | 
+    | 정확한 보상 가능 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.
+    | 
+    | 1. 이번 치료를 위해 병원에 입원해서 6시간 이상 머무르며 치료를 받으셨나요, 아니면 입원 없이 방문하여 진료만 받고 돌아오셨나요?
+    | 
+    | 2. 병원 영수증을 보셨을 때, 본인이 내신 비용이 '급여' 항목에 적혀 있는지, 아니면 '비급여' 항목에 적혀 있는지(혹은 둘 다 있는지) 확인 부탁드립니다.
+----------------------------------------------------------------
+[20:27:50.567] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (103자, 상태: ActiveExploration -> ActiveExploration)
+    | 입원은 안 했고 그냥 외래로 방문해서 진료만 받고 돌아왔어요. 그리고 영수증 보니까 제가 직접 낸 돈 안에 급여 항목이랑 비급여 항목(어깨 MRI 촬영비) 둘 다 같이 들어 있더라고요.
+[20:27:50.586] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그)
+    MergedContextGathering: false
+    LexicalTags: 입원, 통원, 검사촬영, 급여, 비급여, MRI영상
+[20:27:50.588] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 30562
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[20:27:51.987] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1397ms, in=9214 / out=414)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1397ms
+    PromptTokens: 9214
+    CompletionTokens: 414
+    TotalTokens: 9628
+    RawChars: 1065
+    ThinkingChars: 0
+[20:27:51.987] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1065자 -> 정제 1053자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 치료받았으며, 입원 없이 외래로 방문하여...
+[20:27:51.988] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 7개, 차단 0개, 시트 업데이트 3건)
+    AllowedTags: 통원, 검사촬영, MRI영상, 급여, 비급여, 상해, 산재자보
+    DroppedTags: (없음)
+    FieldUpdates: 3
+[20:27:51.990] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 29개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 급여, 비급여, 한도공제연장, MRI영상, 산재자보, 상해, 검사촬영, 계약특칙, 통원
+    ActiveClauses: rider_non_severe::art1(Definition:41,Pin), rider_non_severe::art2-mri(Definition:35,Pin), base::att1-admission(Definition:9), rider_non_severe::art2-severe-disease(Definition:7), rider_non_severe::art3-mri-6(Coverage:54), rider_non_severe::art3-mri-7(Coverage:54), rider_non_severe::art3-mri-1(Coverage:49,Pin), rider_non_severe::art3-mri-3to5(Coverage:43,Pin), base::art3-injury-1(Coverage:39,Pin), rider_non_severe::art3-mri-2(Coverage:39), rider_non_severe::art3-mri-8(Coverage:39), base::art3-disease-1(Coverage:35,Pin), base::art3-injury-3(Coverage:30), base::art3-injury-4to6(Coverage:30,Pin), rider_non_severe::art3-injury-3to5(Coverage:30,Pin), base::art3-disease-2(Coverage:26), base::art3-disease-3to5(Coverage:26), rider_non_severe::art3-disease-2to4(Coverage:26), rider_non_severe::art3-injury-6(Coverage:26), rider_non_severe::art3-injury-1(Coverage:24,Pin), rider_non_severe::art3-disease-1(Coverage:20,Pin), base::art5(Limit:26), rider_non_severe::art5(Limit:26), base::art33(Limit:17), base::art4-injury-3-3(Exclusion:33), rider_non_severe::art4-injury-3-6(Exclusion:33), base::art4-disease-3-4(Exclusion:29), rider_non_severe::art4-disease-3-6(Exclusion:29), rider_non_severe::art4-mri-4-6(Exclusion:29)
+    NewlyComposedFields: (없음)
+    PendingFields: field_rehab_musculoskeletal
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered
+    DetectedIssues: (없음)
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[20:27:51.993] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 103681
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[20:27:54.172] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2176ms, in=29388 / out=410)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2176ms
+    PromptTokens: 29388
+    CompletionTokens: 410
+    TotalTokens: 29798
+    RawChars: 1055
+    ThinkingChars: 0
+[20:27:54.172] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1055자 -> 정제 1043자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_admission_stay_details",       "status": "NotApplicable",       "recordedContent": "입원하지 않고 외래로 방문하여 진료받음...
+[20:27:54.173] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 0건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: (없음)
+    DroppedClauseIds: (없음)
+[20:27:54.175] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 5 / Pending 1 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 어깨 부위 비급여 MRI 촬영을 시행함.
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하지 않고 외래로 방문하여 진료받음.
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 본인부담금 내에 급여 항목과 비급여 항목(MRI 촬영비)이 모두 포함되어 있음.
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 어깨 부상이라는 일반 상해 상황이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+    |   [Pending]       field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> (미작성)
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받음.
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 단순 부상 및 MRI 촬영 외에 장기이식 등 특수 수술/처치 언급 없음.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래로 방문하여 진료받음.
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 산재보험으로 처리되었으며, 산재 보상 외에 본인이 직접 부담한 급여 및 비급여 비용이 발생함.
+    | 활성 조항 (29개, 논리 정렬 순):
+    |   - rider_non_severe::art1 (Definition, score=32, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=26, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_non_severe::art3-mri-6 (Coverage, score=42) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제6항
+    |   - rider_non_severe::art3-mri-7 (Coverage, score=42) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제7항
+    |   - rider_non_severe::art3-mri-1 (Coverage, score=40, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제1항
+    |   - rider_non_severe::art3-mri-3to5 (Coverage, score=34, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제3항~제5항
+    |   - base::art3-injury-1 (Coverage, score=30, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-mri-2 (Coverage, score=30) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제2항
+    |   - rider_non_severe::art3-mri-8 (Coverage, score=30) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제8항
+    |   - base::art3-disease-1 (Coverage, score=26, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=24) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=20) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=14, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-injury-3-3 (Exclusion, score=30, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-6 (Exclusion, score=30, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제6호
+    |   - base::art4-disease-3-4 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제4호
+    |   - rider_non_severe::art4-disease-3-6 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제6호
+    |   - rider_non_severe::art4-mri-4-6 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제6호
+[20:27:54.176] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (3608ms, 상태=ActiveExploration, 시트항목 9개)
+    State: ActiveExploration
+    TotalTurnMs: 3608ms
+    FilledFields: 5
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2176ms
+    | 상세히 답변해 주셔서 감사합니다. 확인 결과, 입원 없이 외래로 진료를 받으셨고 급여와 비급여 비용이 모두 발생한 상황이시네요.
+    | 
+    | 마지막으로 한 가지만 더 확인하겠습니다. 이번에 어깨 치료를 받으시면서 따뜻한 찜질이나 전기 자극 같은 일반적인 물리치료 외에, 치료사가 직접 손으로 교정해 주는 도수치료나 충격파 기기를 이용한 체외충격파 치료, 혹은 인대 강화 주사처럼 별도의 비용이 드는 치료를 함께 받으신 적이 있으신가요?
+----------------------------------------------------------------
+[20:28:17.473] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (61자, 상태: ActiveExploration -> ActiveExploration)
+    | 아니요, 도수치료나 충격파 치료, 주사 같은 건 전혀 안 받았어요. 비급여 쪽은 어깨 MRI 찍은 것뿐이에요.
+[20:28:17.488] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (4개 태그)
+    MergedContextGathering: false
+    LexicalTags: 약제투여, 비급여, MRI영상, 도수충격파증식
+[20:28:17.489] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 31694
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[20:28:18.788] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1298ms, in=9481 / out=352)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1298ms
+    PromptTokens: 9481
+    CompletionTokens: 352
+    TotalTokens: 9833
+    RawChars: 842
+    ThinkingChars: 0
+[20:28:18.788] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 842자 -> 정제 830자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인",   "situationSummary": "이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 치료받았으며, 입원 없이 외래로 방문하여...
+[20:28:18.789] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_non_severe_non_covered]=Unknown)
+[20:28:18.789] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 통원, 검사촬영, MRI영상, 비급여, 상해, 산재자보
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[20:28:18.789] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 30개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 급여, 비급여, 한도공제연장, MRI영상, 산재자보, 상해, 검사촬영, 계약특칙, 통원, 약제투여
+    ActiveClauses: rider_non_severe::art1(Definition:38,Pin), rider_non_severe::art2-mri(Definition:32,Pin), base::att1-outpatient(Definition:21), base::att1-admission(Definition:15), rider_non_severe::art2-severe-disease(Definition:7), rider_non_severe::art3-mri-6(Coverage:48), rider_non_severe::art3-mri-7(Coverage:48), rider_non_severe::art3-mri-1(Coverage:46,Pin), rider_non_severe::art3-mri-3to5(Coverage:40,Pin), base::art3-injury-1(Coverage:39,Pin), rider_non_severe::art3-mri-2(Coverage:36), rider_non_severe::art3-mri-8(Coverage:36), base::art3-disease-1(Coverage:35,Pin), rider_non_severe::art3-injury-3to5(Coverage:27,Pin), base::art3-injury-3(Coverage:24), base::art3-injury-4to6(Coverage:24,Pin), rider_non_severe::art3-injury-1(Coverage:24,Pin), rider_non_severe::art3-disease-2to4(Coverage:23,Pin), rider_non_severe::art3-injury-6(Coverage:23), base::art3-disease-3to5(Coverage:20,Pin), rider_non_severe::art3-disease-1(Coverage:20,Pin), rider_non_severe::art5(Limit:23), base::art5(Limit:20), base::art33(Limit:14), rider_non_severe::art4-injury-3-6(Exclusion:33), base::art4-injury-3-3(Exclusion:30), rider_non_severe::art4-disease-3-6(Exclusion:29), rider_non_severe::art4-mri-4-6(Exclusion:29), base::art4-disease-3-4(Exclusion:26), rider_non_severe::art4-common-3-na(Exclusion:22)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: (없음)
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[20:28:18.791] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 108009
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[20:28:21.473] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (2678ms, in=30645 / out=594)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2678ms
+    PromptTokens: 30645
+    CompletionTokens: 594
+    TotalTokens: 31239
+    RawChars: 1231
+    ThinkingChars: 0
+[20:28:21.473] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1231자 -> 정제 1219자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_rehab_musculoskeletal",       "status": "NotApplicable",       "recordedContent": "도수치료, 체외충격파, 주사 치료 등 근...
+[20:28:21.475] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 5건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-injury-1, rider_non_severe::art3-mri-1, base::art4-injury-3-3, rider_non_severe::art4-injury-3-6, rider_non_severe::art4-mri-4-6
+    DroppedClauseIds: (없음)
+[20:28:21.477] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 5 / Pending 0 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unknown, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 어깨 부위 비급여 MRI 촬영을 시행함.
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하지 않고 외래로 방문하여 진료받음.
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 본인부담금 내에 급여 항목과 비급여 항목(MRI 촬영비)이 모두 포함되어 있음.
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 어깨 부상이라는 일반 상해 상황이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 도수치료, 체외충격파, 주사 치료 등 근골격계 이학요법을 전혀 받지 않았음.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받음.
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 단순 부상 및 MRI 촬영 외에 장기이식 등 특수 수술/처치 언급 없음.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래로 방문하여 진료받음.
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 산재보험으로 처리되었으며, 산재 보상 외에 본인이 직접 부담한 급여 및 비급여 비용이 발생함.
+    | 활성 조항 (30개, 논리 정렬 순):
+    |   - rider_non_severe::art1 (Definition, score=32, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=26, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - base::att1-admission (Definition, score=12, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-severe-disease (Definition, score=4, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_non_severe::art3-mri-6 (Coverage, score=42) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제6항
+    |   - rider_non_severe::art3-mri-7 (Coverage, score=42) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제7항
+    |   - rider_non_severe::art3-mri-1 (Coverage, score=40, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제1항
+    |   - base::art3-injury-1 (Coverage, score=36, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-mri-3to5 (Coverage, score=34, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제3항~제5항
+    |   - base::art3-disease-1 (Coverage, score=32, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-mri-2 (Coverage, score=30) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제2항
+    |   - rider_non_severe::art3-mri-8 (Coverage, score=30) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제8항
+    |   - base::art3-injury-3 (Coverage, score=24) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4to6 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제4항~제6항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - base::art3-disease-2 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-injury-6 (Coverage, score=20) : 제3조(보장종목별 보상내용) (1)상해비급여 제6항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - base::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=20) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=14, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-injury-3-3 (Exclusion, score=30, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-6 (Exclusion, score=30, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제6호
+    |   - base::art4-disease-3-4 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제4호
+    |   - rider_non_severe::art4-disease-3-6 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제6호
+    |   - rider_non_severe::art4-mri-4-6 (Exclusion, score=26, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제6호
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=16, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+[20:28:21.477] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (4003ms, 상태=FinalBriefing, 시트항목 9개)
+    State: FinalBriefing
+    TotalTurnMs: 4003ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2678ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | **결론부터 말씀드리면, 산재보험 처리 후 본인이 직접 부담하신 급여 비용과 비급여 MRI 촬영비 모두 약관상 청구 대상에 포함됩니다.**
+    | 
+    | 1. **산재보험 본인부담금 관련**
+    | 보통 약관 [제4조(보상하지 않는 사항)]에 따르면 산재보험에서 보상받는 의료비는 보상하지 않는 것이 원칙입니다. 하지만 **'산재보험 요양급여 산정기준에 따라 발생한 실제 본인 부담의료비'는 예외적으로 보상하도록 명시**되어 있습니다. 따라서 산재 보상 외에 고객님이 직접 결제하신 비용은 이 제한 조건에 걸리지 않으며, 약관 기준에 따라 청구하실 수 있습니다.
+    | 
+    | 2. **급여 및 비급여 MRI 비용 관련**
+    | - **급여 항목**: 약관 [제3조(보장종목별 보상내용)]에 따라 상해로 인한 통원 치료 중 발생한 급여 본인부담금은 정해진 공제금액을 제외하고 보상 대상이 됩니다.
+    | - **비급여 MRI 비용**: [실손의료보험 특별약관2 제3조]에 따라 산정특례 대상이 아닌 일반 상해 치료 목적으로 촬영하신 비급여 MRI 비용 역시 본인이 실제로 부담한 금액에서 공제금액을 뺀 금액을 보상 대상으로 정하고 있습니다.
+    | 
+    | 종합하면, 이번 어깨 부상 치료를 위해 외래로 방문하여 직접 지불하신 급여 비용과 MRI 촬영비는 모두 약관상 보상 범위 내에 있습니다.
+================================================================
+[20:28:43.390] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

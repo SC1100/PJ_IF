@@ -1,0 +1,380 @@
+{
+  "sessionId": "sess_20261204_064220_5decef",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-04T06:42:20.5320034+09:00",
+  "updatedAt": "2026-12-04T06:45:03.6449539+09:00",
+  "userGoal": "산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 종합병원 정형외과 외래 진료를 받았으며, 급여 본인부담금과 비급여 MRI 촬영비가 발생함. 도수치료, 충격파 치료, 주사 치료 등 추가적인 물리치료나 처치는 받지 않았음. 2026년 7월에 보험에 가입하였으나 비급여 특약 가입 여부는 기억하지 못함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026-07",
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unknown",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "급여",
+    "비급여",
+    "한도공제연장",
+    "상해",
+    "검사촬영",
+    "MRI영상",
+    "산재자보",
+    "계약특칙",
+    "통원",
+    "약제투여",
+    "재활물리치료",
+    "비중증"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art1",
+    "rider_non_severe::art2-mri",
+    "base::att1-outpatient",
+    "rider_non_severe::art2-2",
+    "rider_non_severe::art2-severe-disease",
+    "base::att1-admission",
+    "base::att1-payout-and-multi",
+    "base::art1",
+    "base::art2",
+    "base::att1-contract-terms",
+    "base::att1-nhis-benefits",
+    "base::att1-copay-cap",
+    "base::att1-injury-and-providers",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-3to5",
+    "base::art3-injury-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-8",
+    "rider_non_severe::art3-injury-3to5",
+    "base::art3-injury-3",
+    "base::art3-injury-4to6",
+    "rider_non_severe::art3-injury-6",
+    "rider_non_severe::art3-injury-1",
+    "base::art3-injury-7to8",
+    "rider_non_severe::art3-injury-7",
+    "base::art3-injury-9",
+    "rider_non_severe::art3-injury-2",
+    "base::art3-injury-10",
+    "base::art3-injury-2",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-injury-3-6",
+    "base::art4-injury-3-3",
+    "rider_non_severe::art4-mri-4-6",
+    "base::art4bis"
+  ],
+  "openDrawerIds": [
+    "base::상해급여",
+    "rider_non_severe_non_covered::비급여 자기공명영상진단",
+    "rider_non_severe_non_covered::상해비급여"
+  ],
+  "checkedExclusionClauseIds": [
+    "base::art4-injury-3-3",
+    "rider_non_severe::art4-mri-4-6",
+    "rider_non_severe::art4-injury-3-6",
+    "rider_severe::art4-3major-4-6",
+    "rider_severe::art4-injury-3-6"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art1",
+        "rider_non_severe::art2-mri",
+        "rider_severe::art2-mri",
+        "rider_non_severe::art3-mri-1",
+        "rider_severe::art3-3major-1",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_severe::art3-3major-4to6"
+      ],
+      "status": "Filled",
+      "recordedContent": "어깨 MRI 촬영 시행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art1",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "어깨 부상이라는 일반 상해임이 확인되어 산정특례 대상 질환에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_severe::art3-3major-4to6",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원하지 않고 종합병원 정형외과에 외래로 방문하여 진료받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-1",
+        "rider_severe::art3-3major-1",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-injury-9",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-3major-9",
+        "base::art4-injury-3-3",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6",
+        "rider_severe::art4-3major-4-6"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 본인부담금과 비급여(어깨 MRI 촬영비) 비용이 모두 발생함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art2-severe-disease"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "도수치료, 체외충격파 치료, 주사 치료 등 근골격계 이학요법 및 별도 처치를 전혀 받지 않았음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-2",
+        "rider_non_severe::art3-mri-8",
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-injury-9",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "rider_severe::art3-3major-9",
+        "base::art3-injury-2",
+        "rider_non_severe::art3-injury-2",
+        "rider_severe::art3-3major-3",
+        "rider_severe::art3-injury-2",
+        "base::art3-injury-7to8"
+      ],
+      "status": "Filled",
+      "recordedContent": "업무 중 어깨 부상으로 인한 치료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-8",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-injury-9",
+        "rider_severe::art3-3major-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "MRI 촬영 및 외래 진료 외에 별도의 수술, 시술 또는 장기 이식 등의 처치 내역이 확인되지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "base::art3-injury-7to8"
+      ],
+      "status": "Filled",
+      "recordedContent": "종합병원 정형외과 외래 방문 진료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-injury-3-3",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6",
+        "rider_severe::art4-3major-4-6"
+      ],
+      "status": "Filled",
+      "recordedContent": "산재보험 승인 후 치료받았으며, 산재 보상 외 본인 직접 부담금이 발생한 상황",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "base::art4bis"
+      ],
+      "status": "Unknown",
+      "recordedContent": "2026년 7월 가입하였으나, 비급여 특별약관 가입 여부는 기억하지 못함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 보험 가입자인데요, 회사에서 일하다 어깨를 다쳐서 산재보험 승인을 받아 치료받았어요. 산재에서 보상받은 금액 말고 제가 직접 낸 본인부담금(급여 본인부담금이랑 비급여 어깨 MRI 비용)이 남았는데 이것도 실손으로 청구할 수 있나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:43:54.7716475+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "업무 중 어깨 부상으로 고생이 많으셨겠습니다. 산재보험으로 처리하신 후 본인이 직접 부담하신 비용에 대해 문의하셨는데요.\n\n우선 산재보험에서 보상받지 못한 '실제 본인 부담 의료비'는 약관상 보상 대상에 포함될 수 있습니다. 정확한 보장 여부와 금액을 확인하기 위해 두 가지만 더 여쭤보겠습니다.\n\n1. 병원 영수증을 보셨을 때, 직접 내신 비용이 '급여' 칸에 적혀 있나요, 아니면 '비급여' 칸에 적혀 있나요? (MRI 비용 외에 다른 급여 본인부담금이 있는지 확인하기 위함입니다.)\n\n2. 이번 치료를 위해 병원에 입원해서 6시간 이상 머무르셨나요, 아니면 입원 없이 방문해서 진료만 받고 돌아오셨나요?",
+      "citedClauseIds": [
+        "base::art4-injury-3-3",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6"
+      ],
+      "timestamp": "2026-12-04T06:43:54.7716475+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "1. 영수증을 보니까 둘 다 적혀 있어요. 급여 본인부담금도 있고, 비급여 칸에 어깨 MRI 촬영비도 같이 들어 있습니다. 2. 입원은 안 했고 종합병원 정형외과에 외래로 방문해서 진료만 받고 돌아왔습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:44:07.9075084+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "상세히 답변해 주셔서 감사합니다. 종합병원에 외래로 방문하셔서 급여와 비급여(MRI) 비용을 모두 부담하신 상황이시군요.\n\n마지막으로 한 가지만 더 확인하겠습니다. MRI 촬영 외에 물리치료를 함께 받으셨나요? 만약 받으셨다면, 따뜻한 찜질이나 전기 자극 같은 일반적인 물리치료였는지, 아니면 치료사가 직접 손으로 교정해 주는 도수치료나 충격파 치료처럼 별도 비용이 발생하는 치료였는지 알려주세요.",
+      "citedClauseIds": [
+        "base::att1-admission",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-mri-1"
+      ],
+      "timestamp": "2026-12-04T06:44:07.9075084+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "아니요, 도수치료나 충격파 치료 같은 물리치료나 주사 치료는 전혀 받지 않았습니다. 진료랑 어깨 MRI 촬영만 받았습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:44:33.4719151+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "확인 감사합니다. MRI 촬영과 일반 진료만 받으신 것으로 정리하겠습니다.\n\n마지막으로 정확한 보장 금액을 확인하기 위해 가입하신 특약 사항을 여쭤보고자 합니다. 혹시 가입하신 보험에 '비중증 비급여 실손의료비(특별약관2)'라는 항목이 포함되어 있는지 알고 계신가요? 잘 모르셔도 괜찮습니다. 확인이 어려우시다면 그대로 말씀해 주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:44:33.4719151+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "올해 2026년 7월에 가입하긴 했는데, 그때 비급여 특약 같은 걸 따로 넣었는지 안 넣었는지는 잘 기억이 안 나서 모르겠습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:45:03.6449376+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "문의하신 산재보험 처리 후 본인부담금 청구 가능 여부에 대해 약관 기준으로 안내해 드리겠습니다.\n\n### [약관 원문 기준 안내]\n\n**1. 급여 본인부담금: 약관상 보상 대상에 포함됩니다.**\n말씀하신 급여 항목의 본인부담금은 보통약관 [제3조 (1)상해급여 제1항]에 따라 보상 대상입니다. 특히 산재보험으로 처리하신 경우라도, 약관 [제4조 (1)상해급여 제3항 제3호]의 단서 조항에 따라 '산재보험 요양급여 산정기준에 따라 발생한 실제 본인 부담의료비'는 보상 대상에서 제외되지 않고 청구하실 수 있습니다.\n\n**2. 비급여 MRI 촬영비: 가입하신 특약 구성에 따라 보상 여부가 결정됩니다.**\n- **'비중증 비급여 실손의료비(특별약관2)'에 가입하신 경우:** 약관 [특별약관2 제3조 (3)비급여 자기공명영상진단 제1항]에 따라 보상 대상에 포함됩니다. 산재보험 처리 건이라 하더라도 [특별약관2 제4조 (3)비급여 자기공명영상진단 제4항 제6호] 및 [제4조 (1)상해비급여 제3항 제6호]의 단서 조항에 따라 실제 본인이 부담한 의료비는 보상받으실 수 있습니다.\n- **해당 특약에 가입하지 않으신 경우:** 보통약관 [제4조의2 제1항]에 따라 비급여 의료비는 기본형 실손의료보험에서 보상하지 않습니다. 따라서 이 경우에는 MRI 비용을 청구하시더라도 보상 대상에서 제외됩니다.\n\n### [추가 확인이 필요한 사항]\n\n현재 '비중증 비급여 실손의료비(특별약관2)' 가입 여부가 확인되지 않은 상태입니다. \n\n- **가입된 경우:** 급여 본인부담금과 비급여 MRI 비용 모두 (공제금액 제외 후) 보상 가능합니다.\n- **미가입된 경우:** 급여 본인부담금만 보상 가능하며, 비급여 MRI 비용은 보상 대상에서 제외됩니다.\n\n정확한 확인을 위해 **보험증권**을 확인하시거나, **보험사 앱의 가입 담보 목록**에서 '비중증 비급여' 또는 '특별약관2'가 포함되어 있는지 확인해 보시길 권장합니다.",
+      "citedClauseIds": [
+        "base::art3-injury-1",
+        "base::art4-injury-3-3",
+        "base::art4bis",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art4-mri-4-6",
+        "rider_non_severe::art4-injury-3-6"
+      ],
+      "timestamp": "2026-12-04T06:45:03.6449376+09:00"
+    }
+  ]
+}

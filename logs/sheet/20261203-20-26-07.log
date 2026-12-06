@@ -1,0 +1,218 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-03 20:26:07)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-20-26-07.log
+  Main Log     : D:\PJ_IF\logs\20261203-20-26-07.log
+================================================================
+
+[20:26:07.400] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202607_0746b6
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[20:26:24.095] [Turn 1] 사용자 입력: KB개인실손 보험에 중증·비중증 특약까지 다 들어있는데요, 제가 밤에 코를 너무 심하게 골아서 어제 이비인후...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202607_0746b6
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <코골이로 인한 이비인후과 수면 클리닉 비급여 검사 및 진료비 청구 가능 여부 확인>
+  상황 요약 : <이용자가 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사와 진료를 받았으며, 중증 및 비중증 비급여 특약에 모두 가입되어 있다고 밝힘.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Subscribed>, <rider_non_severe_non_covered=Subscribed>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <통원>, <검사촬영>, <계약특칙>, <비급여>, <산정특례중증>, <비중증>, <수면무호흡코골이>, <질병>
+  활성 조항 : <32개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - <[Pending] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <외래 방문 진료로 확인되어 입원 관련 항목 해당 없음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <비급여 검사 및 진료비 발생>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 없이 외래 방문하여 진료 및 검사 수행>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <코골이 증상으로 인한 내원으로 산정특례 중증질환 해당 가능성 없음>
+  - <[Pending] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+  - <[Pending] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)>
+
+[포착된 실무 쟁점 (1개)]
+  - <단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)>
+=====================================================
+
+[20:26:57.692] [Turn 2] 사용자 입력: 진단서를 집에 두고 나와서 정확한 병명이나 질병코드가 단순 코골이인지 수면무호흡증인지 지금은 잘 모르겠어요....
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202607_0746b6
+  현재 상태 : ActiveExploration
+  상담 목적 : 코골이로 인한 이비인후과 수면 클리닉 비급여 검사 및 진료비 청구 가능 여부 확인
+  상황 요약 : <이용자가 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 급여 및 비급여 검사/진료를 받았으며, 현재 정확한 진단명(단순 코골이 vs 수면무호흡증)과 검사 명칭은 알지 못하는 상태임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 수면무호흡코골이, 질병, <외과처치>, <부대비진료비용>, <급여>
+  활성 조항 : 32개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (10개)]
+  - <[Unknown]> 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: <수면 클리닉에서 비급여 검사를 받았으나, 정확한 검사 명칭은 기억하지 못함>
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <영수증 확인 결과 급여 진료비와 비급여 검사·처치 비용이 모두 발생함>
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래 방문하여 진료 및 검사 수행
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 코골이 증상으로 인한 내원으로 산정특례 중증질환 해당 가능성 없음
+  - <[Unknown]> 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: <진단서를 지참하지 않아 단순 코골이인지 수면무호흡증(G47.3)인지 정확한 병명 및 질병코드를 알지 못함>
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - <[NotApplicable]> 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: <검사 및 진료비 위주의 청구로, 간병비나 제증명료 등 부대비용 언급 없음>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술이나 시술, 보조기 구입 없이 검사와 진료만 받은 상황임>
+
+[포착된 실무 쟁점 (1개)]
+  - 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)
+=====================================================
+
+[20:27:31.577] [Turn 3] 사용자 입력: 지금 당장 밖에 나와 있어서 진단서나 세부내역서를 확인할 수가 없어요. 참고로 보험은 올해 2026년 6월에...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202607_0746b6
+  현재 상태 : ActiveExploration
+  상담 목적 : 코골이로 인한 이비인후과 수면 클리닉 비급여 검사 및 진료비 청구 가능 여부 확인
+  상황 요약 : <이용자가 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 급여 및 비급여 검사/진료를 받았으며, 현재 정확한 진단명(단순 코골이 vs 수면무호흡증)은 알지 못함. 2026년 6월에 보험에 가입했으며, 산재/자보 및 중증 산정특례 질환과 무관함을 밝힘.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 수면무호흡코골이, 질병, 외과처치, 부대비진료비용, 급여, <입원>, <응급진료>, <산재자보>
+  활성 조항 : <35개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Unknown] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 수면 클리닉에서 비급여 검사를 받았으나, 정확한 검사 명칭은 기억하지 못함
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 심한 코골이 증상으로 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 영수증 확인 결과 급여 진료비와 비급여 검사·처치 비용이 모두 발생함
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래 방문하여 진료 및 검사 수행
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: <이용자가 암, 심장 등 중증 산정특례 질환이 아님을 명확히 밝힘>
+  - [Unknown] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 진단서를 지참하지 않아 단순 코골이인지 수면무호흡증(G47.3)인지 정확한 병명 및 질병코드를 알지 못함
+  - [Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+  - [NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: 검사 및 진료비 위주의 청구로, 간병비나 제증명료 등 부대비용 언급 없음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술, 보조기 구입 없이 검사와 진료만 받은 상황임
+  - <[Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <산재보험 및 자동차보험 처리와 무관하며 본인이 직접 결제함>
+  - <[NotApplicable] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)>
+      내용: <응급실 방문 없이 외래로 진료받은 사실 확인됨>
+
+[포착된 실무 쟁점 (1개)]
+  - 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)
+=====================================================
+
+[20:28:03.707] [Turn 4] 사용자 입력: 아니요, 다른 질환 치료랑 같이 받은 건 아니고요. 요즘 밤에 코를 너무 심하게 골고 자다 숨이 멈추는 것 ...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202607_0746b6
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 코골이로 인한 이비인후과 수면 클리닉 비급여 검사 및 진료비 청구 가능 여부 확인
+  상황 요약 : <이용자가 심한 코골이 및 수면 중 무호흡 증상(자다 숨이 멈추는 느낌)으로 인해 이비인후과 수면 클리닉 외래를 방문하여 급여 및 비급여 검사/진료를 받았음. 타 질환 치료와 무관하게 오직 해당 증상으로만 내원하였으며, 현재 정확한 진단명은 알지 못함. 2026년 6월 가입, 산재/자보 및 중증 산정특례 질환과 무관함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 수면무호흡코골이, 질병, 외과처치, 부대비진료비용, 급여, 입원, 응급진료, 산재자보
+  활성 조항 : 35개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Unknown] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 수면 클리닉에서 비급여 검사를 받았으나, 정확한 검사 명칭은 기억하지 못함
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <심한 코골이 및 수면 중 무호흡 증상(자다 숨이 멈추는 느낌)으로 인해 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음. 타 질환 치료와 무관하게 오직 해당 증상 해결만을 위해 내원함.>
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 영수증 확인 결과 급여 진료비와 비급여 검사·처치 비용이 모두 발생함
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래 방문하여 진료 및 검사 수행
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 이용자가 암, 심장 등 중증 산정특례 질환이 아님을 명확히 밝힘
+  - [Unknown] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 진단서를 지참하지 않아 단순 코골이인지 수면무호흡증(G47.3)인지 정확한 병명 및 질병코드를 알지 못함
+  - <[Filled]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <2026년 6월 가입. 중증 비급여(특약1) 및 비중증 비급여(특약2) 모두 가입된 상태임. 직업적 위험활동이나 기타 특수 면책 사유에 대한 언급 없음.>
+  - [NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: 검사 및 진료비 위주의 청구로, 간병비나 제증명료 등 부대비용 언급 없음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술, 보조기 구입 없이 검사와 진료만 받은 상황임
+  - [Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 산재보험 및 자동차보험 처리와 무관하며 본인이 직접 결제함
+  - [NotApplicable] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)
+      내용: 응급실 방문 없이 외래로 진료받은 사실 확인됨
+
+[포착된 실무 쟁점 (1개)]
+  - 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)
+=====================================================
+
+[20:28:32.984] [Turn 5] 사용자 입력: 아, 방금 가족한테 집에 있는 진단서 사진 찍어 보내달라고 해서 확인해봤어요! 병명이 '수면무호흡증'이고 질...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202607_0746b6
+  현재 상태 : FinalBriefing
+  상담 목적 : 코골이로 인한 이비인후과 수면 클리닉 비급여 검사 및 진료비 청구 가능 여부 확인
+  상황 요약 : <이용자가 심한 코골이 및 수면 중 무호흡 증상으로 이비인후과 수면 클리닉 외래를 방문하여 급여 및 비급여 검사/진료를 받았음. 이후 진단서를 통해 병명이 '수면무호흡증'이며 질병분류코드가 'G47.3'임을 최종 확인하였음. 2026년 6월 가입, 중증/비중증 비급여 특약 모두 가입 상태이며 산재/자보 및 중증 산정특례 질환과 무관함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 검사촬영, 계약특칙, 비급여, 산정특례중증, 비중증, 수면무호흡코골이, 질병, 외과처치, 부대비진료비용, 급여, 입원, 응급진료, 산재자보
+  활성 조항 : 35개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (12개)]
+  - [Unknown] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 수면 클리닉에서 비급여 검사를 받았으나, 정확한 검사 명칭은 기억하지 못함
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 외래 방문 진료로 확인되어 입원 관련 항목 해당 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 심한 코골이 및 수면 중 무호흡 증상(자다 숨이 멈추는 느낌)으로 인해 이비인후과 수면 클리닉 외래를 방문하여 비급여 검사 및 진료를 받음. 타 질환 치료와 무관하게 오직 해당 증상 해결만을 위해 내원함.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 영수증 확인 결과 급여 진료비와 비급여 검사·처치 비용이 모두 발생함
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래 방문하여 진료 및 검사 수행
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 이용자가 암, 심장 등 중증 산정특례 질환이 아님을 명확히 밝힘
+  - <[Filled]> 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: <진단서 확인 결과, 병명 '수면무호흡증' 및 질병분류코드 'G47.3'으로 확정됨>
+  - [Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: 2026년 6월 가입. 중증 비급여(특약1) 및 비중증 비급여(특약2) 모두 가입된 상태임. 직업적 위험활동이나 기타 특수 면책 사유에 대한 언급 없음.
+  - [NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: 검사 및 진료비 위주의 청구로, 간병비나 제증명료 등 부대비용 언급 없음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 시술, 보조기 구입 없이 검사와 진료만 받은 상황임
+  - [Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 산재보험 및 자동차보험 처리와 무관하며 본인이 직접 결제함
+  - [NotApplicable] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)
+      내용: 응급실 방문 없이 외래로 진료받은 사실 확인됨
+
+[포착된 실무 쟁점 (1개)]
+  - 단순 코골음(면책)과 수면무호흡증(G47.3, 보상) 구분 경계 (issue_snoring_vs_sleep_apnea <- rider_non_severe::art4-common-1-ra)
+=====================================================
+
+================================================================
+[20:29:03.588] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

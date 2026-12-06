@@ -1,0 +1,121 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-03 20:27:10)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-20-27-10.log
+  Main Log     : D:\PJ_IF\logs\20261203-20-27-10.log
+================================================================
+
+[20:27:10.487] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202710_d63f2d
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[20:27:27.547] [Turn 1] 사용자 입력: KB개인실손 보험 가입자인데요, 회사에서 일하다 어깨를 다쳐서 산재보험 승인을 받아 치료받았어요. 산재에서 ...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202710_d63f2d
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인>
+  상황 요약 : <이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 치료받았으며, 산재 보상 외에 본인이 직접 부담한 급여 항목과 비급여 MRI 촬영 비용에 대해 실손 청구를 희망함.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <급여>, <비급여>, <한도공제연장>, <MRI영상>, <산재자보>, <상해>, <검사촬영>, <계약특칙>
+  활성 조항 : <30개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <어깨 부위 비급여 MRI 촬영을 시행함.>
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <어깨 부상이라는 일반 상해 상황이 확인되어 산정특례 대상 중증질환에 해당하지 않음.>
+  - <[Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받음.>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <단순 부상 및 MRI 촬영 외에 장기이식 등 특수 수술/처치 언급 없음.>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <산재보험으로 처리되었으며, 산재 보상 외에 본인이 직접 부담한 급여 및 비급여 비용이 발생함.>
+
+[포착된 실무 쟁점 (1개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+=====================================================
+
+[20:27:54.176] [Turn 2] 사용자 입력: 입원은 안 했고 그냥 외래로 방문해서 진료만 받고 돌아왔어요. 그리고 영수증 보니까 제가 직접 낸 돈 안에 ...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202710_d63f2d
+  현재 상태 : ActiveExploration
+  상담 목적 : 산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 치료받았으며, 입원 없이 외래로 방문하여 진료를 받았음. 본인부담금으로 급여 항목과 비급여 MRI 촬영 비용이 모두 발생한 상태임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 급여, 비급여, 한도공제연장, MRI영상, 산재자보, 상해, 검사촬영, 계약특칙, <통원>
+  활성 조항 : <29개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 어깨 부위 비급여 MRI 촬영을 시행함.
+  - <[NotApplicable]> 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: <입원하지 않고 외래로 방문하여 진료받음.>
+  - <[Filled]> 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <본인부담금 내에 급여 항목과 비급여 항목(MRI 촬영비)이 모두 포함되어 있음.>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 어깨 부상이라는 일반 상해 상황이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+  - [Pending] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받음.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 부상 및 MRI 촬영 외에 장기이식 등 특수 수술/처치 언급 없음.
+  - <[Filled]> 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: <입원 없이 외래로 방문하여 진료받음.>
+  - [Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 산재보험으로 처리되었으며, 산재 보상 외에 본인이 직접 부담한 급여 및 비급여 비용이 발생함.
+=====================================================
+
+[20:28:21.477] [Turn 3] 사용자 입력: 아니요, 도수치료나 충격파 치료, 주사 같은 건 전혀 안 받았어요. 비급여 쪽은 어깨 MRI 찍은 것뿐이에요...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261203_202710_d63f2d
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 산재보험 처리 후 발생한 본인부담금(급여 및 비급여 MRI 비용)의 실손보험 청구 가능 여부 확인
+  상황 요약 : <이용자가 업무 중 어깨 부상으로 산재보험 승인을 받아 치료받았으며, 입원 없이 외래로 방문하여 진료를 받았음. 본인부담금으로 급여 항목과 비급여 MRI 촬영 비용이 발생하였으며, 도수치료, 체외충격파, 주사 치료 등은 받지 않았음을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Unknown>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 급여, 비급여, 한도공제연장, MRI영상, 산재자보, 상해, 검사촬영, 계약특칙, 통원, <약제투여>
+  활성 조항 : <30개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (9개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 어깨 부위 비급여 MRI 촬영을 시행함.
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원하지 않고 외래로 방문하여 진료받음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 본인부담금 내에 급여 항목과 비급여 항목(MRI 촬영비)이 모두 포함되어 있음.
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 어깨 부상이라는 일반 상해 상황이 확인되어 산정특례 대상 중증질환에 해당하지 않음.
+  - <[NotApplicable]> 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <도수치료, 체외충격파, 주사 치료 등 근골격계 이학요법을 전혀 받지 않았음.>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 업무 중 어깨 부상으로 인해 산재보험 승인을 받아 치료를 받음.
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 단순 부상 및 MRI 촬영 외에 장기이식 등 특수 수술/처치 언급 없음.
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 외래로 방문하여 진료받음.
+  - [Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 산재보험으로 처리되었으며, 산재 보상 외에 본인이 직접 부담한 급여 및 비급여 비용이 발생함.
+=====================================================
+
+================================================================
+[20:28:43.390] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

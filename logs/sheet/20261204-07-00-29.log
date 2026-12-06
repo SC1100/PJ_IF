@@ -1,0 +1,52 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-04 07:00:29)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261204-07-00-29.log
+  Main Log     : D:\PJ_IF\logs\20261204-07-00-29.log
+================================================================
+
+[07:00:30.077] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261204_070029_72eaa2
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[07:01:28.429] [Turn 1] 사용자 입력: kb 실손 가입자이고 특약도 전부 가입돼있어, 병원 다녀왔는데 혹시 보장이 되나 해서 목디스크로 mri 찍고...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261204_070029_72eaa2
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <목디스크로 인한 MRI 촬영 비용의 보장 여부 확인>
+  상황 요약 : <KB개인실손의료비보험 가입자로, 목디스크 진단 하에 MRI 촬영을 진행하였으며 모든 특약에 가입되어 있다고 밝힘.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Subscribed>, <rider_non_severe_non_covered=Subscribed>, <rider_couple=Subscribed>, <rider_family=Subscribed>, <rider_family_ext=Subscribed>, <rider_nhis_non_subscriber=Subscribed>
+  활성 태그 : <계약특칙>, <통원>, <검사촬영>, <MRI영상>, <비중증>, <질병>
+  활성 조항 : <34개>
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (8개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <목디스크 치료 목적으로 MRI 촬영을 시행함>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임>
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <목디스크 진단 하에 의료기관을 방문하여 MRI 촬영을 진행함>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <MRI 촬영 문의로, 도수치료 등 이학요법 시행 여부에 대한 언급 없음>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <MRI 촬영 문의로, 수술이나 시술 내역에 대한 언급 없음>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+
+[포착된 실무 쟁점 (1개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+=====================================================
+

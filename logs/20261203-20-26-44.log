@@ -1,0 +1,350 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-03 20:26:44)
+  Text Log     : D:\PJ_IF\logs\20261203-20-26-44.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261203-20-26-44.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261203-20-26-44.log
+================================================================
+[20:26:44.219] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261203-20-26-44.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261203-20-26-44.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261203-20-26-44.log
+----------------------------------------------------------------
+[20:26:58.098] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (173자, 상태: Opening -> ContextGathering)
+    | KB개인실손 보험에 중증·비중증 특약 둘 다 가입돼 있는데요, 제가 유방암 수술하고 항암 끝나서 완전관해 판정 받고 지금은 추적관찰 중이거든요. 이번에 추적관찰하면서 재발방지용 비급여 호르몬제를 처방받았고, 조만간 유방암으로 절제했던 쪽 가슴 유방재건술도 입원해서 받으려는데 이 두 가지 다 실손 보상 되나요?
+[20:26:58.114] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[20:26:58.151] [Turn 1] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (9개 태그, 초반 누적 발화 합산 적용)
+    MergedContextGathering: true
+    LexicalTags: 입원, 약제투여, 외과처치, 계약특칙, 비급여, 산정특례중증, 비중증, 영양비타민호르몬, 유방재건성형
+[20:26:58.174] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 26922
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[20:26:59.436] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1253ms, in=8254 / out=322)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1253ms
+    PromptTokens: 8254
+    CompletionTokens: 322
+    TotalTokens: 8576
+    RawChars: 736
+    ThinkingChars: 0
+[20:26:59.437] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 736자 -> 정제 724자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "유방암 추적관찰 중 비급여 호르몬제 처방 및 유방재건술 입원 치료의 실손 보상 여부 확인",   "situationSummary": "유방암 수술 및 항암 치료 후 완전관해 판정을 받고 추적관찰 중인 상태임. 재발방지 목적의 비급여 호르...
+[20:26:59.448] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_severe_non_covered]=Subscribed, Rider[rider_non_severe_non_covered]=Subscribed)
+[20:26:59.448] [Turn 1] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 입원, 약제투여, 외과처치, 비급여, 산정특례중증, 유방재건성형
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[20:26:59.470] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 37개 ON, 신규 시트항목 7개, Action=AskQuestion)
+    CumulativeTags: 입원, 약제투여, 외과처치, 계약특칙, 비급여, 산정특례중증, 비중증, 영양비타민호르몬, 유방재건성형
+    ActiveClauses: base::att1-admission(Definition:27), rider_non_severe::art2-injection(Definition:23), rider_severe::art2-injection(Definition:23), rider_non_severe::art2-mri(Definition:14), rider_non_severe::art2-severe-disease(Definition:14), rider_severe::art2-severe-disease(Definition:14), base::art3-disease-1(Coverage:36), base::art3-injury-1(Coverage:36), rider_non_severe::art3-disease-2to4(Coverage:32), rider_non_severe::art3-injury-3to5(Coverage:32), rider_non_severe::art3-disease-1(Coverage:23), rider_non_severe::art3-injury-1(Coverage:23), rider_severe::art3-3major-2(Coverage:23), rider_severe::art3-disease-1(Coverage:23), rider_severe::art3-injury-1(Coverage:23), base::art5(Limit:18), base::art33(Limit:9), rider_non_severe::art4-common-2-ah(Exclusion:42), rider_non_severe::art4-common-2-ga(Exclusion:42), rider_non_severe::art4-common-2-ma(Exclusion:42), rider_non_severe::art4-common-2-ra(Exclusion:42), rider_non_severe::art4-disease-3-2(Exclusion:42), rider_non_severe::art4-disease-3-3(Exclusion:42), rider_non_severe::art4-injury-3-2(Exclusion:42), rider_non_severe::art4-injury-3-3(Exclusion:42), rider_non_severe::art4-mri-4-2(Exclusion:42), rider_non_severe::art4-mri-4-3(Exclusion:42), rider_severe::art4-3major-4-2(Exclusion:42), rider_severe::art4-3major-4-3(Exclusion:42), rider_severe::art4-common-2-ah(Exclusion:42), rider_severe::art4-common-2-ga(Exclusion:42), rider_severe::art4-common-2-ma(Exclusion:42), rider_severe::art4-common-2-ra(Exclusion:42), rider_severe::art4-disease-3-2(Exclusion:42), rider_severe::art4-disease-3-3(Exclusion:42), rider_severe::art4-injury-3-2(Exclusion:42), rider_severe::art4-injury-3-3(Exclusion:42)
+    NewlyComposedFields: field_admission_stay_details, field_medication_injection_purpose, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_severe_disease_status, field_surgical_functional_purpose
+    PendingFields: field_admission_stay_details, field_medication_injection_purpose, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_severe_disease_status, field_surgical_functional_purpose
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_nutrient_offlabel_purpose, issue_severe_disease_causality, issue_cosmetic_vs_functional
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[20:26:59.501] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 115464
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[20:27:02.990] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (3485ms, in=33014 / out=675)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3485ms
+    PromptTokens: 33014
+    CompletionTokens: 675
+    TotalTokens: 33689
+    RawChars: 1701
+    ThinkingChars: 0
+[20:27:02.990] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1701자 -> 정제 1689자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "유방암 수술 및 항암 치료 후 완전관해 판정을 받고 현재 추...
+[20:27:02.999] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 4건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_non_severe::art4-disease-3-2, rider_severe::art4-disease-3-2, rider_non_severe::art4-common-2-ga, rider_severe::art4-common-2-ga
+    DroppedClauseIds: (없음)
+[20:27:03.029] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 4 / Pending 3 / Unknown 0 / N/A 0 / Conflict 0, 쟁점 4개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [Pending]       field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> (미작성)
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 [면책감지]
+    |                   -> 유방암 재발 방지 목적으로 비급여 호르몬제를 처방받음.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 유방암 수술 및 항암 치료 후 완전관해 판정을 받고 현재 추적관찰 중인 상태임.
+    |   [Pending]       field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> (미작성)
+    |   [Pending]       field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> (미작성)
+    |   [Filled]        field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 유방암(산정특례 대상 질환) 진단 및 치료 이력이 있으며, 현재 추적관찰 및 재발방지 치료 단계임.
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 유방암으로 절제한 부위에 대해 유방재건술을 받을 예정임.
+    | 활성 조항 (40개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=18, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_non_severe::art2-mri (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::art3-disease-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-3major-2 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제2항
+    |   - rider_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-injury-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art5 (Limit, score=20, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=14, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=12, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=6, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-2-ah (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 아목
+    |   - rider_non_severe::art4-common-2-ga (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 가목
+    |   - rider_non_severe::art4-common-2-ma (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 마목
+    |   - rider_non_severe::art4-common-2-ra (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 라목
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_non_severe::art4-injury-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-mri-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제2호
+    |   - rider_non_severe::art4-mri-4-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제3호
+    |   - rider_severe::art4-3major-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제2호
+    |   - rider_severe::art4-3major-4-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제3호
+    |   - rider_severe::art4-common-2-ah (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 아목
+    |   - rider_severe::art4-common-2-ga (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 가목
+    |   - rider_severe::art4-common-2-ma (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 마목
+    |   - rider_severe::art4-common-2-ra (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 라목
+    |   - rider_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_severe::art4-injury-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_severe::art4-injury-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - base::art4-disease-3-3 (Exclusion, score=22, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    | 포착 쟁점 (4개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_severe_disease_causality (rider_severe::art2-injection) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_cosmetic_vs_functional (rider_non_severe::art4-common-2-ah) : 외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계
+[20:27:03.031] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (4928ms, 상태=ActiveExploration, 시트항목 7개)
+    State: ActiveExploration
+    TotalTurnMs: 4928ms
+    FilledFields: 4
+    PendingFields: 3
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 3485ms
+    | 상세히 말씀해 주셔서 감사합니다. 유방암 치료 후 재건술과 호르몬제 처방에 대해 문의하셨는데요. 정확한 보상 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.
+    | 
+    | 먼저, 처방받으신 비급여 호르몬제가 병원 영수증상에 '비급여' 항목으로 되어 있는지 확인이 필요합니다. 그리고 예정 중인 유방재건술의 경우, 입원하시게 되면 며칠 정도 머무르실 예정인지와 1인실 같은 상급병실을 이용하실 계획이 있으신지 알려주실 수 있을까요?
+----------------------------------------------------------------
+[20:27:34.338] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (94자, 상태: ActiveExploration -> ActiveExploration)
+    | 네, 호르몬제는 영수증에 비급여 항목으로 되어 있고요. 유방재건술은 3일 정도 입원할 예정인데, 1인실 같은 상급병실은 따로 쓸 계획 없고 일반 병실로 입원하려고 해요.
+[20:27:34.351] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (5개 태그)
+    MergedContextGathering: false
+    LexicalTags: 입원, 비급여, 영양비타민호르몬, 상급병실, 유방재건성형
+[20:27:34.352] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 30058
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[20:27:35.655] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1302ms, in=9090 / out=362)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1302ms
+    PromptTokens: 9090
+    CompletionTokens: 362
+    TotalTokens: 9452
+    RawChars: 853
+    ThinkingChars: 0
+[20:27:35.656] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 853자 -> 정제 841자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "유방암 추적관찰 중 비급여 호르몬제 처방 및 유방재건술 입원 치료의 실손 보상 여부 확인",   "situationSummary": "유방암 완전관해 후 추적관찰 중이며, 비급여 항목의 호르몬제를 처방받음. 유방재건술을 위해 3일간 일반...
+[20:27:35.657] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 비급여, 약제투여, 입원, 외과처치, 유방재건성형, 산정특례중증
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[20:27:35.659] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 41개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 입원, 약제투여, 외과처치, 계약특칙, 비급여, 산정특례중증, 비중증, 영양비타민호르몬, 유방재건성형, 상급병실
+    ActiveClauses: rider_non_severe::art2-cost-terms(Definition:45), rider_severe::art2-cost-terms(Definition:45), base::att1-admission(Definition:21,Pin), rider_non_severe::art2-injection(Definition:17,Pin), rider_severe::art2-injection(Definition:17,Pin), rider_non_severe::art2-mri(Definition:11), rider_non_severe::art2-severe-disease(Definition:11), rider_severe::art2-severe-disease(Definition:11), rider_non_severe::art3-disease-1(Coverage:57,Pin), rider_non_severe::art3-injury-1(Coverage:57,Pin), rider_severe::art3-disease-1(Coverage:57,Pin), rider_severe::art3-injury-1(Coverage:57,Pin), base::art3-disease-1(Coverage:27,Pin), base::art3-injury-1(Coverage:27,Pin), rider_non_severe::art3-disease-2to4(Coverage:26,Pin), rider_non_severe::art3-injury-3to5(Coverage:26,Pin), rider_severe::art3-3major-2(Coverage:17,Pin), rider_severe::art5(Limit:26), rider_non_severe::art5(Limit:17), base::art5(Limit:15), base::art33(Limit:6), rider_non_severe::art4-common-2-ah(Exclusion:36,Pin), rider_non_severe::art4-common-2-ga(Exclusion:36,Pin), rider_non_severe::art4-common-2-ma(Exclusion:36,Pin), rider_non_severe::art4-common-2-ra(Exclusion:36,Pin), rider_non_severe::art4-disease-3-2(Exclusion:36,Pin), rider_non_severe::art4-disease-3-3(Exclusion:36,Pin), rider_non_severe::art4-injury-3-2(Exclusion:36,Pin), rider_non_severe::art4-injury-3-3(Exclusion:36,Pin), rider_non_severe::art4-mri-4-2(Exclusion:36,Pin), rider_non_severe::art4-mri-4-3(Exclusion:36,Pin), rider_severe::art4-3major-4-2(Exclusion:36,Pin), rider_severe::art4-3major-4-3(Exclusion:36,Pin), rider_severe::art4-common-2-ah(Exclusion:36,Pin), rider_severe::art4-common-2-ga(Exclusion:36,Pin), rider_severe::art4-common-2-ma(Exclusion:36,Pin), rider_severe::art4-common-2-ra(Exclusion:36,Pin), rider_severe::art4-disease-3-2(Exclusion:36,Pin), rider_severe::art4-disease-3-3(Exclusion:36,Pin), rider_severe::art4-injury-3-2(Exclusion:36,Pin), rider_severe::art4-injury-3-3(Exclusion:36,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: field_outpatient_visit_prescription
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_nutrient_offlabel_purpose, issue_severe_disease_causality, issue_cosmetic_vs_functional
+    ShortCircuit: blocked_by_proviso
+    ActionMode: AskQuestion
+[20:27:35.663] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 123682
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[20:27:37.981] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2315ms, in=35317 / out=401)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2315ms
+    PromptTokens: 35317
+    CompletionTokens: 401
+    TotalTokens: 35718
+    RawChars: 1098
+    ThinkingChars: 0
+[20:27:37.981] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1098자 -> 정제 1086자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_cost_category",       "status": "Filled",       "recordedContent": "처방받은 호르몬제가 영수증상 비급여 항목으로 확인됨.",      ...
+[20:27:37.982] [Turn 2] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[20:27:37.983] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 125286
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[20:27:41.951] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3963ms, in=35767 / out=879)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3963ms
+    PromptTokens: 35767
+    CompletionTokens: 879
+    TotalTokens: 36646
+    RawChars: 1788
+    ThinkingChars: 0
+[20:27:41.951] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1788자 -> 정제 1776자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_admission_stay_details",       "status": "Filled",       "recordedContent": "유방재건술을 위해 3일간 입원 예정이며, 상급병실 ...
+[20:27:41.951] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 6건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_non_severe::art4-common-2-ga, rider_severe::art4-common-2-ga, rider_non_severe::art4-disease-3-3, rider_severe::art4-disease-3-3, rider_non_severe::art2-severe-disease, rider_severe::art2-severe-disease
+    DroppedClauseIds: (없음)
+[20:27:41.952] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 7 / Pending 0 / Unknown 0 / N/A 0 / Conflict 0, 쟁점 4개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 유방재건술을 위해 3일간 입원 예정이며, 상급병실 이용 계획 없이 일반 병실을 이용할 예정임.
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 [면책감지]
+    |                   -> 유방암 재발 방지 목적으로 비급여 호르몬제를 처방받음.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 유방암 수술 및 항암 치료 후 완전관해 판정을 받고 현재 추적관찰 중인 상태임.
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 처방받은 호르몬제가 영수증상 비급여 항목으로 확인됨.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 추적관찰을 위해 외래 방문하여 비급여 호르몬제를 처방받아 약국에서 조제함.
+    |   [Filled]        field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 유방암(산정특례 대상 질환) 진단 및 치료 이력이 있으며, 현재 추적관찰 및 재발방지 치료 단계임.
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 유방암으로 절제한 부위에 대해 유방재건술을 받을 예정임.
+    | 활성 조항 (41개, 논리 정렬 순):
+    |   - rider_non_severe::art2-cost-terms (Definition, score=36, Pin) : 제2조(용어의 정의) 제1항 — 입원의료비·보장대상의료비·상급병실료 차액
+    |   - rider_severe::art2-cost-terms (Definition, score=36, Pin) : 제2조(용어의 정의) 제1항 — 입원의료비·보장대상의료비·상급병실료 차액
+    |   - base::att1-admission (Definition, score=18, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_non_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_severe::art2-injection (Definition, score=14, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_non_severe::art2-mri (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art2-severe-disease (Definition, score=8, Link) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=48, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-injury-1 (Coverage, score=48, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - rider_severe::art3-disease-1 (Coverage, score=48, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_severe::art3-injury-1 (Coverage, score=48, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-injury-3to5 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (1)상해비급여 제3항~제5항
+    |   - rider_severe::art3-3major-2 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (3)3대비급여 제2항
+    |   - rider_severe::art5 (Limit, score=20, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art5 (Limit, score=14, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=12, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=6, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-common-2-ah (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 아목
+    |   - rider_non_severe::art4-common-2-ga (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 가목
+    |   - rider_non_severe::art4-common-2-ma (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 마목
+    |   - rider_non_severe::art4-common-2-ra (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 라목
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_non_severe::art4-injury-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    |   - rider_non_severe::art4-mri-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제2호
+    |   - rider_non_severe::art4-mri-4-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 비급여 자기공명영상진단 제4항 제3호
+    |   - rider_severe::art4-3major-4-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제2호
+    |   - rider_severe::art4-3major-4-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (3) 3대비급여 제4항 제3호
+    |   - rider_severe::art4-common-2-ah (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 아목
+    |   - rider_severe::art4-common-2-ga (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 가목
+    |   - rider_severe::art4-common-2-ma (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 마목
+    |   - rider_severe::art4-common-2-ra (Exclusion, score=30, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 라목
+    |   - rider_severe::art4-disease-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_severe::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_severe::art4-injury-3-2 (Exclusion, score=30, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - rider_severe::art4-injury-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제3호
+    | 포착 쟁점 (4개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_severe_disease_causality (rider_severe::art2-injection) : 산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계
+    |   - issue_cosmetic_vs_functional (rider_non_severe::art4-common-2-ah) : 외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계
+[20:27:41.953] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (7615ms, 상태=FinalBriefing, 시트항목 7개)
+    State: FinalBriefing
+    TotalTurnMs: 7615ms
+    FilledFields: 7
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 3963ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | **1. 유방재건술 입원 치료: 약관상 보상 대상에 포함됩니다.**
+    | 보통 성형수술이나 유방 확대/축소술은 외모 개선 목적으로 보아 보상에서 제외되지만, **약관 [특별약관1·2 제4조 공통 제2호 가목]에서는 '유방암 환자의 환측 유방재건술'을 명백한 보상 예외 대상으로 규정하여 보장**하고 있습니다. 따라서 일반 병실 입원비와 수술비 등은 가입하신 실손보험 기준에 따라 보상받으실 수 있습니다.
+    | 
+    | **2. 비급여 호르몬제 처방: 약관상 보상에서 제외됩니다.**
+    | 안타깝게도 처방받으신 비급여 호르몬제는 보상이 어렵습니다. 그 이유는 다음과 같습니다.
+    | - **호르몬제 면책 규정**: 약관 [특별약관1·2 제4조 제3항 제3호]에서는 '호르몬 투여'와 관련하여 소요된 비용을 보상하지 않는 사항으로 명시하고 있습니다.
+    | - **산정특례 치료 범위 제외**: 현재 완전관해 후 추적관찰 중이신 상황인데, 약관 [특별약관1·2 제2조]의 '산정특례 대상 질환 치료' 정의에 따르면 **항암수술 후 암 조직이 없는 상태에서 재발 방지 목적으로 이루어지는 호르몬 치료는 산정특례 대상 질환 치료에 해당하지 않는 예시**로 명시되어 있습니다.
+    | 
+    | 결과적으로 재건술 비용은 보상 대상이지만, 재발 방지용 비급여 호르몬제 비용은 약관상 면책 사유에 해당하여 보상이 제한됩니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | **유방재건술 청구 시 다음 서류를 꼼꼼히 준비하시어 심사 지연을 방지하시길 권합니다.**
+    | - **의사 소견서 및 수술기록지**: 단순히 '미용 목적'이 아니라, 유방암 절제 후 신체 기능 회복 및 재건을 위한 치료 목적임이 명시되어야 합니다.
+    | - **진단서**: 정확한 질병분류코드(C코드 등)가 기재되어 있어야 유방암 환자임을 증빙하여 면책 예외(보상) 적용을 받을 수 있습니다.
+================================================================
+[20:28:25.719] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

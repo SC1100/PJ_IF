@@ -57,7 +57,7 @@
     {
       "issuePatternId": "issue_emergency_status",
       "title": "상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계",
-      "governingFieldId": "field_institution_and_special_exclusion",
+      "governingFieldId": "field_emergency_room_status",
       "triggerAnyTags": ["응급진료"],
       "triggerClauseRoles": ["Exclusion"],
       "contestedIssueSummary": "권역응급의료센터 또는 상급종합병원 응급실 이용 시 응급의료법상 '응급환자'에 해당하지 않는 경우 비급여 응급의료관리료가 보상 제외되므로 내원 당시 증상 및 응급 분류 기재가 중요합니다.",

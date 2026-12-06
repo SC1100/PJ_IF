@@ -1,0 +1,311 @@
+{
+  "sessionId": "sess_20261204_064159_ea8aa0",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-04T06:41:59.8245279+09:00",
+  "updatedAt": "2026-12-04T06:42:45.9676035+09:00",
+  "userGoal": "간암 산정특례 환자의 제한적 의료기술(비급여 신의료기술) 시술 비용 청구 가능 여부 확인",
+  "situationSummary": "이용자는 간암 산정특례 대상자로, 대학병원에서 1박 입원하여 보건복지부 고시 '제한적 의료기술'에 해당하는 비급여 신의료기술 시술을 받았으며, 해당 비용이 영수증상 비급여 항목으로 청구된 상황임.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "activatedTags": [
+    "외과처치",
+    "계약특칙",
+    "비급여",
+    "산정특례중증",
+    "비중증",
+    "신의료첨단재생",
+    "입원",
+    "급여",
+    "질병"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-2",
+    "rider_severe::art1",
+    "rider_severe::art2-2",
+    "base::att1-admission",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "base::art1",
+    "base::art2",
+    "base::att1-contract-terms",
+    "base::att1-nhis-benefits",
+    "base::att1-outpatient",
+    "base::att1-payout-and-multi",
+    "base::att1-copay-cap",
+    "base::att1-injury-and-providers",
+    "base::art3-disease-1",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_severe::art3-disease-2to4",
+    "base::art3-disease-3to5",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-disease-6",
+    "rider_severe::art3-disease-1",
+    "rider_severe::art3-disease-8",
+    "rider_severe::art3-disease-9",
+    "base::art3-disease-2",
+    "base::art3-disease-9",
+    "rider_severe::art3-disease-5to7",
+    "base::art3-disease-10",
+    "base::art3-disease-6to8",
+    "rider_severe::art5",
+    "base::art5",
+    "rider_non_severe::art5",
+    "base::art33",
+    "rider_non_severe::art4-disease-3-11",
+    "rider_severe::art4-disease-3-10-na-to-ra"
+  ],
+  "openDrawerIds": [
+    "base::질병급여",
+    "rider_non_severe_non_covered::질병비급여",
+    "rider_severe_non_covered::질병비급여"
+  ],
+  "checkedExclusionClauseIds": [
+    "rider_non_severe::art4-injury-3-10",
+    "rider_non_severe::art4-disease-3-11",
+    "rider_severe::art4-injury-3-9-na-to-ra",
+    "rider_severe::art4-disease-3-10-na-to-ra"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art1",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "간암 산정특례 대상자로 등록되어 있으며, 해당 질환과 관련하여 대학병원에서 치료를 받고 있음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "base::art3-disease-3to5",
+        "base::art3-injury-4to6"
+      ],
+      "status": "Filled",
+      "recordedContent": "대학병원에서 1박 입원하여 치료를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-injury-9",
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-injury-2",
+        "rider_severe::art3-injury-2",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "base::art3-injury-9",
+        "base::art3-injury-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "간암 치료 목적으로 대학병원에 내원하여 보건복지부 고시 '제한적 의료기술'로 지정된 비급여 신의료기술 시술을 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-injury-9",
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "base::art3-injury-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "제한적 의료기술 시술 비용이 비급여 항목으로 발생함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "base::art3-disease-1",
+        "base::art3-injury-1",
+        "base::art3-disease-3to5",
+        "base::art3-injury-4to6"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료로 진행되어 외래 통원 및 약국 처방 내역 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-injury-7",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art3-injury-9",
+        "base::art3-disease-9",
+        "base::art3-injury-9",
+        "rider_non_severe::art4-disease-3-11",
+        "rider_non_severe::art4-injury-3-10",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_severe::art4-injury-3-9-na-to-ra"
+      ],
+      "status": "Filled",
+      "recordedContent": "보건복지부 고시 '제한적 의료기술'에 해당하는 비급여 신의료기술 시술을 받았으며, 이에 대한 동의서를 작성함",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-11",
+        "rider_severe::art4-disease-3-10-na-to-ra"
+      ],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::art1",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    },
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 보험에 중증·비중증 특약 다 가입해 뒀는데요, 제가 간암 산정특례 환자인데 이번에 대학병원에서 보건복지부 고시 '제한적 의료기술'로 지정된 비급여 신의료기술 시술을 동의서 쓰고 받았거든요. 이 제한적 의료기술 시술 비용 실손 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:42:18.047613+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "간암 산정특례로 치료 중이신 상황에서 신의료기술 시술을 받으셨군요. 정확한 보상 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.\n\n먼저, 이번 시술을 받으실 때 병실에 머무르며 입원 치료를 받으신 건가요, 아니면 입원 없이 방문하여 진료만 받고 돌아오신 통원 치료였나요?\n\n그리고 병원 영수증을 확인하셨을 때, 해당 시술 비용이 '급여' 항목에 적혀 있었는지 아니면 '비급여' 항목에 적혀 있었는지 말씀해 주시면 감사하겠습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-11",
+        "rider_severe::art4-disease-3-10-na-to-ra"
+      ],
+      "timestamp": "2026-12-04T06:42:18.047613+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "1박 입원하고 퇴원해서 입원 치료로 받았어요. 그리고 영수증에는 다른 일반 급여 진료비 없이 이 제한적 의료기술 시술 비용만 비급여 항목으로 따로 나와 있었습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-04T06:42:45.9675718+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n결론부터 말씀드리면, 이번에 받으신 **'제한적 의료기술' 시술 비용은 가입하신 모든 특약에서 보상 대상에서 제외됩니다.**\n\n이용자님께서는 중증 및 비중증 비급여 특약에 모두 가입되어 있으시나, 해당 시술은 약관상 명백한 보상 제외 사유에 해당합니다.\n\n1. **비중증 비급여(특별약관2) 기준**: 약관 [제4조 제3항 제11호]에 따라 「신의료기술평가에 관한 규칙」에 따른 **'제한적 의료기술'과 관련하여 소요된 비용은 보상하지 않는 사항**으로 명시되어 있습니다.\n\n2. **중증 비급여(특별약관1) 기준**: 간암 산정특례 대상자로서 중증 비급여 보장 범위에 해당하시더라도, 약관 [제4조 제3항 제10호 다목]에 따라 보건복지부장관이 고시한 사용목적, 사용대상, 시술방법 등에 맞지 않게 사용된 **'제한적 의료기술'은 보상에서 제외**하도록 정하고 있습니다.\n\n따라서 해당 시술 비용이 영수증상 비급여로 청구된 경우, 약관의 면책 규정에 따라 보험금 지급이 어렵습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-11",
+        "rider_severe::art4-disease-3-10-na-to-ra"
+      ],
+      "timestamp": "2026-12-04T06:42:45.9675718+09:00"
+    }
+  ]
+}
