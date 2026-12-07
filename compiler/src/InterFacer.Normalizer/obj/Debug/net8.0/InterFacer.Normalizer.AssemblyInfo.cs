@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InterFacer.Normalizer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ff40b56947fdfe4132b65bd9f61c94d3eac8c3b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+476914c420ec2e1521ad5a344934b74e937ccbc5")]
 [assembly: System.Reflection.AssemblyProductAttribute("InterFacer.Normalizer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InterFacer.Normalizer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
