@@ -70,7 +70,7 @@ Stage N1은 대소문자를 무시하나 Stage N6a 검증기는 **`"NormativeCon
 1. **이질 속성 혼합 금지**: 한 블록 안에 서로 다른 ① `clauseRole`, ② 단서 유무(`ConditionalWithException` vs `StrictShortCircuit`), ③ 면책 범위(`EncounterWide` vs `ItemSpecific`)를 절대 섞지 않습니다.
    - 예 1: 고의·자해 제1항에서 심신상실/일부수익자 단서가 있는 **1~2호**와 단서가 전혀 없는 **3호(계약자 고의)** 는 반드시 별도 블록으로 분리합니다.
    - 예 2: 상위 호 본문에 단서·비용한정어가 없는데 하위 **`가.`목에만 `(단, … 제외)` 단서가 있고 `나.~라.`목에는 단서가 없는 경우**(예: 신의료기술 면책 호)에는 상위 호 본문을 `parentLeadText`에 직렬 연결하고 **`가.`목(`ConditionalWithException`)과 `나.~라.`목(`StrictShortCircuit`)을 반드시 별도 블록으로 분리**합니다(묶을 경우 무단서 목 해당 시에도 단락 종료가 막혀 무관한 시트 빈칸 질문을 반복하게 되며, 컴파일러가 `[하위 목 단서 혼재 오류]`로 차단합니다).
-2. **상위 호 단서·비용한정어 유실 방지**: 현행 `RuleMarkerExtractor`는 `verbatimText`만 검사하고 `parentLeadText`는 스캔하지 않습니다. 상위 호 본문에만 단서(`다만`)나 세부항목 한정어(`소요된 비용`)가 있고 하위 `가./나.` 목에는 없다면 **하위 목으로 쪼개지 않고 상위 호 단위 1블록으로 유지**합니다.
+2. **상위 호 단서·비용한정어 상속**: `RuleMarkerExtractor`는 `verbatimText`와 `parentLeadText`를 함께 검사하여 조건부 단서(`다만`, `맞지 않게 사용된` 등)를 판별합니다. 단, 세부항목 한정어(`소요된 비용`)가 상위 호 본문에만 있고 하위 `가./나.` 목에는 없을 때는 하위 목으로 쪼개지 않고 상위 호 단위 1블록으로 유지합니다.
 3. **다중 스코프 독립 원칙**: 보통약관·특약1·특약2 간 유사 조항은 문언 차이와 법적 독립성을 보존하기 위해 스코프별 독립 블록으로 수록하되, `autoLinkingRules`에서 특약 내부 규칙은 `sameScopeOnly: true`로 격리합니다.
 
 ### 4.2 `scopes` 및 필수 메타데이터 필드 규약
@@ -83,6 +83,10 @@ Stage N1은 대소문자를 무시하나 Stage N6a 검증기는 **`"NormativeCon
 - **`parentLeadText`**: 원문 상위 리드문 체인만 공백 1칸으로 직렬 연결합니다(원문에 없는 합성 문장 창작 금지).
 - **`sourcePage`**: 하단 인쇄 쪽번호가 아닌 PDF 물리 시작 페이지 번호를 기입합니다.
 - **`isAlwaysOn`**: **`false`를 기본값**으로 합니다(`true`는 `+100점`으로 상위 슬롯을 고정 잠식하므로 남용 금지).
+- **다중 판매기간 · 세대 메타데이터 (`effectiveFrom`, `effectiveTo`, `baseVersionId`, `generationLabel`)**:
+  - `baseVersionId`: 세대별 첫 약관(Anchor Base)이나 스코프 구조가 달라진 세대 교체 버전은 `null`(Full `clauses.json` 저장), 같은 세대 후속·중간 버전은 해당 세대 Anchor의 `versionId`를 직접 지정(Flat `delta_clauses.json` 저장, 체이닝 금지).
+  - 동세대 Flat Delta 버전은 반드시 세대 Anchor와 동일한 `clauseId` · `scopeId` · 블록 분할 단위로 1:1 정렬해야 실제 변경 조항만 정밀 분리됩니다.
+  - `generationLabel`: `"4세대"`, `"5세대"` 등 세대 구분 레이블을 기재합니다(런타임 최종 브리핑 및 세대 경계 Diff 안내에 활용).
 
 ---
 

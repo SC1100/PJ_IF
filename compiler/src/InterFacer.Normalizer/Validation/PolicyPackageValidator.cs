@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using InterFacer.Normalizer.Abstractions;
 using InterFacer.Normalizer.Models;
 using InterFacer.Normalizer.Options;
+using InterFacer.Normalizer.Pipeline;
 
 namespace InterFacer.Normalizer.Validation;
 
@@ -35,7 +37,8 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
     public (bool IsValid, bool GuardrailVerified, List<string> Errors, Dictionary<string, string> Summary) Validate(
         RawPolicySourceDocument rawSource,
         NormalizedPolicyPackage package,
-        MasterTemplatePack masterPack)
+        MasterTemplatePack masterPack,
+        IReadOnlyList<PolicyMetadataDocument>? siblingMetadatas = null)
     {
         var errors = new List<string>();
 
@@ -458,6 +461,36 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
             }
         }
 
+        // 다중 버전 합집합 태그(siblingMetadatas) 포함하여 active_menu.json 불용 태그 검사
+        if (siblingMetadatas is not null)
+        {
+            foreach (var siblingMeta in siblingMetadatas)
+            {
+                foreach (var bm in siblingMeta.ClauseBookmarks)
+                {
+                    foreach (var tag in bm.TagLayers.AllTags())
+                    {
+                        usedTagsInMetadata.Add(tag);
+                        if (masterTagMap.TryGetValue(tag, out var def))
+                        {
+                            var q = new Queue<string>(def.Implies);
+                            while (q.Count > 0)
+                            {
+                                var imp = q.Dequeue();
+                                if (usedTagsInMetadata.Add(imp) && masterTagMap.TryGetValue(imp, out var impDef))
+                                {
+                                    foreach (var nextImp in impDef.Implies)
+                                    {
+                                        q.Enqueue(nextImp);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // 계약 원문에 전혀 쓰이지 않은 태그가 active_menu.json에 잔류했는지 전 층위 검사
         foreach (var item in package.ActiveMenu.MenuItems)
         {
@@ -465,6 +498,105 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
             {
                 errors.Add($"[불용 태그 미제거] 계약 조항에 쓰이지 않은 마스터 태그 '{item.TagId}'가 active_menu.json에 남아 있습니다.");
             }
+        }
+
+        // 다중 버전 스케줄(effectiveFrom/To 겹침·역전), 버전별 scopeIds 및 Flat Anchor+Delta 무결성 검증
+        var registeredScopeIds = new HashSet<string>(package.Manifest.Scopes.Select(s => s.ScopeId), StringComparer.Ordinal);
+        var manifestVersionsById = package.Manifest.Versions.ToDictionary(v => v.VersionId, StringComparer.Ordinal);
+        var parsedRanges = new List<(string VersionId, DateOnly From, DateOnly? To)>();
+
+        foreach (var ver in package.Manifest.Versions)
+        {
+            if (!DateOnly.TryParseExact(ver.EffectiveFrom, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var fromDate))
+            {
+                errors.Add($"[버전 날짜 오류] 버전 '{ver.VersionId}'의 effectiveFrom('{ver.EffectiveFrom}')이 yyyy-MM-dd 형식이 아닙니다.");
+            }
+            else
+            {
+                DateOnly? toDate = null;
+                if (!string.IsNullOrWhiteSpace(ver.EffectiveTo))
+                {
+                    if (!DateOnly.TryParseExact(ver.EffectiveTo, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedTo))
+                    {
+                        errors.Add($"[버전 날짜 오류] 버전 '{ver.VersionId}'의 effectiveTo('{ver.EffectiveTo}')가 yyyy-MM-dd 형식이 아닙니다.");
+                    }
+                    else
+                    {
+                        toDate = parsedTo;
+                        if (parsedTo < fromDate)
+                        {
+                            errors.Add($"[버전 날짜 역전] 버전 '{ver.VersionId}'의 effectiveTo({ver.EffectiveTo})가 effectiveFrom({ver.EffectiveFrom})보다 앞섭니다.");
+                        }
+                    }
+                }
+
+                parsedRanges.Add((ver.VersionId, fromDate, toDate));
+            }
+
+            foreach (var sid in ver.ScopeIds)
+            {
+                if (!registeredScopeIds.Contains(sid))
+                {
+                    errors.Add($"[미등록 버전 scopeId] 버전 '{ver.VersionId}'의 scopeId '{sid}'가 manifest.scopes에 없습니다.");
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(ver.BaseVersionId))
+            {
+                if (!manifestVersionsById.TryGetValue(ver.BaseVersionId, out var anchorVer))
+                {
+                    errors.Add($"[미등록 Anchor 참조] 버전 '{ver.VersionId}'의 baseVersionId '{ver.BaseVersionId}'가 manifest.versions에 없습니다.");
+                }
+                else if (!string.IsNullOrWhiteSpace(anchorVer.BaseVersionId))
+                {
+                    errors.Add($"[Delta 체이닝 금지] 버전 '{ver.VersionId}'가 참조하는 '{ver.BaseVersionId}'는 Anchor가 아니라 Delta(base='{anchorVer.BaseVersionId}')입니다.");
+                }
+            }
+        }
+
+        var orderedRanges = parsedRanges.OrderBy(r => r.From).ToList();
+        for (var i = 0; i < orderedRanges.Count - 1; i++)
+        {
+            var prevRange = orderedRanges[i];
+            var nextRange = orderedRanges[i + 1];
+            if (!prevRange.To.HasValue || prevRange.To.Value >= nextRange.From)
+            {
+                errors.Add($"[버전 기간 겹침] '{prevRange.VersionId}'({prevRange.From:yyyy-MM-dd}~{prevRange.To?.ToString("yyyy-MM-dd") ?? "OPEN"})와 '{nextRange.VersionId}'({nextRange.From:yyyy-MM-dd}~)의 판매기간이 겹칩니다.");
+            }
+        }
+
+        // Flat Delta Round-Trip 복원 100% 원문 무결성 검증
+        var deltaStorageSummary = "Anchor Base (Full clauses.json)";
+        if (package.ClauseDelta is not null)
+        {
+            if (package.AnchorClauses is null)
+            {
+                errors.Add($"[Delta 검증 오류] 버전 '{package.Clauses.VersionId}'의 AnchorClauses가 비어 있습니다.");
+            }
+            else
+            {
+                var reconstructed = PolicyVersionDiffGenerator.ApplyDelta(package.AnchorClauses, package.ClauseDelta);
+                var expectedMap = package.Clauses.Clauses.ToDictionary(c => c.ClauseId, StringComparer.Ordinal);
+                var actualMap = reconstructed.Clauses.ToDictionary(c => c.ClauseId, StringComparer.Ordinal);
+
+                if (expectedMap.Count != actualMap.Count)
+                {
+                    errors.Add($"[Delta Round-Trip 불일치] 복원 조항 수({actualMap.Count}) != 기대 조항 수({expectedMap.Count})");
+                }
+                else
+                {
+                    foreach (var (cid, exp) in expectedMap)
+                    {
+                        if (!actualMap.TryGetValue(cid, out var act) ||
+                            !PolicyVersionDiffGenerator.AreClausesSubstantivelyEqual(exp, act))
+                        {
+                            errors.Add($"[Delta Round-Trip 내용 불일치] 조항 '{cid}'의 복원 내용이 원문과 다릅니다.");
+                        }
+                    }
+                }
+            }
+
+            deltaStorageSummary = $"Flat Delta (base={package.ClauseDelta.BaseVersionId} | added:{package.ClauseDelta.AddedClauses.Count}, modified:{package.ClauseDelta.ModifiedClauses.Count}, removed:{package.ClauseDelta.RemovedClauseIds.Count} / 전체 {package.Clauses.Clauses.Count}개 조항 100% 복원 PASS)";
         }
 
         // 닫힌 집합 화이트리스트 가드레일 동작 검증
@@ -507,6 +639,9 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
             ["ExclusionScopeBreakdown"] = $"전체방문·질환면책(EncounterWide): {encounterWideCount}개, 세부항목한정면책(ItemSpecific): {itemSpecificCount}개",
             ["ExternalStatutesIndexed"] = $"고유 법령·고시 {package.ExternalReferences.TotalDistinctLaws}종 / 세부 인용 항목 {package.ExternalReferences.TotalCitationEntries}건",
             ["StatuteDictionaryCoverage"] = $"공통 법령 사전 {knownStatuteEntries.Count}종 보유 (외장 거대별표 {verifiedExternalTableCount}종 검증 PASS) -> 현재 계약 인용 {package.ExternalReferences.TotalCitationEntries}건 중 사전 매칭 {matchedStatuteRefCount}건 / 미등록 후보 큐 {package.StatuteCandidates.Candidates.Count}건 분리",
+            ["VersionStorageMode"] = deltaStorageSummary,
+            ["MultiVersionSchedule"] = $"총 {package.Manifest.Versions.Count}개 버전 등록 ({string.Join(", ", package.Manifest.Versions.Select(v => $"{v.VersionId}[{v.EffectiveFrom}~{v.EffectiveTo ?? "현재"}]"))})",
+            ["DiffFromPrevious"] = $"{package.Metadata.DiffFromPrevious.Count}건 자동 산출",
             ["NewLexiconCandidatesQueued"] = $"{package.LexiconCandidates.Candidates.Count}건 (개별 metadata 오염 없이 템플릿 후보 큐 분리)"
         };
 

@@ -1,8 +1,11 @@
 {
   "contractGroupId": "kb_insurer::kb_personal_silson",
   "domainId": "insurance",
-  "compiledAt": "2026-12-07T04:21:15+09:00",
+  "compiledAt": "2026-12-08T16:02:30+09:00",
   "compiledFromVersionIds": [
+    "2026-01",
+    "2021-07",
+    "2025-04",
     "2026-05"
   ],
   "totalMasterTagCount": 47,

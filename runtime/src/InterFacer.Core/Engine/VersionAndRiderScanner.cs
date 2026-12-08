@@ -33,10 +33,12 @@ public sealed class VersionAndRiderScanner
         var pendingBoundaryDates = new List<string>();
         var requireVersionResolution = false;
 
-        // 1) 가입시기(Diff) 지연 확인 스캔
+        // 1) 가입시기(Diff) 지연 확인 및 Ambiguous(가입시기 모름) 경계일 주의사항 스캔
+        var versionState = sheet.ContractContext.VersionResolutionState;
         if (engineSettings.EnableLazyVersionResolution &&
             contract.Manifest.Versions.Count > 1 &&
-            sheet.ContractContext.VersionResolutionState == VersionResolutionState.Unresolved)
+            (versionState == VersionResolutionState.Unresolved ||
+             versionState == VersionResolutionState.Ambiguous))
         {
             var seenDiffIds = new HashSet<string>(StringComparer.Ordinal);
             var activeClauseIds = activeClauses.Select(c => c.Clause.ClauseId).ToList();
@@ -71,7 +73,8 @@ public sealed class VersionAndRiderScanner
 
             if (matchedDiffs.Count > 0)
             {
-                requireVersionResolution = true;
+                // Unresolved일 때만 가입시기 추가 질문 요구; Ambiguous(이미 모른다고 답함)일 때는 재질문 없이 브리핑 분기 안내용으로만 전달
+                requireVersionResolution = versionState == VersionResolutionState.Unresolved;
                 pendingBoundaryDates = matchedDiffs
                     .Select(d => d.BoundaryDate)
                     .Where(d => !string.IsNullOrWhiteSpace(d))
@@ -81,10 +84,11 @@ public sealed class VersionAndRiderScanner
             }
         }
 
-        // 2) 선택특약(Rider) 지연 확인 스캔 (실질 판별 조항만 트리거 + 전제조건 일시 보류 스코프 제외)
+        // 2) 선택특약(Rider) 지연 확인 스캔 (현재 활성 버전 유효 스코프 + 실질 판별 조항만 트리거 + 전제조건 일시 보류 스코프 제외)
         var pendingRiderScopeIds = new List<string>();
         if (engineSettings.EnableLazyRiderResolution)
         {
+            var activeVersionScopeIds = contract.GetActiveScopeIdsForVersion(sheet.ContractContext.ActiveBaseVersionId);
             var suppressedScopes = ScopePrerequisiteEvaluator.GetTemporarilySuppressedScopes(contract, sheet);
 
             foreach (var activeClause in activeClauses)
@@ -95,7 +99,8 @@ public sealed class VersionAndRiderScanner
                 }
 
                 var scopeId = activeClause.Clause.ScopeId;
-                if (!contract.ScopesById.TryGetValue(scopeId, out var scopeDef) ||
+                if (!activeVersionScopeIds.Contains(scopeId) ||
+                    !contract.ScopesById.TryGetValue(scopeId, out var scopeDef) ||
                     scopeDef.IsMandatory ||
                     suppressedScopes.Contains(scopeId))
                 {

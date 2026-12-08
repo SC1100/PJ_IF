@@ -17,6 +17,7 @@ namespace InterFacer.Core.Engine;
 public sealed class TurnOrchestrator : IChatSessionService
 {
     private static readonly Regex IsoDateRegex = new(@"\b(?<y>\d{4})(?:[-./년\s]+(?<m>\d{1,2})(?:[-./월\s]+(?<d>\d{1,2}))?)?", RegexOptions.Compiled);
+    private static readonly Regex ShortYearDateRegex = new(@"(?<!\d)(?<y>\d{2})\s*년(?:\s*(?<m>\d{1,2})\s*월(?:\s*(?<d>\d{1,2})\s*일?)?)?", RegexOptions.Compiled);
     private static readonly Regex YearOnlyRegex = new(@"(?<y>(?:19|20)\d{2})\s*년?", RegexOptions.Compiled);
     private static readonly Regex YearsAgoRegex = new(@"(?<n>\d{1,2})\s*년\s*전", RegexOptions.Compiled);
     private static readonly Regex KcdCodeRegex = new(@"\b[A-Z]\d{2}(?:\.\d+)?\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -162,6 +163,14 @@ public sealed class TurnOrchestrator : IChatSessionService
                     ct);
 
                 UpdateGoalAndSituation(stage0Dto.DetectedGoalSummary, stage0Dto.SituationSummary);
+                if (!string.IsNullOrWhiteSpace(stage0Dto.MentionedSubscriptionDate))
+                {
+                    _sheet.ContractContext.ConfirmedSubscriptionDate = stage0Dto.MentionedSubscriptionDate.Trim();
+                }
+                else if (stage0Dto.IsSubscriptionDateUnknown)
+                {
+                    _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Ambiguous;
+                }
 
                 // 1순위: Stage 0가 이용자 긍정·확인("아 그거 맞을거야" 등)을 통해 확정한 contractGroupId 화이트리스트 검증
                 if (!string.IsNullOrWhiteSpace(stage0Dto.ConfirmedContractGroupId))
@@ -294,8 +303,11 @@ public sealed class TurnOrchestrator : IChatSessionService
 
             AccumulateTokens(factRaw);
             UpdateGoalAndSituation(factDto.DetectedGoalSummary, factDto.SituationSummary);
-            MergeCollectedFacts(factDto, contract.ActiveMenu);
             ApplyStage1ContractClues(contract, factDto.DetectedContractClues, analysisUtterance, turnNumber);
+            var factMenu = contract.GetActiveMenuForVersion(
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _sheet.ContractContext.VersionResolutionState);
+            MergeCollectedFacts(factDto, factMenu);
 
             version = _policyRepository.ResolveVersion(
                 contract.ContractGroupId,
@@ -314,9 +326,15 @@ public sealed class TurnOrchestrator : IChatSessionService
                 !string.IsNullOrWhiteSpace(_sheet.CollectedFacts.VisitType) &&
                 !string.IsNullOrWhiteSpace(_sheet.CollectedFacts.TreatmentsAndCost);
 
+            var needsSubscriptionDateBeforeLookup =
+                contract.Manifest.Versions.Count > 1 &&
+                _sheet.ContractContext.VersionResolutionState == VersionResolutionState.Unresolved &&
+                !_sheet.CollectedFacts.SubscriptionDateAsked &&
+                matchedFastTrackRule is null;
+
             var readyToPromote = (matchedFastTrackRule is { SkipRemainingFacts: true }) ||
-                                 factDto.ReadyForPolicyLookup ||
-                                 hasAllThreeCoreFacts;
+                                 (!needsSubscriptionDateBeforeLookup &&
+                                  (factDto.ReadyForPolicyLookup || hasAllThreeCoreFacts));
 
             _diagnosticSink.Emit(new DiagnosticEvent
             {
@@ -328,14 +346,16 @@ public sealed class TurnOrchestrator : IChatSessionService
                 Summary = matchedFastTrackRule is not null
                     ? $"Phase 1 절대 면책 Fast-Track 감지 ({matchedFastTrackRule.RuleId}) -> Phase 2 즉시 승격"
                     : (readyToPromote
-                        ? $"Phase 1 기초 사실 수집 완료 (긍정 태그 {_sheet.CollectedFacts.PositiveFactTags.Count}개) -> Phase 2 즉시 승격"
-                        : $"Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 {_sheet.CollectedFacts.PositiveFactTags.Count}개)"),
+                        ? $"Phase 1 기초 사실 수집 완료 (긍정 태그 {_sheet.CollectedFacts.PositiveFactTags.Count}개, 버전={_sheet.ContractContext.ActiveBaseVersionId}) -> Phase 2 즉시 승격"
+                        : $"Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 {_sheet.CollectedFacts.PositiveFactTags.Count}개, 가입시기확인필요={needsSubscriptionDateBeforeLookup})"),
                 Metrics = new Dictionary<string, string>
                 {
                     ["CauseAxis"] = _sheet.CollectedFacts.CauseAxis ?? "(미확정)",
                     ["CauseAndCondition"] = _sheet.CollectedFacts.CauseAndCondition ?? "(미수집)",
                     ["VisitType"] = _sheet.CollectedFacts.VisitType ?? "(미수집)",
                     ["TreatmentsAndCost"] = _sheet.CollectedFacts.TreatmentsAndCost ?? "(미수집)",
+                    ["VersionState"] = $"{_sheet.ContractContext.ActiveBaseVersionId} ({_sheet.ContractContext.VersionResolutionState})",
+                    ["NeedsSubscriptionDate"] = needsSubscriptionDateBeforeLookup ? "true" : "false",
                     ["FastTrackRuleId"] = matchedFastTrackRule?.RuleId ?? "(없음)",
                     ["PositiveFactTags"] = _sheet.CollectedFacts.PositiveFactTags.Count > 0
                         ? string.Join(", ", _sheet.CollectedFacts.PositiveFactTags)
@@ -346,8 +366,20 @@ public sealed class TurnOrchestrator : IChatSessionService
 
             if (!readyToPromote)
             {
+                if (contract.Manifest.Versions.Count > 1 &&
+                    _sheet.ContractContext.VersionResolutionState == VersionResolutionState.Unresolved)
+                {
+                    _sheet.CollectedFacts.SubscriptionDateAsked = true;
+                }
+
+                var fallbackAsk = needsSubscriptionDateBeforeLookup && hasAllThreeCoreFacts
+                    ? "말씀해 주신 상황은 잘 확인했습니다. 판매 시기에 따라 약관 기준이 달라질 수 있어, 해당 보험에 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 정확히 기억나지 않으시면 모른다고 편하게 말씀해 주세요."
+                    : (needsSubscriptionDateBeforeLookup
+                        ? "정확히 확인해 드리기 위해 어디가 불편하시거나 다쳐서 병원에 가셨는지, 입원인지 외래인지, 어떤 검사나 치료를 받으셨는지와 함께 보험 가입시기(몇 년 몇 월쯤)도 편하게 말씀해 주실 수 있을까요?"
+                        : "정확히 확인해 드리기 위해 어디가 불편하시거나 다쳐서 병원에 가셨는지, 입원인지 외래인지, 어떤 검사나 치료를 받으셨는지 편하게 말씀해 주실 수 있을까요?");
+
                 var reply = string.IsNullOrWhiteSpace(factDto.ResponseMessage)
-                    ? "정확히 확인해 드리기 위해 어디가 불편하시거나 다쳐서 병원에 가셨는지, 입원인지 외래인지, 어떤 검사나 치료를 받으셨는지 편하게 말씀해 주실 수 있을까요?"
+                    ? fallbackAsk
                     : factDto.ResponseMessage.Trim();
 
                 CommitTurnMessages(turnNumber, trimmedInput, reply, citedClauseIds: null);
@@ -398,7 +430,10 @@ public sealed class TurnOrchestrator : IChatSessionService
         {
             // Phase 1 -> Phase 2 동일 턴 승격 시 중복 Stage 1 호출 없이 정제된 기초 팩트 시트 + 긍정 태그로 즉시 원문 조회
             var factLookupText = BuildFactLookupText(_sheet.CollectedFacts, _sheet.UserGoal, _sheet.SituationSummary, analysisUtterance);
-            var keywordMatcher = new KeywordTagMatcher(contract.ActiveMenu);
+            var versionActiveMenu = contract.GetActiveMenuForVersion(
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _sheet.ContractContext.VersionResolutionState);
+            var keywordMatcher = new KeywordTagMatcher(versionActiveMenu);
             effectiveLexicalTags = keywordMatcher.MatchUtterance(factLookupText).ToList();
 
             var rawSemanticSeed = new List<string>(_sheet.CollectedFacts.PositiveFactTags);
@@ -407,7 +442,7 @@ public sealed class TurnOrchestrator : IChatSessionService
                 rawSemanticSeed.AddRange(matchedFastTrackRule.TriggerTags);
             }
 
-            var (allowedPromotedTags, _) = ActiveMenuWhitelistGuard.FilterAllowedTags(rawSemanticSeed, contract.ActiveMenu);
+            var (allowedPromotedTags, _) = ActiveMenuWhitelistGuard.FilterAllowedTags(rawSemanticSeed, versionActiveMenu);
             effectiveSemanticTags = allowedPromotedTags.ToList();
             stage1FieldInputs = new List<SheetFieldUpdateInput>();
             stage2UtteranceContext = $"{analysisUtterance}\n\n[Phase 1 수집 기초 사실 요약]\n{factLookupText}";
@@ -433,7 +468,10 @@ public sealed class TurnOrchestrator : IChatSessionService
         {
             // 1) 0-토큰 C# KeywordTagMatcher 선매칭 (최초 계약 매칭 턴에는 ContextGathering 누적 발화 전체 사용 — 디테일 ①)
             progress?.Report("1/2 상담 내용 분석 중");
-            var keywordMatcher = new KeywordTagMatcher(contract.ActiveMenu);
+            var preStage1Menu = contract.GetActiveMenuForVersion(
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _sheet.ContractContext.VersionResolutionState);
+            var keywordMatcher = new KeywordTagMatcher(preStage1Menu);
             var lexicalTags = keywordMatcher.MatchUtterance(analysisUtterance);
 
             _diagnosticSink.Emit(new DiagnosticEvent
@@ -480,9 +518,12 @@ public sealed class TurnOrchestrator : IChatSessionService
                 _sheet.ContractContext.ActiveBaseVersionId,
                 _settings.Engine.DefaultBaseVersionStrategy) ?? version;
 
+            var postStage1Menu = contract.GetActiveMenuForVersion(
+                _sheet.ContractContext.ActiveBaseVersionId,
+                _sheet.ContractContext.VersionResolutionState);
             var (allowedSemanticTags, droppedSemanticTags) = ActiveMenuWhitelistGuard.FilterAllowedTags(
                 stage1Dto.SelectedTagIds ?? Enumerable.Empty<string>(),
-                contract.ActiveMenu);
+                postStage1Menu);
 
             _diagnosticSink.Emit(new DiagnosticEvent
             {
@@ -854,7 +895,13 @@ public sealed class TurnOrchestrator : IChatSessionService
             ? new List<string>()
             : finalDirective.PendingRiderScopeIds.ToList();
 
-        var rendered = _guardrail.Apply(finalStage2Dto, finalDirective, version, isFinalBriefing);
+        var rendered = _guardrail.Apply(
+            finalStage2Dto,
+            finalDirective,
+            version,
+            isFinalBriefing,
+            contract,
+            _sheet.ContractContext.VersionResolutionState);
 
         if (isFinalBriefing)
         {
@@ -1145,10 +1192,30 @@ public sealed class TurnOrchestrator : IChatSessionService
 
     private void LockContractForActiveExploration(ContractPolicyPackage contract)
     {
+        var priorSubscriptionDate = _sheet.ContractContext.ConfirmedSubscriptionDate;
+        var wasAmbiguous = _sheet.ContractContext.VersionResolutionState == VersionResolutionState.Ambiguous;
+
         ContractCatalogMatcher.InitializeContractContext(
             _sheet,
             contract,
             _settings.Engine.DefaultBaseVersionStrategy);
+
+        // Stage 0에서 미리 확보된 가입시기 단서가 있으면 즉시 해당 판매기간 버전 및 스코프로 동기화
+        if (!string.IsNullOrWhiteSpace(priorSubscriptionDate))
+        {
+            _sheet.ContractContext.ConfirmedSubscriptionDate = priorSubscriptionDate;
+            var matchedVersion = MatchVersionByDate(contract, priorSubscriptionDate);
+            if (matchedVersion is not null)
+            {
+                _sheet.ContractContext.ActiveBaseVersionId = matchedVersion.VersionId;
+                _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
+                ContractCatalogMatcher.SyncRiderStatesForVersion(_sheet, contract, matchedVersion.VersionId);
+            }
+        }
+        else if (wasAmbiguous && contract.Manifest.Versions.Count > 1)
+        {
+            _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Ambiguous;
+        }
 
         var templates = _policyRepository.GetDomainTemplates(contract.DomainId);
         var enterFactCollection = _settings.Engine.EnableFactFirstPhase &&
@@ -1375,6 +1442,7 @@ public sealed class TurnOrchestrator : IChatSessionService
             {
                 _sheet.ContractContext.ActiveBaseVersionId = matchedVersion.VersionId;
                 _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
+                ContractCatalogMatcher.SyncRiderStatesForVersion(_sheet, contract, matchedVersion.VersionId);
                 changes.Add($"SubscriptionDate={rawDate} -> Version={matchedVersion.VersionId}");
             }
             else if (contract.Manifest.Versions.Count <= 1)
@@ -1382,10 +1450,15 @@ public sealed class TurnOrchestrator : IChatSessionService
                 _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
                 changes.Add($"SubscriptionDate={rawDate} (단일버전 유지)");
             }
-            else
+            else if (clues.IsSubscriptionDateUnknown)
             {
                 _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Ambiguous;
                 changes.Add($"SubscriptionDate={rawDate} -> Ambiguous");
+            }
+            else
+            {
+                // 예: "2026년"처럼 연도만 답해 복수 버전 경계에 걸린 경우 -> Phase 2 Diff 스캔 시 경계일 기준 전/후 확인 가능하도록 Unresolved 유지
+                changes.Add($"SubscriptionDate={rawDate} -> 경계 미확정(Unresolved 유지)");
             }
         }
         else if (clues.IsSubscriptionDateUnknown &&
@@ -1397,6 +1470,7 @@ public sealed class TurnOrchestrator : IChatSessionService
 
         if (clues.RiderUpdates is { Count: > 0 })
         {
+            var activeVersionScopeIds = contract.GetActiveScopeIdsForVersion(_sheet.ContractContext.ActiveBaseVersionId);
             var askedSet = _sheet.ContractContext.LastAskedRiderScopeIds
                 .ToHashSet(StringComparer.Ordinal);
             var anyAskedMarkedUnknown = false;
@@ -1404,6 +1478,7 @@ public sealed class TurnOrchestrator : IChatSessionService
             foreach (var ru in clues.RiderUpdates)
             {
                 if (string.IsNullOrWhiteSpace(ru.ScopeId) ||
+                    !activeVersionScopeIds.Contains(ru.ScopeId.Trim()) ||
                     !contract.ScopesById.TryGetValue(ru.ScopeId.Trim(), out var scope) ||
                     scope.IsMandatory)
                 {
@@ -1505,27 +1580,43 @@ public sealed class TurnOrchestrator : IChatSessionService
             {
                 year = int.Parse(yearMatch.Groups["y"].Value);
             }
-            else if (rawDateText.Contains("재작년", StringComparison.Ordinal))
-            {
-                year = currentYear - 2;
-            }
-            else if (rawDateText.Contains("작년", StringComparison.Ordinal) ||
-                     rawDateText.Contains("전년", StringComparison.Ordinal) ||
-                     rawDateText.Contains("지난해", StringComparison.Ordinal))
-            {
-                year = currentYear - 1;
-            }
-            else if (rawDateText.Contains("올해", StringComparison.Ordinal) ||
-                     rawDateText.Contains("금년", StringComparison.Ordinal))
-            {
-                year = currentYear;
-            }
             else
             {
-                var agoMatch = YearsAgoRegex.Match(rawDateText);
-                if (agoMatch.Success && int.TryParse(agoMatch.Groups["n"].Value, out var yearsAgo))
+                var shortMatch = ShortYearDateRegex.Match(rawDateText);
+                if (shortMatch.Success && int.TryParse(shortMatch.Groups["y"].Value, out var shortY))
                 {
-                    year = currentYear - yearsAgo;
+                    year = shortY >= 90 ? 1900 + shortY : 2000 + shortY;
+                    if (shortMatch.Groups["m"].Success && int.TryParse(shortMatch.Groups["m"].Value, out var sm))
+                    {
+                        month = sm;
+                    }
+                    if (shortMatch.Groups["d"].Success && int.TryParse(shortMatch.Groups["d"].Value, out var sd))
+                    {
+                        day = sd;
+                    }
+                }
+                else if (rawDateText.Contains("재작년", StringComparison.Ordinal))
+                {
+                    year = currentYear - 2;
+                }
+                else if (rawDateText.Contains("작년", StringComparison.Ordinal) ||
+                         rawDateText.Contains("전년", StringComparison.Ordinal) ||
+                         rawDateText.Contains("지난해", StringComparison.Ordinal))
+                {
+                    year = currentYear - 1;
+                }
+                else if (rawDateText.Contains("올해", StringComparison.Ordinal) ||
+                         rawDateText.Contains("금년", StringComparison.Ordinal))
+                {
+                    year = currentYear;
+                }
+                else
+                {
+                    var agoMatch = YearsAgoRegex.Match(rawDateText);
+                    if (agoMatch.Success && int.TryParse(agoMatch.Groups["n"].Value, out var yearsAgo))
+                    {
+                        year = currentYear - yearsAgo;
+                    }
                 }
             }
         }

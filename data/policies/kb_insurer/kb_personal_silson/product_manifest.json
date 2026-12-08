@@ -37,7 +37,10 @@
             "요양급여 대상",
             "건강보험 급여",
             "국민건강보험 급여",
+            "급여 본인부담금",
             "급여 본인부담금만",
+            "급여 의료비",
+            "급여 진료비",
             "급여만",
             "급여 단독",
             "전액 급여",
@@ -169,7 +172,10 @@
             "요양급여 대상",
             "건강보험 급여",
             "국민건강보험 급여",
+            "급여 본인부담금",
             "급여 본인부담금만",
+            "급여 의료비",
+            "급여 진료비",
             "급여만",
             "급여 단독",
             "전액 급여",
@@ -292,14 +298,141 @@
           ]
         }
       ]
+    },
+    {
+      "scopeId": "rider_non_covered",
+      "scopeType": "Rider",
+      "displayName": "비급여 실손의료비 특별약관 (4세대: 상해·질병·3대비급여 통합)",
+      "isMandatory": false,
+      "prerequisites": [
+        {
+          "fieldId": "field_cost_category",
+          "suppressWhenFieldNotApplicable": true,
+          "suppressWhenFilledContainsAny": [
+            "요양급여 대상",
+            "건강보험 급여",
+            "국민건강보험 급여",
+            "급여 본인부담금",
+            "급여 본인부담금만",
+            "급여 의료비",
+            "급여 진료비",
+            "급여만",
+            "급여 단독",
+            "전액 급여",
+            "모두 급여",
+            "급여 항목으로만",
+            "급여 항목만",
+            "급여 칸",
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 항목 없음",
+            "비급여 발생 없음",
+            "비급여 해당 없음",
+            "비급여 해당없음",
+            "비급여는 없",
+            "비급여가 없"
+          ],
+          "negatedPhrasesToStrip": [
+            "비급여 없음",
+            "비급여 내역 없음",
+            "비급여 항목 없음",
+            "비급여 비용 없음",
+            "비급여 발생 없음",
+            "비급여 금액 없음",
+            "비급여 해당 없음",
+            "비급여 해당없음",
+            "비급여는 해당 없",
+            "비급여에 해당하지 않",
+            "비급여는 없",
+            "비급여가 없",
+            "비급여 없이",
+            "비급여 아님",
+            "비급여가 아님",
+            "비급여가 아닌",
+            "비급여는 아니",
+            "비급여가 아니",
+            "비급여 아니",
+            "비급여 제외"
+          ],
+          "keepActiveWhenFilledContainsAny": [
+            "비급여"
+          ],
+          "reopenWhenDirectTagIn": [
+            "비급여"
+          ]
+        }
+      ]
     }
   ],
   "versions": [
     {
+      "versionId": "2021-07",
+      "effectiveFrom": "2021-07-01",
+      "effectiveTo": "2025-03-31",
+      "previousVersionId": null,
+      "baseVersionId": null,
+      "generationLabel": "4세대",
+      "scopeIds": [
+        "base",
+        "addendum_y2k",
+        "rider_non_covered",
+        "rider_couple",
+        "rider_family",
+        "rider_family_ext",
+        "rider_nhis_non_subscriber"
+      ]
+    },
+    {
+      "versionId": "2025-04",
+      "effectiveFrom": "2025-04-01",
+      "effectiveTo": "2025-12-31",
+      "previousVersionId": "2021-07",
+      "baseVersionId": "2021-07",
+      "generationLabel": "4세대",
+      "scopeIds": [
+        "base",
+        "addendum_y2k",
+        "rider_non_covered",
+        "rider_couple",
+        "rider_family",
+        "rider_family_ext",
+        "rider_nhis_non_subscriber"
+      ]
+    },
+    {
+      "versionId": "2026-01",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-05-19",
+      "previousVersionId": "2025-04",
+      "baseVersionId": "2021-07",
+      "generationLabel": "4세대",
+      "scopeIds": [
+        "base",
+        "addendum_y2k",
+        "rider_non_covered",
+        "rider_couple",
+        "rider_family",
+        "rider_family_ext",
+        "rider_nhis_non_subscriber"
+      ]
+    },
+    {
       "versionId": "2026-05",
       "effectiveFrom": "2026-05-20",
       "effectiveTo": null,
-      "previousVersionId": null
+      "previousVersionId": "2026-01",
+      "baseVersionId": null,
+      "generationLabel": "5세대",
+      "scopeIds": [
+        "base",
+        "addendum_y2k",
+        "rider_severe_non_covered",
+        "rider_non_severe_non_covered",
+        "rider_couple",
+        "rider_family",
+        "rider_family_ext",
+        "rider_nhis_non_subscriber"
+      ]
     }
   ],
   "customTagExtensions": []

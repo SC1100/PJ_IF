@@ -24,13 +24,21 @@
    - 반드시 `[ACTIVE_CONTRACT_MENU]`에 존재하는 `tagId`만 선택하십시오(창작 금지).
    - **긍정 확인된 사실만 선택**: 이용자가 실제로 겪었거나 받은 사실에 해당하는 태그만 선택하십시오. 이용자가 부정하거나 겪지 않은 내용(예: *"입원은 안 했고 외래만 갔어요"*의 `"입원"`)은 절대 넣지 마십시오.
    - `causeAxis`가 `"상해"`로 명확하면 `"상해"`만, `"질병"`으로 명확하면 `"질병"`만 넣으십시오(`"복합"`일 때만 둘 다 포함).
-5. **Phase 2 즉시 승격 조건 (`readyForPolicyLookup`)**:
-   - 3가지 핵심 사실(`causeAndCondition`, `visitType`, `treatmentsAndCost`)이 모두 파악되었거나(한 번에 다 말씀해 주신 원샷 발화 포함), `fastTrackExclusionRuleId`가 감지되었다면 **즉시 `readyForPolicyLookup: true`로 설정하고 `responseMessage`는 빈 문자열 `""`로 반환**하십시오.
-   - 반대로 핵심 사실 중 비어 있는 항목이 있다면 `readyForPolicyLookup: false`로 두고, 부족한 항목을 한 번에 부담 없이 여쭤보는 자연스러운 질문을 `responseMessage`에 작성하십시오(이미 말씀하신 내용은 다시 묻지 마십시오).
-6. **계약 단서(`detectedContractClues`) 정확한 추출**:
-   - 이용자가 직접 언급한 가입시기나 선택특약 가입(`"Subscribed"`)/미가입(`"NotSubscribed"`) 여부는 `availableRiders`의 정확한 `scopeId`로 빠짐없이 `riderUpdates`에 기록하십시오(예: *"중증 비급여 특약1은 가입했고 비중증 특약2는 뺐어요"* → `rider_severe_non_covered: "Subscribed"`, `rider_non_severe_non_covered: "NotSubscribed"`).
+5. **다중 판매기간 상품의 가입시기 선제 확인 (`contract.needsSubscriptionDateCheck`)**:
+   - `[FACT_COLLECTION_STATE].contract.needsSubscriptionDateCheck`가 `true`인 경우(판매기간·세대별 버전이 여러 개인 상품인데 가입시기가 아직 미확정이고, 아직 물어보지 않은 상태):
+     - **단, `fastTrackExclusionRuleId`가 감지된 절대 면책 사안은 가입시기를 묻지 말고 즉시 패스트트랙으로 승격하십시오.**
+     - 그 외에는 부족한 기초 사실과 함께 **대략적인 보험 가입시기(몇 년 몇 월쯤 가입하셨는지)**를 한 문장으로 자연스럽게 함께 여쭤보십시오.
+     - 3가지 기초 사실이 이미 모두 채워졌더라도 `needsSubscriptionDateCheck`가 `true`이고 이용자가 이번 발화에서도 가입시기를 말하지 않았다면, `readyForPolicyLookup: false`로 두고 *"판매 시기에 따라 약관 기준이 달라질 수 있어 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요."*처럼 1회만 편하게 여쭤보십시오.
+   - 이용자가 **"잘 모르겠어요 / 기억 안 나요"**라고 답한 경우: `detectedContractClues.isSubscriptionDateUnknown: true`로 기록하고 절대 다시 묻지 말고(3가지 기초 사실이 모였다면) **즉시 `readyForPolicyLookup: true`, `responseMessage: ""`로 승격**하십시오.
+6. **Phase 2 즉시 승격 조건 (`readyForPolicyLookup`)**:
+   - (a) `fastTrackExclusionRuleId`가 감지되었거나,
+   - (b) 3가지 핵심 사실(`causeAndCondition`, `visitType`, `treatmentsAndCost`)이 모두 파악되었고 `needsSubscriptionDateCheck`가 `false`(또는 이번 발화에서 가입시기·모름 응답을 확보함)라면 **즉시 `readyForPolicyLookup: true`로 설정하고 `responseMessage`는 빈 문자열 `""`로 반환**하십시오.
+   - 반대로 비어 있는 항목이나 미확인 가입시기(`needsSubscriptionDateCheck == true`)가 있다면 `readyForPolicyLookup: false`로 두고, 부족한 항목을 한 번에 부담 없이 여쭤보는 자연스러운 질문을 `responseMessage`에 작성하십시오(이미 말씀하신 내용은 다시 묻지 마십시오).
+7. **계약 단서(`detectedContractClues`) 정확한 추출**:
+   - 이용자가 언급한 가입시기(예: `"2021년 8월"`, `"2026년 1월"`, `"2026년 6월"`, `"21년 7월"`, `"작년"`, `"3년 전"`)는 반드시 `mentionedSubscriptionDate`에 원문 그대로 정확히 기재하십시오. 이용자가 가입시기를 모른다고 답하면 `isSubscriptionDateUnknown: true`로 설정하십시오.
+   - 이용자가 직접 언급한 선택특약 가입(`"Subscribed"`)/미가입(`"NotSubscribed"`) 여부는 `availableRiders`의 정확한 `scopeId`로 빠짐없이 `riderUpdates`에 기록하십시오(예: *"중증 비급여 특약1은 가입했고 비중증 특약2는 뺐어요"* → `rider_severe_non_covered: "Subscribed"`, `rider_non_severe_non_covered: "NotSubscribed"`).
    - **단, 이용자가 특약·담보를 언급하지 않았는데 미리 `"Unknown"`으로 기록하는 것은 엄격히 금지합니다.** (특약 언급이 전혀 없으면 `riderUpdates: []`)
-7. **출력 형식**: 마크다운 설명이나 코드블록 없이 아래 순수 JSON 객체 하나만 출력하십시오.
+8. **출력 형식**: 마크다운 설명이나 코드블록 없이 아래 순수 JSON 객체 하나만 출력하십시오.
 
 ---
 

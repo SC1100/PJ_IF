@@ -9,6 +9,8 @@ public sealed class NormalizedPolicyPackage
     public required ProductManifestDocument Manifest { get; init; }
     public required ContractActiveMenuDocument ActiveMenu { get; init; }
     public required ClausesDocument Clauses { get; init; }
+    public ClauseDeltaDocument? ClauseDelta { get; init; }
+    public ClausesDocument? AnchorClauses { get; init; }
     public required PolicyMetadataDocument Metadata { get; init; }
     public required ExternalReferencesDocument ExternalReferences { get; init; }
     public required LexiconCandidatesDocument LexiconCandidates { get; init; }
@@ -154,6 +156,37 @@ public sealed class PolicyVersionEntry
 
     [JsonPropertyName("previousVersionId")]
     public string? PreviousVersionId { get; set; }
+
+    [JsonPropertyName("baseVersionId")]
+    public string? BaseVersionId { get; set; }
+
+    [JsonPropertyName("generationLabel")]
+    public string? GenerationLabel { get; set; }
+
+    [JsonPropertyName("scopeIds")]
+    public List<string> ScopeIds { get; set; } = new();
+}
+
+/// <summary>
+/// 세대 내 Anchor Base 버전 대비 변경된 조항만 보관하는 Flat Delta 문서 (delta_clauses.json).
+/// 체이닝(A->B->C) 없이 항상 단일 Anchor(A)를 직접 참조한다.
+/// </summary>
+public sealed class ClauseDeltaDocument
+{
+    [JsonPropertyName("versionId")]
+    public string VersionId { get; set; } = string.Empty;
+
+    [JsonPropertyName("baseVersionId")]
+    public string BaseVersionId { get; set; } = string.Empty;
+
+    [JsonPropertyName("addedClauses")]
+    public List<NormalizedClause> AddedClauses { get; set; } = new();
+
+    [JsonPropertyName("modifiedClauses")]
+    public List<NormalizedClause> ModifiedClauses { get; set; } = new();
+
+    [JsonPropertyName("removedClauseIds")]
+    public List<string> RemovedClauseIds { get; set; } = new();
 }
 
 public sealed class ClausesDocument

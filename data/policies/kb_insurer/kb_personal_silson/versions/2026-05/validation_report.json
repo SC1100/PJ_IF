@@ -1,5 +1,5 @@
 {
-  "validatedAt": "2026-12-07T04:21:15+09:00",
+  "validatedAt": "2026-12-08T15:28:21+09:00",
   "contractGroupId": "kb_insurer::kb_personal_silson",
   "versionId": "2026-05",
   "isIntegrityValid": true,
@@ -16,7 +16,7 @@
     "VerbatimExactMatch": "349/349 (원문 변형 0건)",
     "ActiveContractMenuCompiled": "마스터 47종 -> 계약 메뉴판 44종 (L1:10, L2:11, L3:23) / 불용 3종 자동 제거 [치아보철임플란트, 운전자형사합의, 화재누수배상]",
     "SheetFieldSingleMapping": "표준 시트 항목 풀 14종(핀제외 공유칸 4종) 연동 / 310개 조항 requiredFieldIds 단일 매핑 완료",
-    "ScopePrerequisiteRules": "선택특약 전제조건 규칙 3종 -> 현재 계약 3개 스코프에 총 4건 부착 검증 PASS",
+    "ScopePrerequisiteRules": "선택특약 전제조건 규칙 3종 -> 현재 계약 4개 스코프에 총 5건 부착 검증 PASS",
     "SlotFocusRules": "활성 (상호배타 축 1그룹, 특화 면책 게이트 2종 태그 참조 PASS)",
     "FactCollectionSchema": "등록 (기초 사실 3축, Fast-Track 2종 태그 참조 PASS)",
     "ClosedSetWhitelistGuard": "PASS (임의 생성 키워드 및 미사용 소거 태그 100% 차단 확인)",
@@ -24,6 +24,9 @@
     "ExclusionScopeBreakdown": "전체방문·질환면책(EncounterWide): 185개, 세부항목한정면책(ItemSpecific): 64개",
     "ExternalStatutesIndexed": "고유 법령·고시 29종 / 세부 인용 항목 77건",
     "StatuteDictionaryCoverage": "공통 법령 사전 15종 보유 (외장 거대별표 1종 검증 PASS) -> 현재 계약 인용 77건 중 사전 매칭 15건 / 미등록 후보 큐 62건 분리",
+    "VersionStorageMode": "Anchor Base (Full clauses.json)",
+    "MultiVersionSchedule": "총 3개 버전 등록 (2021-07[2021-07-01~2025-12-31], 2026-01[2026-01-01~2026-05-19], 2026-05[2026-05-20~현재])",
+    "DiffFromPrevious": "1건 자동 산출",
     "NewLexiconCandidatesQueued": "47건 (개별 metadata 오염 없이 템플릿 후보 큐 분리)"
   },
   "totalGoldenCases": 20,

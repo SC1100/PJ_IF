@@ -1,0 +1,265 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-08 16:35:19)
+  Text Log     : D:\PJ_IF\logs\20261208-16-35-19.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261208-16-35-19.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261208-16-35-19.log
+================================================================
+[16:35:19.461] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261208-16-35-19.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261208-16-35-19.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261208-16-35-19.log
+----------------------------------------------------------------
+[16:35:34.163] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (72자, 상태: Opening -> ContextGathering)
+    | KB개인실손 가입자인데 허리디스크(M51)로 정형외과 통원하면서 비급여 도수치료랑 체외충격파 치료를 받았어요. 실비 청구 되나요?
+[16:35:34.177] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[16:35:34.220] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 32840
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[16:35:35.499] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1269ms, in=9994 / out=344)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1269ms
+    PromptTokens: 9994
+    CompletionTokens: 344
+    TotalTokens: 10338
+    RawChars: 758
+    ThinkingChars: 0
+[16:35:35.499] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 758자 -> 정제 746자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비의 실손보험 청구 가능 여부 확인",   "situationSummary": "허리디스크(M51) 진단으로 정형외과에 통원하여 비급여 도수치료와 체외충격파 치료를 받은 상황",   "...
+[16:35:35.505] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 4개, 가입시기확인필요=True)
+    CauseAxis: 질병
+    CauseAndCondition: 허리디스크(M51)
+    VisitType: 외래 통원
+    TreatmentsAndCost: 비급여 도수치료, 비급여 체외충격파 치료
+    VersionState: 2026-05 (Unresolved)
+    NeedsSubscriptionDate: true
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 통원, 질병, 비급여, 도수충격파증식
+    ReadyToPromote: false
+[16:35:35.534] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1369ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 1369ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1269ms
+    | 상세히 말씀해 주셔서 감사합니다. 판매 시기에 따라 보장 기준이 달라질 수 있어, 혹시 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요.
+----------------------------------------------------------------
+[16:36:03.226] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (28자, 상태: FactCollection -> FactCollection)
+    | 증권으로 확인해 보니 2026년 6월에 가입했어요.
+[16:36:03.228] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 33768
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[16:36:04.529] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1300ms, in=10250 / out=308)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1300ms
+    PromptTokens: 10250
+    CompletionTokens: 308
+    TotalTokens: 10558
+    RawChars: 672
+    ThinkingChars: 0
+[16:36:04.529] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 672자 -> 정제 660자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비의 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 6월에 가입한 KB개인실손보험으로 허리디스크(M51) 진단 하에 정형외과 통원 중 비급여 도수...
+[16:36:04.781] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026년 6월 -> Version=2026-05)
+[16:36:04.783] [Turn 2] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 4개, 버전=2026-05) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 허리디스크(M51)
+    VisitType: 외래 통원
+    TreatmentsAndCost: 비급여 도수치료, 비급여 체외충격파 치료
+    VersionState: 2026-05 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 통원, 질병, 비급여, 도수충격파증식
+    ReadyToPromote: true
+[16:36:04.801] [Turn 2] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (Lexical 5개, PositiveFact 4개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: 통원, 외과처치, 비급여, 질병, 도수충격파증식
+    SemanticTags: 통원, 질병, 비급여, 도수충격파증식
+[16:36:04.823] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 31176
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[16:36:06.907] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2083ms, in=9464 / out=795)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2083ms
+    PromptTokens: 9464
+    CompletionTokens: 795
+    TotalTokens: 10259
+    RawChars: 2093
+    ThinkingChars: 0
+[16:36:06.907] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 2093자 -> 정제 2081자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비의 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 6월에 가입한 KB개인실손보험으로 허리디스크(M51) 진단 하에 정형외과 통원 중 비급여 도수...
+[16:36:06.910] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026년 6월 -> Version=2026-05)
+[16:36:06.915] [Turn 2] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 9건, 재평가 후 조항 27개 ON)
+    PreFilledFieldUpdates: 9
+    RemainingPendingFields: 0
+    ActiveClausesAfterSweep: 27
+[16:36:06.919] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 27개 ON, 신규 시트항목 9개, Action=AskQuestion)
+    CumulativeTags: 통원, 외과처치, 비급여, 질병, 도수충격파증식, 재활물리치료
+    ActiveClauses: rider_non_severe::art2-musculo(Definition:26,Pin), rider_non_severe::art2-severe-disease(Definition:26,Pin), base::att1-outpatient(Definition:12), base::att1-admission(Definition:6), base::art3-disease-1(Coverage:16,Pin), rider_non_severe::art3-disease-1(Coverage:14,Pin), rider_non_severe::art3-disease-2to4(Coverage:14,Pin), rider_non_severe::art3-disease-5(Coverage:14), rider_non_severe::art3-disease-6(Coverage:14), rider_non_severe::art3-mri-6(Coverage:14), rider_non_severe::art3-mri-7(Coverage:14), rider_non_severe::art3-mri-8(Coverage:14), base::art3-disease-2(Coverage:10), rider_non_severe::art5(Limit:10), base::art5(Limit:6), base::art33(Limit:0), rider_non_severe::art4-disease-3-17(Exclusion:30,Pin), rider_non_severe::art4-disease-3-18(Exclusion:30,Pin), rider_non_severe::art4-disease-1-5(Exclusion:14), rider_non_severe::art4-disease-3-10(Exclusion:14), rider_non_severe::art4-disease-3-11(Exclusion:14), rider_non_severe::art4-disease-3-12(Exclusion:14), rider_non_severe::art4-disease-3-13(Exclusion:14), rider_non_severe::art4-disease-3-14(Exclusion:14), rider_non_severe::art4-disease-3-15(Exclusion:14), rider_non_severe::art4-disease-3-19(Exclusion:14), rider_non_severe::art4-disease-3-4(Exclusion:14)
+    NewlyComposedFields: field_rehab_musculoskeletal, field_severe_disease_status, field_admission_stay_details, field_cost_category, field_exam_imaging_checkup, field_treatment_context, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_other_insurance_and_overseas
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_severe_non_covered
+    DetectedIssues: (없음)
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[16:36:06.947] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 90546
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[16:36:08.808] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1859ms, in=25920 / out=294)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1859ms
+    PromptTokens: 25920
+    CompletionTokens: 294
+    TotalTokens: 26214
+    RawChars: 797
+    ThinkingChars: 0
+[16:36:08.808] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 797자 -> 정제 785자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_rehab_musculoskeletal",       "status": "Filled",       "recordedContent": "비급여 도수치료 및 체외충격파 치료 받음",     ...
+[16:36:08.815] [Turn 2] [Pipeline] ReadyForBriefingTransitioned — 결격 단락 평가 확정 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: true
+[16:36:08.817] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 95157
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[16:36:10.981] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2161ms, in=27163 / out=422)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2161ms
+    PromptTokens: 27163
+    CompletionTokens: 422
+    TotalTokens: 27585
+    RawChars: 766
+    ThinkingChars: 0
+[16:36:10.981] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 766자 -> 정제 754자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": true,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "rider_non_severe::art4-disease-3-17",     "...
+[16:36:11.001] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 2건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_non_severe::art4-disease-3-17, rider_non_severe::art4-disease-3-18
+    DroppedClauseIds: (없음)
+[16:36:11.023] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 5 / Pending 0 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 [면책감지]
+    |                   -> 비급여 도수치료 및 체외충격파 치료 받음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 허리디스크(M51)는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 통원 치료로 확인됨
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목 치료 발생
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 도수 및 충격파 치료에 대한 청구 문의로, 별도의 영상 검사(MRI 등) 언급 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 허리디스크(M51) 진단으로 정형외과 내원
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 외래 통원 진료 확인
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술/처치 없이 도수 및 충격파 치료 위주의 진료임
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 이용 및 본인 결제 상황으로 판단됨 (해외/산재/자보 언급 없음)
+    | 활성 조항 (27개, 논리 정렬 순):
+    |   - rider_non_severe::art2-musculo (Definition, score=26, Pin) : 제2조(용어의 정의) 제1항 — 근골격계 이학요법치료·체외충격파치료
+    |   - rider_non_severe::art2-severe-disease (Definition, score=26, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-outpatient (Definition, score=12) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::att1-admission (Definition, score=6, Link) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::art3-disease-1 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - rider_non_severe::art3-mri-6 (Coverage, score=14) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제6항
+    |   - rider_non_severe::art3-mri-7 (Coverage, score=14) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제7항
+    |   - rider_non_severe::art3-mri-8 (Coverage, score=14) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제8항
+    |   - base::art3-disease-2 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - rider_non_severe::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-disease-3-17 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제17호
+    |   - rider_non_severe::art4-disease-3-18 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제18호
+    |   - rider_non_severe::art4-disease-1-5 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제1항 제5호
+    |   - rider_non_severe::art4-disease-3-10 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제10호
+    |   - rider_non_severe::art4-disease-3-11 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제11호
+    |   - rider_non_severe::art4-disease-3-12 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제12호
+    |   - rider_non_severe::art4-disease-3-13 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제13호
+    |   - rider_non_severe::art4-disease-3-14 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제14호
+    |   - rider_non_severe::art4-disease-3-15 (Exclusion, score=14, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제15호
+    |   - rider_non_severe::art4-disease-3-19 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제19호
+    |   - rider_non_severe::art4-disease-3-4 (Exclusion, score=14, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제4호
+[16:36:11.024] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (7794ms, 상태=FinalBriefing, 시트항목 9개)
+    State: FinalBriefing
+    TotalTurnMs: 7794ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2161ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2026년 6월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-20 ~ 현재 판매 약관)으로 확인해 드리겠습니다.
+    | 
+    | 결론부터 말씀드리면, 이번에 받으신 **비급여 도수치료와 체외충격파 치료비는 약관상 보상 대상에서 제외됩니다.**
+    | 
+    | 그 이유는 가입하신 약관의 보상하지 않는 사항에 해당 치료들이 명확히 명시되어 있기 때문입니다.
+    | 
+    | - **도수치료**: 약관 [실손의료보험 특별약관2 제4조 (2) 질병비급여 제3항 제17호]에 따라, 근골격계 이학요법치료(도수치료 포함) 행위에 수반된 일체의 의료비는 보상하지 않는 사항으로 정하고 있습니다.
+    | - **체외충격파 치료**: 약관 [실손의료보험 특별약관2 제4조 (2) 질병비급여 제3항 제18호]에 따라, 체외충격파 치료행위에 수반된 일체의 의료비 역시 보상하지 않는 사항으로 명시되어 있습니다.
+    | 
+    | 따라서 허리디스크(M51) 치료 목적으로 받으신 위 두 가지 비급여 치료비는 약관 기준에 따라 보험금 지급이 되지 않습니다.
+================================================================
+[16:36:38.812] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

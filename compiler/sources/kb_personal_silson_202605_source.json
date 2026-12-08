@@ -15,7 +15,9 @@
   "versionId": "2026-05",
   "effectiveFrom": "2026-05-20",
   "effectiveTo": null,
-  "previousVersionId": null,
+  "previousVersionId": "2026-01",
+  "baseVersionId": null,
+  "generationLabel": "5세대",
   "scopes": [
     {
       "_comment": "보통약관 제1조 제2항 의무 표기 문구 '(급여 실손의료비)' 포함",

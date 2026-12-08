@@ -20,6 +20,12 @@ public sealed class Stage0ContextResponseDto
     [JsonPropertyName("confirmedContractGroupId")]
     public string? ConfirmedContractGroupId { get; set; }
 
+    [JsonPropertyName("mentionedSubscriptionDate")]
+    public string? MentionedSubscriptionDate { get; set; }
+
+    [JsonPropertyName("isSubscriptionDateUnknown")]
+    public bool IsSubscriptionDateUnknown { get; set; }
+
     [JsonPropertyName("responseMessage")]
     public string ResponseMessage { get; set; } = string.Empty;
 }

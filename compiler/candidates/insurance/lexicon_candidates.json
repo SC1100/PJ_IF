@@ -1,8 +1,8 @@
 {
   "domainId": "insurance",
-  "generatedAt": "2026-12-07T04:21:15+09:00",
+  "generatedAt": "2026-12-08T16:02:30+09:00",
   "sourceContractGroupId": "kb_insurer::kb_personal_silson",
-  "sourceVersionId": "2026-05",
+  "sourceVersionId": "2026-01",
   "candidates": [
     {
       "policyTerm": "경계성 종양",

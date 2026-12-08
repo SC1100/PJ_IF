@@ -266,19 +266,22 @@ public sealed class JsonPolicyRepository : IPolicyRepository
             .Where(v => !string.IsNullOrWhiteSpace(v.VersionId))
             .ToDictionary(v => v.VersionId, StringComparer.Ordinal);
 
+        var anchorClausesById = new Dictionary<string, ClausesDocument>(StringComparer.Ordinal);
+        var pendingDeltas = new List<(string VersionId, string VersionDir, ClauseDeltaDocument Delta, PolicyMetadataDocument Metadata, ExternalReferencesDocument? ExternalRefs, PolicyVersionEntry VersionInfo)>();
+
+        // 1차 패스: Full clauses.json을 가진 Anchor Base 버전들을 먼저 로드
         foreach (var versionDir in Directory.GetDirectories(versionsRoot))
         {
             var versionId = Path.GetFileName(versionDir);
             var clausesPath = Path.Combine(versionDir, "clauses.json");
+            var deltaPath = Path.Combine(versionDir, "delta_clauses.json");
             var metadataPath = Path.Combine(versionDir, "metadata.json");
-            if (!File.Exists(clausesPath) || !File.Exists(metadataPath))
+            if (!File.Exists(metadataPath))
             {
                 continue;
             }
 
-            var clausesDoc = ReadJson<ClausesDocument>(clausesPath);
             var metadataDoc = ReadJson<PolicyMetadataDocument>(metadataPath);
-
             var externalRefsPath = Path.Combine(versionDir, "external_refs.json");
             var externalRefs = File.Exists(externalRefsPath)
                 ? ReadJson<ExternalReferencesDocument>(externalRefsPath)
@@ -288,26 +291,110 @@ public sealed class JsonPolicyRepository : IPolicyRepository
                 ? entry
                 : new PolicyVersionEntry { VersionId = versionId };
 
-            var clausesById = clausesDoc.Clauses
-                .Where(c => !string.IsNullOrWhiteSpace(c.ClauseId))
-                .ToDictionary(c => c.ClauseId, StringComparer.Ordinal);
-
-            var bookmarksById = metadataDoc.ClauseBookmarks
-                .Where(b => !string.IsNullOrWhiteSpace(b.ClauseId))
-                .ToDictionary(b => b.ClauseId, StringComparer.Ordinal);
-
-            versionsById[versionId] = new PolicyVersionPackage
+            if (File.Exists(clausesPath))
             {
-                VersionInfo = versionInfo,
-                ClausesDocument = clausesDoc,
-                MetadataDocument = metadataDoc,
-                ExternalReferences = externalRefs,
-                ClausesById = clausesById,
-                BookmarksById = bookmarksById
-            };
+                var clausesDoc = ReadJson<ClausesDocument>(clausesPath);
+                anchorClausesById[versionId] = clausesDoc;
+                versionsById[versionId] = BuildVersionPackage(versionInfo, clausesDoc, metadataDoc, externalRefs);
+            }
+            else if (File.Exists(deltaPath))
+            {
+                var deltaDoc = ReadJson<ClauseDeltaDocument>(deltaPath);
+                pendingDeltas.Add((versionId, versionDir, deltaDoc, metadataDoc, externalRefs, versionInfo));
+            }
+        }
+
+        // 2차 패스: Flat Delta 버전들을 단일 Anchor Base(clauses.json)에 1단계 합성하여 완전한 PolicyVersionPackage 구축
+        foreach (var (versionId, _, deltaDoc, metadataDoc, externalRefs, versionInfo) in pendingDeltas)
+        {
+            var baseId = !string.IsNullOrWhiteSpace(deltaDoc.BaseVersionId)
+                ? deltaDoc.BaseVersionId.Trim()
+                : versionInfo.BaseVersionId?.Trim();
+
+            if (string.IsNullOrWhiteSpace(baseId) ||
+                !anchorClausesById.TryGetValue(baseId, out var anchorClauses))
+            {
+                throw new InvalidOperationException(
+                    $"Flat Delta 버전 '{versionId}'가 참조하는 Anchor Base 버전 '{baseId ?? "(null)"}'의 clauses.json을 찾을 수 없습니다 (체이닝 불가).");
+            }
+
+            var materializedClauses = ApplyFlatDelta(anchorClauses, deltaDoc, versionId);
+            versionsById[versionId] = BuildVersionPackage(versionInfo, materializedClauses, metadataDoc, externalRefs);
         }
 
         return versionsById;
+    }
+
+    private static PolicyVersionPackage BuildVersionPackage(
+        PolicyVersionEntry versionInfo,
+        ClausesDocument clausesDoc,
+        PolicyMetadataDocument metadataDoc,
+        ExternalReferencesDocument? externalRefs)
+    {
+        var clausesById = clausesDoc.Clauses
+            .Where(c => !string.IsNullOrWhiteSpace(c.ClauseId))
+            .ToDictionary(c => c.ClauseId, StringComparer.Ordinal);
+
+        var bookmarksById = metadataDoc.ClauseBookmarks
+            .Where(b => !string.IsNullOrWhiteSpace(b.ClauseId))
+            .ToDictionary(b => b.ClauseId, StringComparer.Ordinal);
+
+        return new PolicyVersionPackage
+        {
+            VersionInfo = versionInfo,
+            ClausesDocument = clausesDoc,
+            MetadataDocument = metadataDoc,
+            ExternalReferences = externalRefs,
+            ClausesById = clausesById,
+            BookmarksById = bookmarksById
+        };
+    }
+
+    private static ClausesDocument ApplyFlatDelta(
+        ClausesDocument anchorClauses,
+        ClauseDeltaDocument delta,
+        string versionId)
+    {
+        var removedSet = new HashSet<string>(delta.RemovedClauseIds, StringComparer.Ordinal);
+        var modifiedMap = delta.ModifiedClauses
+            .Where(c => !string.IsNullOrWhiteSpace(c.ClauseId))
+            .ToDictionary(c => c.ClauseId, StringComparer.Ordinal);
+
+        var merged = new List<NormalizedClause>(anchorClauses.Clauses.Count + delta.AddedClauses.Count);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var baseClause in anchorClauses.Clauses)
+        {
+            if (removedSet.Contains(baseClause.ClauseId))
+            {
+                continue;
+            }
+
+            if (modifiedMap.TryGetValue(baseClause.ClauseId, out var modClause))
+            {
+                merged.Add(modClause);
+            }
+            else
+            {
+                merged.Add(baseClause);
+            }
+
+            seen.Add(baseClause.ClauseId);
+        }
+
+        foreach (var added in delta.AddedClauses)
+        {
+            if (!string.IsNullOrWhiteSpace(added.ClauseId) && seen.Add(added.ClauseId))
+            {
+                merged.Add(added);
+            }
+        }
+
+        return new ClausesDocument
+        {
+            VersionId = versionId,
+            Clauses = merged
+        };
     }
 
     private static T ReadJson<T>(string filePath) where T : new()

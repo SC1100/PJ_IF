@@ -1,0 +1,260 @@
+{
+  "sessionId": "sess_20261208_154254_5c93e5",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-08T15:42:54.3862795+09:00",
+  "updatedAt": "2026-12-08T15:43:48.6980469+09:00",
+  "userGoal": "제왕절개 수술 및 입원비의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2022년경 가입한 KB개인실손보험으로 제왕절개(O82) 5일 입원 및 급여 본인부담금 120만원에 대한 청구 가능 여부를 확인하고자 함",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2021-07",
+    "candidateVersionIds": [
+      "2021-07",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "22년 쯤",
+    "riderStates": {
+      "rider_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "제왕절개(O82)",
+    "causeAxis": "질병",
+    "visitType": "입원",
+    "treatmentsAndCost": "급여 본인부담금 120만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "입원",
+      "질병",
+      "급여",
+      "임신출산불임"
+    ],
+    "subscriptionDateAsked": true,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "입원",
+    "외과처치",
+    "급여",
+    "질병",
+    "한도공제연장",
+    "임신출산불임"
+  ],
+  "activatedClauseIds": [
+    "base::art3-disease-1",
+    "rider_nc::art3-disease-1",
+    "base::art3-disease-3",
+    "base::art3-disease-9",
+    "rider_nc::art3-disease-2",
+    "base::art3-disease-2",
+    "base::art3-disease-6",
+    "rider_nc::art3-disease-9",
+    "rider_nc::art3-three_major-5",
+    "base::art3-disease-4to5",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art5",
+    "base::art4-disease-2-2",
+    "base::art4-disease-2-3",
+    "rider_nc::art4-common-h0-4-sub2",
+    "rider_nc::art4-common-h0-4-sub4",
+    "rider_nc::art4-disease-h2-2",
+    "rider_nc::art4-disease-h2-3",
+    "rider_nc::art4-common-h0-4-sub3",
+    "base::art4-disease-1-4",
+    "base::art4-disease-3-1",
+    "base::art4-disease-3-2",
+    "base::art4-disease-3-3",
+    "base::art4-disease-3-6",
+    "rider_nc::art4-disease-h1-4",
+    "rider_nc::art4-disease-h3-4"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-3",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art3-disease-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개(O82)로 인한 진료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-3",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-2",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2",
+        "rider_nc::art4-disease-h3-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 본인부담금 120만원 발생 (비급여 언급 없음)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료로 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::art3-disease-3",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art3-three_major-5",
+        "base::art4-disease-1-4",
+        "rider_nc::art4-disease-h1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "5일간 입원함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-9",
+        "rider_nc::art4-disease-h3-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개 수술 시행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-2-2",
+        "base::art4-disease-2-3",
+        "rider_nc::art4-common-h0-4-sub2",
+        "rider_nc::art4-common-h0-4-sub4",
+        "rider_nc::art4-disease-h2-2",
+        "rider_nc::art4-disease-h2-3",
+        "rider_nc::art4-common-h0-4-sub3"
+      ],
+      "status": "Filled",
+      "recordedContent": "질병코드 O82 (제왕절개분만)",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-3"
+      ],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-4",
+        "rider_nc::art4-disease-h1-4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 이용 및 일반 본인결제로 파악됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::art4-disease-1-4",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_emergency_status",
+      "sourceClauseId": "base::art4-disease-3-6",
+      "title": "상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계",
+      "summary": "권역응급의료센터 또는 상급종합병원 응급실 이용 시 응급의료법상 '응급환자'에 해당하지 않는 경우 비급여 응급의료관리료가 보상 제외되므로 내원 당시 증상 및 응급 분류 기재가 중요합니다.",
+      "documentCheckPoints": [
+        "응급실 진료기록부(내원 경위, 생체징후 및 응급환자 분류 기재)",
+        "진료비 세부산정내역서(응급의료관리료 급여/비급여 산정 구분)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 들었는데 제왕절개(O82)로 5일 입원해서 급여 본인부담금 120만원 나왔어요. 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:43:16.2618935+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "상세히 말씀해 주셔서 감사합니다. 판매 시기에 따라 보장 기준이 달라질 수 있어, 혹시 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:43:16.2618935+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "22년 쯤이에요",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:43:48.6980193+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2022년 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-12-31 판매 약관)으로 확인해 드리겠습니다.\n\n결론부터 말씀드리면, 이번에 발생한 **제왕절개 수술 및 입원 비용은 약관상 보상 대상에서 제외됩니다.**\n\n약관 [보통약관 제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호]와 [비급여 실손의료비 특별약관 제4조 (2)질병비급여 제2항 제3호]에 따르면, 피보험자가 **임신, 출산(제왕절개를 포함합니다), 산후기로 인해 입원 또는 통원한 경우(질병코드 O00~O99)**에 발생한 의료비는 보상하지 않는 사항으로 명시되어 있습니다.\n\n고객님의 경우 제왕절개(질병코드 O82)로 인해 입원 치료를 받으셨으므로, 해당 면책 규정에 따라 급여 본인부담금 120만 원을 포함한 관련 진료비는 청구가 어렵습니다.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-3"
+      ],
+      "timestamp": "2026-12-08T15:43:48.6980193+09:00"
+    }
+  ]
+}

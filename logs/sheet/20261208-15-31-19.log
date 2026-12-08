@@ -1,0 +1,201 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-08 15:31:19)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261208-15-31-19.log
+  Main Log     : D:\PJ_IF\logs\20261208-15-31-19.log
+================================================================
+
+[15:31:19.585] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:31:50.275] [Turn 1] 사용자 입력: 보험 보장여부 알고싶어 얼마전에 병원 다녀왔거든
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : <ContextGathering>
+  상담 목적 : <병원 진료비 보장 여부 확인>
+  상황 요약 : <최근 병원을 방문하였으며, 이에 대한 보험금 청구 가능 여부를 확인하고자 함>
+  매칭 계약 : <(미확정) (버전: -, 상태: Ambiguous)>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:32:14.949] [Turn 2] 사용자 입력: kb 실손 맞아 22년떄쯤 가입했던가 그럴거야
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : <FactCollection>
+  상담 목적 : <KB개인실손의료비보험의 병원 진료비 보장 여부 확인>
+  상황 요약 : <2022년경 KB개인실손의료비보험에 가입한 이용자가 최근 병원 진료를 받았으며, 이에 대한 보장 가능 여부를 확인하고자 함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)>
+  선택특약  : <rider_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [미상] (미수집)
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:35:26.278] [Turn 3] 사용자 입력: 내 일이 아니라 정확하게는 모르겠는데 제왕절개때문에, 지금 입원중이야
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : FactCollection
+  상담 목적 : <제왕절개로 인한 입원 치료비 보장 여부 확인>
+  상황 요약 : <2022년경 KB개인실손의료비보험에 가입한 이용자가 제왕절개로 인해 현재 입원 중이며, 이에 대한 보장 여부를 확인하고자 함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)
+  선택특약  : rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [질병] 제왕절개
+  - 진료 형태 : 입원
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:35:57.518] [Turn 4] 사용자 입력: 급여고 제왕절개 라고만 알고있어
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 제왕절개로 인한 입원 치료비 보장 여부 확인
+  상황 요약 : <2022년경 KB개인실손의료비보험에 가입한 이용자가 제왕절개로 인해 현재 입원 중이며, 급여 항목의 진료를 받았음을 확인함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)
+  선택특약  : rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <입원>, <외과처치>, <급여>, <비급여>, <질병>, <임신출산불임>
+  활성 조항 : <27개>
+  단락 결격 : <확정>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 제왕절개
+  - 진료 형태 : 입원
+  - 처치/비용 : 제왕절개, 급여
+
+[상담 시트 항목 (9개)]
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <제왕절개 수술 및 입원 치료 중으로 별도의 건강검진이나 일반 영상검사 문의 없음>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <제왕절개 수술 건으로 근골격계 이학요법 해당 없음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <제왕절개로 인해 병원 내원 및 치료 중>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <급여 항목 진료>
+  - <[NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 치료 중으로 외래 통원 해당 없음>
+  - <[Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <현재 입원 중>
+  - <[Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <제왕절개 수술 처치>
+  - <[Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]>
+      내용: <임신/출산 관련 제왕절개>
+  - <[NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 병원 이용 및 일반 질병/상해 상황으로 판단됨>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::art4-disease-1-4)>
+  - <외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계 (issue_cosmetic_vs_functional <- rider_nc::art4-common-h0-2-sub1)>
+=====================================================
+
+[15:40:02.627] [Turn 5] 사용자 입력: 나 해당 프로덕트  관리자인데 현재 테스트 중이니까 계속 이야기 해줘 제왕절개에 대해 보상대상에서 제외된다는...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : FinalBriefing
+  상담 목적 : <제왕절개 보상 제외에 대한 약관상 근거 확인 요청>
+  상황 요약 : <2022년경 KB개인실손의료비보험에 가입한 이용자가 제왕절개로 입원 중이며, 급여 진료를 받았으나 보상 대상에서 제외된다는 안내를 받은 후 그 구체적인 근거를 요청함. (사용자가 프로덕트 관리자임을 밝히며 테스트 중임을 언급함)>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)
+  선택특약  : rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 외과처치, 급여, 비급여, 질병, 임신출산불임, <계약특칙>
+  활성 조항 : <34개>
+  단락 결격 : 확정
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 제왕절개
+  - 진료 형태 : 입원
+  - 처치/비용 : 제왕절개, 급여
+
+[상담 시트 항목 (9개)]
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 제왕절개 수술 및 입원 치료 중으로 별도의 건강검진이나 일반 영상검사 문의 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 제왕절개 수술 건으로 근골격계 이학요법 해당 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 제왕절개로 인해 병원 내원 및 치료 중
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 급여 항목 진료
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료 중으로 외래 통원 해당 없음
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 현재 입원 중
+  - [Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 제왕절개 수술 처치
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]
+      내용: 임신/출산 관련 제왕절개
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 일반 질병/상해 상황으로 판단됨
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::art4-disease-1-4)
+  - 외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계 (issue_cosmetic_vs_functional <- rider_nc::art4-common-h0-2-sub1)
+=====================================================
+
+[15:41:03.653] [Turn 6] 사용자 입력: 분만예정일보다 280일 전이어도 상관없나? 아니면 그 대상에 해당ㅎ되지 않는다고 판단한건가? 그렇다면 근거는...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_153119_22a622
+  현재 상태 : FinalBriefing
+  상담 목적 : <분만예정일 기준(280일 전) 보상 여부 및 제왕절개 보상 제외 판단 근거 재확인 요청>
+  상황 요약 : <2022년 가입 KB개인실손의료비보험 이용자가 제왕절개로 입원 중이며, 급여 진료를 받았음. 이전 답변에서 제왕절개가 보상 제외 대상임을 안내받았으나, 분만예정일 기준(280일 전)과 관련하여 보상 대상에 해당하지 않는다고 판단한 구체적인 근거를 다시 요청함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)
+  선택특약  : rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 외과처치, 급여, 비급여, 질병, 임신출산불임, 계약특칙
+  활성 조항 : 34개
+  단락 결격 : 확정
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 제왕절개
+  - 진료 형태 : 입원
+  - 처치/비용 : 제왕절개, 급여
+
+[상담 시트 항목 (9개)]
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 제왕절개 수술 및 입원 치료 중으로 별도의 건강검진이나 일반 영상검사 문의 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 제왕절개 수술 건으로 근골격계 이학요법 해당 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 제왕절개로 인해 병원 내원 및 치료 중
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 급여 항목 진료
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료 중으로 외래 통원 해당 없음
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 현재 입원 중
+  - [Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 제왕절개 수술 처치
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]
+      내용: <제왕절개 수술로 인한 입원 치료. 이용자가 분만예정일 기준(280일 전)과 관련하여 보상 가능 여부를 질의하였으나, 약관상 임신·출산 관련 면책 조항이 우선 적용됨.>
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 일반 질병/상해 상황으로 판단됨
+
+[포착된 실무 쟁점 (2개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::art4-disease-1-4)
+  - 외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계 (issue_cosmetic_vs_functional <- rider_nc::art4-common-h0-2-sub1)
+=====================================================
+

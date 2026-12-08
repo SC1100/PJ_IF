@@ -13,6 +13,8 @@
   "effectiveFrom": "__YYYY-MM-DD__",
   "effectiveTo": null,
   "previousVersionId": null,
+  "baseVersionId": null,
+  "generationLabel": "__GENERATION_LABEL__",
   "scopes": [
     {
       "_comment": "필수 기본계약 스코프(isMandatory: true). displayName에는 scopeStructuralInference가 참조할 약관 공식 표기 문구를 포함하십시오.",

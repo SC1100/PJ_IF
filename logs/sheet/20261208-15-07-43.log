@@ -1,0 +1,170 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-08 15:07:43)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261208-15-07-43.log
+  Main Log     : D:\PJ_IF\logs\20261208-15-07-43.log
+================================================================
+
+[15:07:43.718] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_150743_931fff
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:07:56.066] [Turn 1] 사용자 입력: KB개인실손 들었는데 제왕절개(O82)로 5일 입원해서 급여 본인부담금 120만원 나왔어요. 실비 청구 될까...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_150743_931fff
+  현재 상태 : <FactCollection>
+  상담 목적 : <제왕절개 수술 및 입원비의 실손보험 청구 가능 여부 확인>
+  상황 요약 : <제왕절개(O82)로 5일간 입원하여 급여 본인부담금 120만원이 발생한 상황>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Unresolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [질병] 제왕절개(O82)
+  - 진료 형태 : 입원
+  - 처치/비용 : 급여 본인부담금 120만원
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:08:33.426] [Turn 2] 사용자 입력: 언제 가입했는지 정확히 기억이 안 나요. 부모님이 들어주신 거라 증권을 아직 못 봤어요
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_150743_931fff
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 제왕절개 수술 및 입원비의 실손보험 청구 가능 여부 확인
+  상황 요약 : <제왕절개(O82)로 5일간 입원하여 급여 본인부담금 120만원이 발생했으며, 가입 시기는 정확히 알지 못하는 상황>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Ambiguous)>
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <입원>, <외과처치>, <급여>, <질병>, <한도공제연장>, <임신출산불임>
+  활성 조항 : <29개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 제왕절개(O82)
+  - 진료 형태 : 입원
+  - 처치/비용 : 급여 본인부담금 120만원
+
+[상담 시트 항목 (9개)]
+  - <[Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <제왕절개로 인해 5일간 입원함>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <제왕절개(O82) 진단 및 치료>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <급여 본인부담금 120만원 발생>
+  - <[NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 치료로 확인됨>
+  - <[Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <제왕절개 수술 시행>
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <수술 및 입원 위주 진료로 별도 검사 언급 없음>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <제왕절개는 산정특례 중증질환에 해당하지 않는 일반 질환임>
+  - <[Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]>
+      내용: <질병코드 O82(제왕절개분만) 확인>
+  - <[NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 병원 이용 및 본인부담금 발생으로 확인됨>
+
+[포착된 실무 쟁점 (1개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+=====================================================
+
+[15:09:11.345] [Turn 3] 사용자 입력: 분만 예정일은 최근이었고, 부모님이 예전에 들어주셔서 임신 전부터 가입되어 있었어요. 정확한 가입 날짜는 증...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_150743_931fff
+  현재 상태 : ActiveExploration
+  상담 목적 : 제왕절개 수술 및 입원비의 실손보험 청구 가능 여부 확인
+  상황 요약 : <제왕절개(O82)로 5일간 입원하여 급여 본인부담금 120만원이 발생함. 가입 시기는 정확히 모르나 임신 전부터 가입되어 있었음을 확인했으며, 분만 예정일은 최근임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Ambiguous)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 외과처치, 급여, 질병, 한도공제연장, 임신출산불임, <비중증>
+  활성 조항 : 29개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 제왕절개(O82)
+  - 진료 형태 : 입원
+  - 처치/비용 : 급여 본인부담금 120만원
+
+[상담 시트 항목 (9개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 제왕절개로 인해 5일간 입원함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 제왕절개(O82) 진단 및 치료
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 급여 본인부담금 120만원 발생
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료로 확인됨
+  - [Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 제왕절개 수술 시행
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 수술 및 입원 위주 진료로 별도 검사 언급 없음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 제왕절개는 산정특례 중증질환에 해당하지 않는 일반 질환임
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]
+      내용: <질병코드 O82(제왕절개분만) 확인. 분만 예정일 기준 280일 이전 가입 여부를 판단하기 위해 가입 시기를 확인했으나, 정확한 날짜는 모르며 '임신 전부터 가입되어 있었다'고 진술함.>
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 본인부담금 발생으로 확인됨
+
+[포착된 실무 쟁점 (1개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+
+[15:09:54.555] [Turn 4] 사용자 입력: 특약은 증권을 안 봐서 잘 모르겠지만 이번 120만원은 전액 급여 본인부담금이에요. 비급여는 청구하지 않을 ...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_150743_931fff
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 제왕절개 수술 및 입원비의 실손보험 청구 가능 여부 확인
+  상황 요약 : <제왕절개(O82)로 5일간 입원하여 급여 본인부담금 120만원이 발생함. 임신 전부터 가입되어 있었으며, 비급여 항목은 청구하지 않을 예정임. 특약 가입 여부는 현재 알지 못함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Ambiguous)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Unknown>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 외과처치, 급여, 질병, 한도공제연장, 임신출산불임, 비중증, <계약특칙>, <비급여>
+  활성 조항 : <36개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 제왕절개(O82)
+  - 진료 형태 : 입원
+  - 처치/비용 : 급여 본인부담금 120만원
+
+[상담 시트 항목 (10개)]
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 제왕절개로 인해 5일간 입원함
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 제왕절개(O82) 진단 및 치료
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: <급여 본인부담금 120만원 발생. 비급여 항목은 청구하지 않겠다고 명시함.>
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 치료로 확인됨
+  - [Filled] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 제왕절개 수술 시행
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 수술 및 입원 위주 진료로 별도 검사 언급 없음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 제왕절개는 산정특례 중증질환에 해당하지 않는 일반 질환임
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]
+      내용: 질병코드 O82(제왕절개분만) 확인. 분만 예정일 기준 280일 이전 가입 여부를 판단하기 위해 가입 시기를 확인했으나, 정확한 날짜는 모르며 '임신 전부터 가입되어 있었다'고 진술함.
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 본인부담금 발생으로 확인됨
+  - <[Unknown] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+      내용: <비급여 특약 가입 여부는 증권을 확인하지 못해 알 수 없음. 다만, 이용자가 이번 청구 건에 대해 비급여 항목은 제외하고 '전액 급여 본인부담금'만 청구하겠다고 명시함.>
+
+[포착된 실무 쟁점 (1개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)
+=====================================================
+
+================================================================
+[15:10:43.318] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

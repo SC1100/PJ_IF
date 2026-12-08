@@ -10,3 +10,7 @@ D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFac.93291
 D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.dll
 D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\refint\InterFacer.Infrastructure.dll
 D:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\ref\InterFacer.Infrastructure.dll
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Release\net8.0\InterFacer.Infrastructure.pdb
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\bin\Release\net8.0\InterFacer.Core.pdb
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.sourcelink.json
+d:\PJ_IF\runtime\src\InterFacer.Infrastructure\obj\Release\net8.0\InterFacer.Infrastructure.pdb

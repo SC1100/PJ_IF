@@ -152,6 +152,9 @@ public sealed class CollectedFactSheet
     [JsonPropertyName("positiveFactTags")]
     public List<string> PositiveFactTags { get; set; } = new();
 
+    [JsonPropertyName("subscriptionDateAsked")]
+    public bool SubscriptionDateAsked { get; set; }
+
     [JsonPropertyName("isComplete")]
     public bool IsComplete { get; set; }
 

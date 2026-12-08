@@ -56,6 +56,21 @@ public sealed class RawPolicySourceDocument
     [JsonPropertyName("previousVersionId")]
     public string? PreviousVersionId { get; set; }
 
+    /// <summary>
+    /// Flat Anchor + Delta 참조 기준 버전 ID.
+    /// null이면 본인이 세대 Anchor Base(전체 clauses.json 저장), 값이 있으면 해당 Anchor 대비 delta_clauses.json만 저장.
+    /// </summary>
+    [JsonPropertyName("baseVersionId")]
+    public string? BaseVersionId { get; set; }
+
+    /// <summary>세대 구분 레이블 (예: "4세대", "5세대")</summary>
+    [JsonPropertyName("generationLabel")]
+    public string? GenerationLabel { get; set; }
+
+    /// <summary>세대 교체 등 명시적 개정 경계 요약(선택). 자동 산출 Diff와 병합된다.</summary>
+    [JsonPropertyName("versionDiffSummaries")]
+    public List<VersionDiffEntry>? VersionDiffSummaries { get; set; }
+
     [JsonPropertyName("scopes")]
     public List<PolicyScopeDefinition> Scopes { get; set; } = new();
 

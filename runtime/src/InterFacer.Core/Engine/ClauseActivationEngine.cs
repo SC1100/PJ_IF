@@ -258,7 +258,8 @@ public sealed class ClauseActivationEngine
 
         if (nonConfirmedRiderScopes.Count > 0)
         {
-            var remainingEligibleRiderTags = contract.Manifest.Scopes
+            var activeVersionScopes = contract.GetActiveScopesForVersion(version.VersionInfo.VersionId);
+            var remainingEligibleRiderTags = activeVersionScopes
                 .Where(s => !s.IsMandatory &&
                             !nonConfirmedRiderScopes.Contains(s.ScopeId) &&
                             !suppressedScopeViolations.ContainsKey(s.ScopeId))
@@ -266,7 +267,7 @@ public sealed class ClauseActivationEngine
                 .SelectMany(p => p.ReopenWhenDirectTagIn)
                 .ToHashSet(StringComparer.Ordinal);
 
-            var uncoveredNotSubscribedTags = contract.Manifest.Scopes
+            var uncoveredNotSubscribedTags = activeVersionScopes
                 .Where(s => nonConfirmedRiderScopes.Contains(s.ScopeId))
                 .SelectMany(s => s.Prerequisites)
                 .SelectMany(p => p.ReopenWhenDirectTagIn)
@@ -275,7 +276,7 @@ public sealed class ClauseActivationEngine
 
             if (uncoveredNotSubscribedTags.Count > 0)
             {
-                var mandatoryScopeIds = contract.Manifest.Scopes
+                var mandatoryScopeIds = activeVersionScopes
                     .Where(s => s.IsMandatory)
                     .Select(s => s.ScopeId)
                     .ToHashSet(StringComparer.Ordinal);

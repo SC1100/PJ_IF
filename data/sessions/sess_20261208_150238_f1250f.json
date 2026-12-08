@@ -1,0 +1,352 @@
+{
+  "sessionId": "sess_20261208_150238_f1250f",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-08T15:02:38.8526784+09:00",
+  "updatedAt": "2026-12-08T15:04:55.4251651+09:00",
+  "userGoal": "제왕절개 수술 및 입원비의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "제왕절개(O82)로 5일간 입원하여 급여 본인부담금 120만원이 발생함. 가입 시기는 정확히 모르나 임신 전부터 보험을 유지해온 상태이며, 이번 청구 건에 비급여 비용은 포함되지 않음.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Ambiguous",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unknown",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "제왕절개(O82)",
+    "causeAxis": "질병",
+    "visitType": "입원",
+    "treatmentsAndCost": "급여 본인부담금 120만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "입원",
+      "질병",
+      "급여",
+      "임신출산불임"
+    ],
+    "subscriptionDateAsked": true,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "입원",
+    "외과처치",
+    "급여",
+    "질병",
+    "한도공제연장",
+    "임신출산불임",
+    "계약특칙",
+    "비급여"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-cost-terms",
+    "base::att1-admission",
+    "rider_non_severe::art2-mri",
+    "rider_non_severe::art2-severe-disease",
+    "base::art3-disease-1",
+    "base::art3-disease-10",
+    "base::art3-disease-3to5",
+    "rider_non_severe::art3-disease-2to4",
+    "base::art3-disease-2",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-3to5",
+    "base::art3-disease-9",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-disease-6",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art5",
+    "base::art4-disease-2-2",
+    "rider_non_severe::art4-common-4-na",
+    "rider_non_severe::art4-common-4-ra",
+    "base::art4-disease-2-3",
+    "rider_non_severe::art4-disease-2-2",
+    "rider_non_severe::art4-disease-2-3",
+    "rider_non_severe::art4-common-4-da",
+    "base::art4-disease-1-1",
+    "base::art4-disease-1-2",
+    "base::art4-disease-1-4",
+    "base::art4bis"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "base::art4-disease-1-4",
+        "rider_non_severe::art2-cost-terms"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개로 인해 5일간 입원함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-10",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "base::art3-disease-2",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-6"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개(O82) 진단 및 치료. 분만예정일로부터 280일 이전에 보험에 가입되어 있었음이 확인됨.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "base::art4-disease-2-3",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2",
+        "base::art3-disease-2",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-6",
+        "base::art4-disease-1-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 본인부담금 120만원 발생. 비급여 비용은 청구하지 않겠다고 명시함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료로 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개 수술 시행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-3to5",
+        "rider_non_severe::art3-mri-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술 및 입원 위주 진료로 별도 검사 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "임신/출산 관련 일반 질환으로 산정특례 중증질환에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-2-2",
+        "base::art4-disease-2-3",
+        "rider_non_severe::art4-common-4-na",
+        "rider_non_severe::art4-common-4-ra",
+        "rider_severe::art4-common-4-na",
+        "rider_severe::art4-common-4-ra",
+        "rider_non_severe::art4-disease-2-2",
+        "rider_non_severe::art4-disease-2-3",
+        "rider_severe::art4-disease-2-2",
+        "rider_severe::art4-disease-2-3",
+        "rider_non_severe::art4-common-4-da"
+      ],
+      "status": "Filled",
+      "recordedContent": "질병코드 O82(제왕절개분만) 확인",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_non_severe::art4-disease-2-3"
+      ],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-4",
+        "base::art4-disease-1-1",
+        "base::art4-disease-1-2",
+        "base::art4-disease-1-3"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 이용 및 본인 결제로 파악됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "base::art4bis"
+      ],
+      "status": "Unknown",
+      "recordedContent": "비급여 특약 가입 여부는 증권 미확인으로 알 수 없음. 다만, 이번 청구는 급여 본인부담금으로만 한정함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 들었는데 제왕절개(O82)로 5일 입원해서 급여 본인부담금 120만원 나왔어요. 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:02:58.7633976+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "상세히 말씀해 주셔서 감사합니다. 판매 시기에 따라 보장 기준이 달라질 수 있어, 혹시 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:02:58.7633976+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "언제 가입했는지 정확히 기억이 안 나요. 부모님이 들어주신 거라 증권을 아직 못 봤어요",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:03:34.0318797+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "가입 시기를 정확히 모르셔도 괜찮습니다. 증권을 확인하시기 전이라도 보장 가능성을 판단할 수 있는 중요한 기준이 하나 있어 여쭤보겠습니다.\n\n혹시 임신 전부터 보험에 가입되어 있으셨나요? 정확한 날짜는 모르시더라도, '임신하시기 훨씬 전부터 유지해온 보험'인지 아니면 '임신 중에 가입하신 보험'인지 알려주시면 정확한 안내가 가능합니다.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_non_severe::art4-disease-2-3"
+      ],
+      "timestamp": "2026-12-08T15:03:34.0318797+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "네, 부모님이 예전에 들어주신 거라 임신하기 전부터 가입되어 있었어요. 임신은 몇 달 전에 확인했고 분만예정일은 최근이었어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:04:10.431402+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "임신 전부터 보험을 유지하고 계셨군요. 덕분에 보장 가능성을 판단하는 중요한 기준이 확인되었습니다.\n\n마지막으로 한 가지만 더 여쭤볼게요. 혹시 가입하신 보험에 '비급여' 항목(영수증상 비급여 칸에 적히는 비용)까지 보장받는 특별약관이 함께 포함되어 있는지 알고 계신가요? 잘 모르셔도 괜찮으니 편하게 말씀해 주세요.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3"
+      ],
+      "timestamp": "2026-12-08T15:04:10.431402+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "특약이 들어가 있는지는 증권을 안 봐서 잘 모르겠어요. 그런데 이번에 청구하려는 120만원은 전액 급여 본인부담금이고 비급여는 청구하지 않을 거예요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:04:55.425151+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 제왕절개 수술 및 입원비(급여 본인부담금 120만원)는 **약관상 보상 대상에 포함됩니다.**\n\n보통 실손보험 약관 [제4조(보상하지 않는 사항)]에서는 임신, 출산, 산후기로 인한 의료비를 보상하지 않는다고 정하고 있습니다. 하지만 **'보험 가입일이 분만예정일로부터 280일 이전'인 경우에는 예외적으로 급여 본인부담금에 대해 보상**한다는 단서 조항이 있습니다.\n\n고객님의 경우, 임신 전부터 이미 보험을 유지하고 계셨으므로 이 예외 조건(분만예정일 280일 전 가입)을 충족합니다. 따라서 약관 [제3조(보장종목별 보상내용)]에 따라 본인이 실제로 부담하신 급여 의료비의 80%를 보상받으실 수 있습니다.\n\n### [추가 확인이 필요한 사항]\n\n**1. 가입 시기 및 약관 버전 확인**\n현재 가입하신 정확한 시기를 알 수 없어 최신 약관(5세대) 기준으로 안내해 드렸습니다. 다만, 가입 시기에 따라 보상 비율(예: 80% 또는 90% 등)이나 공제 금액에 차이가 있을 수 있습니다. 정확한 보상 금액은 보험증권상의 가입일을 확인하시거나 KB손해보험 앱을 통해 확인하시길 권장합니다.\n\n**2. 비급여 특약 가입 여부**\n이번에는 급여 비용만 청구하신다고 하셨으므로 문제가 없으나, 향후 비급여 비용을 청구하시게 될 경우에는 '비중증 비급여 특별약관' 등의 특약 가입 여부에 따라 보상 가능 여부가 달라집니다. (임신·출산 관련 비급여 의료비는 약관 [특별약관2 제4조]에 따라 원칙적으로 보상에서 제외됩니다.)\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사 시에는 '실질적인 입원 치료의 필요성'을 확인합니다. 제왕절개 수술 후 회복을 위해 의사의 관찰과 관리가 필요했다는 점이 객관적으로 증명되어야 합니다.\n\n**청구 전 준비하시면 좋은 서류:**\n- **진단서 또는 입퇴원확인서**: 질병코드(O82)와 정확한 입원 기간이 명시되어야 합니다.\n- **진료비 계산서·영수증**: 급여 본인부담금이 명확히 구분된 영수증이 필요합니다.\n- **진료비 세부산정내역서**: 구체적으로 어떤 처치와 약제가 사용되었는지 확인하는 용도로 사용됩니다.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3",
+        "base::art3-disease-1"
+      ],
+      "timestamp": "2026-12-08T15:04:55.425151+09:00"
+    }
+  ]
+}

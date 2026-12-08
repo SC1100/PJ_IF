@@ -1,0 +1,10 @@
+d:\PJ_IF\runtime\dist\InterFacer.Cli.exe
+d:\PJ_IF\runtime\dist\appsettings.json
+d:\PJ_IF\runtime\dist\InterFacer.Cli.dll
+d:\PJ_IF\runtime\dist\InterFacer.Cli.deps.json
+d:\PJ_IF\runtime\dist\InterFacer.Cli.runtimeconfig.json
+d:\PJ_IF\runtime\dist\InterFacer.Cli.pdb
+d:\PJ_IF\runtime\dist\InterFacer.Core.dll
+d:\PJ_IF\runtime\dist\InterFacer.Infrastructure.dll
+d:\PJ_IF\runtime\dist\InterFacer.Core.pdb
+d:\PJ_IF\runtime\dist\InterFacer.Infrastructure.pdb

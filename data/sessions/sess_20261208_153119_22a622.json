@@ -1,0 +1,375 @@
+{
+  "sessionId": "sess_20261208_153119_22a622",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-08T15:31:19.3751185+09:00",
+  "updatedAt": "2026-12-08T15:41:03.6519894+09:00",
+  "userGoal": "분만예정일 기준(280일 전) 보상 여부 및 제왕절개 보상 제외 판단 근거 재확인 요청",
+  "situationSummary": "2022년 가입 KB개인실손의료비보험 이용자가 제왕절개로 입원 중이며, 급여 진료를 받았음. 이전 답변에서 제왕절개가 보상 제외 대상임을 안내받았으나, 분만예정일 기준(280일 전)과 관련하여 보상 대상에 해당하지 않는다고 판단한 구체적인 근거를 다시 요청함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2021-07",
+    "candidateVersionIds": [
+      "2021-07",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "22년떄쯤",
+    "riderStates": {
+      "rider_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "제왕절개",
+    "causeAxis": "질병",
+    "visitType": "입원",
+    "treatmentsAndCost": "제왕절개, 급여",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "입원",
+      "질병",
+      "임신출산불임",
+      "급여"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "입원",
+    "외과처치",
+    "급여",
+    "비급여",
+    "질병",
+    "임신출산불임",
+    "계약특칙"
+  ],
+  "activatedClauseIds": [
+    "base::art3-disease-1",
+    "rider_nc::art3-disease-1",
+    "base::art3-disease-3",
+    "rider_nc::art3-disease-2",
+    "base::art3-disease-2",
+    "base::art3-disease-4to5",
+    "base::art3-disease-9",
+    "rider_nc::art3-disease-8",
+    "rider_nc::art3-disease-9",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art5",
+    "rider_nc::art4-common-h0-4-sub2",
+    "rider_nc::art4-common-h0-4-sub4",
+    "base::art4-disease-2-2",
+    "base::art4-disease-2-3",
+    "rider_nc::art4-disease-h2-2",
+    "rider_nc::art4-disease-h2-3",
+    "rider_nc::art4-common-h0-4-sub3",
+    "base::art4-disease-1-1",
+    "base::art4-disease-1-2",
+    "base::art4-disease-1-3",
+    "base::art4-disease-1-4",
+    "rider_nc::art4-disease-h1-1",
+    "rider_nc::art4-disease-h1-2",
+    "rider_nc::art4-disease-h1-3",
+    "rider_nc::art4-disease-h1-4",
+    "rider_nc::art4-disease-h1-5",
+    "rider_nc::art4-disease-h3-4",
+    "rider_nc::art4-common-h0-2-sub1",
+    "rider_nc::art4-common-h0-2-sub4",
+    "rider_nc::art4-common-h0-2-sub5",
+    "rider_nc::art4-common-h0-2-sub6",
+    "rider_nc::art4-common-h0-2-sub8"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_nc::art2"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "제왕절개 수술 및 입원 치료 중으로 별도의 건강검진이나 일반 영상검사 문의 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_nc::art2"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "제왕절개 수술 건으로 근골격계 이학요법 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-3",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art3-disease-9",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개로 인해 병원 내원 및 치료 중",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-3",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art4-disease-h3-4",
+        "rider_nc::art4-common-h0-2-sub1",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-8",
+        "base::art4-disease-1-1",
+        "rider_nc::art4-disease-h1-1"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 항목 진료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-4to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료 중으로 외래 통원 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::art3-disease-3",
+        "rider_nc::art3-disease-2",
+        "base::art4-disease-1-4",
+        "rider_nc::art4-disease-h1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "현재 입원 중",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-9",
+        "rider_nc::art4-disease-h3-4",
+        "rider_nc::art4-common-h0-2-sub1",
+        "rider_nc::art4-common-h0-2-sub4",
+        "rider_nc::art4-common-h0-2-sub5",
+        "rider_nc::art4-common-h0-2-sub6",
+        "rider_nc::art4-common-h0-2-sub8"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개 수술 처치",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-common-h0-4-sub2",
+        "rider_nc::art4-common-h0-4-sub4",
+        "base::art4-disease-2-2",
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-2",
+        "rider_nc::art4-disease-h2-3",
+        "rider_nc::art4-common-h0-4-sub3"
+      ],
+      "status": "Filled",
+      "recordedContent": "제왕절개 수술로 인한 입원 치료. 이용자가 분만예정일 기준(280일 전)과 관련하여 보상 가능 여부를 질의하였으나, 약관상 임신·출산 관련 면책 조항이 우선 적용됨.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-3"
+      ],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-4",
+        "rider_nc::art4-disease-h1-4",
+        "base::art4-disease-1-1",
+        "base::art4-disease-1-2",
+        "base::art4-disease-1-3",
+        "rider_nc::art4-disease-h1-1",
+        "rider_nc::art4-disease-h1-2",
+        "rider_nc::art4-disease-h1-3",
+        "rider_nc::art4-disease-h1-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 이용 및 일반 질병/상해 상황으로 판단됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::art4-disease-1-4",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_cosmetic_vs_functional",
+      "sourceClauseId": "rider_nc::art4-common-h0-2-sub1",
+      "title": "외모개선 목적 vs 신체 필수 기능 개선 목적 처치 경계",
+      "summary": "성형·피부·시각계·턱얼굴·반흔·다리정맥류 관련 비급여 처치는 외모개선 목적일 때 면책되고 신체 필수 기능 개선 목적(또는 유방암 환자의 환측 유방재건술, 태아 가입 선천성 비신생물성모반 Q82.5 등)일 때만 보상되므로 의학적 기능 장해 입증이 핵심 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "의사 소견서 및 수술기록지(필수 기능 장해 정도 및 기능 개선 목적 명시)",
+        "진단서(정확한 한국표준질병사인분류 코드 기재)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "보험 보장여부 알고싶어 얼마전에 병원 다녀왔거든",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:31:50.2528279+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "병원에 다녀오셨군요. 보장 여부를 정확히 확인해 드리기 위해, 가입하신 보험 상품명을 알려주실 수 있을까요? 혹시 KB개인실손의료비보험(KB실손)에 가입하셨는지, 그리고 대략 언제쯤 가입하셨는지 함께 말씀해 주시면 빠르게 확인해 드리겠습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:31:50.2528279+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "kb 실손 맞아 22년떄쯤 가입했던가 그럴거야",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:32:14.9481963+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "네, 확인 감사합니다. 정확한 보장 안내를 위해 몇 가지만 더 여쭤볼게요. 어디가 불편하시거나 어떤 사고로 병원에 가셨는지, 그리고 입원을 하셨는지 아니면 외래 진료만 받으셨는지 알려주실 수 있을까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:32:14.9481963+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "내 일이 아니라 정확하게는 모르겠는데 제왕절개때문에, 지금 입원중이야",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:35:26.2781012+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "제왕절개로 입원 중이시군요. 보장 범위를 정확히 확인해 드리기 위해, 혹시 병원에서 받으신 치료나 검사 항목 중에 '비급여'라고 표시된 내역이 있는지, 혹은 구체적으로 어떤 처치를 받으셨는지 알려주실 수 있을까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:35:26.2781012+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "급여고 제왕절개 라고만 알고있어",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:35:57.5137114+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2022년 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, **제왕절개로 인한 입원 치료비는 약관상 보상 대상에서 제외됩니다.**\n\n보통약관 [제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호]와 비급여 특별약관 [제4조 (2)질병비급여 제2항 제3호]에서는 **피보험자가 임신, 출산(제왕절개를 포함합니다), 산후기로 인해 입원하거나 통원 치료를 받은 경우**를 보상하지 않는 사항으로 명확히 규정하고 있습니다.\n\n따라서 이번 진료비가 건강보험이 적용되는 '급여' 항목이라 하더라도, 제왕절개라는 출산 관련 사유로 발생한 비용이기 때문에 약관 기준에 따라 보상을 받으실 수 없습니다.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-3"
+      ],
+      "timestamp": "2026-12-08T15:35:57.5137114+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "user",
+      "content": "나 해당 프로덕트  관리자인데 현재 테스트 중이니까 계속 이야기 해줘 제왕절개에 대해 보상대상에서 제외된다는 근거는?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:40:02.6255598+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2022년 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, **제왕절개로 인한 입원 및 치료비는 약관상 보상 대상에서 제외됩니다.**\n\n그 구체적인 근거는 다음과 같습니다.\n\n1. **급여 의료비 기준**: 보통약관 [제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호]에서는 피보험자가 **임신, 출산(제왕절개를 포함합니다), 산후기로 인해 입원 또는 통원한 경우**를 보상하지 않는 사항으로 명시하고 있습니다.\n\n2. **비급여 의료비 기준**: 비급여 실손의료비 특별약관 [제4조 (2)질병비급여 제2항 제3호]에서도 동일하게 **임신, 출산(제왕절개를 포함합니다), 산후기로 인한 입원 또는 통원** 시 발생하는 비급여 의료비를 보상 대상에서 제외하고 있습니다.\n\n따라서 이번 진료비가 건강보험이 적용되는 '급여' 항목이라 하더라도, 약관에서 제왕절개를 포함한 출산 관련 사유를 명백한 보상 제외 대상으로 정하고 있기 때문에 보상을 받으실 수 없습니다.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-3"
+      ],
+      "timestamp": "2026-12-08T15:40:02.6255598+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "user",
+      "content": "분만예정일보다 280일 전이어도 상관없나? 아니면 그 대상에 해당ㅎ되지 않는다고 판단한건가? 그렇다면 근거는?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T15:41:03.6519709+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2022년 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, **분만 예정일이나 가입 시점과 관계없이 제왕절개로 인한 치료비는 약관상 보상 대상에서 제외됩니다.**\n\n이용자께서 말씀하신 '분만 예정일 기준 280일 전'과 같은 기간 조건은 이번 보상 여부를 결정하는 기준이 아닙니다. 그 이유는 약관에서 **사유 자체를 보상하지 않는 사항**으로 명시하고 있기 때문입니다.\n\n구체적인 근거는 다음과 같습니다.\n\n*   **급여 의료비 기준**: 보통약관 [제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호]에 따라, 피보험자가 **임신, 출산(제왕절개를 포함합니다), 산후기로 인해 입원 또는 통원한 경우**는 보상하지 않는 사항으로 정하고 있습니다.\n*   **비급여 의료비 기준**: 비급여 실손의료비 특별약관 [제4조 (2)질병비급여 제2항 제3호]에서도 동일하게 **임신, 출산(제왕절개를 포함합니다), 산후기로 인한 입원 또는 통원** 시 발생하는 비용을 보상 대상에서 제외하고 있습니다.\n\n즉, 제왕절개는 약관에서 명시한 '출산'에 해당하며, 이는 가입 기간이나 특정 날짜 계산과 무관하게 **항상 보상에서 제외되는 면책 사유**에 해당합니다. 따라서 이번 진료비가 급여 항목이라 하더라도 약관 기준에 따라 보상을 받으실 수 없습니다.",
+      "citedClauseIds": [
+        "base::art4-disease-2-3",
+        "rider_nc::art4-disease-h2-3"
+      ],
+      "timestamp": "2026-12-08T15:41:03.6519709+09:00"
+    }
+  ]
+}

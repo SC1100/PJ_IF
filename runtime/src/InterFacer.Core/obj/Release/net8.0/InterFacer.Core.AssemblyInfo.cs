@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InterFacer.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3dc5ad0d84fcf5dbcf1278b64ef752c6a29c7eb2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9d28c6d3bca5ed2b70263732ed6de759be60bd29")]
 [assembly: System.Reflection.AssemblyProductAttribute("InterFacer.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InterFacer.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -898,3 +898,55 @@
 - `kb_personal_silson` 재컴파일: `ExitCode: 0` (`SlotFocusRules` PASS, `FactCollectionSchema` PASS, 골든 **`20/20 (100%)`**).
 - `insurance_mini_silson` 재컴파일: `ExitCode: 0` (`SlotFocusRules` PASS, `FactCollectionSchema` PASS, 골든 **`10/10 (100%)`**).
 - 스켈레톤 JSON 파싱: **`11/11` 유효**, `InterFacer.Core.Tests`: **`50/50 PASS`**.
+
+
+
+---
+
+## 2026-12-08 — 다중 판매기간·세대 통합 (`Flat Anchor + Delta` · 버전별 `scopeIds` 격리 · Phase 1 가입시기 선제 수집 · 결정론적 버전 Diff 가드레일) 구현 및 Round 4 블라인드 검증 완료
+
+### 작업 배경 및 아키텍처 결정
+- 같은 보험 상품(`kb_insurer::kb_personal_silson`)에 여러 판매기간·세대 약관을 통합하기 위해, 체이닝 오차가 없는 **Star형 Flat Anchor + Delta (`A→B`, `A→C`)** 저장 구조와 **세대별 독립 Anchor + 버전별 유효 `scopeIds` 격리** 구조를 채택.
+- 사전 원문 분석으로 `20210701`~`20260101`은 4세대 동세대(단일 `비급여 실손의료비 특별약관`, 183개 규범 조항 중 176개 동일 / 7개만 수정), `20260520`은 5세대(`특별약관1 중증` / `특별약관2 비중증` 분리 및 임신·출산 급여 조건부 편입)임을 확인.
+
+### 주요 구현 내역
+1. **컴파일러 다중 버전 · Flat Anchor + Delta 엔진 (`compiler/src/InterFacer.Normalizer/`)**:
+   - [PolicyVersionDiffGenerator.cs](../compiler/src/InterFacer.Normalizer/Pipeline/PolicyVersionDiffGenerator.cs) 신설: 단일 Anchor 대비 `delta_clauses.json`(`added` / `modified` / `removed`) 산출, 1단계 `ApplyDelta` 복원, 직전 버전 대비 `diffFromPrevious` 자동 생성.
+   - [RawSourceModels.cs](../compiler/src/InterFacer.Normalizer/Models/RawSourceModels.cs), [PolicyPackageModels.cs](../compiler/src/InterFacer.Normalizer/Models/PolicyPackageModels.cs), [PolicyNormalizationPipeline.cs](../compiler/src/InterFacer.Normalizer/Pipeline/PolicyNormalizationPipeline.cs), [Program.cs](../compiler/src/InterFacer.Normalizer/Program.cs): `baseVersionId`, `generationLabel`, `scopeIds` 메타 플래그 및 CLI 오버라이드(`--source`, `--effective-from`, `--effective-to`, `--base-version`, `--generation`, `--skip-golden`) 추가; 기존 `product_manifest.json` 병합 및 직전 버전 `effectiveTo` 자동 마감(`D-1`).
+   - [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): Flat Delta Round-Trip 원문 100% 일치, 체이닝 금지, 판매기간 겹침·역전, 다중 버전 `active_menu.json` 합집합 불용 태그 검증 추가.
+2. **런타임 Overlay 로더 · 버전별 스코프 격리 · Phase 1 가입시기 수집 · 결정론적 Diff 가드레일 (`runtime/src/`, `data/prompts/`)**:
+   - [JsonPolicyRepository.cs](../runtime/src/InterFacer.Infrastructure/Storage/Json/JsonPolicyRepository.cs): 2-Pass 로더(1차 Anchor `clauses.json` → 2차 Flat `delta_clauses.json` 1단계 합성, 체이닝 차단).
+   - [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [ContractCatalogMatcher.cs](../runtime/src/InterFacer.Core/Engine/ContractCatalogMatcher.cs), [ClauseActivationEngine.cs](../runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs), [VersionAndRiderScanner.cs](../runtime/src/InterFacer.Core/Engine/VersionAndRiderScanner.cs): `GetActiveScopesForVersion()` / `SyncRiderStatesForVersion()`로 세대별 선택특약 완전 격리(`base::art4bis` 보호 포함) 및 `Ambiguous` 상태 Diff 스캔 지원.
+   - [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs), [stage0_context_gathering.md](../data/prompts/stage0_context_gathering.md), [stage1_fact_collection.md](../data/prompts/stage1_fact_collection.md), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md): 다중 버전 상품 Phase 1 가입시기 1회 선제 질문, 2자리 연도(`"26년 2월"`) 해석, Stage 0 가입시기 단서 즉시 이관.
+   - [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs) & [ResponseGuardrail.cs](../runtime/src/InterFacer.Core/Engine/ResponseGuardrail.cs): `Ambiguous` + Diff 경계 시 면책 모드 변화 최우선 `[CROSS_VERSION_DIFF_WARNING]`(Recency 배치) + C# 가드레일 `[가입시기(판매기간)별 약관 원문 차이 주의]` 이전 버전 원문 결정론적 비파괴 병기.
+3. **실제 3버전 `kb_personal_silson` 통합 컴파일 (`data/policies/kb_insurer/kb_personal_silson/`)**:
+   - `2021-07` (4세대 Anchor, `clauses.json` 213.9 KB / 183조항) + `2026-01` (4세대 Flat Delta, `delta_clauses.json` **21.2 KB — 90.1% 절감**, 수정 7조항 / 183조항 100% 복원) + `2026-05` (5세대 Anchor, `clauses.json` 419.1 KB / 349조항, 골든 **`20/20 PASS`**).
+   - 4세대 표기 보강: [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json) (`턱얼굴(안면)교정술`, `반흔(흉터)제거술`), [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json) (`진료상의 경제성이 불분명`).
+
+### 검증 결과
+- **빌드 & 단위 테스트**: `dotnet build InterFacer.sln` 경고 0·오류 0 / `InterFacer.Core.Tests` **`54 / 54 PASS (100%)`** ([MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 4종 신규 회귀 테스트 포함) / `runtime/dist/InterFacer.Cli.exe` 재배포 완료.
+- **Round 4 Fresh Swarm 블라인드 검증 (`5 / 5 PASS`)**: [round4_multiversion_report.md](../testing/round4_multiversion_report.md) 및 `logs/testing log/v3_multiversion/` 아카이브 완료 (`mv-same-21` 4세대 Anchor, `mv-same-26` 4세대 Flat Delta 개정 단서 적중, `mv-gen-4th` 4세대 임신·출산 제외, `mv-gen-5th` 5세대 280일 단서 보상, `mv-gen-unk-v4` 가입시기 모름 경계일 양쪽 분기 및 이전 버전 원문 병기).
+
+### 추가 보완 (2026-12-08) — 컴파일러 중간 버전 삽입·리포트 경로 자동 분리 · 시동 프롬프트 동기화 및 `2025-04` 실전 검증
+- **컴파일러 코드 보강**:
+  - [PolicyNormalizationPipeline.cs](../compiler/src/InterFacer.Normalizer/Pipeline/PolicyNormalizationPipeline.cs): 이미 등록된 버전 사이에 중간 판매기간 버전을 나중에 삽입할 때 앞 버전 `effectiveTo` 자동 단축(`nextFrom - 1일`) 및 전체 `previousVersionId` 체인 날짜순 자동 정합화 구현.
+  - [Program.cs](../compiler/src/InterFacer.Normalizer/Program.cs): `--report` 옵션 추가 및 `--source`로 타 버전 컴파일 시 `versions/<versionId>/validation_report.json`으로 자동 분리 저장(타 버전 리포트 덮어쓰기 방지).
+- **시동 지시서 · 가이드 · 스켈레톤 동기화**:
+  - [COMPILE_PROMPT.md](../compiler/COMPILE_PROMPT.md): Step 2에 기존 `product_manifest.json` 선조회 → 동세대(Flat Delta) vs 세대 교체(신규 Anchor) 판별 브리핑 추가, Step 3에 동세대 버전의 Anchor `clauseId` · `scopeId` · 분할 단위 1:1 정렬 절대 규칙 명문화.
+  - [AUTHORING_GUIDE.md](../compiler/examples/AUTHORING_GUIDE.md), [source.skeleton.json](../compiler/examples/_skeletons/source.skeleton.json): `baseVersionId`, `generationLabel`, Flat Delta 정렬 규약 반영.
+- **`20250401_KB개인실손의료비보험 약관.pdf` (`2025-04`) 중간 동세대 삽입 실전 검증**:
+  - `effectiveTo: null`, `previousVersionId: null`, `baseVersionId: "2021-07"`로 컴파일 → `ExitCode: 0`, `versions/2025-04/delta_clauses.json` (**12.7 KB — 94.3% 절감**, 수정 5조항, 188/188 Round-Trip 100% 복원 PASS).
+  - 4개 버전 스케줄 자동 정합 확인: `2021-07[2021-07-01~2025-03-31]` → `2025-04[2025-04-01~2025-12-31]` → `2026-01[2026-01-01~2026-05-19]`(직전 `2025-04` 대비 `DiffFromPrevious` 2건) → `2026-05[2026-05-20~현재]`.
+  - 4개 버전 독립 `validation_report.json` 분리 저장 확인 및 `InterFacer.Core.Tests` **`55 / 55 PASS`**.
+
+- **Round 5 (`v4`) Fresh Swarm 블라인드 검증 (`6 / 6 핵심 결론 일치`) 및 시동 프롬프트 3분기 고도화**:
+  - [COMPILE_PROMPT.md](../compiler/COMPILE_PROMPT.md): Step 2를 **Case A(신규 상품) / Case B(동일 상품·다른 세대 신규 Anchor) / Case C(동일 상품·동세대 Flat Delta)** 3분기 판별 체계로 명확화하고 Step 5 유형별 골든 검증 규칙 정비.
+  - [round5_v4_multiversion_report.md](../testing/round5_v4_multiversion_report.md) 및 `logs/testing log/v4/` 아카이브(6건 전체 대화록·런타임·시트 로그): 4개 전 버전(`2021-07`, `2025-04`, `2026-01`, `2026-05`), 경계일 당일(`2026-05-20`), 가입시기 미상(`Ambiguous`) 대상 **독립 판단(Ground Truth) vs 프로덕트 실제 출력 1:1 교차검증** 완료.
+    - 라우팅 `6/6 (100%)`, 세대별 메뉴·특약 격리 `6/6 (100%)`, 원문 인용 차단 `0건`.
+    - 동세대 A/B (`v4-01` `2021-07` vs `v4-02` `2025-04` 개정 단서 반영) 및 이세대 A/B (`v4-03` `2026-01` 도수·충격파 보상 가능 vs `v4-04` `2026-05` 비중증 전면 면책) 완벽 분기.
+    - 개선 포인트 도출: ① `v4-06`(`Ambiguous` 이세대 스코프 불일치) 시 C# 가드레일 이전 세대 원문 대조 미발동 및 첫 문장 화법(`"말씀하신 5세대..."`) 어색함, ② `v4-05` 본문 요약의 `80%` 입원 보상비율 누락 및 순수 급여 청구 시 비급여 특약 1회 불필요 질문.
+- **P1 ~ P3 보완 완료 및 타겟 Fresh Swarm 재검증 (`v4-05-re`, `v4-06-re` PASS)**:
+  - **P1 (Cross-Scope `Ambiguous` 대조)**: [CrossVersionClauseComparer.cs](../runtime/src/InterFacer.Core/Engine/CrossVersionClauseComparer.cs) 신설(`SameClauseId` + 세대 교체 `CrossScopeTagMatch`) 후 [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs) · [ResponseGuardrail.cs](../runtime/src/InterFacer.Core/Engine/ResponseGuardrail.cs) 통합 → `v4-06-re`에서 5세대 도수 면책(`rider_non_severe::art4-disease-3-17`) 대비 4세대 3대비급여 보장(`rider_nc::art3-three_major-1`, 연 350만/50회·공제 3만 vs 30%) 본문 분기 및 하단 원문 병기 완전 동작 확인.
+  - **P2 (브리핑 프롬프트 보강)**: [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md)에 `Ambiguous` 화법 분기(`"말씀하신 5세대..."` 금지), `hasVersionDiffCaveat == true` 시 결격 무관 `[추가 확인이 필요한 사항]` 필수 출력, `Coverage`/`Limit` 핵심 비율·공제·한도 요약 의무 추가 → `v4-05-re`에서 입원 급여 `80%`(`110만원 × 80% = 약 88만원`) 안내 및 `v4-06-re` 화법 교정 확인.
+  - **P3 (순수 급여 청구 비급여 특약 억제)**: [normalization_rules.json](../data/templates/insurance/normalization_rules.json) 및 [product_manifest.json](../data/policies/kb_insurer/kb_personal_silson/product_manifest.json) 비급여 특약 전제조건에 `"급여 본인부담금"`, `"급여 의료비"`, `"급여 진료비"` 추가 → `v4-05-re` 불필요 비급여 특약 질문 0건 확인.
+  - **회귀 테스트 & 배포**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 2종 추가, `InterFacer.Core.Tests` **`57 / 57 PASS`**, `runtime/dist/InterFacer.Cli.exe` 재배포 및 `logs/testing log/v4/` 아카이브 완료.

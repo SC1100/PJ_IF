@@ -1,0 +1,301 @@
+{
+  "sessionId": "sess_20261208_163519_ba07d9",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-08T16:35:19.382162+09:00",
+  "updatedAt": "2026-12-08T16:36:11.0014502+09:00",
+  "userGoal": "허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2026년 6월에 가입한 KB개인실손보험으로 허리디스크(M51) 진단 하에 정형외과 통원 중 비급여 도수치료와 체외충격파 치료를 받은 상황",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 6월",
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "허리디스크(M51)",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "비급여 도수치료, 비급여 체외충격파 치료",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "통원",
+      "질병",
+      "비급여",
+      "도수충격파증식"
+    ],
+    "subscriptionDateAsked": true,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "외과처치",
+    "비급여",
+    "질병",
+    "도수충격파증식",
+    "재활물리치료"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-musculo",
+    "rider_non_severe::art2-severe-disease",
+    "base::att1-outpatient",
+    "base::att1-admission",
+    "base::art3-disease-1",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-disease-6",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-disease-2",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-disease-3-17",
+    "rider_non_severe::art4-disease-3-18",
+    "rider_non_severe::art4-disease-1-5",
+    "rider_non_severe::art4-disease-3-10",
+    "rider_non_severe::art4-disease-3-11",
+    "rider_non_severe::art4-disease-3-12",
+    "rider_non_severe::art4-disease-3-13",
+    "rider_non_severe::art4-disease-3-14",
+    "rider_non_severe::art4-disease-3-15",
+    "rider_non_severe::art4-disease-3-19",
+    "rider_non_severe::art4-disease-3-4"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-musculo",
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-musculo",
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 도수치료 및 체외충격파 치료 받음",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "허리디스크(M51)는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "통원 치료로 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-2",
+        "rider_non_severe::art4-disease-3-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 항목 치료 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "도수 및 충격파 치료에 대한 청구 문의로, 별도의 영상 검사(MRI 등) 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "허리디스크(M51) 진단으로 정형외과 내원",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7"
+      ],
+      "status": "Filled",
+      "recordedContent": "외래 통원 진료 확인",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art4-disease-3-10-ga",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_non_severe::art4-disease-3-10",
+        "rider_non_severe::art4-disease-3-11",
+        "rider_non_severe::art4-disease-3-12",
+        "rider_non_severe::art4-disease-3-13",
+        "rider_non_severe::art4-disease-3-14",
+        "rider_non_severe::art4-disease-3-15",
+        "rider_non_severe::art4-disease-3-19",
+        "rider_non_severe::art4-disease-3-4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술/처치 없이 도수 및 충격파 치료 위주의 진료임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_severe::art4-disease-1-5",
+        "rider_non_severe::art4-disease-1-5"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 병원 이용 및 본인 결제 상황으로 판단됨 (해외/산재/자보 언급 없음)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 가입자인데 허리디스크(M51)로 정형외과 통원하면서 비급여 도수치료랑 체외충격파 치료를 받았어요. 실비 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T16:35:35.5058988+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "상세히 말씀해 주셔서 감사합니다. 판매 시기에 따라 보장 기준이 달라질 수 있어, 혹시 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T16:35:35.5058988+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "증권으로 확인해 보니 2026년 6월에 가입했어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-08T16:36:11.0014248+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 6월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-20 ~ 현재 판매 약관)으로 확인해 드리겠습니다.\n\n결론부터 말씀드리면, 이번에 받으신 **비급여 도수치료와 체외충격파 치료비는 약관상 보상 대상에서 제외됩니다.**\n\n그 이유는 가입하신 약관의 보상하지 않는 사항에 해당 치료들이 명확히 명시되어 있기 때문입니다.\n\n- **도수치료**: 약관 [실손의료보험 특별약관2 제4조 (2) 질병비급여 제3항 제17호]에 따라, 근골격계 이학요법치료(도수치료 포함) 행위에 수반된 일체의 의료비는 보상하지 않는 사항으로 정하고 있습니다.\n- **체외충격파 치료**: 약관 [실손의료보험 특별약관2 제4조 (2) 질병비급여 제3항 제18호]에 따라, 체외충격파 치료행위에 수반된 일체의 의료비 역시 보상하지 않는 사항으로 명시되어 있습니다.\n\n따라서 허리디스크(M51) 치료 목적으로 받으신 위 두 가지 비급여 치료비는 약관 기준에 따라 보험금 지급이 되지 않습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18"
+      ],
+      "timestamp": "2026-12-08T16:36:11.0014248+09:00"
+    }
+  ]
+}

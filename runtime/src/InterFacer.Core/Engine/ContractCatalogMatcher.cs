@@ -135,11 +135,43 @@ public sealed class ContractCatalogMatcher : IContractCatalogMatcher
             ? VersionResolutionState.Resolved
             : VersionResolutionState.Unresolved;
 
-        foreach (var scope in contract.Manifest.Scopes.Where(s => !s.IsMandatory))
+        SyncRiderStatesForVersion(sheet, contract, ctx.ActiveBaseVersionId);
+    }
+
+    /// <summary>
+    /// 현재 활성 버전(ActiveBaseVersionId)에서 유효한 선택특약 스코프 목록에 맞춰 RiderStates를 동기화합니다.
+    /// 세대가 전환되어 더 이상 유효하지 않은 타 세대 전용 스코프는 정리하고, 새 버전의 선택특약을 Unasked로 초기화합니다.
+    /// </summary>
+    public static void SyncRiderStatesForVersion(
+        ConsultationSheet sheet,
+        ContractPolicyPackage contract,
+        string? activeVersionId)
+    {
+        ArgumentNullException.ThrowIfNull(sheet);
+        ArgumentNullException.ThrowIfNull(contract);
+
+        var ctx = sheet.ContractContext;
+        var activeScopes = contract.GetActiveScopesForVersion(activeVersionId);
+        var activeOptionalScopeIds = activeScopes
+            .Where(s => !s.IsMandatory)
+            .Select(s => s.ScopeId)
+            .ToHashSet(StringComparer.Ordinal);
+
+        // 타 세대 전용 스코프 키 제거
+        var staleKeys = ctx.RiderStates.Keys
+            .Where(k => !activeOptionalScopeIds.Contains(k))
+            .ToList();
+        foreach (var staleKey in staleKeys)
         {
-            if (!ctx.RiderStates.ContainsKey(scope.ScopeId))
+            ctx.RiderStates.Remove(staleKey);
+        }
+
+        // 현재 버전의 선택특약 스코프 초기화
+        foreach (var scopeId in activeOptionalScopeIds)
+        {
+            if (!ctx.RiderStates.ContainsKey(scopeId))
             {
-                ctx.RiderStates[scope.ScopeId] = RiderSubscriptionState.Unasked;
+                ctx.RiderStates[scopeId] = RiderSubscriptionState.Unasked;
             }
         }
     }

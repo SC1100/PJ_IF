@@ -51,7 +51,9 @@ public sealed class PromptBlockComposer
             displayName = c.Manifest.DisplayName,
             aliases = c.Manifest.Aliases,
             productTags = c.Manifest.ProductTags,
-            categoryKeywords = c.Manifest.CategoryKeywords
+            categoryKeywords = c.Manifest.CategoryKeywords,
+            versionCount = c.Manifest.Versions.Count,
+            hasMultipleVersions = c.Manifest.Versions.Count > 1
         });
 
         var systemPrompt = _promptProvider.LoadPrompt(templatePath)
@@ -100,7 +102,10 @@ public sealed class PromptBlockComposer
             ? profile.SystemPromptPath
             : "data/prompts/stage1_analyzer.md";
 
-        var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(contract.ActiveMenu);
+        var effectiveMenu = contract.GetActiveMenuForVersion(
+            sheet.ContractContext.ActiveBaseVersionId,
+            sheet.ContractContext.VersionResolutionState);
+        var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(effectiveMenu);
         var rawTemplate = _promptProvider.LoadPrompt(templatePath);
 
         // 정적 프리픽스 고정: 시스템 프롬프트에는 계약 전용 메뉴판만 고정하고, 매 턴 바뀌는 시트는 하단 user 메시지에 배치
@@ -115,7 +120,7 @@ public sealed class PromptBlockComposer
 
         AppendRecentHistory(messages, sheet);
 
-        var availableRiders = contract.Manifest.Scopes
+        var availableRiders = contract.GetActiveScopesForVersion(sheet.ContractContext.ActiveBaseVersionId)
             .Where(s => !s.IsMandatory)
             .Select(s => new
             {
@@ -176,7 +181,10 @@ public sealed class PromptBlockComposer
         var schemaJson = templates.FactCollectionSchema is not null
             ? JsonSerializer.Serialize(templates.FactCollectionSchema, PromptJsonOptions)
             : "{}";
-        var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(contract.ActiveMenu);
+        var effectiveMenu = contract.GetActiveMenuForVersion(
+            sheet.ContractContext.ActiveBaseVersionId,
+            sheet.ContractContext.VersionResolutionState);
+        var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(effectiveMenu);
 
         var rawTemplate = _promptProvider.LoadPrompt(templatePath);
         var systemPrompt = rawTemplate
@@ -190,7 +198,7 @@ public sealed class PromptBlockComposer
 
         AppendRecentHistory(messages, sheet);
 
-        var availableRiders = contract.Manifest.Scopes
+        var availableRiders = contract.GetActiveScopesForVersion(sheet.ContractContext.ActiveBaseVersionId)
             .Where(s => !s.IsMandatory)
             .Select(s => new
             {
@@ -201,6 +209,12 @@ public sealed class PromptBlockComposer
                     : RiderSubscriptionState.Unasked.ToString()
             });
 
+        var hasMultipleVersions = contract.Manifest.Versions.Count > 1;
+        var needsSubscriptionDateCheck =
+            hasMultipleVersions &&
+            sheet.ContractContext.VersionResolutionState == VersionResolutionState.Unresolved &&
+            !sheet.CollectedFacts.SubscriptionDateAsked;
+
         var payload = new
         {
             userGoal = sheet.UserGoal,
@@ -209,7 +223,20 @@ public sealed class PromptBlockComposer
             {
                 contractGroupId = contract.ContractGroupId,
                 displayName = contract.Manifest.DisplayName,
+                hasMultipleVersions,
+                needsSubscriptionDateCheck,
+                versionResolutionState = sheet.ContractContext.VersionResolutionState.ToString(),
+                activeBaseVersionId = sheet.ContractContext.ActiveBaseVersionId,
                 confirmedSubscriptionDate = sheet.ContractContext.ConfirmedSubscriptionDate,
+                availableVersionRanges = hasMultipleVersions
+                    ? contract.Manifest.Versions.Select(v => new
+                    {
+                        versionId = v.VersionId,
+                        generationLabel = v.GenerationLabel,
+                        effectiveFrom = v.EffectiveFrom,
+                        effectiveTo = v.EffectiveTo ?? "현재"
+                    })
+                    : null,
                 availableRiders
             },
             collectedFacts = sheet.CollectedFacts
@@ -323,14 +350,69 @@ public sealed class PromptBlockComposer
             sheet,
             null);
 
+        var activeVersionScopeIds = contract.GetActiveScopeIdsForVersion(sheet.ContractContext.ActiveBaseVersionId);
         var unknownRiderScopes = sheet.ContractContext.RiderStates
-            .Where(kvp => kvp.Value == RiderSubscriptionState.Unknown && !suppressedForUnknown.ContainsKey(kvp.Key))
+            .Where(kvp => activeVersionScopeIds.Contains(kvp.Key) &&
+                          kvp.Value == RiderSubscriptionState.Unknown &&
+                          !suppressedForUnknown.ContainsKey(kvp.Key))
             .Select(kvp => new
             {
                 scopeId = kvp.Key,
                 displayName = contract.ScopesById.TryGetValue(kvp.Key, out var def) ? def.DisplayName : kvp.Key
             })
             .ToList();
+
+        PolicyVersionEntry? activeVersionInfo = null;
+        if (!string.IsNullOrWhiteSpace(sheet.ContractContext.ActiveBaseVersionId) &&
+            contract.VersionsById.TryGetValue(sheet.ContractContext.ActiveBaseVersionId, out var activeVerPkg))
+        {
+            activeVersionInfo = activeVerPkg.VersionInfo;
+        }
+
+        var hasVersionDiffCaveat =
+            contract.Manifest.Versions.Count > 1 &&
+            sheet.ContractContext.VersionResolutionState == VersionResolutionState.Ambiguous &&
+            directive.MatchedDiffs.Count > 0;
+
+        // 가입시기 미상(Ambiguous) + Diff 해당 시, 현재 활성 조항 중 다른 판매기간 버전과 원문이 실제로 달라진 조항을
+        // C#이 결정론적으로 대조 추출(면책 모드 변화 > Exclusion > Coverage/Limit 우선순위)하여 Stage 2에 독립 섹션으로 주입
+        var versionDiffClauseComparisons = new List<object>();
+        if (hasVersionDiffCaveat &&
+            !string.IsNullOrWhiteSpace(sheet.ContractContext.ActiveBaseVersionId) &&
+            contract.VersionsById.TryGetValue(sheet.ContractContext.ActiveBaseVersionId, out var currentVersionPkg))
+        {
+            var activatedTagSet = sheet.ActivatedTags.ToHashSet(StringComparer.Ordinal);
+            var comparisons = CrossVersionClauseComparer.FindComparisonsForActiveClauses(
+                contract,
+                currentVersionPkg,
+                directive.ActiveClauses,
+                activatedTagSet,
+                maxResults: 8);
+
+            foreach (var cmp in comparisons)
+            {
+                versionDiffClauseComparisons.Add(new
+                {
+                    matchKind = cmp.MatchKind,
+                    clauseId = cmp.CurrentClause.ClauseId,
+                    articleTitle = cmp.CurrentClause.ArticleTitle,
+                    clauseRole = cmp.CurrentClause.ClauseRole,
+                    currentVersionId = cmp.CurrentVersionInfo.VersionId,
+                    currentGeneration = cmp.CurrentVersionInfo.GenerationLabel,
+                    currentEffectiveRange = $"{cmp.CurrentVersionInfo.EffectiveFrom} ~ {cmp.CurrentVersionInfo.EffectiveTo ?? "현재"}",
+                    currentExclusionMode = cmp.CurrentBookmark.ExclusionMode,
+                    otherVersionId = cmp.OtherVersionInfo.VersionId,
+                    otherGeneration = cmp.OtherVersionInfo.GenerationLabel,
+                    otherEffectiveRange = $"{cmp.OtherVersionInfo.EffectiveFrom} ~ {cmp.OtherVersionInfo.EffectiveTo ?? "현재"}",
+                    otherClauseId = cmp.OtherClause.ClauseId,
+                    otherArticleTitle = cmp.OtherClause.ArticleTitle,
+                    otherClauseRole = cmp.OtherClause.ClauseRole,
+                    otherExclusionMode = cmp.OtherExclusionMode,
+                    matchedLayer3Tags = cmp.MatchedLayer3Tags.Count > 0 ? cmp.MatchedLayer3Tags : null,
+                    otherVersionText = cmp.OtherClause.Text
+                });
+            }
+        }
 
         var sheetPayload = new
         {
@@ -342,15 +424,22 @@ public sealed class PromptBlockComposer
                 contractGroupId = contract.ContractGroupId,
                 displayName = contract.Manifest.DisplayName,
                 activeBaseVersionId = sheet.ContractContext.ActiveBaseVersionId,
+                activeVersionGenerationLabel = activeVersionInfo?.GenerationLabel,
+                activeVersionEffectiveRange = activeVersionInfo is not null
+                    ? $"{activeVersionInfo.EffectiveFrom} ~ {activeVersionInfo.EffectiveTo ?? "현재"}"
+                    : null,
                 versionResolutionState = sheet.ContractContext.VersionResolutionState.ToString(),
                 confirmedSubscriptionDate = sheet.ContractContext.ConfirmedSubscriptionDate,
-                riderStates = sheet.ContractContext.RiderStates.ToDictionary(
-                    kvp => kvp.Key,
-                    kvp => new
-                    {
-                        displayName = contract.ScopesById.TryGetValue(kvp.Key, out var sd) ? sd.DisplayName : kvp.Key,
-                        state = kvp.Value.ToString()
-                    })
+                hasVersionDiffCaveat,
+                riderStates = sheet.ContractContext.RiderStates
+                    .Where(kvp => activeVersionScopeIds.Contains(kvp.Key))
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => new
+                        {
+                            displayName = contract.ScopesById.TryGetValue(kvp.Key, out var sd) ? sd.DisplayName : kvp.Key,
+                            state = kvp.Value.ToString()
+                        })
             },
             newlyComposedFieldIds,
             editableFieldIds = effectiveEditableFieldIds,
@@ -385,6 +474,9 @@ public sealed class PromptBlockComposer
                 boundaryDate = d.BoundaryDate,
                 summary = d.Summary
             }),
+            versionDiffClauseComparisons = versionDiffClauseComparisons.Count > 0
+                ? versionDiffClauseComparisons
+                : null,
             requireRiderResolution = directive.RequireRiderResolution,
             pendingRiderScopes,
             unknownRiderScopes,
@@ -427,6 +519,13 @@ public sealed class PromptBlockComposer
         sb.AppendLine();
         sb.AppendLine("## 5. 이용자 최신 발화 (`[LATEST_USER_UTTERANCE]`)");
         sb.AppendLine(latestUserUtterance);
+        if (versionDiffClauseComparisons.Count > 0)
+        {
+            sb.AppendLine();
+            sb.AppendLine("## 6. [최우선 주의] 가입시기 미확인(Ambiguous) — 이전 판매기간·세대 약관 원문 차이 (`[CROSS_VERSION_DIFF_WARNING]`)");
+            sb.AppendLine("※ 이용자의 가입시기가 확인되지 않아 최신 약관으로 우선 조회했으나, 아래 조항은 이전 판매기간·세대와 보장/면책 기준 자체가 다릅니다. 반드시 본문 첫 결론과 [추가 확인이 필요한 사항] 모두에서 경계일(boundaryDate) 이전 세대/기간 원문 기준과 이후 세대/기간 원문 기준(보상 가능/제외 여부 및 핵심 한도·공제 차이 포함)을 양쪽으로 명확히 분기 안내하십시오.");
+            sb.AppendLine(JsonSerializer.Serialize(versionDiffClauseComparisons, PromptJsonOptions));
+        }
 
         messages.Add(LlmChatMessage.User(sb.ToString().TrimEnd()));
         return messages;

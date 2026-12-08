@@ -1,0 +1,164 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-08 16:31:49)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261208-16-31-49.log
+  Main Log     : D:\PJ_IF\logs\20261208-16-31-49.log
+================================================================
+
+[16:31:49.892] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_163149_711d8a
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[16:31:57.958] [Turn 1] 사용자 입력: KB개인실손 가입자인데 허리디스크(M51)로 정형외과 통원하면서 비급여 도수치료랑 체외충격파 치료를 받았어요...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_163149_711d8a
+  현재 상태 : <FactCollection>
+  상담 목적 : <허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비 청구 가능 여부 확인>
+  상황 요약 : <허리디스크(M51) 진단으로 정형외과에 통원하여 비급여 도수치료와 체외충격파 치료를 받은 상황>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Unresolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료, 비급여 체외충격파 치료
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[16:32:33.421] [Turn 2] 사용자 입력: 증권 확인해 보니까 2026년 3월에 가입했어요.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_163149_711d8a
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비 청구 가능 여부 확인
+  상황 요약 : <2026년 3월에 가입한 KB개인실손보험으로 허리디스크(M51) 진단 하에 정형외과 통원 중 비급여 도수치료와 체외충격파 치료를 받은 상황>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-01, 상태: Resolved)>
+  선택특약  : <rider_non_covered=Unasked>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <통원>, <외과처치>, <비급여>, <질병>, <도수충격파증식>, <재활물리치료>
+  활성 조항 : <26개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료, 비급여 체외충격파 치료
+
+[상담 시트 항목 (7개)]
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <도수치료 및 체외충격파 치료 위주의 진료로 별도의 MRI/MRA 등 영상검사 언급 없음>
+  - <[Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <비급여 도수치료 및 체외충격파 치료 받음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <허리디스크(M51) 진단으로 정형외과 내원 및 치료>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <비급여 항목(도수치료, 체외충격파) 발생>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <정형외과 외래 통원 진료>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술 및 외과적 처치 없이 도수/충격파 치료 위주 진료>
+  - <[NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 병원 이용 및 일반 질병 치료로 산재/자보/해외 해당 없음>
+=====================================================
+
+[16:33:01.607] [Turn 3] 사용자 입력: 도수치료 3회, 체외충격파 치료 3회 해서 총 6회 받았어요. 아직 초기 단계라 의사 선생님 처방으로 치료만...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_163149_711d8a
+  현재 상태 : ActiveExploration
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비 청구 가능 여부 확인
+  상황 요약 : <2026년 3월 가입한 KB개인실손보험 가입자로, 허리디스크(M51) 진단 하에 정형외과 통원하며 비급여 도수치료 3회, 체외충격파 치료 3회(총 6회, 회당 약 15만 원)를 받았으며, 별도의 증상 호전 검사 결과는 없는 상태임>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-01, 상태: Resolved)
+  선택특약  : rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 비급여, 질병, 도수충격파증식, 재활물리치료, <약제투여>, <검사촬영>
+  활성 조항 : <28개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료, 비급여 체외충격파 치료
+
+[상담 시트 항목 (11개)]
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 도수치료 및 체외충격파 치료 위주의 진료로 별도의 MRI/MRA 등 영상검사 언급 없음
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <비급여 도수치료 3회, 체외충격파 치료 3회(총 6회) 받음. 회당 비용 약 15만 원 발생.>
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <허리디스크(M51) 진단으로 정형외과 내원 및 치료. 초기 단계로 의사 처방에 따른 치료 진행 중이며, 별도의 증상 호전 검사 결과는 없음.>
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목(도수치료, 체외충격파) 발생
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 정형외과 외래 통원 진료
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술 및 외과적 처치 없이 도수/충격파 치료 위주 진료
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 일반 질병 치료로 산재/자보/해외 해당 없음
+  - <[NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>
+      내용: <도수치료 및 체외충격파 치료 외에 별도의 주사나 약제 투여 언급 없음>
+  - <[NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)>
+      내용: <치료비 외에 간병비나 제증명료 등 부대비용 언급 없음>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+  - <[NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+      내용: <허리디스크(M51) 정형외과 진료로, 치과/한방/정신질환 등 세부 면책 대상 질환에 해당하지 않음>
+=====================================================
+
+[16:33:28.513] [Turn 4] 사용자 입력: 네, 증권에 비급여 실손의료비 특별약관 가입되어 있는 걸로 확인됩니다.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261208_163149_711d8a
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 및 체외충격파 치료비 청구 가능 여부 확인
+  상황 요약 : <2026년 3월 가입한 KB개인실손보험 가입자로, 허리디스크(M51) 진단 하에 정형외과 통원하며 비급여 도수치료 3회, 체외충격파 치료 3회(총 6회, 회당 약 15만 원)를 받았으며, 별도의 증상 호전 검사 결과는 없는 상태임. 비급여 실손의료비 특별약관 가입 사실을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-01, 상태: Resolved)
+  선택특약  : <rider_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 비급여, 질병, 도수충격파증식, 재활물리치료, 약제투여, 검사촬영, <계약특칙>
+  활성 조항 : <30개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료, 비급여 체외충격파 치료
+
+[상담 시트 항목 (12개)]
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 도수치료 및 체외충격파 치료 위주의 진료로 별도의 MRI/MRA 등 영상검사 언급 없음
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 비급여 도수치료 3회, 체외충격파 치료 3회(총 6회) 받음. 회당 비용 약 15만 원 발생.
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리디스크(M51) 진단으로 정형외과 내원 및 치료. 초기 단계로 의사 처방에 따른 치료 진행 중이며, 별도의 증상 호전 검사 결과는 없음.
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목(도수치료, 체외충격파) 발생
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 정형외과 외래 통원 진료
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술 및 외과적 처치 없이 도수/충격파 치료 위주 진료
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 일반 질병 치료로 산재/자보/해외 해당 없음
+  - [NotApplicable] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)
+      내용: 도수치료 및 체외충격파 치료 외에 별도의 주사나 약제 투여 언급 없음
+  - [NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: 치료비 외에 간병비나 제증명료 등 부대비용 언급 없음
+  - <[Filled]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <비급여 실손의료비 특별약관 가입 확인됨>
+  - [NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 허리디스크(M51) 정형외과 진료로, 치과/한방/정신질환 등 세부 면책 대상 질환에 해당하지 않음
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <정형외과 외래 통원 진료로 확인되어 입원 관련 내역 없음>
+=====================================================
+
+================================================================
+[16:34:03.088] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

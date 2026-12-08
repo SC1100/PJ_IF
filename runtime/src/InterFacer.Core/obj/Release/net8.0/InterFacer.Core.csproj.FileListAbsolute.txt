@@ -8,3 +8,6 @@ D:\PJ_IF\runtime\src\InterFacer.Core\obj\Release\net8.0\InterFacer.Core.dll
 D:\PJ_IF\runtime\src\InterFacer.Core\obj\Release\net8.0\refint\InterFacer.Core.dll
 D:\PJ_IF\runtime\src\InterFacer.Core\obj\Release\net8.0\ref\InterFacer.Core.dll
 D:\PJ_IF\runtime\src\InterFacer.Core\obj\Release\net8.0\InterFac.E4CD9D89.Up2Date
+d:\PJ_IF\runtime\src\InterFacer.Core\bin\Release\net8.0\InterFacer.Core.pdb
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Release\net8.0\InterFacer.Core.sourcelink.json
+d:\PJ_IF\runtime\src\InterFacer.Core\obj\Release\net8.0\InterFacer.Core.pdb

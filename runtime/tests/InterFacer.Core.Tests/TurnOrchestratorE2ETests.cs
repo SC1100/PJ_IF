@@ -352,6 +352,7 @@ public sealed class TurnOrchestratorE2ETests
                     SelectedTagIds = new List<string> { "영양비타민호르몬" },
                     DetectedContractClues = new Stage1ContractCluesDto
                     {
+                        MentionedSubscriptionDate = "2026년 6월",
                         RiderUpdates = new List<Stage1RiderUpdateDto>
                         {
                             new() { ScopeId = "rider_non_severe_non_covered", State = "NotSubscribed" },
@@ -541,6 +542,7 @@ public sealed class TurnOrchestratorE2ETests
             initialSheet.SituationSummary = "코골이로 병원 진료 받음 (진단서 미확인)";
             var kbContract = policyRepo.GetContract("kb_insurer::kb_personal_silson")!;
             ContractCatalogMatcher.InitializeContractContext(initialSheet, kbContract);
+            initialSheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
             initialSheet.ContractContext.RiderStates["rider_severe_non_covered"] = RiderSubscriptionState.Subscribed;
             initialSheet.ContractContext.RiderStates["rider_non_severe_non_covered"] = RiderSubscriptionState.NotSubscribed;
             initialSheet.ContractContext.RiderStates["rider_nhis_non_subscriber"] = RiderSubscriptionState.NotSubscribed;
@@ -1182,7 +1184,7 @@ public sealed class TurnOrchestratorE2ETests
                     SelectedTagIds = new List<string> { "치과한방", "MRI영상", "비급여", "비중증", "질병" },
                     DetectedContractClues = new Stage1ContractCluesDto
                     {
-                        MentionedSubscriptionDate = "작년",
+                        MentionedSubscriptionDate = "2026년 6월",
                         RiderUpdates = new List<Stage1RiderUpdateDto>
                         {
                             // 묻지도 않은 부부/가족 자격 특약을 LLM이 잘못 Unknown으로 넣어도 C#이 방어해야 함
@@ -1235,7 +1237,7 @@ public sealed class TurnOrchestratorE2ETests
         var (dentalOrch, _, _, tempDirA) = CreateTestRig(dentalMockLlm);
         try
         {
-            var turnRes = await dentalOrch.ProcessTurnAsync("작년에 가입한 KB개인실손이고 연세대 치과대학병원에서 턱관절 장애로 비급여 MRI 찍었어");
+            var turnRes = await dentalOrch.ProcessTurnAsync("2026년 6월에 가입한 KB개인실손이고 연세대 치과대학병원에서 턱관절 장애로 비급여 MRI 찍었어");
             Assert.False(string.IsNullOrWhiteSpace(turnRes.AssistantMessage));
             Assert.Contains("특별약관2", turnRes.AssistantMessage, StringComparison.Ordinal);
 

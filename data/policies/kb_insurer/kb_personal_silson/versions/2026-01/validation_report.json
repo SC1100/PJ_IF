@@ -1,0 +1,36 @@
+{
+  "validatedAt": "2026-12-08T16:02:30+09:00",
+  "contractGroupId": "kb_insurer::kb_personal_silson",
+  "versionId": "2026-01",
+  "isIntegrityValid": true,
+  "activeMenuGuardrailVerified": true,
+  "prunedMasterTagIds": [
+    "치아보철임플란트",
+    "운전자형사합의",
+    "화재누수배상"
+  ],
+  "integrityErrors": [],
+  "integrityChecksSummary": {
+    "ArticleInclusionPolicy": "조문 한정 도메인 선별 기준 검증 PASS (applyOnlyTo=ArticleClausesOnly, 수록 범주 6종 / 패스 범주 4종)",
+    "TotalNormalizedClauses": "188개 (비규범 제외 블록: 0개)",
+    "VerbatimExactMatch": "188/188 (원문 변형 0건)",
+    "ActiveContractMenuCompiled": "마스터 47종 -> 계약 메뉴판 44종 (L1:10, L2:11, L3:23) / 불용 3종 자동 제거 [치아보철임플란트, 운전자형사합의, 화재누수배상]",
+    "SheetFieldSingleMapping": "표준 시트 항목 풀 14종(핀제외 공유칸 4종) 연동 / 168개 조항 requiredFieldIds 단일 매핑 완료",
+    "ScopePrerequisiteRules": "선택특약 전제조건 규칙 3종 -> 현재 계약 4개 스코프에 총 5건 부착 검증 PASS",
+    "SlotFocusRules": "활성 (상호배타 축 1그룹, 특화 면책 게이트 2종 태그 참조 PASS)",
+    "FactCollectionSchema": "등록 (기초 사실 3축, Fast-Track 2종 태그 참조 PASS)",
+    "ClosedSetWhitelistGuard": "PASS (임의 생성 키워드 및 미사용 소거 태그 100% 차단 확인)",
+    "ExclusionModeBreakdown": "단서보호형(ConditionalWithException): 50개, 절대면책(StrictShortCircuit): 77개",
+    "ExclusionScopeBreakdown": "전체방문·질환면책(EncounterWide): 108개, 세부항목한정면책(ItemSpecific): 19개",
+    "ExternalStatutesIndexed": "고유 법령·고시 19종 / 세부 인용 항목 44건",
+    "StatuteDictionaryCoverage": "공통 법령 사전 15종 보유 (외장 거대별표 1종 검증 PASS) -> 현재 계약 인용 44건 중 사전 매칭 7건 / 미등록 후보 큐 37건 분리",
+    "VersionStorageMode": "Flat Delta (base=2021-07 | added:0, modified:7, removed:0 / 전체 188개 조항 100% 복원 PASS)",
+    "MultiVersionSchedule": "총 4개 버전 등록 (2021-07[2021-07-01~2025-03-31], 2025-04[2025-04-01~2025-12-31], 2026-01[2026-01-01~2026-05-19], 2026-05[2026-05-20~현재])",
+    "DiffFromPrevious": "2건 자동 산출",
+    "NewLexiconCandidatesQueued": "47건 (개별 metadata 오염 없이 템플릿 후보 큐 분리)"
+  },
+  "totalGoldenCases": 0,
+  "passedGoldenCases": 0,
+  "recallRatePercent": 100,
+  "caseResults": []
+}

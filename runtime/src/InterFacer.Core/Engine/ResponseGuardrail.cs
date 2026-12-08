@@ -38,7 +38,9 @@ public sealed class ResponseGuardrail
         Stage2ReasonerResponseDto stage2Response,
         TurnDirective directive,
         PolicyVersionPackage version,
-        bool isFinalBriefing)
+        bool isFinalBriefing,
+        ContractPolicyPackage? contract = null,
+        VersionResolutionState versionResolutionState = VersionResolutionState.Resolved)
     {
         ArgumentNullException.ThrowIfNull(stage2Response);
         ArgumentNullException.ThrowIfNull(directive);
@@ -131,6 +133,47 @@ public sealed class ResponseGuardrail
                 }
 
                 sb.AppendLine(clause.Text);
+            }
+        }
+
+        // 가입시기 미상(Ambiguous) + Diff 경계 해당 시, 인용된 조항 중 타 판매기간·세대 버전에서 원문이 달라지거나
+        // 세대 교체로 대응 조항(CrossScopeTagMatch)이 존재하는 경우 C# 결정론적 가드레일로 100% 비파괴 병기
+        if (versionResolutionState == VersionResolutionState.Ambiguous &&
+            contract is not null &&
+            contract.Manifest.Versions.Count > 1 &&
+            directive.MatchedDiffs.Count > 0 &&
+            validatedIds.Count > 0)
+        {
+            var comparisons = CrossVersionClauseComparer.FindComparisonsForCitedClauses(
+                contract,
+                version,
+                validatedIds,
+                maxResults: 6);
+
+            if (comparisons.Count > 0)
+            {
+                var boundaryDates = directive.PendingBoundaryDates.Count > 0
+                    ? string.Join(", ", directive.PendingBoundaryDates)
+                    : version.VersionInfo.EffectiveFrom;
+
+                sb.AppendLine();
+                sb.AppendLine("------------------------------------------------------------");
+                sb.AppendLine($"[가입시기(판매기간)별 약관 원문 차이 주의 — 개정 경계일: {boundaryDates}]");
+                sb.AppendLine($"※ 현재 가입시기가 미확인 상태이므로 최신 약관({version.VersionInfo.GenerationLabel ?? version.VersionInfo.VersionId}, {version.VersionInfo.EffectiveFrom} ~ {version.VersionInfo.EffectiveTo ?? "현재"}) 기준으로 우선 안내드렸습니다.");
+                sb.AppendLine("※ 아래 조항은 이전 판매기간·세대 약관과 원문 기준이 다르므로, 보험증권의 가입일을 확인해 해당 기간 약관 기준으로 반드시 대조하시기 바랍니다.");
+
+                foreach (var cmp in comparisons)
+                {
+                    var ov = cmp.OtherVersionInfo;
+                    var otherClause = cmp.OtherClause;
+                    var genPart = string.IsNullOrWhiteSpace(ov.GenerationLabel) ? ov.VersionId : $"{ov.GenerationLabel}({ov.VersionId})";
+                    var matchNote = string.Equals(cmp.MatchKind, CrossVersionClauseComparer.MatchKindCrossScopeTag, StringComparison.Ordinal)
+                        ? " | 세대 교체 대응 조항"
+                        : string.Empty;
+                    sb.AppendLine();
+                    sb.AppendLine($"■ [이전 버전 {genPart} | 판매기간 {ov.EffectiveFrom} ~ {ov.EffectiveTo ?? "현재"}{matchNote}] {otherClause.ArticleTitle} (`{otherClause.ClauseId}`, p.{otherClause.SourcePage})");
+                    sb.AppendLine(otherClause.Text);
+                }
             }
         }
 

@@ -114,14 +114,42 @@ public sealed class PolicyRepositoryAndMatcherTests
         var repo = new JsonPolicyRepository(new StorageSettings(), resolver);
         var realContract = repo.GetContract("kb_insurer::kb_personal_silson")!;
 
-        var singleVersionSheet = ConsultationSheet.CreateNew("sess_single");
-        ContractCatalogMatcher.InitializeContractContext(singleVersionSheet, realContract);
+        var multiVersionSheet = ConsultationSheet.CreateNew("sess_multi");
+        ContractCatalogMatcher.InitializeContractContext(multiVersionSheet, realContract);
 
-        Assert.Equal("kb_insurer::kb_personal_silson", singleVersionSheet.ContractContext.ContractGroupId);
-        Assert.Equal("2026-05", singleVersionSheet.ContractContext.ActiveBaseVersionId);
+        Assert.Equal("kb_insurer::kb_personal_silson", multiVersionSheet.ContractContext.ContractGroupId);
+        Assert.Equal("2026-05", multiVersionSheet.ContractContext.ActiveBaseVersionId);
+        Assert.Equal(VersionResolutionState.Unresolved, multiVersionSheet.ContractContext.VersionResolutionState);
+        Assert.Equal(RiderSubscriptionState.Unasked, multiVersionSheet.ContractContext.RiderStates["rider_severe_non_covered"]);
+        Assert.Equal(RiderSubscriptionState.Unasked, multiVersionSheet.ContractContext.RiderStates["rider_non_severe_non_covered"]);
+        Assert.False(multiVersionSheet.ContractContext.RiderStates.ContainsKey("rider_non_covered"));
+
+        // 단일 버전 상품은 즉시 Resolved로 초기화되는지 함께 검증
+        var singleOnlyContract = new ContractPolicyPackage
+        {
+            ContractGroupId = "single::demo",
+            DomainId = realContract.DomainId,
+            PackageDirectory = realContract.PackageDirectory,
+            Manifest = new ProductManifestDocument
+            {
+                ContractGroupId = "single::demo",
+                DomainId = realContract.DomainId,
+                DisplayName = "단일버전상품",
+                Scopes = realContract.Manifest.Scopes,
+                Versions = new List<PolicyVersionEntry> { realContract.Manifest.Versions.Last() }
+            },
+            ActiveMenu = realContract.ActiveMenu,
+            ScopesById = realContract.ScopesById,
+            VersionsById = new Dictionary<string, PolicyVersionPackage>(StringComparer.Ordinal)
+            {
+                ["2026-05"] = realContract.VersionsById["2026-05"]
+            },
+            VersionDiffIndex = realContract.VersionDiffIndex
+        };
+
+        var singleVersionSheet = ConsultationSheet.CreateNew("sess_single");
+        ContractCatalogMatcher.InitializeContractContext(singleVersionSheet, singleOnlyContract);
         Assert.Equal(VersionResolutionState.Resolved, singleVersionSheet.ContractContext.VersionResolutionState);
-        Assert.Equal(RiderSubscriptionState.Unasked, singleVersionSheet.ContractContext.RiderStates["rider_severe_non_covered"]);
-        Assert.Equal(RiderSubscriptionState.Unasked, singleVersionSheet.ContractContext.RiderStates["rider_non_severe_non_covered"]);
     }
 
     [Fact]

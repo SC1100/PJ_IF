@@ -98,7 +98,8 @@ public interface IPolicyPackageValidator
     (bool IsValid, bool GuardrailVerified, List<string> Errors, Dictionary<string, string> Summary) Validate(
         RawPolicySourceDocument rawSource,
         NormalizedPolicyPackage package,
-        MasterTemplatePack masterPack);
+        MasterTemplatePack masterPack,
+        IReadOnlyList<PolicyMetadataDocument>? siblingMetadatas = null);
 }
 
 /// <summary>

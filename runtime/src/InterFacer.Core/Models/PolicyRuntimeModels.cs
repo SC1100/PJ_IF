@@ -344,6 +344,36 @@ public sealed class PolicyVersionEntry
 
     [JsonPropertyName("previousVersionId")]
     public string? PreviousVersionId { get; set; }
+
+    [JsonPropertyName("baseVersionId")]
+    public string? BaseVersionId { get; set; }
+
+    [JsonPropertyName("generationLabel")]
+    public string? GenerationLabel { get; set; }
+
+    [JsonPropertyName("scopeIds")]
+    public List<string> ScopeIds { get; set; } = new();
+}
+
+/// <summary>
+/// 세대 내 Anchor Base 버전 대비 변경된 조항만 보관하는 Flat Delta 문서 (delta_clauses.json).
+/// </summary>
+public sealed class ClauseDeltaDocument
+{
+    [JsonPropertyName("versionId")]
+    public string VersionId { get; set; } = string.Empty;
+
+    [JsonPropertyName("baseVersionId")]
+    public string BaseVersionId { get; set; } = string.Empty;
+
+    [JsonPropertyName("addedClauses")]
+    public List<NormalizedClause> AddedClauses { get; set; } = new();
+
+    [JsonPropertyName("modifiedClauses")]
+    public List<NormalizedClause> ModifiedClauses { get; set; } = new();
+
+    [JsonPropertyName("removedClauseIds")]
+    public List<string> RemovedClauseIds { get; set; } = new();
 }
 
 public sealed class ContractActiveMenuDocument
@@ -634,6 +664,9 @@ public sealed class VersionDiffIndex
 
 public sealed class ContractPolicyPackage
 {
+    private readonly object _versionMenuLock = new();
+    private readonly Dictionary<string, ContractActiveMenuDocument> _versionMenuCache = new(StringComparer.Ordinal);
+
     public required string ContractGroupId { get; init; }
     public required string DomainId { get; init; }
     public required string PackageDirectory { get; init; }
@@ -642,4 +675,120 @@ public sealed class ContractPolicyPackage
     public required IReadOnlyDictionary<string, PolicyScopeDefinition> ScopesById { get; init; }
     public required IReadOnlyDictionary<string, PolicyVersionPackage> VersionsById { get; init; }
     public required VersionDiffIndex VersionDiffIndex { get; init; }
+
+    /// <summary>
+    /// 지정 버전에서 유효한 스코프 목록을 반환합니다.
+    /// 버전 엔트리에 scopeIds가 명시되어 있으면 해당 목록만 필터링하며, 비어 있으면(하위 호환) 전체 Scopes를 반환합니다.
+    /// </summary>
+    public IReadOnlyList<PolicyScopeDefinition> GetActiveScopesForVersion(string? versionId)
+    {
+        if (!string.IsNullOrWhiteSpace(versionId) &&
+            VersionsById.TryGetValue(versionId.Trim(), out var ver) &&
+            ver.VersionInfo.ScopeIds is { Count: > 0 })
+        {
+            var allowed = new HashSet<string>(ver.VersionInfo.ScopeIds, StringComparer.Ordinal);
+            return Manifest.Scopes.Where(s => allowed.Contains(s.ScopeId)).ToList();
+        }
+
+        return Manifest.Scopes;
+    }
+
+    public IReadOnlySet<string> GetActiveScopeIdsForVersion(string? versionId)
+    {
+        return GetActiveScopesForVersion(versionId)
+            .Select(s => s.ScopeId)
+            .ToHashSet(StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// 버전이 확정(Resolved)된 경우 해당 버전의 metadata.json에 실제 존재하는 태그(+ implies 상위 태그)만 남긴
+    /// 버전 전용 ActiveMenu 뷰를 반환합니다. 미확정(Unresolved/Ambiguous)이거나 단일 버전이면 공용 ActiveMenu를 그대로 반환합니다.
+    /// </summary>
+    public ContractActiveMenuDocument GetActiveMenuForVersion(
+        string? versionId,
+        VersionResolutionState versionResolutionState = VersionResolutionState.Resolved)
+    {
+        if (VersionsById.Count <= 1 ||
+            versionResolutionState != VersionResolutionState.Resolved ||
+            string.IsNullOrWhiteSpace(versionId))
+        {
+            return ActiveMenu;
+        }
+
+        var key = versionId.Trim();
+        if (!VersionsById.TryGetValue(key, out var versionPkg))
+        {
+            return ActiveMenu;
+        }
+
+        lock (_versionMenuLock)
+        {
+            if (_versionMenuCache.TryGetValue(key, out var cached))
+            {
+                return cached;
+            }
+
+            var usedTags = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var bm in versionPkg.MetadataDocument.ClauseBookmarks)
+            {
+                foreach (var t in bm.TagLayers.Layer1) usedTags.Add(t);
+                foreach (var t in bm.TagLayers.Layer2) usedTags.Add(t);
+                foreach (var t in bm.TagLayers.Layer3) usedTags.Add(t);
+            }
+
+            // 사용된 태그가 함의(implies)하는 상위 태그까지 연쇄 포함
+            var menuById = ActiveMenu.MenuItems.ToDictionary(m => m.TagId, StringComparer.Ordinal);
+            var queue = new Queue<string>(usedTags);
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+                if (!menuById.TryGetValue(current, out var item))
+                {
+                    continue;
+                }
+
+                foreach (var imp in item.Implies)
+                {
+                    if (usedTags.Add(imp))
+                    {
+                        queue.Enqueue(imp);
+                    }
+                }
+            }
+
+            var filteredItems = ActiveMenu.MenuItems
+                .Where(m => usedTags.Contains(m.TagId))
+                .Select(m => new ActiveMenuItem
+                {
+                    TagId = m.TagId,
+                    Layer = m.Layer,
+                    Implies = m.Implies.Where(usedTags.Contains).ToList(),
+                    Description = m.Description,
+                    SampleKeywordsForAi = m.SampleKeywordsForAi.ToList(),
+                    MatcherTerms = m.MatcherTerms.ToList(),
+                    CodePatterns = m.CodePatterns.ToList()
+                })
+                .ToList();
+
+            var filteredMenu = new ContractActiveMenuDocument
+            {
+                ContractGroupId = ActiveMenu.ContractGroupId,
+                DomainId = ActiveMenu.DomainId,
+                CompiledAt = ActiveMenu.CompiledAt,
+                CompiledFromVersionIds = new List<string> { key },
+                TotalMasterTagCount = ActiveMenu.TotalMasterTagCount,
+                TotalActiveTagCount = filteredItems.Count,
+                PrunedMasterTagCount = ActiveMenu.TotalMasterTagCount - filteredItems.Count,
+                PrunedTagIds = ActiveMenu.PrunedTagIds
+                    .Concat(ActiveMenu.MenuItems.Where(m => !usedTags.Contains(m.TagId)).Select(m => m.TagId))
+                    .Distinct(StringComparer.Ordinal)
+                    .ToList(),
+                SingleCharKoreanParticles = ActiveMenu.SingleCharKoreanParticles.ToList(),
+                MenuItems = filteredItems
+            };
+
+            _versionMenuCache[key] = filteredMenu;
+            return filteredMenu;
+        }
+    }
 }
