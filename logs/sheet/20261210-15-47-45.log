@@ -1,0 +1,112 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-10 15:47:45)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-15-47-45.log
+  Main Log     : D:\PJ_IF\logs\20261210-15-47-45.log
+================================================================
+
+[15:47:45.502] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154745_635fde
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:48:04.101] [Turn 1] 사용자 입력: 2025년 7월 가입 KB개인실손이고 비급여 특약 들었어요. 한방병원 외래 통원으로 허리 한약(첩약)이랑 비...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154745_635fde
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <한방병원 외래 통원으로 받은 비급여 도수치료 및 한약(첩약)의 보장 여부 확인>
+  상황 요약 : <2025년 7월 가입한 KB개인실손 보험으로 한방병원 외래 방문하여 허리 불편함으로 비급여 도수치료와 한약을 처방받음>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)>
+  선택특약  : <rider_non_covered=Subscribed>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <통원>, <외과처치>, <치과한방>, <비급여>, <도수충격파증식>, <재활물리치료>
+  활성 조항 : <26개>
+  단락 결격 : <단서 보호 차단>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [미상] 허리 불편함
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료, 한약(첩약)
+
+[상담 시트 항목 (10개)]
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <검사 및 영상촬영 언급 없음>
+  - <[Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <비급여 도수치료 받음>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <도수치료 및 한약 관련 비급여 비용 발생>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <허리 불편함으로 인해 한방병원 내원>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <한방병원 외래 통원 방문 및 한약(첩약) 처방받음>
+  - <[Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]>
+      내용: <한방병원에서 허리 불편함으로 비급여 도수치료 및 한약(첩약) 처방받음>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술 및 외과적 처치 없이 도수치료 및 약제 처방만 진행됨>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제1호 (proviso::rider_nc::art4-disease-h3-1)>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제1호 (proviso::rider_nc::art4-injury-h3-1)>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제1호 (proviso::rider_nc::art4-three_major-h4-1)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::appendix1-definitions)>
+  - <치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계 (issue_dental_oriental_doctor_scope <- rider_nc::art4-three_major-h4-1)>
+=====================================================
+
+[15:48:40.453] [Turn 2] 사용자 입력: 사고는 아니고 일반 허리 통증(근골격계) 치료 목적이에요. 그건 잘 모르겠어요. 그냥 한방병원 원장님한테 진...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154745_635fde
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 한방병원 외래 통원으로 받은 비급여 도수치료 및 한약(첩약)의 보장 여부 확인
+  상황 요약 : <2025년 7월 가입한 KB개인실손 보험으로 한방병원 외래 방문하여 사고가 아닌 일반 허리 통증(질병) 치료 목적으로 비급여 도수치료와 한약을 처방받음. 한방병원 원장(한의사)에게 진료받았으며 의과 진료 여부는 불분명함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)
+  선택특약  : rider_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 치과한방, 비급여, 도수충격파증식, 재활물리치료, <상해>, <치료목적경계>, <약제투여>, <질병>
+  활성 조항 : <32개>
+  단락 결격 : <해당없음>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [미상] 허리 불편함
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료, 한약(첩약)
+
+[상담 시트 항목 (11개)]
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 검사 및 영상촬영 언급 없음
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 비급여 도수치료 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 도수치료 및 한약 관련 비급여 비용 발생
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: <사고가 아닌 일반 허리 통증(근골격계) 치료 목적으로 한방병원 내원>
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 한방병원 외래 통원 방문 및 한약(첩약) 처방받음
+  - [Filled] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception) [면책감지]
+      내용: 한방병원에서 허리 불편함으로 비급여 도수치료 및 한약(첩약) 처방받음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술 및 외과적 처치 없이 도수치료 및 약제 처방만 진행됨
+  - <[Filled]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제1호 (proviso::rider_nc::art4-disease-h3-1)
+      내용: <한방병원 원장(한의사)에게 진료 및 치료를 받았으며, 의과 의사의 의료행위가 개입된 사실은 확인되지 않음>
+  - <[NotApplicable]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제1호 (proviso::rider_nc::art4-injury-h3-1)
+      내용: <사고가 아닌 일반 통증으로 상해비급여 예외 단서 해당 없음>
+  - <[Filled]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제1호 (proviso::rider_nc::art4-three_major-h4-1)
+      내용: <한방병원 원장(한의사)에게 진료 및 치료를 받았으며, 의과 의사의 의료행위가 개입된 사실은 확인되지 않음>
+  - <[Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose)>
+      내용: <허리 통증 치료를 위해 한방병원에서 한약(첩약)을 처방받음>
+
+[포착된 실무 쟁점 (3개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::appendix1-definitions)
+  - 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계 (issue_dental_oriental_doctor_scope <- rider_nc::art4-three_major-h4-1)
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_nc::art3-three_major-2)>
+=====================================================
+
+================================================================
+[15:49:05.679] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

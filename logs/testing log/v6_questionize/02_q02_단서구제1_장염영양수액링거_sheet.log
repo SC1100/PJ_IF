@@ -1,0 +1,175 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-10 15:39:17)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-15-39-17.log
+  Main Log     : D:\PJ_IF\logs\20261210-15-39-17.log
+================================================================
+
+[15:39:17.838] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_153917_9bded8
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:39:37.963] [Turn 1] 사용자 입력: KB실손 들었는데 장염으로 병원 갔다가 의사 선생님이 링거(영양 수액) 놔주셔서 비급여 10만원 냈어요. 청...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_153917_9bded8
+  현재 상태 : <FactCollection>
+  상담 목적 : <장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인>
+  상황 요약 : <장염으로 인해 병원을 방문하여 비급여 영양 수액(링거) 처치를 받았으며, 비용으로 10만원을 지출함.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Unresolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [질병] 장염
+  - 처치/비용 : 링거(영양 수액), 비급여 10만원
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:40:15.462] [Turn 2] 사용자 입력: 입원은 안 했고 당일 내과 외래 통원으로 맞았어요. 보험은 2025년 7월에 가입했어요.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_153917_9bded8
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인
+  상황 요약 : <장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월임.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)>
+  선택특약  : <rider_non_covered=Unasked>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <통원>, <약제투여>, <외과처치>, <비급여>, <질병>, <영양비타민호르몬>
+  활성 조항 : <27개>
+  단락 결격 : <단서 보호 차단>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 장염
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 링거(영양 수액), 비급여 10만원
+
+[상담 시트 항목 (10개)]
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <장염으로 인해 내과 방문 및 진료를 받음>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <비급여 항목으로 10만원 지출>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음>
+  - <[Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]>
+      내용: <의사 처방 하에 영양 수액(링거) 투여>
+  - <[NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 병원 이용 및 일반 질환 진료로 특이사항 없음>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술이나 외과적 처치 없이 수액 투여만 진행함>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목 (proviso::rider_nc::art4-disease-h3-2-sub1)>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목 (proviso::rider_nc::art4-disease-h3-2-sub2)>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목 (proviso::rider_nc::art4-disease-h3-2-sub3)>
+  - <[Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목 (proviso::rider_nc::art4-disease-h3-2-sub4)>
+
+[포착된 실무 쟁점 (1개)]
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_nc::art3-three_major-2)>
+=====================================================
+
+[15:40:47.389] [Turn 3] 사용자 입력: 네, 비급여 실손의료비 특별약관에 가입되어 있어요.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_153917_9bded8
+  현재 상태 : ActiveExploration
+  상담 목적 : 장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인
+  상황 요약 : <장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월이며, 비급여 실손의료비 특별약관에 가입되어 있음을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)
+  선택특약  : <rider_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 약제투여, 외과처치, 비급여, 질병, 영양비타민호르몬
+  활성 조항 : 27개
+  단락 결격 : 단서 보호 차단
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 장염
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 링거(영양 수액), 비급여 10만원
+
+[상담 시트 항목 (12개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 장염으로 인해 내과 방문 및 진료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목으로 10만원 지출
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음
+  - [Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]
+      내용: 의사 처방 하에 영양 수액(링거) 투여
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 일반 질환 진료로 특이사항 없음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 외과적 처치 없이 수액 투여만 진행함
+  - [Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목 (proviso::rider_nc::art4-disease-h3-2-sub1)
+  - [Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목 (proviso::rider_nc::art4-disease-h3-2-sub2)
+  - [Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목 (proviso::rider_nc::art4-disease-h3-2-sub3)
+  - [Pending] [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목 (proviso::rider_nc::art4-disease-h3-2-sub4)
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <장염으로 인한 수액 처치 외에 별도의 영상 검사나 정밀 검사 내역 없음>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <내과 질환(장염) 진료로 근골격계 이학요법 치료와 무관함>
+
+[포착된 실무 쟁점 (1개)]
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_nc::art3-three_major-2)
+=====================================================
+
+[15:41:33.396] [Turn 4] 사용자 입력: 네, 단순 피로회복이 아니라 급성 장염 탈수 치료 목적으로 의사 선생님이 식약처 허가 효능·효과 범위 내에서...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_153917_9bded8
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인
+  상황 요약 : <장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월이며, 비급여 실손의료비 특별약관에 가입되어 있음. 해당 수액은 단순 피로회복이 아닌 급성 장염 탈수 치료 목적으로 식약처 허가 효능·효과 범위 내에서 처방받았으며, 올해 첫 비급여 주사료 이용임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)
+  선택특약  : rider_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 약제투여, 외과처치, 비급여, 질병, 영양비타민호르몬, <치료목적경계>, <장기이식>, <단순피로비뇨성장>
+  활성 조항 : <32개>
+  단락 결격 : <해당없음>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 장염
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 링거(영양 수액), 비급여 10만원
+
+[상담 시트 항목 (13개)]
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 장염으로 인해 내과 방문 및 진료를 받음
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목으로 10만원 지출
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음
+  - [Filled] 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 (field_medication_injection_purpose) [면책감지]
+      내용: <의사 처방 하에 영양 수액(링거) 투여. 단순 피로회복이 아닌 급성 장염 탈수 치료 목적으로 식약처 허가 효능·효과 범위 내에서 처방됨. 올해 비급여 주사료 이용 1회차임.>
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 일반 질환 진료로 특이사항 없음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 외과적 처치 없이 수액 투여만 진행함
+  - <[Filled]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목 (proviso::rider_nc::art4-disease-h3-2-sub1)
+      내용: <식약처 허가 효능·효과 범위 내 치료 목적 처방 확인됨>
+  - <[NotApplicable]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목 (proviso::rider_nc::art4-disease-h3-2-sub2)
+      내용: <가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요>
+  - <[NotApplicable]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목 (proviso::rider_nc::art4-disease-h3-2-sub3)
+      내용: <가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요>
+  - <[NotApplicable]> [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목 (proviso::rider_nc::art4-disease-h3-2-sub4)
+      내용: <가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요>
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 장염으로 인한 수액 처치 외에 별도의 영상 검사나 정밀 검사 내역 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 내과 질환(장염) 진료로 근골격계 이학요법 치료와 무관함
+  - <[NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+      내용: <급성 장염 진료로 단순 피로·권태 등 공통 면책 질환에 해당하지 않음>
+
+[포착된 실무 쟁점 (1개)]
+  - 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_nc::art3-three_major-2)
+=====================================================
+
+================================================================
+[15:42:12.399] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

@@ -78,7 +78,7 @@ public static class ScopePrerequisiteEvaluator
 
             foreach (var rule in scope.Prerequisites)
             {
-                if (IsRuleViolated(rule, fieldsById, currentTurnDirectTags))
+                if (IsRuleViolated(rule, fieldsById, sheet.ActivatedTags, currentTurnDirectTags))
                 {
                     if (!suppressedByScope.TryGetValue(scope.ScopeId, out var violatedFields))
                     {
@@ -100,6 +100,7 @@ public static class ScopePrerequisiteEvaluator
     private static bool IsRuleViolated(
         ScopePrerequisiteRule rule,
         IReadOnlyDictionary<string, SheetField> fieldsById,
+        IReadOnlyCollection<string> activatedTags,
         IReadOnlySet<string>? currentTurnDirectTags)
     {
         if (string.IsNullOrWhiteSpace(rule.FieldId) ||
@@ -135,6 +136,24 @@ public static class ScopePrerequisiteEvaluator
                 return false;
             }
 
+            // 태그 축 우선 모드(tagAxisPriority == true, 예: field_cost_category의 '비급여'/'건보미적용감면'):
+            // 시트에 활성 태그가 기록되어 있다면, LLM이 기입한 괄호 부연 문구("(비급여 언급 없음)" 등)의 문자열 매칭보다
+            // Stage 1 + KeywordTagMatcher가 판별한 태그 축(requireAnyTagWhenFieldFilled)을 우선 평가하여 오유지를 원천 차단
+            var hasTagAxisContext = rule.RequireAnyTagWhenFieldFilled.Count > 0 &&
+                                    (activatedTags.Count > 0 || currentTurnDirectTags is { Count: > 0 });
+            if (rule.TagAxisPriority && hasTagAxisContext)
+            {
+                var hasRequiredTag = rule.RequireAnyTagWhenFieldFilled.Any(req =>
+                    !string.IsNullOrWhiteSpace(req) &&
+                    (activatedTags.Contains(req, StringComparer.Ordinal) ||
+                     (currentTurnDirectTags is not null && currentTurnDirectTags.Contains(req))));
+
+                if (!hasRequiredTag)
+                {
+                    return true;
+                }
+            }
+
             var cleaned = raw;
             foreach (var neg in rule.NegatedPhrasesToStrip)
             {
@@ -144,12 +163,27 @@ public static class ScopePrerequisiteEvaluator
                 }
             }
 
-            // 복합 케이스 보호: 부정 구문을 걷어낸 뒤 긍정 전제어(예: 급여+비급여 복합 영수증의 '비급여')가 살아 있으면 활성 유지
+            // 복합 케이스 보호: 부정 구문을 걷어낸 뒤 긍정 전제어(예: '해당 확인됨', 복합 영수증의 '비급여')가 살아 있으면 활성 유지
             if (rule.KeepActiveWhenFilledContainsAny.Any(term =>
                     !string.IsNullOrWhiteSpace(term) &&
                     cleaned.Contains(term, StringComparison.OrdinalIgnoreCase)))
             {
                 return false;
+            }
+
+            // 태그 축 기반 보류(기본 순서): 전제 필드가 Filled로 확정되었고 시트에 활성 태그가 기록된 상태에서
+            // 필수 태그 축이 전혀 활성화되지 않았다면 자연어 표현 변형("급여 항목 비용 발생" 등)에 관계없이 특약을 일시 보류
+            if (hasTagAxisContext)
+            {
+                var hasRequiredTag = rule.RequireAnyTagWhenFieldFilled.Any(req =>
+                    !string.IsNullOrWhiteSpace(req) &&
+                    (activatedTags.Contains(req, StringComparer.Ordinal) ||
+                     (currentTurnDirectTags is not null && currentTurnDirectTags.Contains(req))));
+
+                if (!hasRequiredTag)
+                {
+                    return true;
+                }
             }
 
             if (rule.SuppressWhenFilledContainsAny.Any(term =>

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InterFacer.Cli")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3dc5ad0d84fcf5dbcf1278b64ef752c6a29c7eb2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7eccf916900d11c9453b166283dfc29196f8401")]
 [assembly: System.Reflection.AssemblyProductAttribute("InterFacer.Cli")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InterFacer.Cli")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

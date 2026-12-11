@@ -1,0 +1,354 @@
+{
+  "sessionId": "sess_20261210_154742_9b33e1",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-10T15:47:42.0510729+09:00",
+  "updatedAt": "2026-12-10T15:48:36.9070118+09:00",
+  "userGoal": "무릎 부상으로 인한 비급여 MRI 촬영 및 약제비 보장 여부 확인",
+  "situationSummary": "2026년 7월 가입한 KB실손보험(특약2 가입) 이용자가 주말 일상 등산 중 미끄러져 무릎 인대를 다친 상해로 외래 방문함. 비급여 MRI 촬영과 약 처방을 받았으며, 입원/수술/주사 치료는 없었음. 본인 직접 결제 건이며 전문 스포츠 활동이나 업무 중 사고가 아님을 확인함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 7월",
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "무릎 다쳐서 병원 방문",
+    "causeAxis": "상해",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "비급여 MRI 촬영, 먹는 약 처방",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "상해",
+      "통원",
+      "검사촬영",
+      "약제투여",
+      "비급여",
+      "MRI영상"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "약제투여",
+    "외과처치",
+    "검사촬영",
+    "비급여",
+    "상해",
+    "MRI영상",
+    "산재자보",
+    "비중증",
+    "계약특칙"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art1",
+    "rider_non_severe::art2-mri",
+    "base::att1-outpatient",
+    "base::att1-admission",
+    "rider_non_severe::art2-severe-disease",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-injury-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-3to5",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_non_severe::art3-injury-6",
+    "rider_non_severe::art3-injury-1",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-injury-3-6",
+    "rider_non_severe::art4-mri-4-6",
+    "base::art4-injury-3-3",
+    "rider_non_severe::art4-mri-1-4",
+    "rider_non_severe::art4-mri-2-1",
+    "rider_non_severe::art4-mri-2-2",
+    "rider_non_severe::art4-mri-2-3",
+    "rider_non_severe::art4-common-3-na",
+    "rider_non_severe::art4-injury-1-5",
+    "rider_non_severe::art4-injury-2-1"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art1",
+        "rider_non_severe::art2-mri",
+        "rider_severe::art2-mri",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_non_severe::art4-common-3-na",
+        "rider_severe::art4-common-3-na"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 MRI 촬영",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-mri-2",
+        "rider_severe::art3-injury-6to7",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "rider_non_severe::art3-injury-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "무릎 부상(상해)으로 인한 병원 방문",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-3major-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art4-mri-2-2",
+        "rider_non_severe::art4-mri-4-1",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6",
+        "base::art4-injury-3-3",
+        "rider_non_severe::art4-injury-2-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "MRI 촬영 비용 비급여 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-8",
+        "rider_non_severe::art3-injury-7"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술이나 처치 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "무릎 부상으로 인한 일반 상해 건으로 산정특례 중증질환 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "도수치료, 충격파 등 이학요법 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "rider_severe::art3-injury-6to7",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "외래 통원 방문 및 먹는 약 처방",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_non_medical_incidental_costs",
+      "title": "간병비·제증명료 등 직접 진료 외 부대비용 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-injury-3-5",
+        "rider_severe::art4-injury-3-5",
+        "rider_non_severe::art4-mri-4-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "부대비용 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 세부산정내역서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-injury-1-7",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6",
+        "base::art4-injury-3-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "자동차보험 및 산재보험 처리 없이 본인이 직접 병원비를 결제함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-mri-1-4",
+        "rider_non_severe::art4-mri-2-1",
+        "rider_non_severe::art4-mri-2-2",
+        "rider_non_severe::art4-mri-2-3",
+        "rider_non_severe::art4-injury-1-5",
+        "rider_non_severe::art4-injury-2-1",
+        "rider_non_severe::art4-injury-2-2",
+        "rider_non_severe::art4-injury-2-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "직업적 업무나 전문 스포츠 활동(전문 등반 등) 중 발생한 사고가 아니며, 주말 일상 등산 중 미끄러져 발생한 상해임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-mri-4-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "무릎 상해 건으로 치과·한방 등 세부 면책 대상 질환에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "2026년 7월 가입 KB실손(특약2 가입)인데 무릎 다쳐서 병원 갔어요. 입원은 안 했고 수술이나 주사도 안 맞았어요. 비급여 MRI만 찍고 먹는 약만 탔어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:48:00.2122904+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "무릎 부상으로 MRI 촬영과 약 처방을 받으셨군요. 정확한 보장 여부를 확인하기 위해 두 가지만 더 여쭤보겠습니다.\n\n먼저, 이번 진료비가 혹시 자동차보험이나 산재보험으로 처리된 내역이 있으신가요? 아니면 본인이 직접 병원비를 결제하신 건가요?\n\n그리고 이번 사고가 혹시 직업적인 업무 중이거나, 동호회 활동 또는 전문적인 스포츠 활동(예: 전문 등반, 스쿠버다이빙 등) 중에 발생한 일인지 궁금합니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:48:00.2122904+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "자동차보험이나 산재보험으로 처리한 건 아니고 제가 직접 병원비를 결제했어요. 그리고 직업적 업무나 동호회·전문 등반 같은 전문 스포츠 활동도 아니고, 그냥 주말에 일상적으로 등산하다가 미끄러져서 무릎 인대를 다친 상해예요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:48:36.9069888+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 7월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 이번 무릎 부상으로 인한 **비급여 MRI 촬영비와 약제비는 모두 약관상 보상 대상에 포함됩니다.**\n\n**1. 비급여 MRI 촬영 비용**\n- **결론**: 약관 [특별약관2 제3조 (3) 제1항]에 따라 보상 대상입니다.\n- **보상 기준**: 본인이 실제로 부담한 비급여 의료비에서 **'1회당 5만원과 보장대상 의료비의 50% 중 큰 금액'**을 공제한 금액을 보상합니다. (연간 한도 200만원 이내)\n- **판단 근거**: 산정특례 대상 중증질환이 아닌 일반 상해로 인한 치료 목적의 MRI 촬영이며, 전문 등반과 같은 위험 활동 중 발생한 사고가 아니므로 [특별약관2 제4조 (3) 제2항 제1호] 등의 보상 제외 사유에 해당하지 않습니다.\n\n**2. 약국 처방 약제비 (급여)**\n- **결론**: 약관 [보통약관 제3조 (1) 제1항]에 따라 보상 대상입니다.\n- **보상 기준**: 통원 1회당(외래 진료비와 약제비 합산) 본인부담금에서 **약관 [표1]의 통원항목별 공제금액**을 뺀 금액을 보상합니다.\n- **판단 근거**: 의사의 처방에 따라 약국에서 조제받은 처방조제비는 보통약관상 보상하는 통원의료비에 명시되어 있습니다.\n\n**3. 기타 확인 사항**\n- 이번 진료비를 본인이 직접 결제하셨기 때문에, **산재보험이나 자동차보험 중복 제한 규정에는 걸리지 않습니다(이 사유로 보상이 막히지 않습니다).** 약관 [특별약관2 제4조 (1) 제3항 제6호 및 (3) 제4항 제6호] 등은 이미 타 보험에서 보상받은 경우에만 제한을 두고 있습니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-injury-1",
+        "base::art3-injury-1",
+        "rider_non_severe::art4-injury-3-6",
+        "rider_non_severe::art4-mri-4-6",
+        "base::art4-injury-3-3",
+        "rider_non_severe::art4-mri-2-1",
+        "rider_non_severe::art4-injury-2-1"
+      ],
+      "timestamp": "2026-12-10T15:48:36.9069888+09:00"
+    }
+  ]
+}

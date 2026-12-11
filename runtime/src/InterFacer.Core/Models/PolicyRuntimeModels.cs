@@ -14,6 +14,7 @@ public sealed class DomainMasterTemplates
     public MasterStatuteTemplateDocument MasterStatuteTemplate { get; init; } = new();
     public NormalizationRulesDocument NormalizationRules { get; init; } = new();
     public FactCollectionSchemaDocument? FactCollectionSchema { get; init; }
+    public TagRoutingExamplesDocument? TagRoutingExamples { get; init; }
 
     [JsonIgnore]
     public IReadOnlyDictionary<string, SheetFieldTemplateItem> SheetFieldsById { get; init; } =
@@ -102,6 +103,9 @@ public sealed class SheetFieldTemplateItem
     [JsonPropertyName("excludeFromStickyPin")]
     public bool ExcludeFromStickyPin { get; set; }
 
+    [JsonPropertyName("requireActivatedFieldTag")]
+    public bool RequireActivatedFieldTag { get; set; }
+
     [JsonPropertyName("triggerAnyTags")]
     public List<string> TriggerAnyTags { get; set; } = new();
 }
@@ -131,6 +135,9 @@ public sealed class IssuePlaybookTemplate
 
     [JsonPropertyName("governingFieldId")]
     public string? GoverningFieldId { get; set; }
+
+    [JsonPropertyName("suppressProvisoQuestion")]
+    public bool SuppressProvisoQuestion { get; set; }
 
     [JsonPropertyName("contestedIssueSummary")]
     public string ContestedIssueSummary { get; set; } = string.Empty;
@@ -232,6 +239,33 @@ public sealed class FastTrackExclusionRule
     public bool ForceImmediateBriefing { get; set; } = true;
 }
 
+public sealed class TagRoutingExamplesDocument
+{
+    [JsonPropertyName("domainId")]
+    public string DomainId { get; set; } = string.Empty;
+
+    [JsonPropertyName("version")]
+    public string Version { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("examples")]
+    public List<TagRoutingExampleItem> Examples { get; set; } = new();
+}
+
+public sealed class TagRoutingExampleItem
+{
+    [JsonPropertyName("utterance")]
+    public string Utterance { get; set; } = string.Empty;
+
+    [JsonPropertyName("selectedTagIds")]
+    public List<string> SelectedTagIds { get; set; } = new();
+
+    [JsonPropertyName("note")]
+    public string? Note { get; set; }
+}
+
 public sealed class ScoringRules
 {
     [JsonPropertyName("layer1Weight")]
@@ -254,6 +288,18 @@ public sealed class ScoringRules
 
     [JsonPropertyName("defaultMaxActiveClauses")]
     public int DefaultMaxActiveClauses { get; set; } = 8;
+
+    [JsonPropertyName("defaultMaxActiveClausesCharBudget")]
+    public int DefaultMaxActiveClausesCharBudget { get; set; } = 0;
+
+    [JsonPropertyName("unmatchedLayer3ExclusionPenalty")]
+    public int UnmatchedLayer3ExclusionPenalty { get; set; } = 0;
+
+    [JsonPropertyName("notApplicableFieldPenalty")]
+    public int NotApplicableFieldPenalty { get; set; } = 0;
+
+    [JsonPropertyName("directTermInClauseBoost")]
+    public int DirectTermInClauseBoost { get; set; } = 0;
 
     [JsonPropertyName("sampleKeywordsPerMenuItem")]
     public int SampleKeywordsPerMenuItem { get; set; } = 8;
@@ -326,6 +372,12 @@ public sealed class ScopePrerequisiteRule
 
     [JsonPropertyName("keepActiveWhenFilledContainsAny")]
     public List<string> KeepActiveWhenFilledContainsAny { get; set; } = new();
+
+    [JsonPropertyName("requireAnyTagWhenFieldFilled")]
+    public List<string> RequireAnyTagWhenFieldFilled { get; set; } = new();
+
+    [JsonPropertyName("tagAxisPriority")]
+    public bool TagAxisPriority { get; set; }
 
     [JsonPropertyName("reopenWhenDirectTagIn")]
     public List<string> ReopenWhenDirectTagIn { get; set; } = new();

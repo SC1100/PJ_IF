@@ -1,0 +1,233 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-09 23:56:48)
+  Text Log     : D:\PJ_IF\logs\20261209-23-56-48.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261209-23-56-48.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261209-23-56-48.log
+================================================================
+[23:56:48.773] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261209-23-56-48.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261209-23-56-48.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261209-23-56-48.log
+----------------------------------------------------------------
+[23:56:59.077] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (113자, 상태: Opening -> ContextGathering)
+    | KB개인실손 가입자인데 최근에 출퇴근할 때 전동킥보드를 매일 타기 시작했거든요. 이거 보험사에 꼭 알려야 하나요? 만약 위험이 올라가서 정산금액을 추가로 내야 하면 일시납 말고 분납도 선택할 수 있나요?
+[23:56:59.095] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[23:56:59.135] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 32955
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:57:01.249] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2105ms, in=10014 / out=301)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2105ms
+    PromptTokens: 10014
+    CompletionTokens: 301
+    TotalTokens: 10315
+    RawChars: 730
+    ThinkingChars: 0
+[23:57:01.249] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 730자 -> 정제 718자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "전동킥보드 이용 시작에 따른 통지의무 이행 여부 및 보험료 추가 납입 방식 확인",   "situationSummary": "KB개인실손 가입자가 최근 전동킥보드 이용을 시작하여 고지의무(통지의무) 대상인지 확인하고, 추가 보험료 발생 ...
+[23:57:01.255] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 1개, 가입시기확인필요=True)
+    CauseAxis: 미상
+    CauseAndCondition: (미수집)
+    VisitType: (미수집)
+    TreatmentsAndCost: (미수집)
+    VersionState: 2026-05 (Unresolved)
+    NeedsSubscriptionDate: true
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 계약특칙
+    ReadyToPromote: false
+[23:57:01.282] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (2202ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 2202ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 2105ms
+    | 전동킥보드 이용 같은 취미나 직업 변경은 보험사에 알려야 하는 중요한 사항일 수 있어요. 정확한 안내를 위해 혹시 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요.
+----------------------------------------------------------------
+[23:57:31.115] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (17자, 상태: FactCollection -> FactCollection)
+    | 2025년 9월에 가입했습니다.
+[23:57:31.116] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 33681
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:57:32.495] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1378ms, in=10187 / out=248)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1378ms
+    PromptTokens: 10187
+    CompletionTokens: 248
+    TotalTokens: 10435
+    RawChars: 625
+    ThinkingChars: 0
+[23:57:32.495] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 625자 -> 정제 613자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "전동킥보드 이용 시작에 따른 통지의무 이행 여부 및 추가 보험료 분납 가능 여부 확인",   "situationSummary": "2025년 9월에 KB개인실손에 가입한 이용자가 전동킥보드 이용이라는 위험 변경 사항을 보험사에 알려야 하...
+[23:57:32.745] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 9월 -> Version=2025-04)
+[23:57:32.747] [Turn 2] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 1개, 버전=2025-04) -> Phase 2 즉시 승격
+    CauseAxis: 미상
+    CauseAndCondition: (미수집)
+    VisitType: (미수집)
+    TreatmentsAndCost: (미수집)
+    VersionState: 2025-04 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 계약특칙
+    ReadyToPromote: true
+[23:57:32.761] [Turn 2] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (Lexical 0개, PositiveFact 1개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: (없음)
+    SemanticTags: 계약특칙
+[23:57:32.782] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 29042
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[23:57:34.549] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1766ms, in=8719 / out=521)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1766ms
+    PromptTokens: 8719
+    CompletionTokens: 521
+    TotalTokens: 9240
+    RawChars: 1415
+    ThinkingChars: 0
+[23:57:34.550] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1415자 -> 정제 1403자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "전동킥보드 이용 시작에 따른 통지의무 이행 여부 및 추가 보험료 분납 가능 여부 확인",   "situationSummary": "2025년 9월에 KB개인실손에 가입한 이용자가 전동킥보드 이용이라는 위험 변경 사항을 보험사에 알려야 하...
+[23:57:34.551] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 9월 -> Version=2025-04)
+[23:57:34.556] [Turn 2] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 5건, 재평가 후 조항 25개 ON)
+    PreFilledFieldUpdates: 5
+    RemainingPendingFields: 0
+    ActiveClausesAfterSweep: 25
+[23:57:34.561] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 25개 ON, 신규 시트항목 5개, Action=FinalBriefing)
+    CumulativeTags: 계약특칙
+    ActiveClauses: base::appendix1-definitions(Definition:6), base::art1(Definition:6), base::art2(Definition:6), base::art3-disease-1(Coverage:6), base::art3-disease-2(Coverage:6), base::art3-disease-3(Coverage:6), base::art3-disease-4to5(Coverage:6), base::art3-injury-1(Coverage:6), base::art3-injury-3(Coverage:6), base::art3-injury-4(Coverage:6), base::art3-injury-5to6(Coverage:6), base::art33(Limit:6), base::art5(Limit:6), addendum_y2k::art1(Exclusion:6), base::art4-injury-1-5(Exclusion:6), base::art4-injury-2-1(Exclusion:6), base::art4-injury-2-2(Exclusion:6), base::art12(Procedure:6), base::art13(Procedure:6), base::art14(Procedure:6), base::art34(Procedure:6), base::art37(Procedure:6), rider_couple::main(Procedure:6), rider_family::main(Procedure:6), rider_family_ext::main(Procedure:6)
+    NewlyComposedFields: field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_admission_stay_details, field_contract_scope_or_special_exclusion
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: (없음)
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[23:57:34.587] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 87379
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[23:57:37.702] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3113ms, in=23778 / out=882)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3113ms
+    PromptTokens: 23778
+    CompletionTokens: 882
+    TotalTokens: 24660
+    RawChars: 2085
+    ThinkingChars: 0
+[23:57:37.702] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 2085자 -> 정제 2073자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "NotApplicable",       "recordedContent": "현재 치료나 진단 목적의 내원이 아닌, 위험 변...
+[23:57:37.727] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 1건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art13
+    DroppedClauseIds: (없음)
+[23:57:37.732] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 5개: Filled 1 / Pending 0 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2025-04 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (5개):
+    |   [NotApplicable] field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 현재 치료나 진단 목적의 내원이 아닌, 위험 변경에 따른 통지의무 및 보험료 납입 방식 문의 건임
+    |   [NotApplicable] field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 실제 진료비 발생 상황이 아니므로 해당 사항 없음
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 외래 통원 및 처방 내역 없음
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원 사실 없음
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 최근 출퇴근 시 전동킥보드를 매일 이용하기 시작하여 위험 변경에 따른 통지의무 이행 여부를 확인하고자 함
+    | 활성 조항 (25개, 논리 정렬 순):
+    |   - base::appendix1-definitions (Definition, score=6) : <붙임1> 용어의 정의
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목) 
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의) 
+    |   - base::art3-disease-1 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-2 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-4to5 (Coverage, score=6) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - base::art3-injury-1 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - base::art3-injury-3 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-4 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제4항
+    |   - base::art3-injury-5to6 (Coverage, score=6) : 제3조(보장종목별 보상내용) (1)상해급여 제5항~제6항
+    |   - base::art33 (Limit, score=6) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=6, Link) : 제5조 (보험가입금액 한도 등)
+    |   - addendum_y2k::art1 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 날짜인식오류 보장제외 추가약관
+    |   - base::art4-injury-1-5 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제5호
+    |   - base::art4-injury-2-1 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제1호
+    |   - base::art4-injury-2-2 (Exclusion, score=6, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제2호
+    |   - base::art12 (Procedure, score=6) : 제12조(계약 전 알릴 의무) 
+    |   - base::art13 (Procedure, score=6) : 제13조(상해보험계약 후 알릴 의무) 
+    |   - base::art14 (Procedure, score=6) : 제14조(알릴 의무 위반의 효과) 
+    |   - base::art34 (Procedure, score=6) : 제34조(연대책임) 
+    |   - base::art37 (Procedure, score=6) : 제37조(소멸시효) 
+    |   - rider_couple::main (Procedure, score=6) : 부부가입 특별약관
+    |   - rider_family::main (Procedure, score=6) : 가족가입 특별약관
+    |   - rider_family_ext::main (Procedure, score=6) : 가족확장 특별약관
+[23:57:37.733] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (6615ms, 상태=FinalBriefing, 시트항목 5개)
+    State: FinalBriefing
+    TotalTurnMs: 6615ms
+    FilledFields: 1
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3113ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2025년 9월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면 다음과 같습니다.
+    | 
+    | **1. 전동킥보드 이용 사실을 보험사에 알려야 하나요?**
+    | **네, 반드시 지체 없이 보험사에 알리셔야 합니다.**
+    | 약관 [제13조(상해보험계약 후 알릴 의무) 제1항 제4호]에 따르면, 전동킥보드와 같은 개인형 이동장치를 출퇴근 용도 등으로 계속적으로 사용하게 된 경우에는 우편, 전화, 방문 등의 방법으로 회사에 알려야 한다고 명시되어 있습니다.
+    | 
+    | **2. 추가 비용(정산금액)이 발생하면 분납이 가능한가요?**
+    | **네, 분납을 선택하실 수 있습니다.**
+    | 약관 [제13조 제3항]에 따라 위험이 증가하여 정산금액을 추가로 내야 하는 경우, 고객님께서는 **일시납** 또는 **잔여 보험료 납입기간과 5년 중 더 긴 기간**(단, 보험 기간을 초과할 수 없음) 동안 **분납**하는 방법 중 하나를 선택하여 납입하실 수 있습니다. 다만, 갱신형 계약 등 일부 상품의 경우 분납이 제한될 수 있으니 이 점은 고객센터를 통해 확인하시길 권합니다.
+    | 
+    | **※ 주의사항**
+    | 만약 고의나 중대한 과실로 이 사실을 알리지 않은 상태에서 사고가 발생하면, 약관 [제13조 제4항]에 따라 위험 증가 전후의 보험료 비율에 따라 **보험금이 삭감되어 지급**될 수 있으며, [제14조]에 따라 **계약이 해지**될 수도 있으니 빠른 통지를 권장드립니다.
+================================================================
+[23:58:09.302] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

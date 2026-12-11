@@ -1,0 +1,395 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-11 11:49:39)
+  Text Log     : D:\PJ_IF\logs\20261211-11-49-39.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261211-11-49-39.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261211-11-49-39.log
+================================================================
+[11:49:39.587] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261211-11-49-39.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261211-11-49-39.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261211-11-49-39.log
+----------------------------------------------------------------
+[11:49:51.840] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (122자, 상태: Opening -> ContextGathering)
+    | KB실손 2026년 6월 가입이고 비급여 특약도 다 들었어요. 최근에 우울증(F32)으로 정신건강의학과 의원에 외래로 다니면서 급여 진찰·약 처방 4만원이랑 비급여 심리상담 검사비 12만원을 냈어요. 실비 청구 되나요?
+[11:49:51.858] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB실손)
+[11:49:51.903] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 1차 후보 힌트 추출 (6개 -> Stage 1 LLM 문맥 검수 전달)
+    ProposedHints: 통원[외래], 약제투여[처방], 검사촬영[검사], 급여[급여], 비급여[비급여], 정신질환[F32]
+[11:49:51.939] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 38529
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:49:53.402] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1454ms, in=11746 / out=414)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1454ms
+    PromptTokens: 11746
+    CompletionTokens: 414
+    TotalTokens: 12160
+    RawChars: 929
+    ThinkingChars: 0
+[11:49:53.402] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 929자 -> 정제 917자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "우울증(F32)으로 인한 정신건강의학과 외래 진료비 및 비급여 심리상담 검사비의 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 6월 가입자이며, 우울증(F32)으로 정신건강의학과 외래 방문하여 급여...
+[11:49:53.701] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026년 6월 -> Version=2026-05, Rider[rider_severe_non_covered]=Subscribed, Rider[rider_non_severe_non_covered]=Subscribed)
+[11:49:53.705] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 7개, 버전=2026-05) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 우울증(F32)
+    VisitType: 외래 통원
+    TreatmentsAndCost: 급여 진찰 및 약 처방(4만원), 비급여 심리상담 검사비(12만원)
+    VersionState: 2026-05 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 통원, 급여, 비급여, 약제투여, 검사촬영, 정신질환
+    ReadyToPromote: true
+[11:49:53.718] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 2단 검수 완료 (KCD 1개, 힌트 채택 6개 / 기각 1개, LLM 확정 7개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    ProposedHints: 통원[통원], 약제투여[처방], 외과처치[처치], 검사촬영[검사], 급여[급여], 비급여[비급여], 질병[질병], 정신질환[F32]
+    AcceptedHints: 통원, 약제투여, 검사촬영, 급여, 비급여, 질병
+    RejectedHints: 외과처치[처치]
+    LexicalTags: 정신질환, 통원, 약제투여, 검사촬영, 급여, 비급여, 질병
+    SemanticTags: 질병, 통원, 급여, 비급여, 약제투여, 검사촬영, 정신질환
+[11:49:53.766] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 36771
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:49:56.524] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2756ms, in=11217 / out=945)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2756ms
+    PromptTokens: 11217
+    CompletionTokens: 945
+    TotalTokens: 12162
+    RawChars: 2490
+    ThinkingChars: 0
+[11:49:56.524] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 2490자 -> 정제 2478자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "우울증(F32)으로 인한 정신건강의학과 외래 진료비 및 비급여 심리상담 검사비의 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 6월 가입자이며, 우울증(F32)으로 정신건강의학과 외래 방문하여 급여...
+[11:49:56.526] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026년 6월 -> Version=2026-05, Rider[rider_severe_non_covered]=Subscribed, Rider[rider_non_severe_non_covered]=Subscribed)
+[11:49:56.532] [Turn 1] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 10건, 재평가 후 조항 48개 ON)
+    PreFilledFieldUpdates: 10
+    RemainingPendingFields: 1
+    ActiveClausesAfterSweep: 48
+[11:49:56.548] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 48개 ON / 17,586자, 신규 시트항목 10개, Action=AskQuestion)
+    CumulativeTags: 정신질환, 통원, 약제투여, 검사촬영, 급여, 비급여, 질병, 비중증
+    ActiveChars: 17586
+    ConfirmedMatchedTerms: 처방, 검사, F32, 외래
+    ActiveClauses: base::att1-outpatient(Definition:33), rider_non_severe::art1(Definition:26,Pin), rider_non_severe::art2-mri(Definition:26,Pin), rider_non_severe::art2-injection(Definition:24,Pin), base::att1-admission(Definition:18), rider_non_severe::art2-severe-disease(Definition:17), rider_non_severe::art2-cost-terms(Definition:14), rider_severe::art2-severe-disease(Definition:13,Pin), rider_non_severe::art2-2(Definition:11), rider_severe::art1(Definition:7,Pin), base::art3-disease-1(Coverage:44,Pin), rider_non_severe::art3-disease-1(Coverage:30,Pin), rider_non_severe::art3-disease-6(Coverage:30), rider_non_severe::art3-mri-8(Coverage:30), base::art3-disease-6to8(Coverage:26,Pin), base::art3-disease-9(Coverage:26), rider_non_severe::art3-disease-2to4(Coverage:24,Pin), rider_non_severe::art3-disease-5(Coverage:24), rider_non_severe::art3-mri-1(Coverage:24,Pin), rider_non_severe::art3-mri-2(Coverage:24), rider_non_severe::art3-mri-3to5(Coverage:24,Pin), rider_non_severe::art3-mri-6(Coverage:24), rider_non_severe::art3-mri-7(Coverage:24), base::art3-disease-2(Coverage:20), base::art3-disease-3to5(Coverage:20,Pin), base::art3-summary(Coverage:13), rider_non_severe::art5(Limit:20), base::art5(Limit:16), rider_non_severe::art4-disease-2-1(Exclusion:34,Pin), base::art4-disease-2-1(Exclusion:30,Pin), rider_non_severe::art4-disease-3-5(Exclusion:30), rider_non_severe::art4-common-3-na(Exclusion:29,Pin), base::art4-disease-3-7(Exclusion:26), rider_non_severe::art4-common-3-ga(Exclusion:26,Pin), rider_non_severe::art4-common-3-da(Exclusion:20,Pin), rider_non_severe::art4-disease-3-1(Exclusion:15), rider_non_severe::art4-common-4-na(Exclusion:14), rider_non_severe::art4-disease-1-5(Exclusion:12), rider_non_severe::art4-disease-3-16(Exclusion:12), rider_non_severe::art4-disease-3-2(Exclusion:12), rider_non_severe::art4-disease-3-3(Exclusion:12), rider_non_severe::art4-injury-3-15(Exclusion:12), base::art4-disease-3-1(Exclusion:11), base::art4-disease-3-2(Exclusion:11), base::art4-disease-3-6(Exclusion:11), rider_non_severe::art4-common-1-sa(Exclusion:11), rider_non_severe::art4-common-2-da(Exclusion:11), base::art7(Procedure:15)
+    NewlyComposedFields: field_admission_stay_details, field_medication_injection_purpose, field_exam_imaging_checkup, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_severe_disease_status, field_specific_disease_kcd_exception, field_contract_scope_or_special_exclusion
+    PendingFields: field_other_insurance_and_overseas, proviso::base::art4-disease-2-1
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_nutrient_offlabel_purpose, issue_checkup_abnormal_followup, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[11:49:56.579] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 135939
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[11:49:59.263] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2680ms, in=39068 / out=340)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2680ms
+    PromptTokens: 39068
+    CompletionTokens: 340
+    TotalTokens: 39408
+    RawChars: 763
+    ThinkingChars: 0
+[11:49:59.263] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 763자 -> 정제 751자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_other_insurance_and_overseas",       "status": "Filled",       "recordedContent": "국내 정신건강의학과 의원 외래 진료로 해...
+[11:49:59.291] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::art4-disease-2-1, rider_non_severe::art4-disease-2-1
+    DroppedClauseIds: (없음)
+[11:49:59.321] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 12개: Filled 8 / Pending 1 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (12개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 통원 진료로 입원 사실 없음
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 우울증 치료를 위한 약 처방(급여 4만원 포함)
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 비급여 심리상담 검사 실시(비용 12만원)
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 우울증(F32)으로 인한 정신건강의학과 내원
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 급여 진찰/약제비 및 비급여 심리상담 검사비 발생
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 정신건강의학과 외래 방문 및 약 처방
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술 및 외과적 처치 없음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 우울증(F32)은 산정특례 대상 중증질환에 해당하지 않음
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 질병코드 F32(우울증) 확인
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 비급여 특약(중증/비중증) 모두 가입 상태
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 정신건강의학과 의원 외래 진료로 해외 의료기관 이용이나 산재·자동차보험 처리 내역 없음
+    |   [Pending]       proviso::base::art4-disease-2-1 | [예외 단서 확인] 제4조(보상하지 않는 사항) (2)질병급여 제2항 제1호
+    |                   -> (미작성)
+    | 활성 조항 (44개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=24) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art1 (Definition, score=20, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=20, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-injection (Definition, score=18, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_non_severe::art2-severe-disease (Definition, score=14) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=12) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_severe::art2-severe-disease (Definition, score=10, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_severe::art1 (Definition, score=4, Pin) : 제1조(보장종목)
+    |   - base::art3-disease-1 (Coverage, score=32, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - rider_non_severe::art3-mri-8 (Coverage, score=24) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제8항
+    |   - base::art3-disease-6to8 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-mri-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제1항
+    |   - rider_non_severe::art3-mri-2 (Coverage, score=18) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제2항
+    |   - rider_non_severe::art3-mri-3to5 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제3항~제5항
+    |   - rider_non_severe::art3-mri-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제6항
+    |   - rider_non_severe::art3-mri-7 (Coverage, score=18) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제7항
+    |   - base::art3-disease-2 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-summary (Coverage, score=10) : 제3조(보장종목별 보상내용) 보장종목 요약표
+    |   - rider_non_severe::art5 (Limit, score=14) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=4, Link) : 제33조(다수보험의 처리)
+    |   - rider_non_severe::art4-disease-2-1 (Exclusion, score=28, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제2항 제1호
+    |   - base::art4-disease-2-1 (Exclusion, score=24, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제1호
+    |   - rider_non_severe::art4-disease-3-5 (Exclusion, score=24, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제5호
+    |   - base::art4-disease-3-7 (Exclusion, score=20, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - rider_non_severe::art4-common-3-ga (Exclusion, score=20, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 가목
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=20, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - rider_non_severe::art4-common-3-da (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 다목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - base::art4-disease-3-1 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제1호
+    |   - base::art4-disease-3-6 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제6호
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=8, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-common-4-na (Exclusion, score=8, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제4호 나목
+    |   - rider_non_severe::art4-disease-3-16 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제16호
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=6, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-15 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제15호
+    |   - base::art7 (Procedure, score=12) : 제7조(보험금의 청구)
+    | 포착 쟁점 (3개):
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_checkup_abnormal_followup (rider_non_severe::art4-common-3-ga) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계
+[11:49:59.323] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (7478ms, 상태=ActiveExploration, 시트항목 12개)
+    State: ActiveExploration
+    TotalTurnMs: 7478ms
+    FilledFields: 8
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2680ms
+    | 우선 말씀해 주신 내용을 바탕으로 확인해 보니, 우울증(F32) 진단으로 받으신 진료와 검사 비용에 대해 문의하셨습니다.
+    | 
+    | 정신건강의학과 진료의 경우, 건강보험이 적용되는 '급여' 항목은 약관에서 정한 특정 조건에 해당할 때 보상이 가능하지만, '비급여' 항목은 원칙적으로 보상에서 제외되는 경우가 많습니다.
+    | 
+    | 정확한 확인을 위해 한 가지만 더 여쭤보겠습니다. 이번에 받으신 진료와 심리상담 검사가 단순히 심리적 안정을 위한 것이 아니라, 의사 선생님의 진단 하에 질병 치료를 목적으로 진행된 것이 맞으실까요?
+----------------------------------------------------------------
+[11:50:33.054] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (53자, 상태: ActiveExploration -> ActiveExploration)
+    | 네 맞아요, 의사 선생님이 우울증(F32)으로 진단하시고 치료 목적으로 진행한 진료랑 검사예요.
+[11:50:33.067] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 1차 후보 힌트 추출 완료 (후보 3개 / KCD 확정 1개)
+    MergedContextGathering: false
+    ProposedHints: 검사촬영[검사], 치료목적경계[치료목적], 정신질환[F32]
+    KcdConfirmedTags: 정신질환
+[11:50:33.068] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 38183
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:50:34.386] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1317ms, in=11515 / out=338)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1317ms
+    PromptTokens: 11515
+    CompletionTokens: 338
+    TotalTokens: 11853
+    RawChars: 730
+    ThinkingChars: 0
+[11:50:34.386] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 730자 -> 정제 718자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "우울증(F32)으로 인한 정신건강의학과 외래 진료비 및 비급여 심리상담 검사비의 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 6월 가입자이며, 우울증(F32) 진단 하에 치료 목적으로 정신건강의학...
+[11:50:34.387] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 문맥 검수 완료 (허용 태그 8개, 힌트 채택 2개 / 기각 0개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 질병, 통원, 약제투여, 검사촬영, 비급여, 급여, 정신질환, 치료목적경계
+    AcceptedHints: 검사촬영, 치료목적경계
+    RejectedHints: (없음)
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[11:50:34.391] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 48개 ON / 18,063자, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 정신질환, 통원, 약제투여, 검사촬영, 급여, 비급여, 질병, 비중증, 치료목적경계
+    ActiveChars: 18063
+    ConfirmedMatchedTerms: 처방, 검사, F32, 외래, 치료목적
+    ActiveClauses: base::att1-outpatient(Definition:27), rider_non_severe::art1(Definition:23,Pin), rider_non_severe::art2-mri(Definition:23,Pin), rider_non_severe::art2-injection(Definition:18,Pin), base::att1-admission(Definition:15), rider_non_severe::art2-severe-disease(Definition:14), rider_non_severe::art2-cost-terms(Definition:11), rider_severe::art2-severe-disease(Definition:10,Pin), rider_severe::art1(Definition:4,Pin), base::art3-disease-1(Coverage:35,Pin), rider_non_severe::art3-disease-1(Coverage:27,Pin), rider_non_severe::art3-disease-6(Coverage:27), rider_non_severe::art3-mri-1(Coverage:27,Pin), rider_non_severe::art3-mri-3to5(Coverage:27,Pin), rider_non_severe::art3-mri-8(Coverage:27), base::art3-disease-9(Coverage:23), rider_non_severe::art3-mri-2(Coverage:21), rider_non_severe::art3-mri-6(Coverage:21), rider_non_severe::art3-mri-7(Coverage:21), base::art3-disease-6to8(Coverage:20,Pin), rider_non_severe::art3-disease-2to4(Coverage:18,Pin), rider_non_severe::art3-disease-5(Coverage:18), base::art3-disease-2(Coverage:14), base::art3-disease-3to5(Coverage:14,Pin), base::art3-summary(Coverage:10), rider_non_severe::art5(Limit:14), base::art5(Limit:10), base::art33(Limit:4), rider_non_severe::art4-disease-2-1(Exclusion:31,Pin), rider_non_severe::art4-common-3-na(Exclusion:29,Pin), base::art4-disease-2-1(Exclusion:27,Pin), rider_non_severe::art4-disease-3-5(Exclusion:27), rider_non_severe::art4-common-3-ga(Exclusion:23,Pin), base::art4-disease-3-7(Exclusion:20), rider_non_severe::art4-common-3-da(Exclusion:17,Pin), rider_non_severe::art4-common-1-sa(Exclusion:15), rider_non_severe::art4-common-2-da(Exclusion:15), rider_non_severe::art4-common-2-ja(Exclusion:15), rider_non_severe::art4-disease-3-2(Exclusion:13,Pin), rider_non_severe::art4-injury-3-2(Exclusion:13), rider_non_severe::art4-disease-3-1(Exclusion:12), rider_non_severe::art4-common-4-na(Exclusion:11,Pin), base::art4-disease-3-6(Exclusion:8), rider_non_severe::art4-common-1-ra(Exclusion:7), rider_non_severe::art4-disease-3-16(Exclusion:6,Pin), rider_non_severe::art4-disease-3-3(Exclusion:6,Pin), rider_non_severe::art4-injury-3-15(Exclusion:6,Pin), base::art7(Procedure:12)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_nutrient_offlabel_purpose, issue_checkup_abnormal_followup, issue_dental_oriental_doctor_scope, issue_snoring_vs_sleep_apnea
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[11:50:34.395] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 145717
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[11:50:37.602] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3205ms, in=41686 / out=663)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3205ms
+    PromptTokens: 41686
+    CompletionTokens: 663
+    TotalTokens: 42349
+    RawChars: 1262
+    ThinkingChars: 0
+[11:50:37.602] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1262자 -> 정제 1250자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "proviso::base::art4-disease-2-1",       "status": "Filled",       "recordedContent": "의사의 진단 하에 우울증(F32) 치료 목적으...
+[11:50:37.607] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 4건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art4-disease-2-1, rider_non_severe::art4-disease-2-1, base::art3-disease-1, rider_non_severe::art3-disease-1
+    DroppedClauseIds: (없음)
+[11:50:37.608] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 12개: Filled 9 / Pending 0 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Subscribed, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (12개):
+    |   [NotApplicable] field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 외래 통원 진료로 입원 사실 없음
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 우울증 치료를 위한 약 처방(급여 4만원 포함)
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 비급여 심리상담 검사 실시(비용 12만원)
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 우울증(F32)으로 인한 정신건강의학과 내원
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 급여 진찰/약제비 및 비급여 심리상담 검사비 발생
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 정신건강의학과 외래 방문 및 약 처방
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술 및 외과적 처치 없음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 우울증(F32)은 산정특례 대상 중증질환에 해당하지 않음
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 질병코드 F32(우울증) 확인
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 비급여 특약(중증/비중증) 모두 가입 상태
+    |   [Filled]        field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 정신건강의학과 의원 외래 진료로 해외 의료기관 이용이나 산재·자동차보험 처리 내역 없음
+    |   [Filled]        proviso::base::art4-disease-2-1 | [예외 단서 확인] 제4조(보상하지 않는 사항) (2)질병급여 제2항 제1호
+    |                   -> 의사의 진단 하에 우울증(F32) 치료 목적으로 진료 및 검사를 진행한 사실을 확언함
+    | 활성 조항 (48개, 논리 정렬 순):
+    |   - base::att1-outpatient (Definition, score=24) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - rider_non_severe::art1 (Definition, score=20, Pin) : 제1조(보장종목)
+    |   - rider_non_severe::art2-mri (Definition, score=20, Pin) : 제2조(용어의 정의) 제1항 — 자기공명영상진단
+    |   - rider_non_severe::art2-injection (Definition, score=18, Pin) : 제2조(용어의 정의) 제1항 — 주사료·항암제·항생제·희귀의약품
+    |   - rider_non_severe::art2-severe-disease (Definition, score=14) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - base::att1-admission (Definition, score=12) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - rider_severe::art2-severe-disease (Definition, score=10, Pin) : 제2조(용어의 정의) 제1항 — 산정특례 대상 질환 및 치료
+    |   - rider_non_severe::art2-2 (Definition, score=8) : 제2조(용어의 정의) 제2항
+    |   - rider_severe::art1 (Definition, score=4, Pin) : 제1조(보장종목)
+    |   - base::art3-disease-1 (Coverage, score=32, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_non_severe::art3-disease-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제1항
+    |   - rider_non_severe::art3-disease-6 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병비급여 제6항
+    |   - rider_non_severe::art3-mri-1 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제1항
+    |   - rider_non_severe::art3-mri-3to5 (Coverage, score=24, Pin) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제3항~제5항
+    |   - rider_non_severe::art3-mri-8 (Coverage, score=24) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제8항
+    |   - base::art3-disease-6to8 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art3-disease-9 (Coverage, score=20) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_non_severe::art3-disease-2to4 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병비급여 제2항~제4항
+    |   - rider_non_severe::art3-disease-5 (Coverage, score=18) : 제3조(보장종목별 보상내용) (2)질병비급여 제5항
+    |   - rider_non_severe::art3-mri-2 (Coverage, score=18) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제2항
+    |   - rider_non_severe::art3-mri-6 (Coverage, score=18) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제6항
+    |   - rider_non_severe::art3-mri-7 (Coverage, score=18) : 제3조(보장종목별 보상내용) (3)비급여 자기공명영상진단 제7항
+    |   - base::art3-disease-2 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3to5 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-summary (Coverage, score=10) : 제3조(보장종목별 보상내용) 보장종목 요약표
+    |   - rider_non_severe::art5 (Limit, score=14) : 제5조 (보험가입금액 한도 등)
+    |   - base::art5 (Limit, score=10) : 제5조 (보험가입금액 한도 등)
+    |   - rider_non_severe::art4-disease-2-1 (Exclusion, score=28, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제2항 제1호
+    |   - rider_non_severe::art4-common-3-na (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 나목
+    |   - base::art4-disease-2-1 (Exclusion, score=24, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제1호
+    |   - rider_non_severe::art4-disease-3-5 (Exclusion, score=24, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제5호
+    |   - base::art4-disease-3-7 (Exclusion, score=20, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - rider_non_severe::art4-common-3-ga (Exclusion, score=20, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 가목
+    |   - rider_non_severe::art4-common-3-da (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제3호 다목
+    |   - rider_non_severe::art4-common-1-sa (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제1호 사목
+    |   - rider_non_severe::art4-common-2-da (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 다목
+    |   - rider_non_severe::art4-common-2-ja (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제2호 자목
+    |   - rider_non_severe::art4-disease-3-1 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제1호
+    |   - rider_non_severe::art4-disease-3-2 (Exclusion, score=10, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제2호
+    |   - rider_non_severe::art4-injury-3-2 (Exclusion, score=10, Pin, ConditionalWithException/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제2호
+    |   - base::art4-disease-3-1 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제1호
+    |   - base::art4-disease-3-6 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제6호
+    |   - rider_non_severe::art4-common-4-na (Exclusion, score=8, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (4)공통 제4호 나목
+    |   - rider_non_severe::art4-disease-1-5 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2) 질병비급여 제1항 제5호
+    |   - rider_non_severe::art4-disease-3-16 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제16호
+    |   - rider_non_severe::art4-disease-3-3 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2) 질병비급여 제3항 제3호
+    |   - rider_non_severe::art4-injury-3-15 (Exclusion, score=6, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1) 상해비급여 제3항 제15호
+    |   - base::art7 (Procedure, score=12) : 제7조(보험금의 청구)
+    | 포착 쟁점 (3개):
+    |   - issue_nutrient_offlabel_purpose (rider_non_severe::art2-injection) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_checkup_abnormal_followup (rider_non_severe::art4-common-3-ga) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+    |   - issue_dental_oriental_doctor_scope (rider_non_severe::art4-disease-3-1) : 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계
+[11:50:37.609] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (4554ms, 상태=FinalBriefing, 시트항목 12개)
+    State: FinalBriefing
+    TotalTurnMs: 4554ms
+    FilledFields: 9
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 3205ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2026년 6월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 청구하신 비용 중 **급여 항목은 보상이 가능하지만, 비급여 항목은 보상 대상에서 제외됩니다.**
+    | 
+    | **1. 급여 진찰 및 약 처방비 (4만원) → 보상 대상에 포함됩니다.**
+    | 약관 [보통약관 제4조 (2)질병급여 제2항 제1호]에 따르면 정신 및 행동장애(F04~F99) 관련 의료비는 원칙적으로 보상하지 않으나, **우울증(F30~F39)과 관련한 치료에서 발생한 국민건강보험법상 요양급여(급여) 의료비는 보상**한다고 명시되어 있습니다. 고객님의 진단명인 우울증(F32)은 이 예외 보상 범위에 해당하므로, 급여 항목에 대해서는 약관 [제3조 (2)질병급여 제1항]의 통원 공제금액을 제외하고 보상받으실 수 있습니다.
+    | 
+    | **2. 비급여 심리상담 검사비 (12만원) → 약관상 보상 대상에서 제외됩니다.**
+    | 비급여 항목의 경우, [실손의료보험 특별약관2(비중증 비급여) 제4조 (2)질병비급여 제2항 제1호]에서 **정신 및 행동장애(F04~F99)로 인한 비급여 의료비는 보상하지 않는 사항**으로 명확히 규정하고 있습니다. 급여 항목과 달리 비급여 항목에는 우울증에 대한 별도의 보상 예외 조항이 없으므로, 치료 목적의 검사라 하더라도 약관 기준상 보상이 어렵습니다.
+================================================================
+[11:51:09.050] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

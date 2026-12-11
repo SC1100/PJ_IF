@@ -4,6 +4,11 @@ using InterFacer.Core.Models;
 namespace InterFacer.Core.Engine;
 
 /// <summary>
+/// 1차 결정론적 어휘 매칭기가 Stage 1 LLM에 문맥 검수용 후보로 제안하는 단일 태그 힌트.
+/// </summary>
+public sealed record LexicalTagHint(string TagId, string MatchedTerm, bool IsKcdCode);
+
+/// <summary>
 /// 계약 전용 메뉴판(active_menu.json) 기반 0-토큰 선매칭기.
 /// 1글자 한글 단일 명사 조사 경계, 영문 약어 경계, '비'/'미' 부정 접두사 보호,
 /// KCD 질병분류코드 범위 매칭 및 implies BFS 확장을 결정론적으로 수행합니다.
@@ -57,6 +62,113 @@ public sealed class KeywordTagMatcher
         }
 
         return matchedTags;
+    }
+
+    /// <summary>
+    /// 2단 복합 태깅(1차 기계 후보 제안 -> 2차 Stage 1 LLM 문맥 검수·확정)용 0-토큰 후보 추출기.
+    /// 기존 단순 어휘 매칭 규칙(IsTermMatched)과 KCD 코드 매칭(TryMatchKcdPattern)을 그대로 재사용해
+    /// 어떤 문자열(MatchedTerm) 때문에 걸렸는지 함께 반환합니다. (시트에 자동 반영하지 않음)
+    /// </summary>
+    public IReadOnlyList<LexicalTagHint> MatchUtteranceHints(string utterance)
+    {
+        if (string.IsNullOrWhiteSpace(utterance))
+        {
+            return Array.Empty<LexicalTagHint>();
+        }
+
+        var compactUtterance = Regex.Replace(utterance, @"\s+", string.Empty);
+        var hints = new List<LexicalTagHint>();
+        var seenTagIds = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var item in _activeMenu.MenuItems)
+        {
+            if (TryMatchKcdPattern(utterance, item.CodePatterns, out var matchedCode))
+            {
+                if (seenTagIds.Add(item.TagId))
+                {
+                    hints.Add(new LexicalTagHint(item.TagId, matchedCode, IsKcdCode: true));
+                }
+
+                continue;
+            }
+
+            string? matchedTerm = null;
+            foreach (var term in item.MatcherTerms.OrderByDescending(t => t.Length))
+            {
+                if (IsTermMatched(utterance, compactUtterance, term))
+                {
+                    matchedTerm = term;
+                    break;
+                }
+            }
+
+            if (matchedTerm is not null && seenTagIds.Add(item.TagId))
+            {
+                hints.Add(new LexicalTagHint(item.TagId, matchedTerm, IsKcdCode: false));
+            }
+        }
+
+        return hints;
+    }
+
+    /// <summary>
+    /// 런타임 LLM 문맥 주도 태깅용 0-토큰 결정론적 KCD 진단코드 전용 매칭기.
+    /// 한국어 부분문자열 오발화(예: '이상해서' -> '상해', '의료비보험' -> '비급여')를 원천 차단하고,
+    /// 정규식 오탐률 0%인 KCD 질병분류코드(예: O82, G47.3, K02)만 결정론적으로 선매칭합니다.
+    /// </summary>
+    public IReadOnlyList<string> MatchKcdCodesOnly(string utterance)
+    {
+        if (string.IsNullOrWhiteSpace(utterance))
+        {
+            return Array.Empty<string>();
+        }
+
+        var matchedTags = new List<string>();
+        foreach (var item in _activeMenu.MenuItems)
+        {
+            if (item.CodePatterns.Count > 0 &&
+                MatchesAnyKcdPattern(utterance, item.CodePatterns) &&
+                !matchedTags.Contains(item.TagId, StringComparer.Ordinal))
+            {
+                matchedTags.Add(item.TagId);
+            }
+        }
+
+        return matchedTags;
+    }
+
+    /// <summary>
+    /// 어휘 선매칭 전에 계약 상품명·별칭(DisplayName/Aliases)을 공백 허용 패턴으로 마스킹합니다.
+    /// 예: 'KB개인실손의료비보험' 내부 부분문자열('비보험')이 비급여 태그를 오발화하는 현상을 원천 차단합니다.
+    /// </summary>
+    public static string StripProductNames(string text, IEnumerable<string>? productNames)
+    {
+        if (string.IsNullOrWhiteSpace(text) || productNames is null)
+        {
+            return text ?? string.Empty;
+        }
+
+        var orderedCandidates = productNames
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Select(name => Regex.Replace(name, @"\s+", string.Empty))
+            .Where(compact => compact.Length >= 2)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(compact => compact.Length)
+            .ToList();
+
+        if (orderedCandidates.Count == 0)
+        {
+            return text;
+        }
+
+        var result = text;
+        foreach (var compactName in orderedCandidates)
+        {
+            var pattern = string.Join(@"\s*", compactName.Select(ch => Regex.Escape(ch.ToString())));
+            result = Regex.Replace(result, pattern, " ", RegexOptions.IgnoreCase);
+        }
+
+        return result;
     }
 
     public static (List<string> ExpandedTags, List<string> ImpliedAddedTags) ExpandImpliedTags(
@@ -144,7 +256,11 @@ public sealed class KeywordTagMatcher
     }
 
     private static bool MatchesAnyKcdPattern(string utterance, List<string> patterns)
+        => TryMatchKcdPattern(utterance, patterns, out _);
+
+    private static bool TryMatchKcdPattern(string utterance, List<string> patterns, out string matchedCode)
     {
+        matchedCode = string.Empty;
         if (patterns.Count == 0)
         {
             return false;
@@ -174,12 +290,14 @@ public sealed class KeywordTagMatcher
                         int.TryParse(parts[1].Substring(1, 2), out var endNum) &&
                         majorNum >= startNum && majorNum <= endNum)
                     {
+                        matchedCode = fullCode;
                         return true;
                     }
                 }
                 else if (fullCode.Equals(cleanPattern, StringComparison.Ordinal) ||
                          (cleanPattern.Length == 3 && fullCode.StartsWith(cleanPattern, StringComparison.Ordinal)))
                 {
+                    matchedCode = fullCode;
                     return true;
                 }
             }

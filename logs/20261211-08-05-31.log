@@ -1,0 +1,774 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-11 08:05:31)
+  Text Log     : D:\PJ_IF\logs\20261211-08-05-31.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261211-08-05-31.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261211-08-05-31.log
+================================================================
+[08:05:32.046] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 자동 실행됨
+    SheetWindow: 자동 실행됨
+    ReadableLog: D:\PJ_IF\logs\20261211-08-05-31.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261211-08-05-31.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261211-08-05-31.log
+----------------------------------------------------------------
+[08:06:54.150] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (14자, 상태: Opening -> ContextGathering)
+    | 목디스크로 mri 촬영했어
+[08:06:54.201] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: None
+    Confidence: None
+    Candidates: (없음)
+[08:06:54.248] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage0Context, gemma4:31b-cloud)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 4817
+    Parameters: temperature=0.2, top_p=0.9, keep_alive="30m"
+[08:06:55.510] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1239ms, in=1176 / out=214)
+    StageRole: Stage0Context
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1239ms
+    PromptTokens: 1176
+    CompletionTokens: 214
+    TotalTokens: 1390
+    RawChars: 491
+    ThinkingChars: 0
+[08:06:55.510] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 491자 -> 정제 479자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크로 인해 MRI 촬영을 진행한 상황임",   "mentionedProductName": null,   "confirmed...
+[08:06:55.564] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1413ms, 상태=ContextGathering, 시트항목 0개)
+    State: ContextGathering
+    TotalTurnMs: 1413ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1239ms
+    | 목디스크로 MRI 촬영을 하셨군요. 갑작스러운 검사에 놀라셨을 텐데, 보험 청구가 가능할지 함께 확인해 보겠습니다.
+    | 
+    | 정확한 보장 기준을 안내해 드리기 위해, 가입하신 보험 상품명을 알려주실 수 있을까요? 혹시 'KB개인실손의료비보험'에 가입하셨는지, 그리고 대략 언제쯤 가입하셨는지(예: 20년 5월경) 말씀해 주시면 빠르게 확인해 드리겠습니다.
+----------------------------------------------------------------
+[08:07:58.346] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (30자, 상태: ContextGathering -> ContextGathering)
+    | kb개인실손의료비보험,21년 2월 가입했었나? 그럴거야
+[08:07:58.348] [Turn 2] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(DisplayName:KB개인실손의료비보험)
+[08:07:58.371] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 36944
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:07:59.687] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1314ms, in=11214 / out=302)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1314ms
+    PromptTokens: 11214
+    CompletionTokens: 302
+    TotalTokens: 11516
+    RawChars: 711
+    ThinkingChars: 0
+[08:07:59.687] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 711자 -> 정제 699자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크로 인해 MRI 촬영을 진행하였으며, 21년 2월경 KB개인실손의료비보험에 가입한 것으로 추정함",   "causeAnd...
+[08:07:59.949] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=21년 2월 -> OutOfCatalogRange(2021-07-01 ~ 현재))
+[08:07:59.952] [Turn 2] [ContractContext] OutOfCatalogRangeDetected — 공시 계약서 범위 밖 가입시기 감지 (21년 2월 / 공시 범위: 2021-07-01 ~ 현재) -> 세션 대기 안내 반환
+    MentionedSubscriptionDate: 21년 2월
+    SupportedRange: 2021-07-01 ~ 현재
+    VersionResolutionState: OutOfCatalogRange
+[08:07:59.958] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (1608ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 1608ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1314ms
+    | 말씀하신 21년 2월 가입 계약은 현재 해당 보험사에서 공시된 'KB개인실손의료비보험' 계약서(약관) 범위(2021-07-01 ~ 현재) 밖의 기간에 해당하여, 약관 원문과 직접 대조해 정확한 보장 기준을 안내해 드리기 어렵습니다.
+    | 
+    | 혹시 가입일(또는 기존 실손에서의 전환·재가입일)을 잘못 기억하셨거나 정정하실 날짜가 있다면 바로 이어서 말씀해 주시면 즉시 다시 확인해 드리겠습니다.
+    | 
+    | 해당 시기에 가입하신 계약이 맞다면, 가입 당시 교부받으신 약관이나 보험사 고객센터·모바일 앱을 통해 해당 시기 약관 기준을 확인해 보시길 권합니다.
+----------------------------------------------------------------
+[08:08:26.043] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (12자, 상태: FactCollection -> FactCollection)
+    | 아 222년 2월이구나
+[08:08:26.044] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 37996
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:08:27.966] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1921ms, in=11496 / out=316)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1921ms
+    PromptTokens: 11496
+    CompletionTokens: 316
+    TotalTokens: 11812
+    RawChars: 744
+    ThinkingChars: 0
+[08:08:27.967] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 744자 -> 정제 732자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크로 MRI 촬영을 하였으며, 가입 시기를 22년 2월로 정정함",   "causeAndCondition": "목디스크",...
+[08:08:27.975] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=222년 2월 -> 경계 미확정(Unresolved 유지))
+[08:08:27.976] [Turn 3] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 3개, 가입시기확인필요=True)
+    CauseAxis: 질병
+    CauseAndCondition: 목디스크
+    VisitType: (미수집)
+    TreatmentsAndCost: MRI 촬영
+    VersionState: 2026-05 (Unresolved)
+    NeedsSubscriptionDate: true
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 검사촬영, MRI영상
+    ReadyToPromote: false
+[08:08:27.977] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (1934ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 1934ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1921ms
+    | 가입 시기를 22년 2월로 정정해 주셨군요! 확인 감사합니다. 혹시 이번에 병원에 입원해서 촬영하신 건지, 아니면 당일 외래로 방문해서 촬영하신 건지 알려주실 수 있을까요? 그리고 MRI 비용이 급여였는지 비급여였는지도 함께 말씀해 주시면 더 정확하게 확인해 드릴 수 있습니다.
+----------------------------------------------------------------
+[08:08:39.354] [Turn 4] [Input] UserInputReceived — 사용자 입력 수신 (15자, 상태: FactCollection -> FactCollection)
+    | 입원했어 비급여였던거 같은데
+[08:08:39.355] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 38415
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:08:40.569] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1212ms, in=11591 / out=266)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1212ms
+    PromptTokens: 11591
+    CompletionTokens: 266
+    TotalTokens: 11857
+    RawChars: 636
+    ThinkingChars: 0
+[08:08:40.569] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 636자 -> 정제 624자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크로 인한 비급여 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크로 입원하여 비급여 MRI 촬영을 받았으며, 22년 2월에 KB개인실손의료비보험에 가입함",   "caus...
+[08:08:40.569] [Turn 4] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=222년 2월 -> 경계 미확정(Unresolved 유지))
+[08:08:40.569] [Turn 4] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 5개, 버전=2026-05) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 목디스크
+    VisitType: 입원
+    TreatmentsAndCost: 비급여 MRI 촬영
+    VersionState: 2026-05 (Unresolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 검사촬영, MRI영상, 입원, 비급여
+    ReadyToPromote: true
+[08:08:40.578] [Turn 4] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (KCD 결정론적 선매칭 0개, PositiveFact 5개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: (없음)
+    SemanticTags: 질병, 검사촬영, MRI영상, 입원, 비급여
+[08:08:40.604] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 35865
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:08:42.427] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1820ms, in=10798 / out=603)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1820ms
+    PromptTokens: 10798
+    CompletionTokens: 603
+    TotalTokens: 11401
+    RawChars: 1666
+    ThinkingChars: 0
+[08:08:42.427] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1666자 -> 정제 1654자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크로 인한 비급여 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크로 인해 입원하여 비급여 MRI 촬영을 받았으며, 2022년 2월에 KB개인실손의료비보험에 가입한 상태임"...
+[08:08:42.430] [Turn 4] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=22년 2월 -> Version=2021-07)
+[08:08:42.437] [Turn 4] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 7건, 재평가 후 조항 27개 ON)
+    PreFilledFieldUpdates: 7
+    RemainingPendingFields: 3
+    ActiveClausesAfterSweep: 27
+[08:08:42.446] [Turn 4] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 27개 ON, 신규 시트항목 9개, Action=AskQuestion)
+    CumulativeTags: 질병, 검사촬영, MRI영상, 입원, 비급여
+    ActiveClauses: rider_nc::art2(Definition:32), rider_nc::art3-three_major-1(Coverage:26), rider_nc::art3-three_major-4(Coverage:26), rider_nc::art3-disease-1(Coverage:20), base::art3-disease-1(Coverage:16), base::art3-disease-3(Coverage:10), base::art3-disease-9(Coverage:10), rider_nc::art3-disease-2(Coverage:10), rider_nc::art3-disease-9(Coverage:10), rider_nc::art5(Limit:4), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-disease-h1-4(Exclusion:14), rider_nc::art4-disease-h3-5(Exclusion:14), rider_nc::art4-three_major-h4-5(Exclusion:14), rider_nc::art4-three_major-h3-1(Exclusion:12), rider_nc::art4-three_major-h3-4(Exclusion:12), rider_nc::art4-three_major-h3-5(Exclusion:12), rider_nc::art4-three_major-h3-6(Exclusion:12), rider_nc::art4-three_major-h3-7(Exclusion:12), rider_nc::art4-three_major-h4-7(Exclusion:12), base::art4-disease-1-4(Exclusion:10), rider_nc::art4-common-h0-3-sub1(Exclusion:10), rider_nc::art4-common-h0-3-sub2(Exclusion:10), rider_nc::art4-common-h0-3-sub3(Exclusion:10), rider_nc::art4-common-h0-4-sub1(Exclusion:10), rider_nc::art4-common-h0-4-sub2(Exclusion:10)
+    NewlyComposedFields: field_exam_imaging_checkup, field_admission_stay_details, field_cost_category, field_treatment_context, field_surgical_functional_purpose, field_severe_disease_status, field_outpatient_visit_prescription, field_contract_scope_or_special_exclusion, field_specific_disease_kcd_exception
+    PendingFields: field_contract_scope_or_special_exclusion, field_specific_disease_kcd_exception, field_other_insurance_and_overseas
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_checkup_abnormal_followup
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[08:08:42.478] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 81676
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[08:08:44.569] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (2089ms, in=23340 / out=430)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2089ms
+    PromptTokens: 23340
+    CompletionTokens: 430
+    TotalTokens: 23770
+    RawChars: 1199
+    ThinkingChars: 0
+[08:08:44.570] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1199자 -> 정제 1187자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_exam_imaging_checkup",       "status": "Filled",       "recordedContent": "목디스크 증상으로 비급여 MRI 촬영 진행",     ...
+[08:08:44.600] [Turn 4] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_nc::art3-three_major-1, rider_nc::art2
+    DroppedClauseIds: (없음)
+[08:08:44.605] [Turn 4] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 4 / Pending 3 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2021-07 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 목디스크 증상으로 비급여 MRI 촬영 진행
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하여 치료 및 검사 진행
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 발생
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 목디스크 증상으로 인해 내원 및 입원 치료
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사(MRI) 위주의 진료로 수술/처치 내역 없음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인됨
+    |   [Pending]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> (미작성)
+    |   [Pending]       field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> (미작성)
+    |   [Pending]       field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> (미작성)
+    | 활성 조항 (27개, 논리 정렬 순):
+    |   - rider_nc::art2 (Definition, score=32, Pin) : 제2조(용어의 정의)
+    |   - rider_nc::art3-three_major-1 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항
+    |   - rider_nc::art3-three_major-4 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항
+    |   - rider_nc::art3-disease-1 (Coverage, score=20) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-3 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-9 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_nc::art3-disease-2 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제2항
+    |   - rider_nc::art3-disease-9 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제9항
+    |   - rider_nc::art5 (Limit, score=4, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h1-4 (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제4호
+    |   - rider_nc::art4-disease-h3-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h4-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제5호
+    |   - rider_nc::art4-three_major-h3-1 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제1호
+    |   - rider_nc::art4-three_major-h3-4 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제4호
+    |   - rider_nc::art4-three_major-h3-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h3-6 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제6호
+    |   - rider_nc::art4-three_major-h3-7 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제7호
+    |   - rider_nc::art4-three_major-h4-7 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제7호
+    |   - base::art4-disease-1-4 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - rider_nc::art4-common-h0-3-sub1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목
+    |   - rider_nc::art4-common-h0-3-sub2 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목
+    |   - rider_nc::art4-common-h0-3-sub3 (Exclusion, score=10, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 다목
+    |   - rider_nc::art4-common-h0-4-sub1 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 가목
+    |   - rider_nc::art4-common-h0-4-sub2 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 나목
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (rider_nc::art4-disease-h1-4) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_checkup_abnormal_followup (rider_nc::art4-common-h0-3-sub1) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[08:08:44.606] [Turn 4] [Pipeline] TurnCompleted — 턴 완료 (5248ms, 상태=ActiveExploration, 시트항목 10개)
+    State: ActiveExploration
+    TotalTurnMs: 5248ms
+    FilledFields: 4
+    PendingFields: 3
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2089ms
+    | 입원해서 비급여로 MRI 촬영을 받으셨군요. 확인 감사합니다.
+    | 
+    | 정확한 보장 금액과 한도를 확인해 드리기 위해 한 가지만 더 여쭤보겠습니다. 혹시 이번 MRI 촬영이 단순 건강검진 중에 이상이 발견되어 추가로 받으신 건가요, 아니면 처음부터 통증 등의 증상이 있어 치료 목적으로 촬영하신 건가요?
+----------------------------------------------------------------
+[08:09:13.963] [Turn 5] [Input] UserInputReceived — 사용자 입력 수신 (23자, 상태: ActiveExploration -> ActiveExploration)
+    | 이상해서 가봤더니 목디스크 같다고 찍어본대
+[08:09:13.964] [Turn 5] [KeywordMatcher] LexicalTagsMatched — 0-토큰 KCD 결정론적 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[08:09:13.964] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 35220
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:09:15.830] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (1864ms, in=10493 / out=324)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1864ms
+    PromptTokens: 10493
+    CompletionTokens: 324
+    TotalTokens: 10817
+    RawChars: 786
+    ThinkingChars: 0
+[08:09:15.830] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 786자 -> 정제 774자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크로 인한 비급여 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크 증상(이상 증세)으로 인해 내원하여 입원 후 비급여 MRI 촬영을 받았으며, 2022년 2월에 KB개인실...
+[08:09:15.830] [Turn 5] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 5개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 질병, 입원, 비급여, 검사촬영, MRI영상
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[08:09:15.831] [Turn 5] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 27개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 질병, 검사촬영, MRI영상, 입원, 비급여
+    ActiveClauses: rider_nc::art2(Definition:32,Pin), rider_nc::art3-three_major-1(Coverage:26,Pin), rider_nc::art3-three_major-4(Coverage:26,Pin), rider_nc::art3-disease-1(Coverage:20), base::art3-disease-1(Coverage:16), base::art3-disease-3(Coverage:10,Pin), base::art3-disease-9(Coverage:10), rider_nc::art3-disease-2(Coverage:10,Pin), rider_nc::art3-disease-9(Coverage:10), rider_nc::art5(Limit:4), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-disease-h1-4(Exclusion:14,Pin), rider_nc::art4-disease-h3-5(Exclusion:14), rider_nc::art4-three_major-h4-5(Exclusion:14), rider_nc::art4-three_major-h3-1(Exclusion:12), rider_nc::art4-three_major-h3-4(Exclusion:12), rider_nc::art4-three_major-h3-5(Exclusion:12), rider_nc::art4-three_major-h3-6(Exclusion:12), rider_nc::art4-three_major-h3-7(Exclusion:12), rider_nc::art4-three_major-h4-7(Exclusion:12), base::art4-disease-1-4(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub1(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub2(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub3(Exclusion:10), rider_nc::art4-common-h0-4-sub1(Exclusion:10,Pin), rider_nc::art4-common-h0-4-sub2(Exclusion:10,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: field_contract_scope_or_special_exclusion, field_specific_disease_kcd_exception
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_covered
+    DetectedIssues: issue_voluntary_admission, issue_checkup_abnormal_followup
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[08:09:15.832] [Turn 5] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 10
+    RequireJsonObject: true
+    PayloadBytes: 81310
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[08:09:17.913] [Turn 5] [LLM] LlmResponseReceived — API 응답 수신 (2076ms, in=23180 / out=469)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2076ms
+    PromptTokens: 23180
+    CompletionTokens: 469
+    TotalTokens: 23649
+    RawChars: 1076
+    ThinkingChars: 0
+[08:09:17.913] [Turn 5] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1076자 -> 정제 1064자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "목 부위의 이상 증세로 내원하여 의사로부터 목디스크 의심 소...
+[08:09:17.914] [Turn 5] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 5건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_nc::art4-three_major-h3-1, rider_nc::art4-three_major-h3-4, rider_nc::art4-three_major-h3-5, rider_nc::art4-three_major-h3-6, rider_nc::art4-three_major-h3-7
+    DroppedClauseIds: (없음)
+[08:09:17.916] [Turn 5] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 5 / Pending 1 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2021-07 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 목디스크 증상으로 비급여 MRI 촬영 진행
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하여 치료 및 검사 진행
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 발생
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 목 부위의 이상 증세로 내원하여 의사로부터 목디스크 의심 소견을 듣고 MRI 촬영 및 입원 치료를 진행함
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사(MRI) 위주의 진료로 수술/처치 내역 없음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인됨
+    |   [Pending]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> (미작성)
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 목디스크(근골격계 질환)로 인한 진료이며, 약관상 면책 대상인 정신질환, 선천성 뇌질환, 비만, 요실금, 직장/항문 질환 등에 해당하지 않음
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 진료 및 일반 질환으로 산재/자보/해외병원 해당 사항 없음
+    | 활성 조항 (27개, 논리 정렬 순):
+    |   - rider_nc::art2 (Definition, score=32, Pin) : 제2조(용어의 정의)
+    |   - rider_nc::art3-three_major-1 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항
+    |   - rider_nc::art3-three_major-4 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항
+    |   - rider_nc::art3-disease-1 (Coverage, score=20) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-3 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-9 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_nc::art3-disease-2 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제2항
+    |   - rider_nc::art3-disease-9 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제9항
+    |   - rider_nc::art5 (Limit, score=4, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h1-4 (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제4호
+    |   - rider_nc::art4-disease-h3-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h4-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제5호
+    |   - rider_nc::art4-three_major-h3-1 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제1호
+    |   - rider_nc::art4-three_major-h3-4 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제4호
+    |   - rider_nc::art4-three_major-h3-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h3-6 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제6호
+    |   - rider_nc::art4-three_major-h3-7 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제7호
+    |   - rider_nc::art4-three_major-h4-7 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제7호
+    |   - base::art4-disease-1-4 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - rider_nc::art4-common-h0-3-sub1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목
+    |   - rider_nc::art4-common-h0-3-sub2 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목
+    |   - rider_nc::art4-common-h0-3-sub3 (Exclusion, score=10, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 다목
+    |   - rider_nc::art4-common-h0-4-sub1 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 가목
+    |   - rider_nc::art4-common-h0-4-sub2 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 나목
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (rider_nc::art4-disease-h1-4) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_checkup_abnormal_followup (rider_nc::art4-common-h0-3-sub1) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[08:09:17.916] [Turn 5] [Pipeline] TurnCompleted — 턴 완료 (3952ms, 상태=ActiveExploration, 시트항목 10개)
+    State: ActiveExploration
+    TotalTurnMs: 3952ms
+    FilledFields: 5
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2076ms
+    | 증상이 있어 내원하셨고, 의사 선생님의 권유로 MRI 촬영을 하신 상황이군요. 치료 목적으로 검사를 받으신 것이라 보장 가능성이 열려 있습니다.
+    | 
+    | 마지막으로 가입하신 보험의 세부 구성만 확인하면 될 것 같습니다. 혹시 보험증권이나 앱을 통해 '비급여 실손의료비 특별약관'에 가입되어 있는지 확인이 가능하실까요? 잘 모르시겠다면 '모른다'고 말씀해 주셔도 괜찮습니다.
+----------------------------------------------------------------
+[08:09:34.242] [Turn 6] [Input] UserInputReceived — 사용자 입력 수신 (19자, 상태: ActiveExploration -> ActiveExploration)
+    | 잘 모르겠어 내가 가입한게 아니라서
+[08:09:34.242] [Turn 6] [KeywordMatcher] LexicalTagsMatched — 0-토큰 KCD 결정론적 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[08:09:34.243] [Turn 6] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 12
+    RequireJsonObject: true
+    PayloadBytes: 36302
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:09:36.254] [Turn 6] [LLM] LlmResponseReceived — API 응답 수신 (2010ms, in=10756 / out=343)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2010ms
+    PromptTokens: 10756
+    CompletionTokens: 343
+    TotalTokens: 11099
+    RawChars: 818
+    ThinkingChars: 0
+[08:09:36.254] [Turn 6] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 818자 -> 정제 806자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "목디스크로 인한 비급여 MRI 촬영 비용의 보험 청구 가능 여부 확인",   "situationSummary": "이용자가 목디스크 증상으로 내원하여 입원 후 비급여 MRI 촬영을 받았으며, 2022년 2월에 KB개인실손의료비보험에 가입...
+[08:09:36.255] [Turn 6] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=22년 2월 -> Version=2021-07, Rider[rider_non_covered]=Unknown)
+[08:09:36.255] [Turn 6] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 5개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 질병, 입원, 비급여, 검사촬영, MRI영상
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[08:09:36.256] [Turn 6] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 28개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 질병, 검사촬영, MRI영상, 입원, 비급여
+    ActiveClauses: rider_nc::art2(Definition:32,Pin), rider_nc::art3-three_major-1(Coverage:26,Pin), rider_nc::art3-three_major-4(Coverage:26,Pin), rider_nc::art3-disease-1(Coverage:20), base::art3-disease-1(Coverage:16), base::art3-disease-3(Coverage:10,Pin), base::art3-disease-9(Coverage:10), rider_nc::art3-disease-2(Coverage:10,Pin), rider_nc::art3-disease-9(Coverage:10), rider_nc::art5(Limit:4), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-disease-h1-4(Exclusion:14,Pin), rider_nc::art4-disease-h3-5(Exclusion:14), rider_nc::art4-three_major-h4-5(Exclusion:14), rider_nc::art4-three_major-h3-1(Exclusion:12), rider_nc::art4-three_major-h3-4(Exclusion:12), rider_nc::art4-three_major-h3-5(Exclusion:12), rider_nc::art4-three_major-h3-6(Exclusion:12), rider_nc::art4-three_major-h3-7(Exclusion:12), rider_nc::art4-three_major-h4-7(Exclusion:12), base::art4-disease-1-4(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub1(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub2(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub3(Exclusion:10), rider_nc::art4-common-h0-4-sub1(Exclusion:10,Pin), rider_nc::art4-common-h0-4-sub2(Exclusion:10,Pin), base::art4bis(Exclusion:4,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_checkup_abnormal_followup
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[08:09:36.257] [Turn 6] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 12
+    RequireJsonObject: true
+    PayloadBytes: 90711
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[08:09:39.681] [Turn 6] [LLM] LlmResponseReceived — API 응답 수신 (3422ms, in=25705 / out=932)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3422ms
+    PromptTokens: 25705
+    CompletionTokens: 932
+    TotalTokens: 26637
+    RawChars: 1752
+    ThinkingChars: 0
+[08:09:39.682] [Turn 6] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1752자 -> 정제 1740자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_contract_scope_or_special_exclusion",       "status": "Unknown",       "recordedContent": "이용자가 직접 가입한 보험...
+[08:09:39.683] [Turn 6] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_nc::art2, rider_nc::art3-three_major-1, base::art4bis
+    DroppedClauseIds: (없음)
+[08:09:39.684] [Turn 6] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 5 / Pending 0 / Unknown 1 / N/A 4 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2021-07 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Unknown, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 목디스크 증상으로 비급여 MRI 촬영 진행
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하여 치료 및 검사 진행
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 발생
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 목 부위의 이상 증세로 내원하여 의사로부터 목디스크 의심 소견을 듣고 MRI 촬영 및 입원 치료를 진행함
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사(MRI) 위주의 진료로 수술/처치 내역 없음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인됨
+    |   [Unknown]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 이용자가 직접 가입한 보험이 아니어서 비급여 실손의료비 특별약관 등 세부 담보 가입 여부를 확인하지 못함
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 목디스크(근골격계 질환)로 인한 진료이며, 약관상 면책 대상인 정신질환, 선천성 뇌질환, 비만, 요실금, 직장/항문 질환 등에 해당하지 않음
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 진료 및 일반 질환으로 산재/자보/해외병원 해당 사항 없음
+    | 활성 조항 (28개, 논리 정렬 순):
+    |   - rider_nc::art2 (Definition, score=32, Pin) : 제2조(용어의 정의)
+    |   - rider_nc::art3-three_major-1 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항
+    |   - rider_nc::art3-three_major-4 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항
+    |   - rider_nc::art3-disease-1 (Coverage, score=20) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=16) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-3 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-9 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_nc::art3-disease-2 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제2항
+    |   - rider_nc::art3-disease-9 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제9항
+    |   - rider_nc::art5 (Limit, score=4, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h1-4 (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제4호
+    |   - rider_nc::art4-disease-h3-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h4-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제5호
+    |   - rider_nc::art4-three_major-h3-1 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제1호
+    |   - rider_nc::art4-three_major-h3-4 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제4호
+    |   - rider_nc::art4-three_major-h3-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h3-6 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제6호
+    |   - rider_nc::art4-three_major-h3-7 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제7호
+    |   - rider_nc::art4-three_major-h4-7 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제7호
+    |   - base::art4-disease-1-4 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - rider_nc::art4-common-h0-3-sub1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목
+    |   - rider_nc::art4-common-h0-3-sub2 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목
+    |   - rider_nc::art4-common-h0-3-sub3 (Exclusion, score=10, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 다목
+    |   - rider_nc::art4-common-h0-4-sub1 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 가목
+    |   - rider_nc::art4-common-h0-4-sub2 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 나목
+    |   - base::art4bis (Exclusion, score=4, Pin, StrictShortCircuit/EncounterWide) : 제4조의2(특별약관에서 보상하는 사항) 
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (rider_nc::art4-disease-h1-4) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_checkup_abnormal_followup (rider_nc::art4-common-h0-3-sub1) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[08:09:39.684] [Turn 6] [Pipeline] TurnCompleted — 턴 완료 (5441ms, 상태=FinalBriefing, 시트항목 10개)
+    State: FinalBriefing
+    TotalTurnMs: 5441ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 1
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3422ms
+    | 말씀하신 2022년 2월 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-03-31 판매 약관)으로 확인해 드리겠습니다.
+    | 
+    | ### [약관 원문 기준 안내]
+    | 
+    | **목디스크 증상으로 입원하여 촬영하신 비급여 MRI 비용은 '비급여 실손의료비 특별약관'에 가입되어 있으시다면 약관상 보상 대상에 포함됩니다.**
+    | 
+    | 약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항]에 따르면, 질병의 치료 목적으로 의료기관에 입원하여 자기공명영상진단(MRI)을 받은 경우 본인이 실제로 부담한 비용에서 공제금액을 뺀 금액을 보상하도록 정하고 있습니다. 특히 이번 건은 단순 건강검진이 아니라 증상이 있어 의사의 소견에 따라 촬영하신 것이므로, 예방진료 면책 규정([비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목])에도 해당하지 않습니다.
+    | 
+    | **[보상 한도 및 공제 금액 안내]**
+    | - **보상 한도**: 연간 300만 원 이내에서 보상합니다.
+    | - **공제 금액**: 1회당 3만 원과 보장대상 의료비의 30% 중 더 큰 금액을 뺀 나머지 금액을 보상합니다.
+    | 
+    | 다만, 기본형 실손의료보험만 가입되어 있고 '비급여 실손의료비 특별약관'에 가입하지 않으신 경우에는 약관 [제4조의2(특별약관에서 보상하는 사항)]에 따라 비급여 의료비가 보상 대상에서 제외됩니다.
+    | 
+    | ### [추가 확인이 필요한 사항]
+    | 
+    | 현재 비급여 특약 가입 여부를 정확히 알 수 없는 상태입니다. **'비급여 실손의료비 특별약관'에 가입하신 경우**에는 위 안내드린 대로 보상이 가능하지만, **가입하지 않으신 경우**에는 비급여 MRI 비용을 보상받으실 수 없습니다.
+    | 
+    | 보험증권이나 KB손해보험 앱, 또는 고객센터를 통해 해당 특별약관에 가입되어 있는지 꼭 확인해 보시길 권장합니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 보험금 심사 시에는 '실질적인 입원 치료가 필요했는지'가 쟁점이 될 수 있습니다. 단순히 검사만을 위해 짧게 머무신 것이 아니라, 의사의 관찰과 관리가 필요한 입원 상태였음이 증빙되어야 합니다. 청구 시 아래 서류를 함께 준비하시면 도움이 됩니다.
+    | - **입퇴원확인서**: 정확한 입실 및 퇴실 시간이 기재되어 있어야 합니다.
+    | - **진료비 세부산정내역서**: MRI 비용이 비급여로 정확히 구분되어 있는지 확인이 필요합니다.
+    | - **진료기록부 또는 소견서**: 목디스크 의심 소견과 MRI 촬영이 필요했다는 의사의 임상적 소견이 적혀 있어야 합니다.
+----------------------------------------------------------------
+[08:12:01.290] [Turn 7] [Input] UserInputReceived — 사용자 입력 수신 (14자, 상태: FinalBriefing -> ActiveExploration)
+    | 입원 여부에 따라 달라져?
+[08:12:01.290] [Turn 7] [KeywordMatcher] LexicalTagsMatched — 0-토큰 KCD 결정론적 선매칭 완료 (0개 태그)
+    MergedContextGathering: false
+    LexicalTags: (없음)
+[08:12:01.291] [Turn 7] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 14
+    RequireJsonObject: true
+    PayloadBytes: 39430
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[08:12:03.019] [Turn 7] [LLM] LlmResponseReceived — API 응답 수신 (1727ms, in=11541 / out=187)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1727ms
+    PromptTokens: 11541
+    CompletionTokens: 187
+    TotalTokens: 11728
+    RawChars: 445
+    ThinkingChars: 0
+[08:12:03.019] [Turn 7] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 445자 -> 정제 433자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "입원 여부에 따른 보험금 보상 기준 차이 확인",   "situationSummary": "이용자가 목디스크 증상으로 입원하여 비급여 MRI 촬영을 받았으며, 가입 시기는 2022년 2월(KB개인실손의료비보험)임. 현재 입원 여부가 보상...
+[08:12:03.019] [Turn 7] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 3개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 입원, 통원, 한도공제연장
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[08:12:03.020] [Turn 7] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 32개 ON, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 질병, 검사촬영, MRI영상, 입원, 비급여, 통원, 한도공제연장
+    ActiveClauses: rider_nc::art2(Definition:32,Pin), rider_nc::art3-disease-1(Coverage:30), rider_nc::art3-three_major-1(Coverage:30,Pin), base::art3-disease-1(Coverage:26), rider_nc::art3-three_major-4(Coverage:26,Pin), base::art3-disease-2(Coverage:14), base::art3-disease-3(Coverage:14,Pin), base::art3-disease-6(Coverage:14), rider_nc::art3-disease-2(Coverage:14,Pin), rider_nc::art3-disease-5(Coverage:14), rider_nc::art3-disease-8(Coverage:14), base::art3-disease-4to5(Coverage:10), rider_nc::art3-disease-3to4(Coverage:10), rider_nc::art5(Limit:14), base::art33(Limit:4), base::art5(Limit:4), rider_nc::art4-disease-h1-4(Exclusion:14,Pin), rider_nc::art4-disease-h1-5(Exclusion:14), rider_nc::art4-disease-h3-5(Exclusion:14), rider_nc::art4-three_major-h4-5(Exclusion:14), rider_nc::art4-three_major-h3-1(Exclusion:12), rider_nc::art4-three_major-h3-4(Exclusion:12), rider_nc::art4-three_major-h3-5(Exclusion:12), rider_nc::art4-three_major-h3-6(Exclusion:12), rider_nc::art4-three_major-h3-7(Exclusion:12), rider_nc::art4-three_major-h4-7(Exclusion:12), base::art4-disease-1-4(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub1(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub2(Exclusion:10,Pin), rider_nc::art4-common-h0-4-sub1(Exclusion:10,Pin), rider_nc::art4-common-h0-4-sub2(Exclusion:10,Pin), base::art4bis(Exclusion:4,Pin)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_checkup_abnormal_followup
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[08:12:03.021] [Turn 7] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 14
+    RequireJsonObject: true
+    PayloadBytes: 100617
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[08:12:06.823] [Turn 7] [LLM] LlmResponseReceived — API 응답 수신 (3800ms, in=28416 / out=869)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3800ms
+    PromptTokens: 28416
+    CompletionTokens: 869
+    TotalTokens: 29285
+    RawChars: 1554
+    ThinkingChars: 0
+[08:12:06.823] [Turn 7] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1554자 -> 정제 1542자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "rider_nc::art3-three_major-1",     "rider_...
+[08:12:06.824] [Turn 7] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 4건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_nc::art3-three_major-1, rider_nc::art2, rider_nc::art4-common-h0-3-sub1, base::art4bis
+    DroppedClauseIds: (없음)
+[08:12:06.826] [Turn 7] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 5 / Pending 0 / Unknown 1 / N/A 4 / Conflict 0, 쟁점 2개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2021-07 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Unknown, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [Filled]        field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 목디스크 증상으로 비급여 MRI 촬영 진행
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 입원하여 치료 및 검사 진행
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 발생
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 목 부위의 이상 증세로 내원하여 의사로부터 목디스크 의심 소견을 듣고 MRI 촬영 및 입원 치료를 진행함
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 검사(MRI) 위주의 진료로 수술/처치 내역 없음
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인됨
+    |   [Unknown]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 이용자가 직접 가입한 보험이 아니어서 비급여 실손의료비 특별약관 등 세부 담보 가입 여부를 확인하지 못함
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 목디스크(근골격계 질환)로 인한 진료이며, 약관상 면책 대상인 정신질환, 선천성 뇌질환, 비만, 요실금, 직장/항문 질환 등에 해당하지 않음
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 진료 및 일반 질환으로 산재/자보/해외병원 해당 사항 없음
+    | 활성 조항 (32개, 논리 정렬 순):
+    |   - rider_nc::art2 (Definition, score=32, Pin) : 제2조(용어의 정의)
+    |   - rider_nc::art3-disease-1 (Coverage, score=30) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - rider_nc::art3-three_major-1 (Coverage, score=30, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=26) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_nc::art3-three_major-4 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항
+    |   - base::art3-disease-2 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-3 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-6 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제6항
+    |   - rider_nc::art3-disease-2 (Coverage, score=14, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제2항
+    |   - rider_nc::art3-disease-5 (Coverage, score=14) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제5항
+    |   - rider_nc::art3-disease-8 (Coverage, score=14) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제8항
+    |   - base::art3-disease-4to5 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - rider_nc::art3-disease-3to4 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제3항~제4항
+    |   - rider_nc::art5 (Limit, score=14) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=4, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=4, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h1-4 (Exclusion, score=14, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제4호
+    |   - rider_nc::art4-disease-h1-5 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제5호
+    |   - rider_nc::art4-disease-h3-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h4-5 (Exclusion, score=14, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제5호
+    |   - rider_nc::art4-three_major-h3-1 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제1호
+    |   - rider_nc::art4-three_major-h3-4 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제4호
+    |   - rider_nc::art4-three_major-h3-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제5호
+    |   - rider_nc::art4-three_major-h3-6 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제6호
+    |   - rider_nc::art4-three_major-h3-7 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제3항 제7호
+    |   - rider_nc::art4-three_major-h4-7 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제7호
+    |   - base::art4-disease-1-4 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - rider_nc::art4-common-h0-3-sub1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목
+    |   - rider_nc::art4-common-h0-3-sub2 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목
+    |   - rider_nc::art4-common-h0-4-sub1 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 가목
+    |   - rider_nc::art4-common-h0-4-sub2 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 나목
+    |   - base::art4bis (Exclusion, score=4, Pin, StrictShortCircuit/EncounterWide) : 제4조의2(특별약관에서 보상하는 사항) 
+    | 포착 쟁점 (2개):
+    |   - issue_voluntary_admission (rider_nc::art4-disease-h1-4) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_checkup_abnormal_followup (rider_nc::art4-common-h0-3-sub1) : 본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계
+[08:12:06.827] [Turn 7] [Pipeline] TurnCompleted — 턴 완료 (5536ms, 상태=FinalBriefing, 시트항목 10개)
+    State: FinalBriefing
+    TotalTurnMs: 5536ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 1
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 3800ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2022년 2월 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-03-31 판매 약관)으로 확인해 드리겠습니다.
+    | 
+    | **결론부터 말씀드리면, 이번 MRI 촬영은 '입원' 여부와 상관없이 '비급여 실손의료비 특별약관'에 가입되어 있으시다면 보상 대상에 포함됩니다.**
+    | 
+    | 약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항]에 따르면, 자기공명영상진단(MRI)은 입원 또는 통원 구분 없이 치료 목적으로 검사를 받은 경우 보상하도록 정하고 있습니다. 따라서 입원해서 찍으셨든, 당일 외래로 찍으셨든 보상 여부 자체는 달라지지 않습니다.
+    | 
+    | 또한, 단순 건강검진이 아니라 목디스크 증상으로 인해 의사의 소견에 따라 촬영하신 것이므로, 예방진료 면책 규정([비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목])에도 해당하지 않아 보상이 가능합니다.
+    | 
+    | **[보상 한도 및 공제 금액 안내]**
+    | - **보상 한도**: 연간 300만 원 이내에서 보상합니다.
+    | - **공제 금액**: 1회당 3만 원과 보장대상 의료비의 30% 중 더 큰 금액을 뺀 나머지 금액을 보상합니다.
+    | 
+    | 다만, 기본형 실손의료보험만 가입되어 있고 '비급여 실손의료비 특별약관'에 가입하지 않으신 경우에는 약관 [제4조의2]에 따라 비급여 의료비 전체가 보상 대상에서 제외됩니다.
+    | 
+    | ### [추가 확인이 필요한 사항]
+    | 
+    | 현재 비급여 특약 가입 여부를 정확히 알 수 없는 상태입니다. **'비급여 실손의료비 특별약관'에 가입하신 경우**에는 위 안내드린 대로 보상이 가능하지만, **가입하지 않으신 경우**에는 비급여 MRI 비용을 보상받으실 수 없습니다.
+    | 
+    | 보험증권이나 KB손해보험 앱, 또는 고객센터를 통해 해당 특별약관에 가입되어 있는지 꼭 확인해 보시길 권장합니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 이번 건은 MRI 보상 여부보다 '입원비' 전체의 보상 여부가 쟁점이 될 수 있습니다. 단순히 검사만을 위해 짧게 머무신 것이 아니라, 의사의 관찰과 관리가 필요한 실질적인 입원 상태였음이 증빙되어야 합니다. 청구 시 아래 서류를 함께 준비하시면 도움이 됩니다.
+    | - **입퇴원확인서**: 정확한 입실 및 퇴실 시간이 기재되어 있어야 합니다.
+    | - **진료비 세부산정내역서**: MRI 비용이 비급여로 정확히 구분되어 있는지 확인이 필요합니다.
+    | - **진료기록부 또는 소견서**: 목디스크 의심 소견과 MRI 촬영이 필요했다는 의사의 임상적 소견이 적혀 있어야 합니다.

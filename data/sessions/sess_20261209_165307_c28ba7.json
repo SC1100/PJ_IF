@@ -1,0 +1,464 @@
+{
+  "sessionId": "sess_20261209_165307_c28ba7",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-09T16:53:07.0004974+09:00",
+  "updatedAt": "2026-12-09T16:56:11.4614697+09:00",
+  "userGoal": "허리디스크로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "허리디스크(M51) 진단으로 정형외과 의원에 통원하여 비급여 도수치료를 3회(회당 15만원) 받았으며, 2024년 5월 가입 및 비급여 실손의료비 특별약관 가입 사실을 확인함. 체외충격파·증식치료 등 다른 비급여 치료는 받지 않았으며, 최근 1년간 도수치료 청구 이력 없음. 타 보험사 중복 가입 없이 KB개인실손 하나만 가입된 상태임.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2021-07",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2024년 5월",
+    "riderStates": {
+      "rider_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "허리디스크(M51)",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "비급여 도수치료 3회",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "비급여",
+      "도수충격파증식",
+      "통원"
+    ],
+    "subscriptionDateAsked": true,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "외과처치",
+    "비급여",
+    "질병",
+    "도수충격파증식",
+    "재활물리치료",
+    "약제투여",
+    "계약특칙",
+    "비중증"
+  ],
+  "activatedClauseIds": [
+    "rider_nc::art2",
+    "rider_nc::art3-three_major-1",
+    "rider_nc::art3-disease-1",
+    "rider_nc::art3-three_major-4",
+    "base::art3-disease-1",
+    "rider_nc::art3-disease-8",
+    "base::art3-disease-2",
+    "base::art3-disease-4to5",
+    "rider_nc::art3-disease-3to4",
+    "rider_nc::art3-three_major-6to7",
+    "rider_nc::art3-three_major-8",
+    "rider_nc::art3-three_major-2",
+    "rider_nc::art5",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art4-disease-h1-1",
+    "rider_nc::art4-disease-h1-2",
+    "rider_nc::art4-disease-h1-3",
+    "rider_nc::art4-disease-h1-4",
+    "rider_nc::art4-disease-h1-5",
+    "rider_nc::art4-disease-h3-2-sub1",
+    "rider_nc::art4-disease-h3-2-sub2",
+    "rider_nc::art4-disease-h3-2-sub3",
+    "rider_nc::art4-disease-h3-2-sub4",
+    "rider_nc::art4-disease-h3-3",
+    "rider_nc::art4-disease-h3-4"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-musculo",
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-musculo",
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18",
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "의사 처방 하에 비급여 도수치료 3회 시행 (회당 15만원). 체외충격파 및 증식치료는 받지 않았으며, 최근 1년간 도수치료 청구 이력 없음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-17"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "허리디스크(M51) 일반 질환으로 산정특례 중증질환 해당 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_non_severe::art4-disease-1-4",
+        "rider_nc::art4-disease-h1-4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 없이 통원 치료함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-2",
+        "rider_non_severe::art4-disease-3-4",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art4-disease-1-1",
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-disease-3-6",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-disease-1",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-8",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art4-disease-h1-1",
+        "rider_nc::art4-disease-h3-6",
+        "rider_nc::art4-disease-h3-7",
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4",
+        "rider_nc::art4-disease-h3-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 항목 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-mri-1",
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "검사 및 영상촬영 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-8",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-2",
+        "rider_nc::art3-disease-1",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-6to7",
+        "rider_nc::art3-three_major-8",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-3to4"
+      ],
+      "status": "Filled",
+      "recordedContent": "허리디스크(M51) 진단으로 정형외과 내원",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-3to4"
+      ],
+      "status": "Filled",
+      "recordedContent": "동네 정형외과 의원 외래 통원",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-9",
+        "rider_severe::art4-disease-3-10-ga",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_non_severe::art4-disease-3-10",
+        "rider_non_severe::art4-disease-3-11",
+        "rider_non_severe::art4-disease-3-12",
+        "rider_non_severe::art4-disease-3-13",
+        "rider_non_severe::art4-disease-3-14",
+        "rider_non_severe::art4-disease-3-15",
+        "rider_non_severe::art4-disease-3-19",
+        "rider_non_severe::art4-disease-3-4",
+        "rider_nc::art4-disease-h3-4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술 및 외과적 처치 없이 도수치료만 시행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_severe::art4-disease-1-5",
+        "rider_non_severe::art4-disease-1-5",
+        "rider_non_severe::art4-disease-1-1",
+        "rider_non_severe::art4-disease-1-2",
+        "rider_non_severe::art4-disease-1-3",
+        "rider_non_severe::art4-disease-1-4",
+        "rider_non_severe::art4-disease-3-6",
+        "rider_non_severe::art4-disease-3-8",
+        "rider_nc::art4-disease-h1-1",
+        "rider_nc::art4-disease-h1-2",
+        "rider_nc::art4-disease-h1-3",
+        "rider_nc::art4-disease-h1-4",
+        "rider_nc::art4-disease-h1-5",
+        "rider_nc::art4-disease-h3-6",
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 병원 이용 및 본인 결제 상황이며, 타 보험사 중복 가입 없이 KB개인실손 하나만 가입되어 있음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_medication_injection_purpose",
+      "title": "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-injection",
+        "rider_non_severe::art4-disease-3-16",
+        "rider_non_severe::art4-disease-3-2",
+        "rider_non_severe::art4-disease-3-3",
+        "rider_non_severe::art4-injury-3-15",
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4",
+        "rider_nc::art4-disease-h3-3"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "도수치료 외 별도의 주사나 약제 투여 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "base::art4bis"
+      ],
+      "status": "Filled",
+      "recordedContent": "2024년 5월 가입, 비급여 실손의료비 특별약관 가입 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "허리디스크(M51) 진단으로 정형외과 진료를 받았으며, 약관상 세부 면책 대상 질환(정신질환, HIV, 치과 등)에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 가입자인데 허리디스크(M51)로 정형외과에서 비급여 도수치료 3회 받았거든요. 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:53:13.9190554+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "도수치료를 받으셨군요. 혹시 입원해서 치료받으신 건지 아니면 통원으로 방문하신 건지 알려주실 수 있을까요? 그리고 판매 시기에 따라 보장 기준이 달라질 수 있어, 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지도 함께 말씀 부탁드립니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:53:13.9190554+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "입원은 아니고 동네 정형외과 의원에 통원으로 다녀왔어요. 그런데 보험을 언제 가입했는지는 지금 증권이 없어서 잘 기억이 안 나고 헷갈리네요...",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:53:52.9534934+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "네, 확인 감사합니다. 입원 없이 통원으로 치료받으셨군요.\n\n가입 시기는 나중에 증권을 확인해 보셔도 괜찮습니다. 다만, 정확한 보장 여부를 확인하기 위해 한 가지만 더 여쭤볼게요. 혹시 가입하신 보험에 '비중증 비급여 실손의료비'라는 이름의 특별약관(특약)에 가입되어 있으신지 기억나시나요? 모르셔도 괜찮으니 생각나시는 대로 말씀해 주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:53:52.9534934+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "비급여 관련 특약은 들어둔 것 같은데, 정확한 특약 이름까지는 지금 기억이 안 나요. 참고로 도수치료는 의사 선생님 처방으로 받았고 회당 15만원씩 총 3회 받았습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:54:18.394094+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n가입 시기가 확인되지 않아 현재 판매 중인 최신 약관(5세대, 2026-05-20 ~ 현재) 기준으로 먼저 안내드리면, **말씀하신 비급여 도수치료 비용은 약관상 보상 대상에서 제외됩니다.**\n\n약관 [실손의료보험 특별약관2 제4조 (2) 질병비급여 제3항 제17호]에 따르면, 도수치료와 같은 '근골격계 이학요법치료' 행위에 수반된 일체의 의료비(행위료, 치료재료대 등)는 보상하지 않는 사항으로 명시되어 있기 때문입니다.\n\n만약 비급여 특별약관에 가입하지 않으신 상태라면, 보통약관 [제4조의2]에 따라 기본형 실손의료보험에서도 비급여 의료비는 보상하지 않습니다.\n\n### [추가 확인이 필요한 사항]\n\n다만, 고객님의 가입 시기에 따라 보상 여부가 완전히 달라질 수 있으므로 아래 내용을 반드시 확인해 보시기 바랍니다.\n\n**1. 가입 시기에 따른 보상 기준 차이**\n- **2026년 5월 20일 이후 가입(5세대):** 위 안내드린 대로 도수치료 비급여 비용은 **보상 대상에서 제외**됩니다.\n- **2026년 5월 20일 이전 가입(4세대 등):** 이전 약관(비급여 실손의료비 특별약관 제3조)에서는 도수치료를 **보상 대상으로 명시**하고 있습니다. 이 경우 1회당 3만원과 보장대상 의료비의 30% 중 큰 금액을 공제한 후, 연간 350만원 한도 내에서 최대 50회까지 보상이 가능합니다.\n\n**2. 특별약관 가입 여부 확인**\n- 현재 '비중증 비급여 실손의료비(특별약관2)' 가입 여부가 불분명합니다. 해당 특약에 가입되어 있지 않다면 가입 시기와 무관하게 비급여 도수치료비는 보상받으실 수 없습니다.\n\n따라서 **보험증권이나 KB손해보험 앱, 또는 고객센터를 통해 ①정확한 가입일(세대)과 ②비급여 관련 특별약관 가입 여부**를 꼭 확인해 보시길 권유드립니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art2-musculo",
+        "base::art4bis"
+      ],
+      "timestamp": "2026-12-09T16:54:18.394094+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "방금 KB손해보험 앱으로 증권 확인해 봤어요! 계약일이 2024년 5월로 되어 있고, '비급여 실손의료비 특별약관'도 가입되어 있네요. 이 기준으로 다시 확인해 주실 수 있을까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:54:59.5319439+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "증권을 직접 확인해 주셔서 감사합니다! 2024년 5월에 가입하셨고 비급여 특별약관도 포함되어 있으시군요. 이제 정확한 보상 금액을 계산해 드리기 위해 마지막으로 한 가지만 더 확인하겠습니다. 혹시 이번 도수치료 외에 다른 비급여 치료(체외충격파나 증식치료 등)를 함께 받으셨거나, 최근 1년 사이에 이미 도수치료로 보험금을 청구하신 적이 있으신가요?",
+      "citedClauseIds": [
+        "rider_nc::art3-three_major-1"
+      ],
+      "timestamp": "2026-12-09T16:54:59.5319439+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "user",
+      "content": "아니요, 체외충격파나 증식치료 같은 다른 비급여 치료는 받지 않았고 최근 1년간 도수치료로 보험금 청구한 적도 없어요. 이번에 처음 받은 거라 총 3회뿐이고 회당 15만원이에요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:55:34.8639887+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "assistant",
+      "content": "상세히 답변해 주셔서 감사합니다. 도수치료 외에 다른 비급여 치료는 없으셨고, 이번이 첫 청구이신 점 확인했습니다.\n\n마지막으로 정확한 보장 금액 산출을 위해 한 가지만 더 확인하겠습니다. 혹시 가입하신 '비급여 실손의료비 특별약관' 외에, 다른 보험사나 다른 상품으로 중복 가입되어 있는 실손보험이 더 있으신가요? 중복 가입 여부에 따라 실제 받으실 수 있는 보험금이 달라질 수 있어 여쭤봅니다.",
+      "citedClauseIds": [
+        "rider_nc::art3-three_major-1"
+      ],
+      "timestamp": "2026-12-09T16:55:34.8639887+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "user",
+      "content": "아니요, 다른 실손보험은 없고 이 KB개인실손 하나만 가입되어 있습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-09T16:56:11.4614565+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2024년 5월 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-03-31 판매 약관)으로 확인해 드리면, **허리디스크 치료를 위해 받으신 비급여 도수치료 비용은 약관상 보상 대상에 포함됩니다.**\n\n약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항]에 따라, 의사 또는 의사의 지도하에 물리치료사가 실시한 도수치료는 보상 대상으로 명시되어 있습니다. 고객님께서는 의사 선생님의 처방으로 치료를 받으셨으므로 해당 요건을 충족합니다.\n\n**예상 보상 금액 및 조건은 다음과 같습니다:**\n- **보상 방식:** 본인이 실제로 부담한 의료비에서 공제금액을 뺀 금액을 보상합니다.\n- **공제금액:** 1회당 3만원과 보장대상 의료비의 30% 중 더 큰 금액을 뺍니다.\n- **계산 예시 (회당 15만원 기준):**\n  - 15만원의 30%는 4.5만원입니다. 3만원보다 4.5만원이 더 크므로, 1회당 4.5만원이 공제됩니다.\n  - 따라서 1회당 약 10.5만원(15만원 - 4.5만원) 정도가 보상될 것으로 예상되며, 3회 총액으로는 약 31.5만원 정도가 됩니다.\n- **보장 한도:** 연간 350만원 이내에서 최대 50회까지 보상 가능합니다. (최초 10회까지는 바로 보상되며, 이후에는 증상 개선 등이 확인되어야 10회 단위로 추가 보상됩니다.)\n\n고객님은 최근 1년간 청구 이력이 없으시고 다른 중복 보험도 없으시므로, 위 계산 방식에 따라 청구가 가능하실 것으로 보입니다.",
+      "citedClauseIds": [
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art2"
+      ],
+      "timestamp": "2026-12-09T16:56:11.4614565+09:00"
+    }
+  ]
+}

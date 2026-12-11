@@ -1,0 +1,5 @@
+d:\PJ_IF\runtime\dist_latest\appsettings.json
+d:\PJ_IF\runtime\dist_latest\InterFacer.Cli.pdb
+d:\PJ_IF\runtime\dist_latest\InterFacer.Core.pdb
+d:\PJ_IF\runtime\dist_latest\InterFacer.Infrastructure.pdb
+d:\PJ_IF\runtime\dist_latest\InterFacer.Cli.exe

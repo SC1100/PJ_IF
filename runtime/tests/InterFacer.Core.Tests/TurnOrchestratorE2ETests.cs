@@ -373,7 +373,8 @@ public sealed class TurnOrchestratorE2ETests
                         new() { FieldId = "field_non_medical_incidental_costs", Status = "NotApplicable", RecordedContent = "간병비·제증명료 해당 없음" },
                         new() { FieldId = "field_other_insurance_and_overseas", Status = "NotApplicable", RecordedContent = "국내 일반 의료기관 진료" },
                         new() { FieldId = "field_rehab_musculoskeletal", Status = "NotApplicable", RecordedContent = "도수·재활치료 해당 없음" },
-                        new() { FieldId = "field_contract_scope_or_special_exclusion", Status = "NotApplicable", RecordedContent = "특수 면책 해당 없음" }
+                        new() { FieldId = "field_contract_scope_or_special_exclusion", Status = "NotApplicable", RecordedContent = "특수 면책 해당 없음" },
+                        new() { FieldId = "proviso::rider_severe::art4-disease-3-2", Status = "Unknown", RecordedContent = "식약처 허가 치료목적 처방 여부 미확인" }
                     }
                 };
             }

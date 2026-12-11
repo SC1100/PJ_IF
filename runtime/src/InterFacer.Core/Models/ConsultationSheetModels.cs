@@ -15,7 +15,8 @@ public enum VersionResolutionState
 {
     Unresolved = 0,
     Resolved = 1,
-    Ambiguous = 2
+    Ambiguous = 2,
+    OutOfCatalogRange = 3
 }
 
 public enum RiderSubscriptionState
@@ -63,6 +64,9 @@ public sealed class ConsultationSheet
 
     [JsonPropertyName("activatedTags")]
     public List<string> ActivatedTags { get; set; } = new();
+
+    [JsonPropertyName("confirmedMatchedTerms")]
+    public List<string> ConfirmedMatchedTerms { get; set; } = new();
 
     [JsonPropertyName("activatedClauseIds")]
     public List<string> ActivatedClauseIds { get; set; } = new();
@@ -123,6 +127,12 @@ public sealed class ContractContext
 
     [JsonPropertyName("confirmedSubscriptionDate")]
     public string? ConfirmedSubscriptionDate { get; set; }
+
+    [JsonPropertyName("unregisteredSubscriptionDateText")]
+    public string? UnregisteredSubscriptionDateText { get; set; }
+
+    [JsonPropertyName("versionQuestionAskedCount")]
+    public int VersionQuestionAskedCount { get; set; }
 
     [JsonPropertyName("riderStates")]
     public Dictionary<string, RiderSubscriptionState> RiderStates { get; set; } =

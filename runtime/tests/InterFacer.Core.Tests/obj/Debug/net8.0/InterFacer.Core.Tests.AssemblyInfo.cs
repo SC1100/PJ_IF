@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InterFacer.Core.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9d28c6d3bca5ed2b70263732ed6de759be60bd29")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7eccf916900d11c9453b166283dfc29196f8401")]
 [assembly: System.Reflection.AssemblyProductAttribute("InterFacer.Core.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InterFacer.Core.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

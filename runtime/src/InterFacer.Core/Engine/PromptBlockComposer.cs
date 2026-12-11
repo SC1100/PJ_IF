@@ -95,7 +95,9 @@ public sealed class PromptBlockComposer
         ConsultationSheet sheet,
         ContractPolicyPackage contract,
         string utteranceToAnalyze,
-        bool isMergedContextGatheringTurn)
+        bool isMergedContextGatheringTurn,
+        DomainMasterTemplates? templates = null,
+        IReadOnlyList<LexicalTagHint>? lexicalHints = null)
     {
         var profile = _settings.Llm.ResolveEffectiveProfile(LlmStageRole.Stage1Analyzer);
         var templatePath = !string.IsNullOrWhiteSpace(profile.SystemPromptPath)
@@ -106,11 +108,13 @@ public sealed class PromptBlockComposer
             sheet.ContractContext.ActiveBaseVersionId,
             sheet.ContractContext.VersionResolutionState);
         var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(effectiveMenu);
+        var routingExamplesJson = RenderTagRoutingExamplesJson(templates, effectiveMenu);
         var rawTemplate = _promptProvider.LoadPrompt(templatePath);
 
-        // 정적 프리픽스 고정: 시스템 프롬프트에는 계약 전용 메뉴판만 고정하고, 매 턴 바뀌는 시트는 하단 user 메시지에 배치
+        // 정적 프리픽스 고정: 시스템 프롬프트에는 계약 전용 메뉴판과 태그 탐색 예시만 고정하고, 매 턴 바뀌는 시트는 하단 user 메시지에 배치
         var systemPrompt = rawTemplate
             .Replace("{{ACTIVE_CONTRACT_MENU_JSON}}", compactMenuJson)
+            .Replace("{{TAG_ROUTING_EXAMPLES_JSON}}", routingExamplesJson)
             .Replace("{{CURRENT_SHEET_SUMMARY_JSON}}", "(아래 사용자 메시지의 [CURRENT_SHEET_SUMMARY] 참조)");
 
         var messages = new List<LlmChatMessage>
@@ -162,6 +166,7 @@ public sealed class PromptBlockComposer
             ? "## 분석 대상 이용자 누적 발화 (초반 상황 수집 + 계약 확정 통합 컨텍스트)"
             : "## 분석 대상 이용자 최신 발화");
         sb.AppendLine(utteranceToAnalyze);
+        AppendLexicalCandidateHintsSection(sb, lexicalHints);
 
         messages.Add(LlmChatMessage.User(sb.ToString().TrimEnd()));
         return messages;
@@ -172,7 +177,8 @@ public sealed class PromptBlockComposer
         ContractPolicyPackage contract,
         DomainMasterTemplates templates,
         string utteranceToAnalyze,
-        bool isMergedContextGatheringTurn)
+        bool isMergedContextGatheringTurn,
+        IReadOnlyList<LexicalTagHint>? lexicalHints = null)
     {
         var templatePath = !string.IsNullOrWhiteSpace(_settings.Engine.FactCollectionPromptPath)
             ? _settings.Engine.FactCollectionPromptPath
@@ -185,11 +191,13 @@ public sealed class PromptBlockComposer
             sheet.ContractContext.ActiveBaseVersionId,
             sheet.ContractContext.VersionResolutionState);
         var compactMenuJson = ActiveMenuWhitelistGuard.RenderCompactPromptMenuJson(effectiveMenu);
+        var routingExamplesJson = RenderTagRoutingExamplesJson(templates, effectiveMenu);
 
         var rawTemplate = _promptProvider.LoadPrompt(templatePath);
         var systemPrompt = rawTemplate
             .Replace("{{FACT_COLLECTION_SCHEMA_JSON}}", schemaJson)
-            .Replace("{{ACTIVE_CONTRACT_MENU_JSON}}", compactMenuJson);
+            .Replace("{{ACTIVE_CONTRACT_MENU_JSON}}", compactMenuJson)
+            .Replace("{{TAG_ROUTING_EXAMPLES_JSON}}", routingExamplesJson);
 
         var messages = new List<LlmChatMessage>
         {
@@ -250,6 +258,7 @@ public sealed class PromptBlockComposer
             ? "## 분석 대상 이용자 누적 발화 (초반 상황 수집 + 계약 확정 통합 컨텍스트)"
             : "## 분석 대상 이용자 최신 발화");
         sb.AppendLine(utteranceToAnalyze);
+        AppendLexicalCandidateHintsSection(sb, lexicalHints);
 
         messages.Add(LlmChatMessage.User(sb.ToString().TrimEnd()));
         return messages;
@@ -446,6 +455,7 @@ public sealed class PromptBlockComposer
             fields = sheet.Fields.Select(f =>
             {
                 templates.SheetFieldsById.TryGetValue(f.FieldId, out var tpl);
+                var isProviso = SheetComposer.IsProvisoFieldId(f.FieldId);
                 return new
                 {
                     fieldId = f.FieldId,
@@ -456,8 +466,12 @@ public sealed class PromptBlockComposer
                     triggersExclusion = f.TriggersExclusion,
                     triggeredExclusionClauseIds = f.TriggeredExclusionClauseIds,
                     sourceClauseIds = f.SourceClauseIds,
-                    writingGuide = tpl?.WritingGuide,
-                    questionHint = tpl?.QuestionHint,
+                    writingGuide = tpl?.WritingGuide ?? (isProviso
+                        ? "연결된 sourceClauseIds 원문의 예외 단서('다만, ~는 보상' 등 기한·조건) 충족 사실을 기입. 이용자 발화에 아직 단서 사실이 없으면 임의 추정 금지, Pending 유지 후 질문."
+                        : null),
+                    questionHint = tpl?.QuestionHint ?? (isProviso
+                        ? "원문 예외 단서 조건(분만예정일·가입일 간격, 진단코드, 허가사항 등)을 비전문가 일상어로 확인 질문 (모른다고 답하면 Unknown 처리)"
+                        : null),
                     documentCheckHint = f.DocumentCheckHint ?? tpl?.DefaultDocHint
                 };
             })
@@ -529,6 +543,101 @@ public sealed class PromptBlockComposer
 
         messages.Add(LlmChatMessage.User(sb.ToString().TrimEnd()));
         return messages;
+    }
+
+    public string RenderOutOfCatalogRangeMessage(
+        ContractPolicyPackage contract,
+        string? subscriptionDateText,
+        string supportedRangeText)
+    {
+        ArgumentNullException.ThrowIfNull(contract);
+
+        var dateLabel = string.IsNullOrWhiteSpace(subscriptionDateText)
+            ? "말씀하신 시기"
+            : subscriptionDateText.Trim();
+        var productName = string.IsNullOrWhiteSpace(contract.Manifest.DisplayName)
+            ? contract.ContractGroupId
+            : contract.Manifest.DisplayName.Trim();
+        var rangeLabel = string.IsNullOrWhiteSpace(supportedRangeText)
+            ? "공시된 계약서 판매기간"
+            : supportedRangeText.Trim();
+
+        string? template = null;
+        var path = _settings.Engine.OutOfCatalogRangePath;
+        if (!string.IsNullOrWhiteSpace(path))
+        {
+            try
+            {
+                template = _promptProvider.LoadPrompt(path);
+            }
+            catch
+            {
+                template = null;
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(template))
+        {
+            template =
+                "말씀하신 {{SUBSCRIPTION_DATE}} 가입 계약은 현재 해당 보험사에서 공시된 '{{PRODUCT_NAME}}' 계약서(약관) 범위({{SUPPORTED_RANGE}}) 밖의 기간에 해당하여, 약관 원문과 직접 대조해 정확한 보장 기준을 안내해 드리기 어렵습니다.\n\n" +
+                "혹시 가입일(또는 전환·재가입일)을 잘못 기억하셨거나 정정하실 날짜가 있다면 바로 이어서 말씀해 주시면 즉시 다시 확인해 드리겠습니다.";
+        }
+
+        return template
+            .Replace("{{SUBSCRIPTION_DATE}}", dateLabel)
+            .Replace("{{PRODUCT_NAME}}", productName)
+            .Replace("{{SUPPORTED_RANGE}}", rangeLabel)
+            .Trim();
+    }
+
+    private static void AppendLexicalCandidateHintsSection(
+        StringBuilder sb,
+        IReadOnlyList<LexicalTagHint>? lexicalHints)
+    {
+        if (lexicalHints is not { Count: > 0 })
+        {
+            return;
+        }
+
+        var payload = lexicalHints.Select(h => new
+        {
+            tagId = h.TagId,
+            matchedTerm = h.MatchedTerm,
+            isKcdCode = h.IsKcdCode
+        });
+
+        sb.AppendLine();
+        sb.AppendLine("## 1차 단순 문자열 매칭 후보 힌트 (`[LEXICAL_CANDIDATE_HINTS]` — 반드시 문맥 검수 후 실제 해당하는 것만 채택)");
+        sb.AppendLine("※ 아래 목록은 1차 C# 단순 문자열 매칭이 놓치지 않도록 건져 올린 후보입니다. 동음이의어(예: '이상해서'→'상해')나 부정 발화(예: '주사는 안 맞음', '전동킥보드 탄 건 아님') 오탐이 섞여 있을 수 있으므로, 반드시 각 후보의 matchedTerm과 이용자 원문 문맥을 대조하여 실제로 겪은 긍정 사실만 채택하고 무관·부정 후보는 반드시 버리십시오. 반대로 후보에 없더라도 일상 비유·문맥상 해당하는 태그는 `[ACTIVE_CONTRACT_MENU]`에서 추가 선택하십시오.");
+        sb.AppendLine(JsonSerializer.Serialize(payload, PromptJsonOptions));
+    }
+
+    private static string RenderTagRoutingExamplesJson(
+        DomainMasterTemplates? templates,
+        ContractActiveMenuDocument effectiveMenu)
+    {
+        if (templates?.TagRoutingExamples?.Examples is not { Count: > 0 } rawExamples)
+        {
+            return "[]";
+        }
+
+        var validTagIds = effectiveMenu.MenuItems
+            .Select(m => m.TagId)
+            .ToHashSet(StringComparer.Ordinal);
+
+        var filtered = rawExamples
+            .Select(ex => new
+            {
+                utterance = ex.Utterance,
+                selectedTagIds = ex.SelectedTagIds.Where(validTagIds.Contains).Distinct(StringComparer.Ordinal).ToList(),
+                note = ex.Note
+            })
+            .Where(ex => !string.IsNullOrWhiteSpace(ex.utterance) && ex.selectedTagIds.Count > 0)
+            .ToList();
+
+        return filtered.Count > 0
+            ? JsonSerializer.Serialize(filtered, PromptJsonOptions)
+            : "[]";
     }
 
     private void AppendRecentHistory(List<LlmChatMessage> target, ConsultationSheet sheet)

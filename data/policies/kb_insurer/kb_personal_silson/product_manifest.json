@@ -82,6 +82,10 @@
           "keepActiveWhenFilledContainsAny": [
             "비급여"
           ],
+          "requireAnyTagWhenFieldFilled": [
+            "비급여"
+          ],
+          "tagAxisPriority": true,
           "reopenWhenDirectTagIn": [
             "비급여"
           ]
@@ -141,7 +145,18 @@
             "중증질환 아님",
             "중증질환이 아님",
             "중증질환 아니",
-            "중증질환에 해당하지"
+            "중증질환에 해당하지",
+            "해당하지",
+            "해당되지",
+            "해당 없음",
+            "해당없음",
+            "미해당",
+            "해당 안",
+            "해당이 없",
+            "해당이 안",
+            "해당 아님",
+            "해당이 아님",
+            "해당 아니"
           ],
           "keepActiveWhenFilledContainsAny": [
             "산정특례 등록",
@@ -151,7 +166,11 @@
             "산정특례 질환",
             "산정특례 중증",
             "산정특례 환자",
-            "산정특례 치료"
+            "산정특례 치료",
+            "해당"
+          ],
+          "requireAnyTagWhenFieldFilled": [
+            "산정특례중증"
           ],
           "reopenWhenDirectTagIn": [
             "산정특례중증"
@@ -217,6 +236,10 @@
           "keepActiveWhenFilledContainsAny": [
             "비급여"
           ],
+          "requireAnyTagWhenFieldFilled": [
+            "비급여"
+          ],
+          "tagAxisPriority": true,
           "reopenWhenDirectTagIn": [
             "비급여"
           ]
@@ -293,6 +316,10 @@
             "자격 상실",
             "무보험"
           ],
+          "requireAnyTagWhenFieldFilled": [
+            "건보미적용감면"
+          ],
+          "tagAxisPriority": true,
           "reopenWhenDirectTagIn": [
             "건보미적용감면"
           ]
@@ -357,6 +384,10 @@
           "keepActiveWhenFilledContainsAny": [
             "비급여"
           ],
+          "requireAnyTagWhenFieldFilled": [
+            "비급여"
+          ],
+          "tagAxisPriority": true,
           "reopenWhenDirectTagIn": [
             "비급여"
           ]
@@ -402,7 +433,7 @@
     {
       "versionId": "2026-01",
       "effectiveFrom": "2026-01-01",
-      "effectiveTo": "2026-05-19",
+      "effectiveTo": "2026-05-05",
       "previousVersionId": "2025-04",
       "baseVersionId": "2021-07",
       "generationLabel": "4세대",
@@ -418,7 +449,7 @@
     },
     {
       "versionId": "2026-05",
-      "effectiveFrom": "2026-05-20",
+      "effectiveFrom": "2026-05-06",
       "effectiveTo": null,
       "previousVersionId": "2026-01",
       "baseVersionId": null,

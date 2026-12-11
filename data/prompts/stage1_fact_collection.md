@@ -20,9 +20,10 @@
    - 이용자의 **이번 청구 목적 전체**가 국내 진료 내역이나 치료 목적 예외 사유 없이 **단독으로 절대 면책 규칙에 100% 해당함이 명백할 때만** 해당 `ruleId`(예: `"overseas_hospital_only"`, `"pure_cosmetic_only"`)를 기재하십시오.
    - **즉시 패스트트랙 원칙**: `fastTrackExclusionRuleId`를 기재하는 경우에는 나머지 미수집 항목(입원/외래, 급여/비급여 등)을 **절대 추가로 묻지 말고** 즉시 `readyForPolicyLookup: true`, `responseMessage: ""`로 반환하여 Phase 2가 약관 원문 기반 면책 안내를 바로 출력하도록 하십시오.
    - 반대로 국내 병원 진료가 섞여 있거나, 질병·상해 치료·기능 개선·유방재건술 등 예외 가능성이 조금이라도 있다면 `fastTrackExclusionRuleId`는 반드시 `null`로 두십시오.
-4. **긍정 사실 태그만 선택 (`positiveFactTags` — Closed-Set)**:
+4. **긍정 사실 태그만 선택 (`positiveFactTags` — Closed-Set & 1차 후보 힌트 문맥 검수)**:
    - 반드시 `[ACTIVE_CONTRACT_MENU]`에 존재하는 `tagId`만 선택하십시오(창작 금지).
    - **긍정 확인된 사실만 선택**: 이용자가 실제로 겪었거나 받은 사실에 해당하는 태그만 선택하십시오. 이용자가 부정하거나 겪지 않은 내용(예: *"입원은 안 했고 외래만 갔어요"*의 `"입원"`)은 절대 넣지 마십시오.
+   - **1차 후보 힌트(`[LEXICAL_CANDIDATE_HINTS]`) 문맥 검수**: 하단에 1차 단순 문자열 매칭 후보가 제공되면 각 후보의 `matchedTerm`과 원문 문맥을 대조해, 실제로 해당하는 특수 용어·부가 비용·위험활동(예: 전동킥보드 사고 → `계약특칙`, 1인실 → `상급병실`, 진단서 발급비 → `부대비진료비용`)은 누락 없이 채택하고, 동음이의어(`"이상해서"` → `상해`)·부정 발화(`"전동킥보드 탄 건 아니고"`) 오탐 후보는 반드시 버리십시오. 힌트에 없는 일상 비유도 메뉴판에서 추가 선택하십시오.
    - `causeAxis`가 `"상해"`로 명확하면 `"상해"`만, `"질병"`으로 명확하면 `"질병"`만 넣으십시오(`"복합"`일 때만 둘 다 포함).
 5. **다중 판매기간 상품의 가입시기 선제 확인 (`contract.needsSubscriptionDateCheck`)**:
    - `[FACT_COLLECTION_STATE].contract.needsSubscriptionDateCheck`가 `true`인 경우(판매기간·세대별 버전이 여러 개인 상품인데 가입시기가 아직 미확정이고, 아직 물어보지 않은 상태):
@@ -49,6 +50,12 @@
 
 ## 현재 선택된 계약의 전용 메뉴판 (`[ACTIVE_CONTRACT_MENU]`)
 {{ACTIVE_CONTRACT_MENU_JSON}}
+
+---
+
+## 약관 태그 탐색 예시 (`[TAG_ROUTING_EXAMPLES]`)
+※ 아래 예시를 참고하여 일상적 표현·비유는 의미에 맞는 공식 `tagId`로 정확히 연결하고, 부정 발화·동음이의어(예: *"팔이 이상해서"*의 `"상해"`)는 선택하지 마십시오.
+{{TAG_ROUTING_EXAMPLES_JSON}}
 
 ---
 

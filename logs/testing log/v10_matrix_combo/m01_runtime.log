@@ -1,0 +1,330 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-11 11:49:40)
+  Text Log     : D:\PJ_IF\logs\20261211-11-49-40.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261211-11-49-40.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261211-11-49-40.log
+================================================================
+[11:49:40.944] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261211-11-49-40.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261211-11-49-40.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261211-11-49-40.log
+----------------------------------------------------------------
+[11:49:51.776] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (115자, 상태: Opening -> ContextGathering)
+    | KB개인실손 23년 11월 가입자예요. 급성 맹장염(충수염)으로 병원 입원해서 수술했는데, 건강보험 자격 일시 정지 상태라 국민건강보험 적용을 못 받고 일반수가로 250만원을 다 냈어요. 실비 청구 될까요?
+[11:49:51.792] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[11:49:51.841] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 1차 후보 힌트 추출 (4개 -> Stage 1 LLM 문맥 검수 전달)
+    ProposedHints: 입원[입원], 외과처치[수술], 급여[건강보험적용], 건보미적용감면[일반수가]
+[11:49:51.884] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 38318
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:49:53.228] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1336ms, in=11661 / out=304)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1336ms
+    PromptTokens: 11661
+    CompletionTokens: 304
+    TotalTokens: 11965
+    RawChars: 672
+    ThinkingChars: 0
+[11:49:53.228] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 672자 -> 정제 660자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "건강보험 자격 정지로 일반수가를 지불한 급성 맹장염 수술비의 실손 보장 여부 확인",   "situationSummary": "2023년 11월 가입자로, 급성 맹장염(충수염)으로 입원하여 수술을 받았으나 건강보험 미적용 상태로 일반수가...
+[11:49:53.479] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=23년 11월 -> Version=2021-07)
+[11:49:53.483] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 4개, 버전=2021-07) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 급성 맹장염(충수염)
+    VisitType: 입원
+    TreatmentsAndCost: 수술, 일반수가 250만원 (건강보험 적용 못 받음)
+    VersionState: 2021-07 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 입원, 외과처치, 건보미적용감면
+    ReadyToPromote: true
+[11:49:53.494] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 2단 검수 완료 (KCD 0개, 힌트 채택 4개 / 기각 1개, LLM 확정 4개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    ProposedHints: 입원[입원], 외과처치[수술], 급여[건강보험적용], 건보미적용감면[일반수가], 질병[질병]
+    AcceptedHints: 입원, 외과처치, 건보미적용감면, 질병
+    RejectedHints: 급여[건강보험적용]
+    LexicalTags: 입원, 외과처치, 건보미적용감면, 질병
+    SemanticTags: 질병, 입원, 외과처치, 건보미적용감면
+[11:49:53.550] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 34347
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:49:55.873] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2322ms, in=10420 / out=599)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2322ms
+    PromptTokens: 10420
+    CompletionTokens: 599
+    TotalTokens: 11019
+    RawChars: 1543
+    ThinkingChars: 0
+[11:49:55.873] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1543자 -> 정제 1531자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "건강보험 자격 정지로 일반수가를 지불한 급성 맹장염 수술비의 실손 보장 여부 확인",   "situationSummary": "2023년 11월 가입자로, 급성 맹장염(충수염)으로 입원하여 수술을 받았으나 건강보험 미적용 상태로 일반수가...
+[11:49:55.876] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=23년 11월 -> Version=2021-07)
+[11:49:55.883] [Turn 1] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 6건, 재평가 후 조항 23개 ON)
+    PreFilledFieldUpdates: 6
+    RemainingPendingFields: 1
+    ActiveClausesAfterSweep: 23
+[11:49:55.891] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 23개 ON / 10,930자, 신규 시트항목 7개, Action=AskQuestion)
+    CumulativeTags: 입원, 외과처치, 건보미적용감면, 질병, 계약특칙
+    ActiveChars: 10930
+    ConfirmedMatchedTerms: 수술, 일반수가
+    ActiveClauses: base::art1(Definition:6), base::art2(Definition:6), base::art3-disease-1(Coverage:41), base::art3-disease-3(Coverage:19,Pin), base::art3-disease-2(Coverage:17), base::art3-disease-9(Coverage:13,Pin), base::art3-disease-4to5(Coverage:10), base::art33(Limit:6), base::art5(Limit:6), addendum_y2k::art1(Exclusion:6), base::art4bis(Exclusion:6), rider_nhis_non_subscriber::main(Procedure:13), base::art15(Procedure:10), base::art12(Procedure:6), base::art13(Procedure:6), base::art14(Procedure:6), base::art34(Procedure:6), base::art37(Procedure:6), base::art6(Procedure:6), base::art8(Procedure:6), rider_couple::main(Procedure:6), rider_family::main(Procedure:6), rider_family_ext::main(Procedure:6)
+    NewlyComposedFields: field_exam_imaging_checkup, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_admission_stay_details, field_surgical_functional_purpose, field_contract_scope_or_special_exclusion
+    PendingFields: field_contract_scope_or_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: (없음)
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[11:49:55.916] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 68780
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[11:49:58.531] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2614ms, in=18582 / out=406)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2614ms
+    PromptTokens: 18582
+    CompletionTokens: 406
+    TotalTokens: 18988
+    RawChars: 968
+    ThinkingChars: 0
+[11:49:58.531] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 968자 -> 정제 956자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_exam_imaging_checkup",       "status": "NotApplicable",       "recordedContent": "급성 맹장염 수술을 위한 필수 진료 과정으...
+[11:49:58.561] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 2건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::art3-disease-2, rider_nhis_non_subscriber::main
+    DroppedClauseIds: (없음)
+[11:49:58.592] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 4 / Pending 1 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2021-07 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (7개):
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 급성 맹장염 수술을 위한 필수 진료 과정으로, 별도의 건강검진이나 예방 목적의 검사 언급 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 급성 맹장염(충수염) 진단으로 내원하여 치료받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 건강보험 자격 일시 정지 상태로 국민건강보험 적용을 받지 못해 일반수가로 250만원 전액 부담함
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 수술 건으로 외래 통원 및 약국 처방 내역 언급 없음
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 급성 맹장염 수술을 위해 입원함
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 급성 맹장염으로 인한 수술 시행
+    |   [Pending]       field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> (미작성)
+    | 활성 조항 (23개, 논리 정렬 순):
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목) 
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의) 
+    |   - base::art3-disease-1 (Coverage, score=32) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-3 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-2 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-4to5 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - base::art3-disease-9 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art33 (Limit, score=6) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=6) : 제5조 (보험가입금액 한도 등)
+    |   - addendum_y2k::art1 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 날짜인식오류 보장제외 추가약관
+    |   - base::art4bis (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조의2(특별약관에서 보상하는 사항) 
+    |   - base::art15 (Procedure, score=10) : 제15조(사기에 의한 계약) 
+    |   - rider_nhis_non_subscriber::main (Procedure, score=10) : 국민건강보험 미가입자 특별약관
+    |   - base::art12 (Procedure, score=6) : 제12조(계약 전 알릴 의무) 
+    |   - base::art13 (Procedure, score=6) : 제13조(상해보험계약 후 알릴 의무) 
+    |   - base::art14 (Procedure, score=6) : 제14조(알릴 의무 위반의 효과) 
+    |   - base::art34 (Procedure, score=6) : 제34조(연대책임) 
+    |   - base::art37 (Procedure, score=6) : 제37조(소멸시효) 
+    |   - base::art6 (Procedure, score=6) : 제6조(보험금 지급사유 발생의 통지) 
+    |   - base::art8 (Procedure, score=6) : 제8조(보험금의 지급절차) 
+    |   - rider_couple::main (Procedure, score=6) : 부부가입 특별약관
+    |   - rider_family::main (Procedure, score=6) : 가족가입 특별약관
+    |   - rider_family_ext::main (Procedure, score=6) : 가족확장 특별약관
+[11:49:58.593] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (6813ms, 상태=ActiveExploration, 시트항목 7개)
+    State: ActiveExploration
+    TotalTurnMs: 6813ms
+    FilledFields: 4
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2614ms
+    | 갑작스러운 수술로 경황이 없으셨을 텐데, 고생 많으셨습니다.
+    | 
+    | 건강보험 적용을 받지 못해 일반수가로 비용을 지불하신 경우, 가입하신 보험의 세부 구성에 따라 보상 범위가 달라질 수 있습니다. 정확한 확인을 위해 한 가지만 여쭤보겠습니다.
+    | 
+    | 혹시 가입하신 보험에 '국민건강보험 미가입자 특별약관'이나 별도의 '비급여 관련 특약'에 가입되어 있으신지 확인 가능하실까요? 보험증권을 확인하시거나, 잘 모르신다면 모르겠다고 말씀해 주셔도 괜찮습니다.
+----------------------------------------------------------------
+[11:50:26.292] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (61자, 상태: ActiveExploration -> ActiveExploration)
+    | 국민건강보험 미가입자용 특약은 따로 든 적 없고요, 비급여 특약 들었는지는 지금 증권이 없어서 잘 모르겠어요.
+[11:50:26.304] [Turn 2] [KeywordMatcher] LexicalTagsMatched — 1차 후보 힌트 추출 완료 (후보 1개 / KCD 확정 0개)
+    MergedContextGathering: false
+    ProposedHints: 비급여[비급여]
+    KcdConfirmedTags: (없음)
+[11:50:26.306] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 34931
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:50:27.719] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1412ms, in=10490 / out=403)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1412ms
+    PromptTokens: 10490
+    CompletionTokens: 403
+    TotalTokens: 10893
+    RawChars: 937
+    ThinkingChars: 0
+[11:50:27.719] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 937자 -> 정제 925자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "건강보험 자격 정지로 일반수가를 지불한 급성 맹장염 수술비의 실손 보장 여부 확인",   "situationSummary": "2023년 11월 가입자로, 급성 맹장염(충수염)으로 입원하여 수술을 받았으나 건강보험 미적용 상태로 일반수가...
+[11:50:27.720] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=23년 11월 -> Version=2021-07, Rider[rider_nhis_non_subscriber]=NotSubscribed, Rider[rider_non_covered]=Unknown)
+[11:50:27.721] [Turn 2] [Stage1] Stage1Analyzed — Stage 1 문맥 검수 완료 (허용 태그 4개, 힌트 채택 0개 / 기각 1개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 입원, 외과처치, 질병, 건보미적용감면
+    AcceptedHints: (없음)
+    RejectedHints: 비급여[비급여]
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[11:50:27.722] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 22개 ON / 10,378자, 신규 시트항목 0개, Action=FinalBriefing)
+    CumulativeTags: 입원, 외과처치, 건보미적용감면, 질병, 계약특칙
+    ActiveChars: 10378
+    ConfirmedMatchedTerms: 수술, 일반수가
+    ActiveClauses: base::art1(Definition:6), base::art2(Definition:6), base::art3-disease-1(Coverage:32), base::art3-disease-3(Coverage:16,Pin), base::art3-disease-2(Coverage:14), base::art3-disease-4to5(Coverage:10), base::art3-disease-9(Coverage:10,Pin), base::art33(Limit:6), base::art5(Limit:6), addendum_y2k::art1(Exclusion:6), base::art4bis(Exclusion:6), base::art15(Procedure:10), base::art12(Procedure:6), base::art13(Procedure:6), base::art14(Procedure:6), base::art34(Procedure:6), base::art37(Procedure:6), base::art6(Procedure:6), base::art8(Procedure:6), rider_couple::main(Procedure:6), rider_family::main(Procedure:6), rider_family_ext::main(Procedure:6)
+    NewlyComposedFields: (없음)
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: (없음)
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[11:50:27.724] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 74268
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[11:50:30.520] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2795ms, in=20050 / out=771)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2795ms
+    PromptTokens: 20050
+    CompletionTokens: 771
+    TotalTokens: 20821
+    RawChars: 1456
+    ThinkingChars: 0
+[11:50:30.520] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1456자 -> 정제 1444자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_contract_scope_or_special_exclusion",       "status": "Filled",       "recordedContent": "국민건강보험 미가입자 특별약...
+[11:50:30.522] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 2건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-disease-2, base::art4bis
+    DroppedClauseIds: (없음)
+[11:50:30.523] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 7개: Filled 5 / Pending 0 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 0개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2021-07 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Unknown, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=NotSubscribed
+    | 시트 항목 (7개):
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 급성 맹장염 수술을 위한 필수 진료 과정으로, 별도의 건강검진이나 예방 목적의 검사 언급 없음
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 급성 맹장염(충수염) 진단으로 내원하여 치료받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 건강보험 자격 일시 정지 상태로 국민건강보험 적용을 받지 못해 일반수가로 250만원 전액 부담함
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 수술 건으로 외래 통원 및 약국 처방 내역 언급 없음
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 급성 맹장염 수술을 위해 입원함
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 급성 맹장염으로 인한 수술 시행
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 국민건강보험 미가입자 특별약관 미가입 확인. 비급여 실손의료비 특별약관 가입 여부는 이용자가 모른다고 답변하여 확인 불가(Unknown).
+    | 활성 조항 (22개, 논리 정렬 순):
+    |   - base::art1 (Definition, score=6) : 제1조(보장종목) 
+    |   - base::art2 (Definition, score=6) : 제2조(용어의 정의) 
+    |   - base::art3-disease-1 (Coverage, score=32) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-3 (Coverage, score=16, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항
+    |   - base::art3-disease-2 (Coverage, score=14) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-4to5 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - base::art3-disease-9 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art33 (Limit, score=6) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=6) : 제5조 (보험가입금액 한도 등)
+    |   - addendum_y2k::art1 (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 날짜인식오류 보장제외 추가약관
+    |   - base::art4bis (Exclusion, score=6, StrictShortCircuit/EncounterWide) : 제4조의2(특별약관에서 보상하는 사항) 
+    |   - base::art15 (Procedure, score=10) : 제15조(사기에 의한 계약) 
+    |   - base::art12 (Procedure, score=6) : 제12조(계약 전 알릴 의무) 
+    |   - base::art13 (Procedure, score=6) : 제13조(상해보험계약 후 알릴 의무) 
+    |   - base::art14 (Procedure, score=6) : 제14조(알릴 의무 위반의 효과) 
+    |   - base::art34 (Procedure, score=6) : 제34조(연대책임) 
+    |   - base::art37 (Procedure, score=6) : 제37조(소멸시효) 
+    |   - base::art6 (Procedure, score=6) : 제6조(보험금 지급사유 발생의 통지) 
+    |   - base::art8 (Procedure, score=6) : 제8조(보험금의 지급절차) 
+    |   - rider_couple::main (Procedure, score=6) : 부부가입 특별약관
+    |   - rider_family::main (Procedure, score=6) : 가족가입 특별약관
+    |   - rider_family_ext::main (Procedure, score=6) : 가족확장 특별약관
+[11:50:30.526] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (4231ms, 상태=FinalBriefing, 시트항목 7개)
+    State: FinalBriefing
+    TotalTurnMs: 4231ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 2795ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2023년 11월 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-03-31 판매 약관)으로 확인해 드리면, **건강보험 자격 정지로 인해 일반수가를 지불하신 비용은 약관상 일부 보상이 가능합니다.**
+    | 
+    | **1. 급여 항목에 대한 보상 (보통약관 기준)**
+    | 건강보험 혜택을 받지 못해 일반수가로 지불하셨더라도, 그 내용이 국민건강보험법상 '급여'에 해당하는 항목이라면 보상 대상에 포함됩니다. 약관 [제3조(보장종목별 보상내용) 질병급여 제2항]에 따라, 건강보험 요양급여를 적용받지 못한 경우 **실제로 부담하신 급여 의료비의 40%를 보상**하도록 정하고 있습니다.
+    | 
+    | **2. 비급여 항목에 대한 보상 (특약 가입 여부에 따라 결정)**
+    | 일반수가 250만 원 중 '비급여' 항목(건강보험이 원래 적용되지 않는 항목)에 해당하는 비용은 보통약관 [제4조의2]에 따라 기본형 실손의료보험에서는 보상하지 않습니다. 이 부분은 별도의 **'비급여 실손의료비 특별약관'에 가입되어 있으신 경우에만** 해당 약관의 기준에 따라 보상받으실 수 있습니다.
+    | 
+    | ### [추가 확인이 필요한 사항]
+    | 
+    | 현재 비급여 특약 가입 여부를 모르시는 상태이므로, 다음 두 가지 경우에 따라 최종 보상 금액이 크게 달라집니다.
+    | 
+    | *   **비급여 특별약관에 가입한 경우**: 일반수가로 지불하신 금액 중 '급여' 부분은 40%를, '비급여' 부분은 해당 특약의 보상 비율(보통 70~80%)에 따라 보상받으실 수 있어 보상 범위가 넓어집니다.
+    | *   **비급여 특별약관에 가입하지 않은 경우**: 일반수가로 지불하신 금액 중 '급여' 항목에 대해서만 40% 보상이 가능하며, '비급여' 항목은 보상 대상에서 제외됩니다.
+    | 
+    | 따라서 **보험증권이나 KB손해보험 앱, 또는 고객센터를 통해 '비급여 실손의료비 특별약관' 가입 여부를 반드시 확인**해 보시길 권장합니다.
+================================================================
+[11:50:51.072] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

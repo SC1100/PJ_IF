@@ -191,6 +191,14 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
                 errors.Add($"[미등록 scopePrerequisiteInference fieldId] '{infRule.MatchInScopeDisplayName}' -> '{infRule.Prerequisite.FieldId}' (sheet_field_template.json에 없음)");
             }
 
+            foreach (var requiredTag in infRule.Prerequisite.RequireAnyTagWhenFieldFilled)
+            {
+                if (!masterTagMap.ContainsKey(requiredTag))
+                {
+                    errors.Add($"[미등록 scopePrerequisiteInference 태그] '{infRule.MatchInScopeDisplayName}' -> '{requiredTag}' (마스터 태그 템플릿에 없음)");
+                }
+            }
+
             foreach (var reopenTag in infRule.Prerequisite.ReopenWhenDirectTagIn)
             {
                 if (!masterTagMap.ContainsKey(reopenTag))
@@ -217,6 +225,14 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
                 if (!validSheetFields.Contains(prereq.FieldId))
                 {
                     errors.Add($"[미등록 scope.prerequisites fieldId] 스코프 '{scope.ScopeId}' -> '{prereq.FieldId}' (sheet_field_template.json에 없음)");
+                }
+
+                foreach (var requiredTag in prereq.RequireAnyTagWhenFieldFilled)
+                {
+                    if (!masterTagMap.ContainsKey(requiredTag))
+                    {
+                        errors.Add($"[미등록 scope.prerequisites 태그] 스코프 '{scope.ScopeId}' -> '{requiredTag}' (마스터 태그 템플릿에 없음)");
+                    }
                 }
 
                 foreach (var reopenTag in prereq.ReopenWhenDirectTagIn)

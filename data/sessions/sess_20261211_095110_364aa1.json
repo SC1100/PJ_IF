@@ -1,0 +1,296 @@
+{
+  "sessionId": "sess_20261211_095110_364aa1",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-11T09:51:10.1742382+09:00",
+  "updatedAt": "2026-12-11T09:52:01.2814337+09:00",
+  "userGoal": "전동킥보드 사고로 인한 팔 골절 입원 치료비 및 제증명료 보장 여부 확인",
+  "situationSummary": "2025년 7월 가입자로, 전동킥보드 사고로 인한 팔 골절로 1인실에 3일간 입원함. 엑스레이 촬영을 진행하였으며, CT, MRI, 수술, 도수치료, 영양제 투여는 없었음. 급여/비급여 치료비 및 진단서 발급비를 지출함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2025-04",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2025년 7월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "전동킥보드 타다가 넘어져서 팔이 부러짐",
+    "causeAxis": "상해",
+    "visitType": "입원",
+    "treatmentsAndCost": "급여 치료비, 비급여 치료비, 진단서 발급비(제증명료)",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "상해",
+      "입원",
+      "상급병실",
+      "급여",
+      "비급여",
+      "부대비진료비용",
+      "계약특칙"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "입원",
+    "부대비진료비용",
+    "계약특칙",
+    "급여",
+    "비급여",
+    "상해",
+    "상급병실",
+    "검사촬영"
+  ],
+  "activatedClauseIds": [
+    "rider_nc::art2",
+    "base::appendix1-definitions",
+    "base::art3-injury-1",
+    "rider_nc::art3-injury-1",
+    "base::art3-injury-4",
+    "rider_nc::art3-injury-3",
+    "base::art3-injury-3",
+    "base::art3-injury-5to6",
+    "base::art3-injury-9",
+    "rider_nc::art3-injury-8",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art5",
+    "rider_nc::art4-injury-h3-5",
+    "rider_nc::art4-three_major-h4-5",
+    "base::art4-injury-1-1",
+    "base::art4-injury-1-2",
+    "base::art4-injury-1-3",
+    "base::art4-injury-1-5",
+    "base::art4-injury-1-6",
+    "base::art4-injury-2-1",
+    "base::art4-injury-2-2",
+    "base::art4-injury-2-3",
+    "rider_nc::art4-injury-h1-1",
+    "rider_nc::art4-injury-h1-2",
+    "rider_nc::art4-injury-h1-3",
+    "rider_nc::art4-injury-h1-5",
+    "rider_nc::art4-injury-h1-6"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_nc::art2"
+      ],
+      "status": "Filled",
+      "recordedContent": "엑스레이 촬영함. CT 및 MRI 촬영 내역 없음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-4",
+        "rider_nc::art3-injury-1",
+        "rider_nc::art3-injury-3",
+        "base::art3-injury-3",
+        "base::art3-injury-5to6",
+        "rider_nc::art3-injury-8",
+        "base::art3-injury-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "출퇴근 중 전동킥보드 사고로 팔 골절 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-4",
+        "rider_nc::art3-injury-1",
+        "rider_nc::art3-injury-3",
+        "base::art3-injury-3",
+        "base::art3-injury-5to6",
+        "rider_nc::art3-injury-8",
+        "base::art4-injury-1-1",
+        "base::art4-injury-2-2",
+        "rider_nc::art4-injury-h1-1",
+        "base::art3-injury-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 및 비급여 치료비 모두 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "rider_nc::art3-injury-1",
+        "base::art3-injury-5to6"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료 위주로 언급되었으며 통원 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::art3-injury-4",
+        "rider_nc::art3-injury-3",
+        "base::art4-injury-1-6",
+        "rider_nc::art4-injury-h1-6"
+      ],
+      "status": "Filled",
+      "recordedContent": "1인실에서 3일간 입원 치료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-injury-1-1",
+        "base::art4-injury-1-2",
+        "base::art4-injury-1-3",
+        "base::art4-injury-1-6",
+        "base::art4-injury-1-7",
+        "rider_nc::art4-injury-h1-1",
+        "rider_nc::art4-injury-h1-2",
+        "rider_nc::art4-injury-h1-3",
+        "rider_nc::art4-injury-h1-6"
+      ],
+      "status": "Filled",
+      "recordedContent": "전동킥보드 사고(개인 이동장치 이용)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "base::art4-injury-1-5",
+        "base::art4-injury-2-1",
+        "base::art4-injury-2-2",
+        "base::art4-injury-2-3",
+        "rider_nc::art4-injury-h1-5"
+      ],
+      "status": "Filled",
+      "recordedContent": "출퇴근 중 전동킥보드 사고 (직무/동호회 위험활동 해당 없음)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_non_medical_incidental_costs",
+      "title": "간병비·제증명료 등 직접 진료 외 부대비용 내역",
+      "sourceClauseIds": [
+        "rider_nc::art4-injury-h3-5",
+        "rider_nc::art4-three_major-h4-5"
+      ],
+      "status": "Filled",
+      "recordedContent": "진단서 발급비(제증명료) 지출",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_nc::art4-injury-h3-5"
+      ],
+      "documentCheckHint": "진료비 계산서·영수증 및 세부산정내역서"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-injury-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술, 시술 및 신체 기능 개선 목적의 처치 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::appendix1-definitions",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손의료비보험 2025년 7월 가입이고 비급여 특약도 들었어요. 출퇴근할 때 전동킥보드 타다가 넘어져서 팔이 부러져 1인실에 3일 입원했고, 급여 치료비랑 비급여 치료비 외에 진단서 발급비(제증명료)도 냈어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T09:51:31.7258883+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "상세한 상황 설명 감사합니다. 팔 골절로 입원까지 하셔서 고생이 많으셨겠습니다.\n\n정확한 보장 범위를 확인하기 위해 한 가지만 더 여쭤볼게요. 입원 중에 엑스레이나 CT, 혹은 MRI 같은 영상 검사를 받으셨나요? 받으셨다면 어떤 검사를 받으셨는지 말씀해 주세요.",
+      "citedClauseIds": [
+        "rider_nc::art4-injury-h3-5"
+      ],
+      "timestamp": "2026-12-11T09:51:31.7258883+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "엑스레이만 찍었고 CT나 MRI는 안 찍었어요. 수술이나 도수치료, 영양제 같은 것도 따로 없었습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T09:52:01.2813878+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "말씀하신 2025년 7월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리겠습니다.\n\n### [약관 원문 기준 안내]\n\n**1. 급여 치료비: 약관상 보상 대상에 포함됩니다.**\n약관 [제3조 (1)상해급여 제1항]에 따라, 상해로 인해 입원하여 치료받으신 급여 의료비는 보상 대상입니다. 입원 시에는 본인이 실제로 부담한 급여 본인부담금의 80%를 연간 보험가입금액 한도 내에서 보상받으실 수 있습니다.\n\n**2. 비급여 치료비 및 1인실 비용: 약관상 보상 대상에 포함됩니다.**\n비급여 특약에 가입하셨으므로, 약관 [비급여 실손의료비 특별약관 제3조 (1)상해비급여 제1항]에 따라 비급여 의료비도 보상 가능합니다.\n- **일반 비급여 치료비**: 본인이 실제로 부담한 금액의 70%를 보상합니다.\n- **1인실(상급병실) 이용료**: 비급여 병실료의 50%를 보상하며, 1일 평균금액 10만원 한도로 적용됩니다.\n\n**3. 진단서 발급비(제증명료): 약관상 보상 대상에서 제외됩니다.**\n지출하신 진단서 발급비는 **약관 [비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제5호]에 따라 '진료와 무관한 각종 증명료'에 해당하여 보상되지 않습니다.**\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사 시에는 단순히 입원했다는 사실보다 '실질적인 입원 치료의 필요성'을 중요하게 확인합니다. 약관상 입원은 자택 치료가 곤란하여 의사의 관찰과 관리하에 치료를 받는 것을 의미합니다.\n\n따라서 청구 시 아래 서류를 통해 입원 중 실질적인 처치와 관찰이 이루어졌음이 확인되어야 원활한 보상이 가능합니다.\n- **입퇴원확인서**: 정확한 입실 및 퇴실 시간 확인\n- **간호기록지 및 입원 경과기록지**: 입원 기간 중 의사의 지시하에 이루어진 구체적인 치료 및 관찰 내역 확인",
+      "citedClauseIds": [
+        "base::art3-injury-1",
+        "rider_nc::art3-injury-1",
+        "rider_nc::art4-injury-h3-5"
+      ],
+      "timestamp": "2026-12-11T09:52:01.2813878+09:00"
+    }
+  ]
+}

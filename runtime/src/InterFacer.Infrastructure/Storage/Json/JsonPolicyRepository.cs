@@ -143,6 +143,7 @@ public sealed class JsonPolicyRepository : IPolicyRepository
             var statuteTemplatePath = Path.Combine(domainDir, "master_statute_template.json");
             var rulesPath = Path.Combine(domainDir, "normalization_rules.json");
             var factSchemaPath = Path.Combine(domainDir, "fact_collection_schema.json");
+            var tagRoutingExamplesPath = Path.Combine(domainDir, "tag_routing_examples.json");
 
             if (!File.Exists(sheetTemplatePath) && !File.Exists(issueTemplatePath) && !File.Exists(rulesPath))
             {
@@ -169,6 +170,10 @@ public sealed class JsonPolicyRepository : IPolicyRepository
                 ? ReadJson<FactCollectionSchemaDocument>(factSchemaPath)
                 : null;
 
+            var tagRoutingExamples = File.Exists(tagRoutingExamplesPath)
+                ? ReadJson<TagRoutingExamplesDocument>(tagRoutingExamplesPath)
+                : null;
+
             var effectiveDomainId = !string.IsNullOrWhiteSpace(sheetTemplate.DomainId)
                 ? sheetTemplate.DomainId
                 : domainId;
@@ -181,6 +186,7 @@ public sealed class JsonPolicyRepository : IPolicyRepository
                 MasterStatuteTemplate = statuteTemplate,
                 NormalizationRules = rules,
                 FactCollectionSchema = factSchema,
+                TagRoutingExamples = tagRoutingExamples,
                 SheetFieldsById = sheetTemplate.Fields
                     .Where(f => !string.IsNullOrWhiteSpace(f.FieldId))
                     .ToDictionary(f => f.FieldId, StringComparer.Ordinal),

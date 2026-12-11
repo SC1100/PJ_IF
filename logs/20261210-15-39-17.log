@@ -1,0 +1,559 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-10 15:39:17)
+  Text Log     : D:\PJ_IF\logs\20261210-15-39-17.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261210-15-39-17.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-15-39-17.log
+================================================================
+[15:39:17.822] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261210-15-39-17.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261210-15-39-17.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261210-15-39-17.log
+----------------------------------------------------------------
+[15:39:36.518] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (66자, 상태: Opening -> ContextGathering)
+    | KB실손 들었는데 장염으로 병원 갔다가 의사 선생님이 링거(영양 수액) 놔주셔서 비급여 10만원 냈어요. 청구 되나요?
+[15:39:36.533] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB실손)
+[15:39:36.567] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 32832
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[15:39:37.934] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1359ms, in=9991 / out=333)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1359ms
+    PromptTokens: 9991
+    CompletionTokens: 333
+    TotalTokens: 10324
+    RawChars: 754
+    ThinkingChars: 0
+[15:39:37.935] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 754자 -> 정제 742자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인",   "situationSummary": "장염으로 인해 병원을 방문하여 비급여 영양 수액(링거) 처치를 받았으며, 비용으로 10만원을 지출함.",   "causeAndCon...
+[15:39:37.941] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 4개, 가입시기확인필요=True)
+    CauseAxis: 질병
+    CauseAndCondition: 장염
+    VisitType: (미수집)
+    TreatmentsAndCost: 링거(영양 수액), 비급여 10만원
+    VersionState: 2026-05 (Unresolved)
+    NeedsSubscriptionDate: true
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 약제투여, 비급여, 영양비타민호르몬
+    ReadyToPromote: false
+[15:39:37.966] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1446ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 1446ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1359ms
+    | 장염으로 고생 많으셨겠어요. 혹시 병원에 입원하셨던 건지 아니면 당일 외래로 방문하신 건지 알려주실 수 있을까요? 그리고 판매 시기에 따라 약관 기준이 달라질 수 있어, 대략 언제(몇 년 몇 월쯤) 보험에 가입하셨는지도 함께 말씀 부탁드립니다.
+----------------------------------------------------------------
+[15:40:08.902] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (49자, 상태: FactCollection -> FactCollection)
+    | 입원은 안 했고 당일 내과 외래 통원으로 맞았어요. 보험은 2025년 7월에 가입했어요.
+[15:40:08.903] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 33761
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[15:40:10.124] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1220ms, in=10242 / out=290)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1220ms
+    PromptTokens: 10242
+    CompletionTokens: 290
+    TotalTokens: 10532
+    RawChars: 651
+    ThinkingChars: 0
+[15:40:10.124] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 651자 -> 정제 639자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인",   "situationSummary": "장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월임....
+[15:40:10.365] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 7월 -> Version=2025-04)
+[15:40:10.367] [Turn 2] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 5개, 버전=2025-04) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 장염
+    VisitType: 외래 통원
+    TreatmentsAndCost: 링거(영양 수액), 비급여 10만원
+    VersionState: 2025-04 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 질병, 약제투여, 비급여, 영양비타민호르몬, 통원
+    ReadyToPromote: true
+[15:40:10.380] [Turn 2] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (Lexical 6개, PositiveFact 5개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: 통원, 약제투여, 외과처치, 비급여, 질병, 영양비타민호르몬
+    SemanticTags: 질병, 약제투여, 비급여, 영양비타민호르몬, 통원
+[15:40:10.400] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 29038
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[15:40:12.171] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1770ms, in=8794 / out=581)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1770ms
+    PromptTokens: 8794
+    CompletionTokens: 581
+    TotalTokens: 9375
+    RawChars: 1528
+    ThinkingChars: 0
+[15:40:12.171] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1528자 -> 정제 1516자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인",   "situationSummary": "장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월임....
+[15:40:12.173] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 7월 -> Version=2025-04)
+[15:40:12.178] [Turn 2] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 6건, 재평가 후 조항 27개 ON)
+    PreFilledFieldUpdates: 6
+    RemainingPendingFields: 0
+    ActiveClausesAfterSweep: 27
+[15:40:12.184] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 27개 ON, 신규 시트항목 6개, Action=AskQuestion)
+    CumulativeTags: 통원, 약제투여, 외과처치, 비급여, 질병, 영양비타민호르몬
+    ActiveClauses: rider_nc::art3-disease-1(Coverage:26,Pin), base::art3-disease-1(Coverage:22,Pin), rider_nc::art3-disease-8(Coverage:14), rider_nc::art3-three_major-2(Coverage:14,Pin), base::art3-disease-2(Coverage:10), base::art3-disease-4to5(Coverage:10,Pin), base::art3-disease-6(Coverage:10,Pin), base::art3-disease-7(Coverage:10), rider_nc::art3-disease-3to4(Coverage:10,Pin), rider_nc::art3-disease-5(Coverage:10,Pin), rider_nc::art3-disease-6(Coverage:10), rider_nc::art5(Limit:10), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-disease-h3-2-sub1(Exclusion:30,Pin), rider_nc::art4-disease-h3-2-sub2(Exclusion:30,Pin), rider_nc::art4-disease-h3-2-sub3(Exclusion:30,Pin), rider_nc::art4-disease-h3-2-sub4(Exclusion:30,Pin), rider_nc::art4-disease-h3-3(Exclusion:30,Pin), base::art4-disease-3-3(Exclusion:26,Pin), rider_nc::art4-three_major-h4-2-sub1(Exclusion:26,Pin), rider_nc::art4-three_major-h4-2-sub2(Exclusion:26,Pin), rider_nc::art4-three_major-h4-2-sub3(Exclusion:26,Pin), rider_nc::art4-three_major-h4-2-sub4(Exclusion:26,Pin), rider_nc::art4-three_major-h4-3(Exclusion:26,Pin), rider_nc::art4-disease-h1-5(Exclusion:14), rider_nc::art4-disease-h3-4(Exclusion:14)
+    NewlyComposedFields: field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_medication_injection_purpose, field_other_insurance_and_overseas, field_surgical_functional_purpose
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: rider_non_covered
+    DetectedIssues: issue_nutrient_offlabel_purpose
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[15:40:12.210] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 66759
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[15:40:15.432] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3220ms, in=18742 / out=822)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3220ms
+    PromptTokens: 18742
+    CompletionTokens: 822
+    TotalTokens: 19564
+    RawChars: 2111
+    ThinkingChars: 0
+[15:40:15.432] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 2111자 -> 정제 2099자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_treatment_context",       "status": "Filled",       "recordedContent": "장염으로 인해 내과 방문 및 진료를 받음",       "t...
+[15:40:15.457] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 4건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_nc::art4-disease-h3-2-sub1, rider_nc::art4-disease-h3-2-sub2, rider_nc::art4-disease-h3-2-sub3, rider_nc::art4-disease-h3-2-sub4
+    DroppedClauseIds: (없음)
+[15:40:15.462] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 10개: Filled 4 / Pending 4 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2025-04 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (10개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 장염으로 인해 내과 방문 및 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 10만원 지출
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 [면책감지]
+    |                   -> 의사 처방 하에 영양 수액(링거) 투여
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 이용 및 일반 질환 진료로 특이사항 없음
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술이나 외과적 처치 없이 수액 투여만 진행함
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub1 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목
+    |                   -> (미작성)
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub2 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목
+    |                   -> (미작성)
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub3 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목
+    |                   -> (미작성)
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub4 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목
+    |                   -> (미작성)
+    | 활성 조항 (27개, 논리 정렬 순):
+    |   - rider_nc::art3-disease-1 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=22, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_nc::art3-disease-8 (Coverage, score=14) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제8항
+    |   - rider_nc::art3-three_major-2 (Coverage, score=14, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제2항
+    |   - base::art3-disease-2 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-4to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - base::art3-disease-6 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항
+    |   - base::art3-disease-7 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제7항
+    |   - rider_nc::art3-disease-3to4 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제3항~제4항
+    |   - rider_nc::art3-disease-5 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제5항
+    |   - rider_nc::art3-disease-6 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제6항
+    |   - rider_nc::art5 (Limit, score=10, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h3-2-sub1 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목
+    |   - rider_nc::art4-disease-h3-2-sub2 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목
+    |   - rider_nc::art4-disease-h3-2-sub3 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목
+    |   - rider_nc::art4-disease-h3-2-sub4 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목
+    |   - rider_nc::art4-disease-h3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제3호
+    |   - base::art4-disease-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - rider_nc::art4-three_major-h4-2-sub1 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 가목
+    |   - rider_nc::art4-three_major-h4-2-sub2 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 나목
+    |   - rider_nc::art4-three_major-h4-2-sub3 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 다목
+    |   - rider_nc::art4-three_major-h4-2-sub4 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 라목
+    |   - rider_nc::art4-three_major-h4-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제3호
+    |   - rider_nc::art4-disease-h1-5 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제5호
+    |   - rider_nc::art4-disease-h3-4 (Exclusion, score=14, ConditionalWithException/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제4호
+    | 포착 쟁점 (1개):
+    |   - issue_nutrient_offlabel_purpose (rider_nc::art3-three_major-2) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+[15:40:15.463] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (6557ms, 상태=ActiveExploration, 시트항목 10개)
+    State: ActiveExploration
+    TotalTurnMs: 6557ms
+    FilledFields: 4
+    PendingFields: 4
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 3220ms
+    | 상세히 말씀해 주셔서 감사합니다. 확인해 보니 가입하신 4세대 실손보험에서는 영양제나 비타민제 같은 수액 비용은 원칙적으로 보상하지 않습니다. 다만, 장염 치료를 위해 의사 선생님이 약제 허가사항에 맞게 꼭 필요하다고 판단하여 처방하신 '치료 목적'임이 증명된다면 예외적으로 보상이 가능합니다.
+    | 
+    | 정확한 확인을 위해, 혹시 가입하신 보험에 '비급여 실손의료비 특별약관'이 포함되어 있는지 알고 계실까요? 잘 모르셔도 괜찮습니다. 이 부분과 함께 나중에 서류로 증빙하실 수 있는 '진료비 세부산정내역서' 상의 약제 이름이 중요할 것 같습니다.
+----------------------------------------------------------------
+[15:40:44.019] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (28자, 상태: ActiveExploration -> ActiveExploration)
+    | 네, 비급여 실손의료비 특별약관에 가입되어 있어요.
+[15:40:44.032] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 비급여
+[15:40:44.034] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 30884
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[15:40:45.072] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1035ms, in=9304 / out=220)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1035ms
+    PromptTokens: 9304
+    CompletionTokens: 220
+    TotalTokens: 9524
+    RawChars: 526
+    ThinkingChars: 0
+[15:40:45.073] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 526자 -> 정제 514자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인",   "situationSummary": "장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월이며...
+[15:40:45.073] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (Rider[rider_non_covered]=Subscribed)
+[15:40:45.073] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 1개, 차단 0개, 시트 업데이트 0건)
+    AllowedTags: 비급여
+    DroppedTags: (없음)
+    FieldUpdates: 0
+[15:40:45.074] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 30개 ON, 신규 시트항목 2개, Action=AskQuestion)
+    CumulativeTags: 통원, 약제투여, 외과처치, 비급여, 질병, 영양비타민호르몬
+    ActiveClauses: rider_nc::art2(Definition:13), rider_nc::art3-disease-1(Coverage:29,Pin), base::art3-disease-1(Coverage:22,Pin), rider_nc::art3-disease-8(Coverage:17), rider_nc::art3-three_major-2(Coverage:17,Pin), rider_nc::art3-three_major-1(Coverage:13), rider_nc::art3-three_major-4(Coverage:13), rider_nc::art3-three_major-6to7(Coverage:13), rider_nc::art3-three_major-8(Coverage:13), base::art3-disease-4to5(Coverage:10,Pin), base::art3-disease-6(Coverage:10,Pin), rider_nc::art3-disease-3to4(Coverage:10,Pin), rider_nc::art3-disease-5(Coverage:10,Pin), rider_nc::art5(Limit:13), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-disease-h3-2-sub1(Exclusion:33,Pin), rider_nc::art4-disease-h3-2-sub2(Exclusion:33,Pin), rider_nc::art4-disease-h3-2-sub3(Exclusion:33,Pin), rider_nc::art4-disease-h3-2-sub4(Exclusion:33,Pin), rider_nc::art4-disease-h3-3(Exclusion:33,Pin), rider_nc::art4-three_major-h4-2-sub1(Exclusion:29,Pin), rider_nc::art4-three_major-h4-2-sub2(Exclusion:29,Pin), rider_nc::art4-three_major-h4-2-sub3(Exclusion:29,Pin), rider_nc::art4-three_major-h4-2-sub4(Exclusion:29,Pin), rider_nc::art4-three_major-h4-3(Exclusion:29,Pin), base::art4-disease-3-3(Exclusion:26,Pin), rider_nc::art4-disease-h1-5(Exclusion:17), rider_nc::art4-disease-h3-4(Exclusion:17), rider_nc::art4-common-h0-3-sub2(Exclusion:13)
+    NewlyComposedFields: field_exam_imaging_checkup, field_rehab_musculoskeletal
+    PendingFields: proviso::rider_nc::art4-disease-h3-2-sub1, proviso::rider_nc::art4-disease-h3-2-sub2, proviso::rider_nc::art4-disease-h3-2-sub3, proviso::rider_nc::art4-disease-h3-2-sub4, field_exam_imaging_checkup, field_rehab_musculoskeletal
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_nutrient_offlabel_purpose
+    ShortCircuit: blocked_by_proviso
+    ActionMode: AskQuestion
+[15:40:45.076] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 87592
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[15:40:47.386] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (2309ms, in=24919 / out=468)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2309ms
+    PromptTokens: 24919
+    CompletionTokens: 468
+    TotalTokens: 25387
+    RawChars: 1080
+    ThinkingChars: 0
+[15:40:47.386] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1080자 -> 정제 1068자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_exam_imaging_checkup",       "status": "NotApplicable",       "recordedContent": "장염으로 인한 수액 처치 외에 별도의 영상...
+[15:40:47.387] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 4건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: rider_nc::art4-disease-h3-2-sub1, rider_nc::art4-disease-h3-2-sub2, rider_nc::art4-disease-h3-2-sub3, rider_nc::art4-disease-h3-2-sub4
+    DroppedClauseIds: (없음)
+[15:40:47.388] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 12개: Filled 4 / Pending 4 / Unknown 0 / N/A 4 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2025-04 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (12개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 장염으로 인해 내과 방문 및 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 10만원 지출
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 [면책감지]
+    |                   -> 의사 처방 하에 영양 수액(링거) 투여
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 이용 및 일반 질환 진료로 특이사항 없음
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술이나 외과적 처치 없이 수액 투여만 진행함
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub1 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목
+    |                   -> (미작성)
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub2 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목
+    |                   -> (미작성)
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub3 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목
+    |                   -> (미작성)
+    |   [Pending]       proviso::rider_nc::art4-disease-h3-2-sub4 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목
+    |                   -> (미작성)
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 장염으로 인한 수액 처치 외에 별도의 영상 검사나 정밀 검사 내역 없음
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 내과 질환(장염) 진료로 근골격계 이학요법 치료와 무관함
+    | 활성 조항 (27개, 논리 정렬 순):
+    |   - rider_nc::art3-disease-1 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=22, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_nc::art3-disease-8 (Coverage, score=14) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제8항
+    |   - rider_nc::art3-three_major-2 (Coverage, score=14, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제2항
+    |   - base::art3-disease-2 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-4to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - base::art3-disease-6 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항
+    |   - base::art3-disease-7 (Coverage, score=10) : 제3조(보장종목별 보상내용) (2)질병급여 제7항
+    |   - rider_nc::art3-disease-3to4 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제3항~제4항
+    |   - rider_nc::art3-disease-5 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제5항
+    |   - rider_nc::art3-disease-6 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제6항
+    |   - rider_nc::art5 (Limit, score=10, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h3-2-sub1 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목
+    |   - rider_nc::art4-disease-h3-2-sub2 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목
+    |   - rider_nc::art4-disease-h3-2-sub3 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목
+    |   - rider_nc::art4-disease-h3-2-sub4 (Exclusion, score=30, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목
+    |   - rider_nc::art4-disease-h3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제3호
+    |   - base::art4-disease-3-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - rider_nc::art4-three_major-h4-2-sub1 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 가목
+    |   - rider_nc::art4-three_major-h4-2-sub2 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 나목
+    |   - rider_nc::art4-three_major-h4-2-sub3 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 다목
+    |   - rider_nc::art4-three_major-h4-2-sub4 (Exclusion, score=26, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 라목
+    |   - rider_nc::art4-three_major-h4-3 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제3호
+    |   - rider_nc::art4-disease-h1-5 (Exclusion, score=14, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제5호
+    |   - rider_nc::art4-disease-h3-4 (Exclusion, score=14, ConditionalWithException/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제4호
+    | 포착 쟁점 (1개):
+    |   - issue_nutrient_offlabel_purpose (rider_nc::art3-three_major-2) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+[15:40:47.389] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (3369ms, 상태=ActiveExploration, 시트항목 12개)
+    State: ActiveExploration
+    TotalTurnMs: 3369ms
+    FilledFields: 4
+    PendingFields: 4
+    UnknownFields: 0
+    NotApplicableFields: 4
+    ConflictFields: 0
+    LastLlmElapsedMs: 2309ms
+    | 가입 내역 확인 감사합니다. 이제 보상 가능 여부를 결정짓는 가장 중요한 부분을 확인해 볼게요.
+    | 
+    | 약관상 영양제나 비타민 수액은 원칙적으로 보상되지 않지만, 장염 치료를 위해 '식약처에서 허가한 효능·효과'에 맞게 꼭 필요한 치료 목적으로 사용되었다면 예외적으로 보상이 가능합니다.
+    | 
+    | 혹시 의사 선생님께서 이 수액이 단순 기력 회복용이 아니라, 장염 치료를 위해 반드시 필요하다고 설명하셨거나 관련 소견서를 써주신다고 하셨을까요? 정확한 판단을 위해서는 나중에 '진료비 세부산정내역서'에 적힌 약제 이름과 처방 근거를 확인해야 합니다.
+----------------------------------------------------------------
+[15:41:25.704] [Turn 4] [Input] UserInputReceived — 사용자 입력 수신 (104자, 상태: ActiveExploration -> ActiveExploration)
+    | 네, 단순 피로회복이 아니라 급성 장염 탈수 치료 목적으로 의사 선생님이 식약처 허가 효능·효과 범위 내에서 처방해 주신 수액(영양제)이에요. 올해 비급여 주사료는 이번이 처음 1회예요.
+[15:41:25.715] [Turn 4] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (6개 태그)
+    MergedContextGathering: false
+    LexicalTags: 약제투여, 비급여, 치료목적경계, 영양비타민호르몬, 장기이식, 단순피로비뇨성장
+[15:41:25.716] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 32647
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[15:41:27.214] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (1498ms, in=9740 / out=450)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1498ms
+    PromptTokens: 9740
+    CompletionTokens: 450
+    TotalTokens: 10190
+    RawChars: 953
+    ThinkingChars: 0
+[15:41:27.214] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 953자 -> 정제 941자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인",   "situationSummary": "장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월이며...
+[15:41:27.214] [Turn 4] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 6개, 차단 0개, 시트 업데이트 2건)
+    AllowedTags: 통원, 약제투여, 비급여, 질병, 치료목적경계, 영양비타민호르몬
+    DroppedTags: (없음)
+    FieldUpdates: 2
+[15:41:27.215] [Turn 4] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 31개 ON, 신규 시트항목 1개, Action=AskQuestion)
+    CumulativeTags: 통원, 약제투여, 외과처치, 비급여, 질병, 영양비타민호르몬, 치료목적경계, 장기이식, 단순피로비뇨성장
+    ActiveClauses: rider_nc::art3-disease-1(Coverage:32,Pin), base::art3-disease-9(Coverage:29), rider_nc::art3-disease-9(Coverage:29), base::art3-disease-1(Coverage:25,Pin), rider_nc::art3-three_major-9(Coverage:25), rider_nc::art3-three_major-2(Coverage:20,Pin), base::art3-disease-4to5(Coverage:10,Pin), base::art3-disease-6(Coverage:10,Pin), rider_nc::art3-disease-3to4(Coverage:10,Pin), rider_nc::art3-disease-5(Coverage:10,Pin), rider_nc::art5(Limit:13), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-disease-h3-2-sub1(Exclusion:50,Pin), rider_nc::art4-disease-h3-2-sub2(Exclusion:50,Pin), rider_nc::art4-disease-h3-2-sub3(Exclusion:50,Pin), rider_nc::art4-disease-h3-2-sub4(Exclusion:50,Pin), rider_nc::art4-three_major-h4-2-sub1(Exclusion:46,Pin), rider_nc::art4-three_major-h4-2-sub2(Exclusion:46,Pin), rider_nc::art4-three_major-h4-2-sub3(Exclusion:46,Pin), rider_nc::art4-three_major-h4-2-sub4(Exclusion:46,Pin), rider_nc::art4-disease-h3-3(Exclusion:43,Pin), rider_nc::art4-three_major-h4-3(Exclusion:39,Pin), base::art4-disease-3-3(Exclusion:36,Pin), rider_nc::art4-common-h0-1-sub1(Exclusion:33), rider_nc::art4-common-h0-1-sub3(Exclusion:33), rider_nc::art4-common-h0-1-sub5(Exclusion:33), rider_nc::art4-common-h0-2-sub7(Exclusion:33), rider_nc::art4-common-h0-4-sub1(Exclusion:26), rider_nc::art4-disease-h1-5(Exclusion:21), rider_nc::art4-disease-h3-4(Exclusion:21)
+    NewlyComposedFields: field_specific_disease_kcd_exception
+    PendingFields: proviso::rider_nc::art4-disease-h3-2-sub2, proviso::rider_nc::art4-disease-h3-2-sub3, proviso::rider_nc::art4-disease-h3-2-sub4, field_specific_disease_kcd_exception
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_nutrient_offlabel_purpose
+    ShortCircuit: blocked_by_proviso
+    ActionMode: AskQuestion
+[15:41:27.216] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 82043
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[15:41:29.764] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (2546ms, in=23393 / out=721)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2546ms
+    PromptTokens: 23393
+    CompletionTokens: 721
+    TotalTokens: 24114
+    RawChars: 1895
+    ThinkingChars: 0
+[15:41:29.764] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1895자 -> 정제 1883자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_medication_injection_purpose",       "status": "Filled",       "recordedContent": "의사 처방 하에 영양 수액(링거) 투여....
+[15:41:29.764] [Turn 4] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[15:41:29.767] [Turn 4] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 8
+    RequireJsonObject: true
+    PayloadBytes: 91477
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[15:41:33.393] [Turn 4] [LLM] LlmResponseReceived — API 응답 수신 (3624ms, in=25849 / out=725)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3624ms
+    PromptTokens: 25849
+    CompletionTokens: 725
+    TotalTokens: 26574
+    RawChars: 1255
+    ThinkingChars: 0
+[15:41:33.393] [Turn 4] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1255자 -> 정제 1243자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "rider_nc::art3-disease-1",     "rider_nc::...
+[15:41:33.394] [Turn 4] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 2건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_nc::art3-disease-1, rider_nc::art4-disease-h3-2-sub1
+    DroppedClauseIds: (없음)
+[15:41:33.395] [Turn 4] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 13개: Filled 5 / Pending 0 / Unknown 0 / N/A 8 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2025-04 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (13개):
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 장염으로 인해 내과 방문 및 진료를 받음
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 비급여 항목으로 10만원 지출
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위 [면책감지]
+    |                   -> 의사 처방 하에 영양 수액(링거) 투여. 단순 피로회복이 아닌 급성 장염 탈수 치료 목적으로 식약처 허가 효능·효과 범위 내에서 처방됨. 올해 비급여 주사료 이용 1회차임.
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 이용 및 일반 질환 진료로 특이사항 없음
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술이나 외과적 처치 없이 수액 투여만 진행함
+    |   [Filled]        proviso::rider_nc::art4-disease-h3-2-sub1 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목
+    |                   -> 식약처 허가 효능·효과 범위 내 치료 목적 처방 확인됨
+    |   [NotApplicable] proviso::rider_nc::art4-disease-h3-2-sub2 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목
+    |                   -> 가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요
+    |   [NotApplicable] proviso::rider_nc::art4-disease-h3-2-sub3 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목
+    |                   -> 가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요
+    |   [NotApplicable] proviso::rider_nc::art4-disease-h3-2-sub4 | [예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목
+    |                   -> 가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 장염으로 인한 수액 처치 외에 별도의 영상 검사나 정밀 검사 내역 없음
+    |   [NotApplicable] field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 내과 질환(장염) 진료로 근골격계 이학요법 치료와 무관함
+    |   [NotApplicable] field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인
+    |                   -> 급성 장염 진료로 단순 피로·권태 등 공통 면책 질환에 해당하지 않음
+    | 활성 조항 (32개, 논리 정렬 순):
+    |   - base::art3-disease-9 (Coverage, score=26) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - rider_nc::art3-disease-1 (Coverage, score=26, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - rider_nc::art3-disease-9 (Coverage, score=26) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제9항
+    |   - base::art3-disease-1 (Coverage, score=22, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - rider_nc::art3-three_major-9 (Coverage, score=22) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제9항
+    |   - rider_nc::art3-disease-8 (Coverage, score=14) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제8항
+    |   - rider_nc::art3-three_major-2 (Coverage, score=14, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제2항
+    |   - base::art3-disease-4to5 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제4항~제5항
+    |   - base::art3-disease-6 (Coverage, score=10, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제6항
+    |   - rider_nc::art3-disease-3to4 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제3항~제4항
+    |   - rider_nc::art3-disease-5 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제5항
+    |   - rider_nc::art5 (Limit, score=10, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-disease-h3-2-sub1 (Exclusion, score=38, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목
+    |   - rider_nc::art4-disease-h3-2-sub2 (Exclusion, score=38, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목
+    |   - rider_nc::art4-disease-h3-2-sub3 (Exclusion, score=38, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목
+    |   - rider_nc::art4-disease-h3-2-sub4 (Exclusion, score=38, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목
+    |   - rider_nc::art4-disease-h3-3 (Exclusion, score=34, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제3호
+    |   - rider_nc::art4-three_major-h4-2-sub1 (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 가목
+    |   - rider_nc::art4-three_major-h4-2-sub2 (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 나목
+    |   - rider_nc::art4-three_major-h4-2-sub3 (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 다목
+    |   - rider_nc::art4-three_major-h4-2-sub4 (Exclusion, score=34, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 라목
+    |   - base::art4-disease-3-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - rider_nc::art4-three_major-h4-3 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제3호
+    |   - rider_nc::art4-common-h0-1-sub1 (Exclusion, score=24, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제1호 가목
+    |   - rider_nc::art4-common-h0-1-sub3 (Exclusion, score=24, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제1호 다목
+    |   - rider_nc::art4-common-h0-1-sub5 (Exclusion, score=24, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제1호 마목
+    |   - rider_nc::art4-common-h0-2-sub7 (Exclusion, score=24, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제2호 사목
+    |   - rider_nc::art4-common-h0-4-sub1 (Exclusion, score=20, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제4호 가목
+    |   - rider_nc::art4-disease-h1-5 (Exclusion, score=18, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제1항 제5호
+    |   - rider_nc::art4-disease-h3-4 (Exclusion, score=18, ConditionalWithException/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제4호
+    | 포착 쟁점 (1개):
+    |   - issue_nutrient_offlabel_purpose (rider_nc::art3-three_major-2) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+[15:41:33.396] [Turn 4] [Pipeline] TurnCompleted — 턴 완료 (7691ms, 상태=FinalBriefing, 시트항목 13개)
+    State: FinalBriefing
+    TotalTurnMs: 7691ms
+    FilledFields: 5
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 8
+    ConflictFields: 0
+    LastLlmElapsedMs: 3624ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2025년 7월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, 이번에 맞으신 **영양 수액 비용은 약관상 보상 대상에 포함됩니다.**
+    | 
+    | 원래 약관 [비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호]에 따르면 영양제나 비타민제 비용은 보상하지 않는 것이 원칙입니다. 하지만 **'약사법령에 따른 약제별 허가사항(효능/효과 및 용법/용량 등)대로 사용된 경우'**에는 치료 목적으로 인정하여 보상한다는 예외 규정이 있습니다. 고객님의 경우 단순 피로회복이 아니라 급성 장염 탈수 치료를 위해 식약처 허가 범위 내에서 처방받으셨으므로, 이 예외 조건에 해당하여 보상이 가능합니다.
+    | 
+    | **[예상 보상 금액 및 조건]**
+    | 약관 [비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항]에 따라 통원 치료 시 다음과 같이 계산됩니다.
+    | - **보상 범위**: 본인이 실제로 부담한 비급여 의료비에서 공제금액을 뺀 금액
+    | - **공제금액**: 3만원과 보장대상 의료비의 30% 중 더 큰 금액을 뺍니다.
+    | - **예시**: 비급여 비용 10만원 지출 시, 공제금액은 3만원(3만원 vs 3만원)이 되어 약 7만원 정도를 보상받으실 수 있습니다. (단, 다른 급여 비용이 함께 있다면 합산하여 계산됩니다.)
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 보험금 심사에서는 '치료 목적'이었다는 사실이 객관적인 서류로 증명되어야 합니다. 청구 시 아래 서류를 꼼꼼히 챙기시길 권장합니다.
+    | 
+    | 1. **진료비 세부산정내역서**: 투여된 수액의 정확한 약제 이름과 코드가 적혀 있어야 하며, 이를 통해 식약처 허가사항 부합 여부를 확인합니다.
+    | 2. **의사 소견서 또는 진료기록부**: 단순히 '영양제 투여'라고 적힌 것보다 **'급성 장염으로 인한 탈수 증상 치료를 위해 [약제명] 투여가 반드시 필요함'**과 같이 치료 목적과 근거가 명시되어 있으면 심사가 훨씬 원활하게 진행됩니다.
+================================================================
+[15:42:12.399] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

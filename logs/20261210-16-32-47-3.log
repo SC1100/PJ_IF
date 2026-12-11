@@ -1,0 +1,230 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-10 16:32:47)
+  Text Log     : D:\PJ_IF\logs\20261210-16-32-47-3.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261210-16-32-47-3.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-16-32-47-3.log
+================================================================
+[16:32:47.974] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261210-16-32-47-3.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261210-16-32-47-3.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261210-16-32-47-3.log
+----------------------------------------------------------------
+[16:32:58.073] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (80자, 상태: Opening -> ContextGathering)
+    | 2025년 7월 가입 KB개인실손이고 비급여 특약 들었어요. 한방병원 외래 통원으로 허리 한약(첩약)이랑 비급여 도수치료 같이 받았는데 되나요?
+[16:32:58.087] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[16:32:58.122] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 32864
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[16:33:00.408] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2279ms, in=9999 / out=363)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2279ms
+    PromptTokens: 9999
+    CompletionTokens: 363
+    TotalTokens: 10362
+    RawChars: 859
+    ThinkingChars: 0
+[16:33:00.409] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 859자 -> 정제 847자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "한방병원 외래 통원으로 받은 비급여 도수치료 및 한약(첩약)의 보장 여부 확인",   "situationSummary": "2025년 7월 가입한 KB개인실손보험 이용자가 한방병원 외래 방문을 통해 비급여 도수치료와 한약(첩약) 처방을 ...
+[16:33:00.681] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 7월 -> Version=2025-04)
+[16:33:00.683] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 5개, 버전=2025-04) -> Phase 2 즉시 승격
+    CauseAxis: 미상
+    CauseAndCondition: 허리 불편함
+    VisitType: 외래 통원
+    TreatmentsAndCost: 비급여 도수치료, 한약(첩약)
+    VersionState: 2025-04 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 통원, 치과한방, 도수충격파증식, 약제투여, 비급여
+    ReadyToPromote: true
+[16:33:00.699] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (Lexical 5개, PositiveFact 5개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: 통원, 외과처치, 치과한방, 비급여, 도수충격파증식
+    SemanticTags: 통원, 치과한방, 도수충격파증식, 약제투여, 비급여
+[16:33:00.720] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 29008
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[16:33:02.617] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1895ms, in=8792 / out=669)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1895ms
+    PromptTokens: 8792
+    CompletionTokens: 669
+    TotalTokens: 9461
+    RawChars: 1783
+    ThinkingChars: 0
+[16:33:02.617] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1783자 -> 정제 1771자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "한방병원 외래 통원으로 받은 비급여 도수치료 및 한약(첩약)의 보장 여부 확인",   "situationSummary": "2025년 7월 가입한 KB개인실손보험 이용자가 한방병원 외래 방문을 통해 허리 증상으로 비급여 도수치료와 한약(...
+[16:33:02.622] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 7월 -> Version=2025-04, Rider[rider_non_covered]=Subscribed)
+[16:33:02.625] [Turn 1] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 7건, 재평가 후 조항 28개 ON)
+    PreFilledFieldUpdates: 7
+    RemainingPendingFields: 1
+    ActiveClausesAfterSweep: 28
+[16:33:02.632] [Turn 1] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 28개 ON, 신규 시트항목 8개, Action=AskQuestion)
+    CumulativeTags: 통원, 외과처치, 치과한방, 비급여, 도수충격파증식, 약제투여, 재활물리치료
+    ActiveClauses: rider_nc::art2(Definition:38,Pin), base::appendix1-definitions(Definition:18), rider_nc::art3-three_major-1(Coverage:32,Pin), rider_nc::art3-three_major-4(Coverage:32,Pin), rider_nc::art3-disease-1(Coverage:22,Pin), rider_nc::art3-injury-1(Coverage:22,Pin), base::art3-disease-1(Coverage:18,Pin), base::art3-injury-1(Coverage:18,Pin), rider_nc::art3-injury-7(Coverage:12), rider_nc::art3-disease-8(Coverage:10), rider_nc::art3-injury-8(Coverage:10), rider_nc::art3-three_major-2(Coverage:10,Pin), rider_nc::art3-three_major-6to7(Coverage:10), rider_nc::art3-three_major-8(Coverage:10), rider_nc::art5(Limit:10), base::art33(Limit:0), base::art5(Limit:0), rider_nc::art4-three_major-h4-1(Exclusion:14,Pin), rider_nc::art4-three_major-h4-2-sub1(Exclusion:14,Pin), rider_nc::art4-three_major-h4-2-sub2(Exclusion:14,Pin), rider_nc::art4-three_major-h4-2-sub3(Exclusion:14,Pin), rider_nc::art4-three_major-h4-2-sub4(Exclusion:14,Pin), rider_nc::art4-three_major-h4-3(Exclusion:14,Pin), rider_nc::art4-three_major-h4-4(Exclusion:14), rider_nc::art4-common-h0-2-sub3(Exclusion:10,Pin), rider_nc::art4-common-h0-3-sub2(Exclusion:10), rider_nc::art4-disease-h3-1(Exclusion:10,Pin), rider_nc::art4-injury-h3-1(Exclusion:10,Pin)
+    NewlyComposedFields: field_exam_imaging_checkup, field_rehab_musculoskeletal, field_cost_category, field_treatment_context, field_outpatient_visit_prescription, field_medication_injection_purpose, field_specific_disease_kcd_exception, field_surgical_functional_purpose
+    PendingFields: field_specific_disease_kcd_exception
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_nutrient_offlabel_purpose, issue_dental_oriental_doctor_scope
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[16:33:02.654] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 99632
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[16:33:04.458] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1802ms, in=28435 / out=255)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1802ms
+    PromptTokens: 28435
+    CompletionTokens: 255
+    TotalTokens: 28690
+    RawChars: 631
+    ThinkingChars: 0
+[16:33:04.458] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 631자 -> 정제 619자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_specific_disease_kcd_exception",       "status": "Filled",       "recordedContent": "한방병원에서 허리 불편함으로 비급여 ...
+[16:33:04.465] [Turn 1] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[16:33:04.467] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 106398
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[16:33:08.007] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (3538ms, in=30300 / out=664)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3538ms
+    PromptTokens: 30300
+    CompletionTokens: 664
+    TotalTokens: 30964
+    RawChars: 1173
+    ThinkingChars: 0
+[16:33:08.007] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1173자 -> 정제 1161자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": true,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "rider_nc::art4-three_major-h4-1",     "ride...
+[16:33:08.029] [Turn 1] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 3건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: rider_nc::art4-three_major-h4-1, rider_nc::art4-disease-h3-1, rider_nc::art4-injury-h3-1
+    DroppedClauseIds: (없음)
+[16:33:08.054] [Turn 1] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 8개: Filled 6 / Pending 0 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 3개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2025-04 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (8개):
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 검사 및 영상촬영 언급 없음
+    |   [Filled]        field_rehab_musculoskeletal | 도수·체외충격파·증식치료 등 근골격계 이학요법 내역
+    |                   -> 비급여 도수치료 시행
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 도수치료 및 한약(첩약) 모두 비급여 항목으로 발생
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 허리 불편함으로 인해 한방병원 내원
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 한방병원 외래 통원 방문 및 한약(첩약) 처방
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 허리 치료 목적의 한약(첩약) 처방
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 [면책감지]
+    |                   -> 한방병원에서 허리 불편함으로 비급여 도수치료 및 한약(첩약) 처방을 받음
+    |   [NotApplicable] field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 수술 및 외과적 처치 없이 도수치료 및 약제 처방만 진행됨
+    | 활성 조항 (28개, 논리 정렬 순):
+    |   - rider_nc::art2 (Definition, score=38, Pin) : 제2조(용어의 정의)
+    |   - base::appendix1-definitions (Definition, score=18) : <붙임1> 용어의 정의
+    |   - rider_nc::art3-three_major-1 (Coverage, score=32, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항
+    |   - rider_nc::art3-three_major-4 (Coverage, score=32, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항
+    |   - rider_nc::art3-disease-1 (Coverage, score=22, Pin) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항
+    |   - rider_nc::art3-injury-1 (Coverage, score=22, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제1항
+    |   - base::art3-disease-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-injury-1 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_nc::art3-injury-7 (Coverage, score=12, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제7항
+    |   - rider_nc::art3-disease-8 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (2)질병비급여 제8항
+    |   - rider_nc::art3-injury-8 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제8항
+    |   - rider_nc::art3-three_major-2 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제2항
+    |   - rider_nc::art3-three_major-6to7 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제6항~제7항
+    |   - rider_nc::art3-three_major-8 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제8항
+    |   - rider_nc::art5 (Limit, score=10, Link) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=0, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=0, Link) : 제5조 (보험가입금액 한도 등)
+    |   - rider_nc::art4-three_major-h4-1 (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제1호
+    |   - rider_nc::art4-three_major-h4-2-sub1 (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 가목
+    |   - rider_nc::art4-three_major-h4-2-sub2 (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 나목
+    |   - rider_nc::art4-three_major-h4-2-sub3 (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 다목
+    |   - rider_nc::art4-three_major-h4-2-sub4 (Exclusion, score=14, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제2호 라목
+    |   - rider_nc::art4-three_major-h4-3 (Exclusion, score=14, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제3호
+    |   - rider_nc::art4-three_major-h4-4 (Exclusion, score=14, ConditionalWithException/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제4호
+    |   - rider_nc::art4-common-h0-2-sub3 (Exclusion, score=10, Pin, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제2호 다목
+    |   - rider_nc::art4-common-h0-3-sub2 (Exclusion, score=10, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목
+    |   - rider_nc::art4-disease-h3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제1호
+    |   - rider_nc::art4-injury-h3-1 (Exclusion, score=10, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제1호
+    | 포착 쟁점 (3개):
+    |   - issue_voluntary_admission (base::appendix1-definitions) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_nutrient_offlabel_purpose (rider_nc::art3-three_major-2) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+    |   - issue_dental_oriental_doctor_scope (rider_nc::art4-three_major-h4-1) : 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계
+[16:33:08.055] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (9980ms, 상태=FinalBriefing, 시트항목 8개)
+    State: FinalBriefing
+    TotalTurnMs: 9980ms
+    FilledFields: 6
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 3538ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2025년 7월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, **한방병원에서 받으신 비급여 도수치료와 한약(첩약) 비용은 모두 약관상 보상 대상에서 제외됩니다.**
+    | 
+    | 그 이유는 다음과 같습니다.
+    | 
+    | 1. **한방 비급여 치료 제한**: 약관 [비급여 실손의료비 특별약관 제4조]에 따르면, 한방치료로 인해 발생한 비급여 의료비는 보상하지 않는 사항으로 명시되어 있습니다. 한약(첩약)과 한방병원에서 시행한 비급여 도수치료는 모두 이에 해당하여 보상이 어렵습니다.
+    | 
+    | 2. **의료인 면허 기준**: 약관에서는 한방치료 중에서도 「의료법」 제2조에 따른 한의사를 제외한 '의사'(의과 면허자)의 의료행위로 발생한 비용만 예외적으로 보상하고 있습니다. 하지만 한방병원에서 한의사의 진료로 받으신 비급여 치료는 이 예외 조건에 해당하지 않습니다.
+    | 
+    | 따라서 이번에 청구하시려는 비급여 도수치료비와 한약 비용은 약관의 한방 비급여 면책 규정에 따라 보상받으실 수 없습니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 다만, 한방병원이라 하더라도 다음과 같은 경우에는 결과가 달라질 수 있으므로 서류를 통해 다시 한번 확인해 보시길 권합니다.
+    | 
+    | * **급여 항목 여부**: 영수증상 '비급여'가 아닌 '급여' 항목으로 처리된 본인부담금은 보통약관 기준에 따라 보상 가능성이 있습니다. 진료비 계산서·영수증의 급여/비급여 구분란을 확인해 보십시오.
+    | * **의과 협진 여부**: 한방병원 내에 의과(양방) 진료과가 함께 있어, 실제 의과 '의사' 면허를 가진 의료진이 시행한 치료임이 증명되는 경우(진료비 세부산정내역서상 진료과목 및 담당 의료인 확인)에는 보상 대상이 될 수 있습니다.
+================================================================
+[16:33:35.056] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

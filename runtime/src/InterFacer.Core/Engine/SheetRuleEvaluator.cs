@@ -18,7 +18,8 @@ public sealed class SheetRuleEvaluator
         VersionAndRiderScanResult scanResult,
         DomainMasterTemplates templates,
         EngineSettings engineSettings,
-        SheetEvaluationInput? evaluationInput = null)
+        SheetEvaluationInput? evaluationInput = null,
+        bool checkUnverifiedProvisoPreGuard = false)
     {
         ArgumentNullException.ThrowIfNull(sheet);
         ArgumentNullException.ThrowIfNull(activeClauses);
@@ -49,6 +50,11 @@ public sealed class SheetRuleEvaluator
         sheet.ShortCircuitExcluded = shortCircuitExcluded;
         sheet.ShortCircuitBlockedByProviso = shortCircuitBlockedByProviso;
 
+        // Pass 1 보호: Stage 1이 TriggersExclusion=true만 마킹하고 아직 Stage 2가 원문 대조로 TriggeredExclusionClauseIds를
+        // 특정하기 전인데 활성 ConditionalWithException 조항이 연결되어 있다면, 직행 FinalBriefing을 막고 Stage 2(AskQuestion)에서 단서를 검토하도록 유지
+        var hasUnverifiedProvisoExclusion = checkUnverifiedProvisoPreGuard &&
+                                            HasUnverifiedConditionalExclusion(sheet, activeClauses, templates);
+
         // 4) Q5.2 확정 우선순위에 따라 TurnActionMode 결정
         //    (단, 활성 조항 또는 조립된 시트 항목이 0개면 아직 상황 사실 파악 전이므로 절대 FinalBriefing으로 진입 금지)
         TurnActionMode actionMode;
@@ -64,7 +70,8 @@ public sealed class SheetRuleEvaluator
                  sheet.Fields.Count == 0 ||
                  scanResult.RequireVersionResolution ||
                  scanResult.RequireRiderResolution ||
-                 pendingFieldIds.Count > 0)
+                 pendingFieldIds.Count > 0 ||
+                 hasUnverifiedProvisoExclusion)
         {
             actionMode = TurnActionMode.AskQuestion;
         }
@@ -404,5 +411,52 @@ public sealed class SheetRuleEvaluator
         }
 
         return (false, blockedByProviso, null, matchedShortCircuitClauseIds);
+    }
+
+    private static bool HasUnverifiedConditionalExclusion(
+        ConsultationSheet sheet,
+        IReadOnlyList<ActiveClauseContext> activeClauses,
+        DomainMasterTemplates? templates)
+    {
+        if (sheet.Fields.Count == 0 || activeClauses.Count == 0)
+        {
+            return false;
+        }
+
+        var existingProvisoClauseIds = sheet.Fields
+            .Where(f => SheetComposer.IsProvisoFieldId(f.FieldId))
+            .Select(f => f.FieldId[SheetComposer.ProvisoFieldPrefix.Length..])
+            .ToHashSet(StringComparer.Ordinal);
+
+        var activeById = activeClauses.ToDictionary(c => c.Clause.ClauseId, StringComparer.Ordinal);
+
+        foreach (var field in sheet.Fields)
+        {
+            if (field.Status != SheetFieldStatus.Filled ||
+                !field.TriggersExclusion ||
+                SheetComposer.IsProvisoFieldId(field.FieldId))
+            {
+                continue;
+            }
+
+            // Stage 1 사전 기입 단계에서 TriggeredExclusionClauseIds가 아직 비어 있는 경우:
+            // SourceClauseIds 중 아직 proviso:: 항목이 열리지 않은 ConditionalWithException 활성 조항이 있으면 Stage 2 검토 강제
+            // (단, Silent Flagging 쟁점으로 질문이 억제된 조항은 제외)
+            if (field.TriggeredExclusionClauseIds.Count == 0)
+            {
+                var hasActiveProvisoSource = field.SourceClauseIds.Any(cid =>
+                    !existingProvisoClauseIds.Contains(cid) &&
+                    activeById.TryGetValue(cid, out var ac) &&
+                    string.Equals(ac.Bookmark.ExclusionMode, ExclusionModes.ConditionalWithException, StringComparison.OrdinalIgnoreCase) &&
+                    !SheetComposer.IsProvisoSuppressedBySilentIssue(ac, templates));
+
+                if (hasActiveProvisoSource)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

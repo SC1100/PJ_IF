@@ -131,6 +131,9 @@ public sealed class SheetFieldTemplateEntry
     [JsonPropertyName("excludeFromStickyPin")]
     public bool ExcludeFromStickyPin { get; set; }
 
+    [JsonPropertyName("requireActivatedFieldTag")]
+    public bool RequireActivatedFieldTag { get; set; }
+
     [JsonPropertyName("triggerClauseRoles")]
     public List<string> TriggerClauseRoles { get; set; } = new();
 
@@ -166,6 +169,9 @@ public sealed class IssuePlaybookEntry
 
     [JsonPropertyName("governingFieldId")]
     public string? GoverningFieldId { get; set; }
+
+    [JsonPropertyName("suppressProvisoQuestion")]
+    public bool SuppressProvisoQuestion { get; set; }
 
     [JsonPropertyName("triggerAnyTags")]
     public List<string> TriggerAnyTags { get; set; } = new();

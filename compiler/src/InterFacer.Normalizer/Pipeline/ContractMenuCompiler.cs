@@ -142,6 +142,8 @@ public sealed class ContractMenuCompiler : IContractMenuCompiler
                     SuppressWhenFilledContainsAny = rule.Prerequisite.SuppressWhenFilledContainsAny.ToList(),
                     NegatedPhrasesToStrip = rule.Prerequisite.NegatedPhrasesToStrip.ToList(),
                     KeepActiveWhenFilledContainsAny = rule.Prerequisite.KeepActiveWhenFilledContainsAny.ToList(),
+                    RequireAnyTagWhenFieldFilled = rule.Prerequisite.RequireAnyTagWhenFieldFilled.ToList(),
+                    TagAxisPriority = rule.Prerequisite.TagAxisPriority,
                     ReopenWhenDirectTagIn = rule.Prerequisite.ReopenWhenDirectTagIn.ToList()
                 });
             }

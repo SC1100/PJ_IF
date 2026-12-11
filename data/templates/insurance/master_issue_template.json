@@ -45,6 +45,7 @@
       "issuePatternId": "issue_dental_oriental_doctor_scope",
       "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
       "governingFieldId": "field_specific_disease_kcd_exception",
+      "suppressProvisoQuestion": true,
       "triggerAnyTags": ["치과한방"],
       "triggerTextKeywords": ["한의사를 제외한"],
       "triggerClauseRoles": ["Exclusion"],

@@ -1,0 +1,400 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-10 00:00:14)
+  Text Log     : D:\PJ_IF\logs\20261210-00-00-14.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261210-00-00-14.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-00-00-14.log
+================================================================
+[00:00:14.879] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261210-00-00-14.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261210-00-00-14.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261210-00-00-14.log
+----------------------------------------------------------------
+[00:00:24.309] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (69자, 상태: Opening -> ContextGathering)
+    | KB개인실손의료비보험 가입자인데 제왕절개(O82)로 5일 입원해서 급여 본인부담금 110만원이 나왔어요. 실비 청구 될까요?
+[00:00:24.331] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(DisplayName:KB개인실손의료비보험)
+[00:00:24.373] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 32837
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[00:00:26.937] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (2555ms, in=9998 / out=325)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2555ms
+    PromptTokens: 9998
+    CompletionTokens: 325
+    TotalTokens: 10323
+    RawChars: 725
+    ThinkingChars: 0
+[00:00:26.937] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 725자 -> 정제 713자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "제왕절개 수술 및 입원비에 대한 실손보험 청구 가능 여부 확인",   "situationSummary": "제왕절개(O82)로 5일간 입원하여 급여 본인부담금 110만원이 발생한 상황",   "causeAndCondition": "제왕절...
+[00:00:26.944] [Turn 1] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 추가 수집 (원문 조항 0개, 긍정 태그 4개, 가입시기확인필요=True)
+    CauseAxis: 질병
+    CauseAndCondition: 제왕절개(O82)
+    VisitType: 입원
+    TreatmentsAndCost: 급여 본인부담금 110만원
+    VersionState: 2026-05 (Unresolved)
+    NeedsSubscriptionDate: true
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 입원, 급여, 질병, 임신출산불임
+    ReadyToPromote: false
+[00:00:26.979] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (2668ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 2668ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 2555ms
+    | 상세히 말씀해 주셔서 감사합니다. 판매 시기에 따라 보장 기준이 달라질 수 있어, 혹시 보험을 대략 언제(몇 년 몇 월쯤) 가입하셨는지 알려주실 수 있을까요? 기억나지 않으시면 모른다고 편하게 말씀해 주세요.
+----------------------------------------------------------------
+[00:00:51.809] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (75자, 상태: FactCollection -> FactCollection)
+    | 2026년 5월 6일에 가입했어요. 증권에 계약일이 2026년 5월 6일로 적혀 있고, 전환이나 재가입이 아니라 개인 신규 가입이에요.
+[00:00:51.811] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 33754
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[00:00:52.861] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1049ms, in=10263 / out=301)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1049ms
+    PromptTokens: 10263
+    CompletionTokens: 301
+    TotalTokens: 10564
+    RawChars: 656
+    ThinkingChars: 0
+[00:00:52.862] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 656자 -> 정제 644자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "제왕절개 수술 및 입원비에 대한 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 5월 6일 신규 가입한 KB개인실손의료비보험으로 제왕절개(O82) 5일 입원 및 급여 본인부담금 110만원에 대한 보장...
+[00:00:53.155] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026년 5월 6일 -> Version=2026-05)
+[00:00:53.156] [Turn 2] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 4개, 버전=2026-05) -> Phase 2 즉시 승격
+    CauseAxis: 질병
+    CauseAndCondition: 제왕절개(O82)
+    VisitType: 입원
+    TreatmentsAndCost: 급여 본인부담금 110만원
+    VersionState: 2026-05 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 입원, 급여, 질병, 임신출산불임
+    ReadyToPromote: true
+[00:00:53.175] [Turn 2] [KeywordMatcher] LexicalTagsMatched — Phase 1 시트 기반 정제 선매칭 완료 (Lexical 6개, PositiveFact 4개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    LexicalTags: 입원, 외과처치, 급여, 질병, 한도공제연장, 임신출산불임
+    SemanticTags: 입원, 급여, 질병, 임신출산불임
+[00:00:53.198] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 30955
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[00:00:55.090] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (1891ms, in=9427 / out=706)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1891ms
+    PromptTokens: 9427
+    CompletionTokens: 706
+    TotalTokens: 10133
+    RawChars: 1856
+    ThinkingChars: 0
+[00:00:55.090] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1856자 -> 정제 1844자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "제왕절개 수술 및 입원비에 대한 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 5월 6일 신규 가입한 KB개인실손의료비보험으로 제왕절개(O82) 5일 입원 및 급여 본인부담금 110만원에 대한 보장...
+[00:00:55.092] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026-05-06 -> Version=2026-05)
+[00:00:55.098] [Turn 2] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 8건, 재평가 후 조항 26개 ON)
+    PreFilledFieldUpdates: 8
+    RemainingPendingFields: 0
+    ActiveClausesAfterSweep: 26
+[00:00:55.104] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 26개 ON, 신규 시트항목 8개, Action=FinalBriefing)
+    CumulativeTags: 입원, 외과처치, 급여, 질병, 한도공제연장, 임신출산불임
+    ActiveClauses: base::att1-admission(Definition:12,Pin), base::att1-outpatient(Definition:6), base::art3-disease-1(Coverage:24), base::art3-disease-10(Coverage:24), base::art3-disease-3to5(Coverage:18,Pin), base::art3-disease-9(Coverage:14,Pin), base::art3-disease-2(Coverage:12), base::art3-disease-6to8(Coverage:12), base::art5(Limit:14), base::art33(Limit:8), base::art4-disease-2-2(Exclusion:32,Pin), base::art4-disease-2-3(Exclusion:28,Pin), base::art4-disease-1-4(Exclusion:18,Pin), base::art4-disease-3-1(Exclusion:16), base::art4-disease-3-2(Exclusion:16), base::art4-disease-3-3(Exclusion:16), base::art4-disease-3-7(Exclusion:16), base::art4-disease-1-1(Exclusion:12), base::art4-disease-1-2(Exclusion:12), base::art4-disease-1-3(Exclusion:12), base::art4-disease-1-5(Exclusion:12), base::art4-disease-2-1(Exclusion:12), base::art4-disease-2-4(Exclusion:12), base::art4-disease-2-5(Exclusion:12), base::art4-disease-3-4(Exclusion:12), base::art4-disease-3-6(Exclusion:12)
+    NewlyComposedFields: field_admission_stay_details, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_severe_disease_status, field_specific_disease_kcd_exception, field_other_insurance_and_overseas
+    PendingFields: (없음)
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission
+    ShortCircuit: false
+    ActionMode: FinalBriefing
+[00:00:55.135] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 79713
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[00:00:57.402] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2254ms, in=22347 / out=460)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2254ms
+    PromptTokens: 22347
+    CompletionTokens: 460
+    TotalTokens: 22807
+    RawChars: 901
+    ThinkingChars: 0
+[00:00:57.402] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 901자 -> 정제 889자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_specific_disease_kcd_exception",       "status": "Filled",       "recordedContent": "질병코드 O82(제왕절개분만) 해당,...
+[00:00:57.431] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=False, 유효 인용 1건, 차단 0건)
+    SessionState: ActiveExploration
+    ValidatedClauseIds: base::art4-disease-2-3
+    DroppedClauseIds: (없음)
+[00:00:57.437] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 5 / Pending 1 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: ActiveExploration
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 제왕절개로 인해 5일간 입원함
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 제왕절개(질병코드 O82) 진단 및 치료
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 급여 본인부담금 110만원 발생
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인됨
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 제왕절개 수술 시행
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 산정특례 중증질환과 무관한 임신/출산 관련 진료임
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 [면책감지]
+    |                   -> 질병코드 O82(제왕절개분만) 해당, 2026-05-06 신규 가입
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 진료로 판단되며 산재/자보 언급 없음
+    |   [Pending]       proviso::base::art4-disease-2-3 | [예외 단서 확인] 제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호
+    |                   -> (미작성)
+    | 활성 조항 (26개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=12, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::art3-disease-1 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-10 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병급여 제10항
+    |   - base::art3-disease-3to5 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-9 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art3-disease-2 (Coverage, score=12) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-6to8 (Coverage, score=12) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art5 (Limit, score=14) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=8, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-disease-2-2 (Exclusion, score=32, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제2호
+    |   - base::art4-disease-2-3 (Exclusion, score=28, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호
+    |   - base::art4-disease-1-4 (Exclusion, score=18, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - base::art4-disease-3-1 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제1호
+    |   - base::art4-disease-3-2 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제2호
+    |   - base::art4-disease-3-3 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - base::art4-disease-3-7 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-disease-1-1 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제1호
+    |   - base::art4-disease-1-2 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제2호
+    |   - base::art4-disease-1-3 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제3호
+    |   - base::art4-disease-1-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제5호
+    |   - base::art4-disease-2-1 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제1호
+    |   - base::art4-disease-2-4 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제4호
+    |   - base::art4-disease-2-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제5호
+    |   - base::art4-disease-3-4 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제4호
+    |   - base::art4-disease-3-6 (Exclusion, score=12, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제6호
+    | 포착 쟁점 (1개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+[00:00:57.438] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (5625ms, 상태=ActiveExploration, 시트항목 9개)
+    State: ActiveExploration
+    TotalTurnMs: 5625ms
+    FilledFields: 5
+    PendingFields: 1
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 2254ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2026년 5월 6일 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 이번 제왕절개 수술 및 입원비는 **약관상 보상 대상에서 제외됩니다.**
+    | 
+    | 약관 [제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호]에 따르면, 임신, 출산(제왕절개 포함) 및 산후기로 인해 발생한 의료비(질병코드 O00~O99)는 보상하지 않는 사항으로 명시되어 있습니다.
+    | 
+    | 다만, 보험 가입일이 분만예정일로부터 280일 이전인 경우에는 예외적으로 급여 일부 본인부담금을 보상한다는 규정이 있습니다. 하지만 고객님의 경우 **보험 가입일(2026-05-06)과 수술/입원 시점이 동일하거나 매우 인접한 신규 가입 상태**이므로, 위 예외 조건(가입 후 280일 경과)을 충족하지 않아 보상이 어렵습니다.
+----------------------------------------------------------------
+[00:01:28.488] [Turn 3] [Input] UserInputReceived — 사용자 입력 수신 (47자, 상태: ActiveExploration -> ActiveExploration)
+    | 임신출산 진료비 지급신청서에 병원이 적어준 분만예정일이 2027년 4월 15일이에요.
+[00:01:28.503] [Turn 3] [KeywordMatcher] LexicalTagsMatched — 0-토큰 선매칭 완료 (1개 태그)
+    MergedContextGathering: false
+    LexicalTags: 임신출산불임
+[00:01:28.504] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 32284
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[00:01:29.813] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1307ms, in=9794 / out=337)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1307ms
+    PromptTokens: 9794
+    CompletionTokens: 337
+    TotalTokens: 10131
+    RawChars: 695
+    ThinkingChars: 0
+[00:01:29.813] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 695자 -> 정제 683자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "제왕절개 수술 및 입원비에 대한 실손보험 청구 가능 여부 확인",   "situationSummary": "2026년 5월 6일 신규 가입한 KB개인실손의료비보험으로 제왕절개(O82) 5일 입원 및 급여 본인부담금 110만원 발생. 분만...
+[00:01:29.813] [Turn 3] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2026년 5월 6일 -> Version=2026-05)
+[00:01:29.813] [Turn 3] [Stage1] Stage1Analyzed — Stage 1 분석 완료 (허용 태그 4개, 차단 0개, 시트 업데이트 1건)
+    AllowedTags: 입원, 외과처치, 급여, 임신출산불임
+    DroppedTags: (없음)
+    FieldUpdates: 1
+[00:01:29.814] [Turn 3] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 26개 ON, 신규 시트항목 0개, Action=AskQuestion)
+    CumulativeTags: 입원, 외과처치, 급여, 질병, 한도공제연장, 임신출산불임
+    ActiveClauses: base::att1-admission(Definition:12,Pin), base::att1-outpatient(Definition:6), base::art3-disease-10(Coverage:27), base::art3-disease-1(Coverage:24), base::art3-disease-3to5(Coverage:18,Pin), base::art3-disease-9(Coverage:14,Pin), base::art3-disease-2(Coverage:12), base::art3-disease-6to8(Coverage:12), base::art5(Limit:14), base::art33(Limit:8), base::art4-disease-2-2(Exclusion:35,Pin), base::art4-disease-2-3(Exclusion:31,Pin), base::art4-disease-1-4(Exclusion:18,Pin), base::art4-disease-3-1(Exclusion:16), base::art4-disease-3-2(Exclusion:16), base::art4-disease-3-3(Exclusion:16), base::art4-disease-3-7(Exclusion:16), base::art4-disease-1-1(Exclusion:12), base::art4-disease-1-2(Exclusion:12), base::art4-disease-1-3(Exclusion:12), base::art4-disease-1-5(Exclusion:12), base::art4-disease-2-1(Exclusion:12), base::art4-disease-2-4(Exclusion:12), base::art4-disease-2-5(Exclusion:12), base::art4-disease-3-4(Exclusion:12), base::art4-disease-3-6(Exclusion:12)
+    NewlyComposedFields: (없음)
+    PendingFields: proviso::base::art4-disease-2-3
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission
+    ShortCircuit: blocked_by_proviso
+    ActionMode: AskQuestion
+[00:01:29.816] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 74154
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[00:01:31.211] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (1393ms, in=20913 / out=188)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1393ms
+    PromptTokens: 20913
+    CompletionTokens: 188
+    TotalTokens: 21101
+    RawChars: 447
+    ThinkingChars: 0
+[00:01:31.211] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 447자 -> 정제 435자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "proviso::base::art4-disease-2-3",       "status": "Filled",       "recordedContent": "분만예정일 2027-04-15, 보험가입일 2...
+[00:01:31.212] [Turn 3] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[00:01:31.213] [Turn 3] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 6
+    RequireJsonObject: true
+    PayloadBytes: 80986
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[00:01:34.512] [Turn 3] [LLM] LlmResponseReceived — API 응답 수신 (3297ms, in=22726 / out=610)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3297ms
+    PromptTokens: 22726
+    CompletionTokens: 610
+    TotalTokens: 23336
+    RawChars: 1119
+    ThinkingChars: 0
+[00:01:34.512] [Turn 3] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1119자 -> 정제 1107자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "proviso::base::art4-disease-2-3",       "status": "Filled",       "recordedContent": "분만예정일 2027-04-15, 보험가입일 2...
+[00:01:34.516] [Turn 3] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 2건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art4-disease-2-3, base::art3-disease-1
+    DroppedClauseIds: (없음)
+[00:01:34.517] [Turn 3] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 6 / Pending 0 / Unknown 0 / N/A 3 / Conflict 0, 쟁점 1개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2026-05 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [Filled]        field_admission_stay_details | 입원 체류 시간·치료 경위 및 병실 등급
+    |                   -> 제왕절개로 인해 5일간 입원함
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 제왕절개(질병코드 O82) 진단 및 치료
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 급여 본인부담금 110만원 발생
+    |   [NotApplicable] field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 치료로 확인됨
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 제왕절개 수술 시행
+    |   [NotApplicable] field_severe_disease_status | 산정특례 중증질환 해당 및 현재 치료 진행 여부
+    |                   -> 산정특례 중증질환과 무관한 임신/출산 관련 진료임
+    |   [Filled]        field_specific_disease_kcd_exception | 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 [면책감지]
+    |                   -> 질병코드 O82(제왕절개분만) 해당, 2026-05-06 신규 가입, 분만예정일 2027-04-15
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 진료로 판단되며 산재/자보 언급 없음
+    |   [Filled]        proviso::base::art4-disease-2-3 | [예외 단서 확인] 제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호
+    |                   -> 분만예정일 2027-04-15, 보험가입일 2026-05-06으로 가입일이 분만예정일로부터 280일 이전임이 확인됨
+    | 활성 조항 (26개, 논리 정렬 순):
+    |   - base::att1-admission (Definition, score=12, Pin) : <붙임1> 용어의 정의 — 입원 및 입원의료비
+    |   - base::att1-outpatient (Definition, score=6, Link) : <붙임1> 용어의 정의 — 통원·처방조제 및 통원의료비
+    |   - base::art3-disease-1 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병급여 제1항
+    |   - base::art3-disease-10 (Coverage, score=24) : 제3조(보장종목별 보상내용) (2)질병급여 제10항
+    |   - base::art3-disease-3to5 (Coverage, score=18, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제3항~제5항
+    |   - base::art3-disease-9 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (2)질병급여 제9항
+    |   - base::art3-disease-2 (Coverage, score=12) : 제3조(보장종목별 보상내용) (2)질병급여 제2항
+    |   - base::art3-disease-6to8 (Coverage, score=12) : 제3조(보장종목별 보상내용) (2)질병급여 제6항~제8항
+    |   - base::art5 (Limit, score=14) : 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=8, Link) : 제33조(다수보험의 처리)
+    |   - base::art4-disease-2-2 (Exclusion, score=32, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제2호
+    |   - base::art4-disease-2-3 (Exclusion, score=28, Pin, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호
+    |   - base::art4-disease-1-4 (Exclusion, score=18, Pin, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제4호
+    |   - base::art4-disease-3-1 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제1호
+    |   - base::art4-disease-3-2 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제2호
+    |   - base::art4-disease-3-3 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제3호
+    |   - base::art4-disease-3-7 (Exclusion, score=16, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제7호
+    |   - base::art4-disease-1-1 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제1호
+    |   - base::art4-disease-1-2 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제2호
+    |   - base::art4-disease-1-3 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제3호
+    |   - base::art4-disease-1-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제1항 제5호
+    |   - base::art4-disease-2-1 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제1호
+    |   - base::art4-disease-2-4 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제4호
+    |   - base::art4-disease-2-5 (Exclusion, score=12, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제2항 제5호
+    |   - base::art4-disease-3-4 (Exclusion, score=12, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제4호
+    |   - base::art4-disease-3-6 (Exclusion, score=12, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (2)질병급여 제3항 제6호
+    | 포착 쟁점 (1개):
+    |   - issue_voluntary_admission (base::att1-admission) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+[00:01:34.525] [Turn 3] [Pipeline] TurnCompleted — 턴 완료 (6029ms, 상태=FinalBriefing, 시트항목 9개)
+    State: FinalBriefing
+    TotalTurnMs: 6029ms
+    FilledFields: 6
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 3
+    ConflictFields: 0
+    LastLlmElapsedMs: 3297ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2026년 5월 6일 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 이번 제왕절개 수술 및 입원비는 **약관상 보상 대상에 포함됩니다.**
+    | 
+    | 원래 약관 [제4조(보상하지 않는 사항) (2)질병급여 제2항 제3호]에서는 임신, 출산(제왕절개 포함) 및 산후기로 인해 발생한 의료비(질병코드 O00~O99)를 보상하지 않는 사항으로 정하고 있습니다. 
+    | 
+    | 하지만 **보험 가입일이 분만예정일로부터 280일 이전인 경우에는 예외적으로 보상한다**는 단서 조항이 있습니다. 고객님의 경우 보험 가입일(2026-05-06)이 병원에서 확인해주신 분만예정일(2027-04-15)보다 280일보다 훨씬 이전에 해당하므로, 이 예외 조건에 따라 보상을 받으실 수 있습니다.
+    | 
+    | **[보상 예상 내용]**
+    | 약관 [제3조(보장종목별 보상내용) (2)질병급여 제1항]에 따라, 입원 중 발생한 급여 본인부담금의 **80%**를 보상받으실 수 있습니다. 
+    | - **산출 예시**: 급여 본인부담금 110만원 발생 시 → 약 88만원 보상 예상 (단, 실제 심사 과정에서 약관상 보상 제외 항목이 포함되어 있을 경우 금액이 달라질 수 있습니다.)
+================================================================
+[00:02:00.046] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

@@ -1,0 +1,410 @@
+{
+  "sessionId": "sess_20261210_153917_9bded8",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-10T15:39:17.7537392+09:00",
+  "updatedAt": "2026-12-10T15:41:33.3947725+09:00",
+  "userGoal": "장염 치료 중 맞은 비급여 영양 수액 비용의 보장 여부 확인",
+  "situationSummary": "장염으로 내과 외래 통원 진료를 받았으며, 비급여 영양 수액(링거) 처치로 10만원을 지출함. 보험 가입 시기는 2025년 7월이며, 비급여 실손의료비 특별약관에 가입되어 있음. 해당 수액은 단순 피로회복이 아닌 급성 장염 탈수 치료 목적으로 식약처 허가 효능·효과 범위 내에서 처방받았으며, 올해 첫 비급여 주사료 이용임.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2025-04",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2025년 7월",
+    "riderStates": {
+      "rider_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "장염",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "링거(영양 수액), 비급여 10만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "약제투여",
+      "비급여",
+      "영양비타민호르몬",
+      "통원"
+    ],
+    "subscriptionDateAsked": true,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "약제투여",
+    "외과처치",
+    "비급여",
+    "질병",
+    "영양비타민호르몬",
+    "치료목적경계",
+    "장기이식",
+    "단순피로비뇨성장"
+  ],
+  "activatedClauseIds": [
+    "base::art3-disease-9",
+    "rider_nc::art3-disease-1",
+    "rider_nc::art3-disease-9",
+    "base::art3-disease-1",
+    "rider_nc::art3-three_major-9",
+    "rider_nc::art3-disease-8",
+    "rider_nc::art3-three_major-2",
+    "base::art3-disease-4to5",
+    "base::art3-disease-6",
+    "rider_nc::art3-disease-3to4",
+    "rider_nc::art3-disease-5",
+    "rider_nc::art5",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art4-disease-h3-2-sub1",
+    "rider_nc::art4-disease-h3-2-sub2",
+    "rider_nc::art4-disease-h3-2-sub3",
+    "rider_nc::art4-disease-h3-2-sub4",
+    "rider_nc::art4-disease-h3-3",
+    "rider_nc::art4-three_major-h4-2-sub1",
+    "rider_nc::art4-three_major-h4-2-sub2",
+    "rider_nc::art4-three_major-h4-2-sub3",
+    "rider_nc::art4-three_major-h4-2-sub4",
+    "base::art4-disease-3-3",
+    "rider_nc::art4-three_major-h4-3",
+    "rider_nc::art4-common-h0-1-sub1",
+    "rider_nc::art4-common-h0-1-sub3",
+    "rider_nc::art4-common-h0-1-sub5",
+    "rider_nc::art4-common-h0-2-sub7",
+    "rider_nc::art4-common-h0-4-sub1",
+    "rider_nc::art4-disease-h1-5",
+    "rider_nc::art4-disease-h3-4"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-8",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "base::art3-disease-6",
+        "base::art3-disease-7",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-5",
+        "rider_nc::art3-disease-6",
+        "rider_nc::art3-three_major-6to7",
+        "rider_nc::art3-three_major-8",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "장염으로 인해 내과 방문 및 진료를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-2",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4",
+        "rider_nc::art4-three_major-h4-2-sub1",
+        "rider_nc::art4-three_major-h4-2-sub2",
+        "rider_nc::art4-three_major-h4-2-sub3",
+        "rider_nc::art4-three_major-h4-2-sub4",
+        "rider_nc::art4-disease-h3-4",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-8",
+        "base::art3-disease-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 항목으로 10만원 지출",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-1",
+        "base::art3-disease-4to5",
+        "base::art3-disease-6",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-5"
+      ],
+      "status": "Filled",
+      "recordedContent": "입원 없이 당일 내과 외래 통원으로 진료 및 처치 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_medication_injection_purpose",
+      "title": "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
+      "sourceClauseIds": [
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4",
+        "rider_nc::art4-disease-h3-3",
+        "base::art4-disease-3-3",
+        "rider_nc::art4-three_major-h4-2-sub1",
+        "rider_nc::art4-three_major-h4-2-sub2",
+        "rider_nc::art4-three_major-h4-2-sub3",
+        "rider_nc::art4-three_major-h4-2-sub4",
+        "rider_nc::art4-three_major-h4-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "의사 처방 하에 영양 수액(링거) 투여. 단순 피로회복이 아닌 급성 장염 탈수 치료 목적으로 식약처 허가 효능·효과 범위 내에서 처방됨. 올해 비급여 주사료 이용 1회차임.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h1-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 이용 및 일반 질환 진료로 특이사항 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-4",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-9",
+        "rider_nc::art3-three_major-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술이나 외과적 처치 없이 수액 투여만 진행함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "proviso::rider_nc::art4-disease-h3-2-sub1",
+      "title": "[예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 가목",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub1"
+      ],
+      "status": "Filled",
+      "recordedContent": "식약처 허가 효능·효과 범위 내 치료 목적 처방 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "proviso::rider_nc::art4-disease-h3-2-sub2",
+      "title": "[예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 나목",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub2"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "proviso::rider_nc::art4-disease-h3-2-sub3",
+      "title": "[예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 다목",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub3"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "proviso::rider_nc::art4-disease-h3-2-sub4",
+      "title": "[예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호 라목",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "가목(허가사항 사용)으로 이미 치료 목적 확인되어 추가 확인 불필요",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4",
+        "rider_nc::art4-common-h0-3-sub2"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "장염으로 인한 수액 처치 외에 별도의 영상 검사나 정밀 검사 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "내과 질환(장염) 진료로 근골격계 이학요법 치료와 무관함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-common-h0-1-sub1",
+        "rider_nc::art4-common-h0-1-sub3",
+        "rider_nc::art4-common-h0-1-sub5",
+        "rider_nc::art4-common-h0-2-sub7",
+        "rider_nc::art4-common-h0-4-sub1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "급성 장염 진료로 단순 피로·권태 등 공통 면책 질환에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_nc::art3-three_major-2",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB실손 들었는데 장염으로 병원 갔다가 의사 선생님이 링거(영양 수액) 놔주셔서 비급여 10만원 냈어요. 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:39:37.9415561+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "장염으로 고생 많으셨겠어요. 혹시 병원에 입원하셨던 건지 아니면 당일 외래로 방문하신 건지 알려주실 수 있을까요? 그리고 판매 시기에 따라 약관 기준이 달라질 수 있어, 대략 언제(몇 년 몇 월쯤) 보험에 가입하셨는지도 함께 말씀 부탁드립니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:39:37.9415561+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "입원은 안 했고 당일 내과 외래 통원으로 맞았어요. 보험은 2025년 7월에 가입했어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:40:15.457502+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "상세히 말씀해 주셔서 감사합니다. 확인해 보니 가입하신 4세대 실손보험에서는 영양제나 비타민제 같은 수액 비용은 원칙적으로 보상하지 않습니다. 다만, 장염 치료를 위해 의사 선생님이 약제 허가사항에 맞게 꼭 필요하다고 판단하여 처방하신 '치료 목적'임이 증명된다면 예외적으로 보상이 가능합니다.\n\n정확한 확인을 위해, 혹시 가입하신 보험에 '비급여 실손의료비 특별약관'이 포함되어 있는지 알고 계실까요? 잘 모르셔도 괜찮습니다. 이 부분과 함께 나중에 서류로 증빙하실 수 있는 '진료비 세부산정내역서' 상의 약제 이름이 중요할 것 같습니다.",
+      "citedClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4"
+      ],
+      "timestamp": "2026-12-10T15:40:15.457502+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "네, 비급여 실손의료비 특별약관에 가입되어 있어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:40:47.3875725+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "가입 내역 확인 감사합니다. 이제 보상 가능 여부를 결정짓는 가장 중요한 부분을 확인해 볼게요.\n\n약관상 영양제나 비타민 수액은 원칙적으로 보상되지 않지만, 장염 치료를 위해 '식약처에서 허가한 효능·효과'에 맞게 꼭 필요한 치료 목적으로 사용되었다면 예외적으로 보상이 가능합니다.\n\n혹시 의사 선생님께서 이 수액이 단순 기력 회복용이 아니라, 장염 치료를 위해 반드시 필요하다고 설명하셨거나 관련 소견서를 써주신다고 하셨을까요? 정확한 판단을 위해서는 나중에 '진료비 세부산정내역서'에 적힌 약제 이름과 처방 근거를 확인해야 합니다.",
+      "citedClauseIds": [
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4"
+      ],
+      "timestamp": "2026-12-10T15:40:47.3875725+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "네, 단순 피로회복이 아니라 급성 장염 탈수 치료 목적으로 의사 선생님이 식약처 허가 효능·효과 범위 내에서 처방해 주신 수액(영양제)이에요. 올해 비급여 주사료는 이번이 처음 1회예요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-10T15:41:33.3947545+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2025년 7월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, 이번에 맞으신 **영양 수액 비용은 약관상 보상 대상에 포함됩니다.**\n\n원래 약관 [비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제2호]에 따르면 영양제나 비타민제 비용은 보상하지 않는 것이 원칙입니다. 하지만 **'약사법령에 따른 약제별 허가사항(효능/효과 및 용법/용량 등)대로 사용된 경우'**에는 치료 목적으로 인정하여 보상한다는 예외 규정이 있습니다. 고객님의 경우 단순 피로회복이 아니라 급성 장염 탈수 치료를 위해 식약처 허가 범위 내에서 처방받으셨으므로, 이 예외 조건에 해당하여 보상이 가능합니다.\n\n**[예상 보상 금액 및 조건]**\n약관 [비급여 실손의료비 특별약관 제3조 (2)질병비급여 제1항]에 따라 통원 치료 시 다음과 같이 계산됩니다.\n- **보상 범위**: 본인이 실제로 부담한 비급여 의료비에서 공제금액을 뺀 금액\n- **공제금액**: 3만원과 보장대상 의료비의 30% 중 더 큰 금액을 뺍니다.\n- **예시**: 비급여 비용 10만원 지출 시, 공제금액은 3만원(3만원 vs 3만원)이 되어 약 7만원 정도를 보상받으실 수 있습니다. (단, 다른 급여 비용이 함께 있다면 합산하여 계산됩니다.)\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사에서는 '치료 목적'이었다는 사실이 객관적인 서류로 증명되어야 합니다. 청구 시 아래 서류를 꼼꼼히 챙기시길 권장합니다.\n\n1. **진료비 세부산정내역서**: 투여된 수액의 정확한 약제 이름과 코드가 적혀 있어야 하며, 이를 통해 식약처 허가사항 부합 여부를 확인합니다.\n2. **의사 소견서 또는 진료기록부**: 단순히 '영양제 투여'라고 적힌 것보다 **'급성 장염으로 인한 탈수 증상 치료를 위해 [약제명] 투여가 반드시 필요함'**과 같이 치료 목적과 근거가 명시되어 있으면 심사가 훨씬 원활하게 진행됩니다.",
+      "citedClauseIds": [
+        "rider_nc::art3-disease-1",
+        "rider_nc::art4-disease-h3-2-sub1"
+      ],
+      "timestamp": "2026-12-10T15:41:33.3947545+09:00"
+    }
+  ]
+}

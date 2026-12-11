@@ -21,7 +21,8 @@ public sealed class ClauseActivationEngine
         EngineSettings engineSettings,
         IEnumerable<string> currentTurnLexicalTags,
         IEnumerable<string> currentTurnSemanticTags,
-        DomainMasterTemplates? templates = null)
+        DomainMasterTemplates? templates = null,
+        IEnumerable<string>? confirmedMatchedTerms = null)
     {
         ArgumentNullException.ThrowIfNull(contract);
         ArgumentNullException.ThrowIfNull(version);
@@ -55,6 +56,36 @@ public sealed class ClauseActivationEngine
         var cumulativeSet = new HashSet<string>(cumulativeTags, StringComparer.Ordinal);
 
         sheet.ActivatedTags = cumulativeTags;
+
+        // 2단 복합 태깅에서 LLM이 문맥 확인 후 채택한 세부 matchedTerm(상위 범용 tagId와 동일한 단어 제외)을 세션에 누적 보존
+        var allMenuTagIds = activeMenu.MenuItems
+            .Select(m => m.TagId)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        if (confirmedMatchedTerms is not null)
+        {
+            foreach (var rawTerm in confirmedMatchedTerms)
+            {
+                var trimmedTerm = rawTerm?.Trim();
+                if (!string.IsNullOrWhiteSpace(trimmedTerm) &&
+                    trimmedTerm.Length >= 2 &&
+                    !allMenuTagIds.Contains(trimmedTerm) &&
+                    !sheet.ConfirmedMatchedTerms.Contains(trimmedTerm, StringComparer.OrdinalIgnoreCase))
+                {
+                    sheet.ConfirmedMatchedTerms.Add(trimmedTerm);
+                }
+            }
+        }
+
+        var activeConfirmedTerms = sheet.ConfirmedMatchedTerms
+            .Where(t => !string.IsNullOrWhiteSpace(t) && t.Length >= 2 && !allMenuTagIds.Contains(t))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var notApplicableFieldIds = sheet.Fields
+            .Where(f => f.Status == SheetFieldStatus.NotApplicable && !string.IsNullOrWhiteSpace(f.FieldId))
+            .Select(f => f.FieldId)
+            .ToHashSet(StringComparer.Ordinal);
 
         // 1) NotSubscribed 확정 특약 + 전제조건 일시 보류(Suppressed) 특약 scopeId 집합
         //    (단, Suppressed는 RiderStates 원본을 건드리지 않으므로 이용자 번복·추가 시 즉시 복구됨)
@@ -191,21 +222,60 @@ public sealed class ClauseActivationEngine
         // 2) 전 조항 3-Layer 느슨한 책갈피 점수화 (배타 강제 소거 없음)
         var scoredList = new List<ScoredBookmark>();
         var scoreByClauseId = new Dictionary<string, (int Score, bool HasNoUnmatchedLayer3)>(StringComparer.Ordinal);
+        var activeSpecialtyCoverageItems = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var bm in version.MetadataDocument.ClauseBookmarks)
         {
-            if (!IsEligibleClause(bm.ClauseId, out _, out _))
+            if (!IsEligibleClause(bm.ClauseId, out var eligibleClause, out _))
             {
                 continue;
             }
 
-            var (score, hasNoUnmatchedLayer3) = CalculateScore(bm, cumulativeSet, lexicalSet, scoring);
+            var (score, hasNoUnmatchedLayer3) = CalculateScore(
+                bm,
+                eligibleClause!,
+                cumulativeSet,
+                lexicalSet,
+                notApplicableFieldIds,
+                activeConfirmedTerms,
+                scoring);
             var effectiveScore = bm.IsAlwaysOn ? score + 100 : score;
             scoreByClauseId[bm.ClauseId] = (effectiveScore, hasNoUnmatchedLayer3);
 
             if (bm.IsAlwaysOn || score >= scoring.MinActivationScore)
             {
                 scoredList.Add(new ScoredBookmark(bm, effectiveScore, hasNoUnmatchedLayer3));
+
+                // Layer 3 특칙 태그로 직접 점화된 전문 Coverage 조항의 CoverageItem 수집 (예: '3대비급여', '비급여 자기공명영상진단')
+                if (eligibleClause is not null &&
+                    string.Equals(eligibleClause.ClauseRole, "Coverage", StringComparison.OrdinalIgnoreCase) &&
+                    !string.IsNullOrWhiteSpace(eligibleClause.CoverageItem) &&
+                    !string.Equals(eligibleClause.CoverageItem, "공통", StringComparison.Ordinal) &&
+                    bm.TagLayers.Layer3.Any(cumulativeSet.Contains))
+                {
+                    activeSpecialtyCoverageItems.Add(eligibleClause.CoverageItem);
+                }
+            }
+        }
+
+        // 동일 전문 CoverageItem 친화도 보정 (도메인 무관):
+        // Layer 3 태그로 직접 활성화된 Coverage와 동일한 CoverageItem을 갖는 Exclusion 조항이
+        // 일반 상위 보장종목(예: 상해/질병 공통 축을 추가로 달고 있는 일반 면책)에 슬롯이 밀리지 않도록 Layer2 1축(+4) 상당의 친화도 가점 부여
+        if (activeSpecialtyCoverageItems.Count > 0 && scoring.Layer2Weight > 0)
+        {
+            var affinityBoost = scoring.Layer2Weight;
+            for (var i = 0; i < scoredList.Count; i++)
+            {
+                var item = scoredList[i];
+                if (version.ClausesById.TryGetValue(item.Guide.ClauseId, out var c) &&
+                    string.Equals(c.ClauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase) &&
+                    !string.IsNullOrWhiteSpace(c.CoverageItem) &&
+                    activeSpecialtyCoverageItems.Contains(c.CoverageItem))
+                {
+                    var boostedScore = item.Score + affinityBoost;
+                    scoredList[i] = item with { Score = boostedScore };
+                    scoreByClauseId[item.Guide.ClauseId] = (boostedScore, item.HasNoUnmatchedLayer3);
+                }
             }
         }
 
@@ -216,10 +286,43 @@ public sealed class ClauseActivationEngine
             ? engineSettings.MaxActiveClauses
             : (scoring.DefaultMaxActiveClauses > 0 ? scoring.DefaultMaxActiveClauses : 8);
 
-        var topSelectedIds = orderedScored
-            .Take(maxActiveClauses)
-            .Select(x => x.Guide.ClauseId)
-            .ToList();
+        var charBudget = engineSettings.MaxActiveClausesCharBudget;
+        var selectionHardCap = engineSettings.MaxActivatedClausesHardCap > 0
+            ? engineSettings.MaxActivatedClausesHardCap
+            : Math.Max(maxActiveClauses, 48);
+
+        List<string> topSelectedIds;
+        if (charBudget > 0)
+        {
+            topSelectedIds = new List<string>();
+            var accumulatedChars = 0;
+            foreach (var item in orderedScored)
+            {
+                if (topSelectedIds.Count >= selectionHardCap || accumulatedChars >= charBudget)
+                {
+                    break;
+                }
+
+                var clauseLen = version.ClausesById.TryGetValue(item.Guide.ClauseId, out var cl) && !string.IsNullOrEmpty(cl.Text)
+                    ? cl.Text.Length
+                    : 0;
+
+                if (topSelectedIds.Count > 0 && accumulatedChars + clauseLen > charBudget)
+                {
+                    continue;
+                }
+
+                topSelectedIds.Add(item.Guide.ClauseId);
+                accumulatedChars += clauseLen;
+            }
+        }
+        else
+        {
+            topSelectedIds = orderedScored
+                .Take(maxActiveClauses)
+                .Select(x => x.Guide.ClauseId)
+                .ToList();
+        }
 
         // isAlwaysOn 조항 보장 포함
         foreach (var item in orderedScored.Where(x => x.Guide.IsAlwaysOn))
@@ -441,8 +544,11 @@ public sealed class ClauseActivationEngine
 
     private static (int Score, bool HasNoUnmatchedLayer3) CalculateScore(
         ClauseBookmarkGuide bm,
+        NormalizedClause clause,
         HashSet<string> cumulativeTags,
         HashSet<string> lexicalTags,
+        HashSet<string> notApplicableFieldIds,
+        IReadOnlyList<string> confirmedMatchedTerms,
         ScoringRules scoring)
     {
         var score = 0;
@@ -483,6 +589,33 @@ public sealed class ClauseActivationEngine
             {
                 score += scoring.Layer3Weight + (lexicalTags.Contains(t3) ? scoring.LexicalMatchBoost : 0);
             }
+        }
+
+        // 1) LLM이 문맥 검증 후 채택한 matchedTerm이 실제 조항 원문에 직접 등장하면 가점 (광범위 태그 내 핀포인트 승격)
+        if (scoring.DirectTermInClauseBoost > 0 &&
+            score > 0 &&
+            confirmedMatchedTerms.Count > 0 &&
+            !string.IsNullOrWhiteSpace(clause.Text) &&
+            confirmedMatchedTerms.Any(term => clause.Text.Contains(term, StringComparison.OrdinalIgnoreCase)))
+        {
+            score += scoring.DirectTermInClauseBoost;
+        }
+
+        // 2) Layer 3 전용 트리거가 명시된 면책 조항이 미점화 상태일 때 감점해 실제 켜진 쟁점에 예산 양보
+        if (scoring.UnmatchedLayer3ExclusionPenalty > 0 &&
+            !hasNoUnmatchedLayer3 &&
+            string.Equals(clause.ClauseRole, "Exclusion", StringComparison.OrdinalIgnoreCase))
+        {
+            score = Math.Max(0, score - scoring.UnmatchedLayer3ExclusionPenalty);
+        }
+
+        // 3) 연결된 모든 시트 항목이 이미 NotApplicable로 마감된 조항은 감점해 후순위 조항에 슬롯 양보 (Filled는 보존)
+        if (scoring.NotApplicableFieldPenalty > 0 &&
+            bm.RequiredFieldIds.Count > 0 &&
+            notApplicableFieldIds.Count > 0 &&
+            bm.RequiredFieldIds.All(notApplicableFieldIds.Contains))
+        {
+            score = Math.Max(0, score - scoring.NotApplicableFieldPenalty);
         }
 
         return (score, hasNoUnmatchedLayer3);

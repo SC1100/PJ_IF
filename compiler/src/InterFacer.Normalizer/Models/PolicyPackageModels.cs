@@ -139,6 +139,12 @@ public sealed class ScopePrerequisiteRule
     [JsonPropertyName("keepActiveWhenFilledContainsAny")]
     public List<string> KeepActiveWhenFilledContainsAny { get; set; } = new();
 
+    [JsonPropertyName("requireAnyTagWhenFieldFilled")]
+    public List<string> RequireAnyTagWhenFieldFilled { get; set; } = new();
+
+    [JsonPropertyName("tagAxisPriority")]
+    public bool TagAxisPriority { get; set; }
+
     [JsonPropertyName("reopenWhenDirectTagIn")]
     public List<string> ReopenWhenDirectTagIn { get; set; } = new();
 }

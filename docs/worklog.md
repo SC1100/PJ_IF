@@ -950,3 +950,139 @@
   - **P2 (브리핑 프롬프트 보강)**: [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md)에 `Ambiguous` 화법 분기(`"말씀하신 5세대..."` 금지), `hasVersionDiffCaveat == true` 시 결격 무관 `[추가 확인이 필요한 사항]` 필수 출력, `Coverage`/`Limit` 핵심 비율·공제·한도 요약 의무 추가 → `v4-05-re`에서 입원 급여 `80%`(`110만원 × 80% = 약 88만원`) 안내 및 `v4-06-re` 화법 교정 확인.
   - **P3 (순수 급여 청구 비급여 특약 억제)**: [normalization_rules.json](../data/templates/insurance/normalization_rules.json) 및 [product_manifest.json](../data/policies/kb_insurer/kb_personal_silson/product_manifest.json) 비급여 특약 전제조건에 `"급여 본인부담금"`, `"급여 의료비"`, `"급여 진료비"` 추가 → `v4-05-re` 불필요 비급여 특약 질문 0건 확인.
   - **회귀 테스트 & 배포**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 2종 추가, `InterFacer.Core.Tests` **`57 / 57 PASS`**, `runtime/dist/InterFacer.Cli.exe` 재배포 및 `logs/testing log/v4/` 아카이브 완료.
+
+---
+
+## 2026-12-09 — 테스트 케이스 매트릭스(`testing/case_matrix.md`) 5축 다중버전·세대 체계 확장
+
+### 작업 내용
+- [case_matrix.md](../testing/case_matrix.md)를 단일 5세대(4축) 기준에서 현행 **4개 버전 통합(`2021-07` · `2025-04` · `2026-01` · `2026-05`) · 4·5세대 기준 5축 매트릭스**로 확장.
+  - **L0 채점 층위 신설**: 가입시기 파싱, Flat Anchor+Delta 1단계 합성 정합성, 세대별 스코프/메뉴 격리, `Ambiguous` Same-ID / Cross-Scope 가드레일 검증 기준 명시.
+  - **`[축 1]` 다중버전·세대 시나리오(`S7-a ~ S7-e`) 추가**: 동세대 개정 Diff(치과 `K00~K08` 무관 질병 3대비급여, 계약 후 알릴 의무 위험증가 분납), 이세대 보장 반전(근골격계 도수·체외충격파, 임신·출산 280일 단서), 구세대(2·3세대) 확장 예약 슬롯.
+  - **`[축 2]` 세대별 특약 체계 연동 및 `R-PureBenefit` 추가**, **`[축 3]` `U-ShortYear`(2자리 연도) 추가**, **`[축 5]` 가입시기·버전·세대 축(`V-4th-Anchor`, `V-4th-MidDelta`, `V-4th-LateDelta`, `V-5th-Anchor`, `V-Boundary`, `V-Ambiguous`, `V-ResumeDate`, `V-LegacyGen`) 신설**.
+  - **섹션 3-2 다중버전·세대 정예 시나리오 로드맵(`MV-01 ~ MV-08`)** 및 **섹션 4 다중버전·세대 전용 채점 체크리스트(6항목)** 추가(기존 `Pilot-01 ~ Core-10` 이력 보존).
+- **Round 6 (`v5`) 10종 확장 다중버전·세대 Fresh Swarm 블라인드 검증 완료 (`C01 ~ C10`)**:
+  - [case_matrix.md](../testing/case_matrix.md)에 **`Questionize` 검증 세트 10종(`Q-01 ~ Q-10`, 가입시기 사후 번복 `Q-09`·부정/소거 발화 `Q-10` 포함)** 및 **L3 정밀 채점표(`Q-M1 ~ Q-M7`)** 추가.
+  - [round6_v5_report.md](../testing/round6_v5_report.md) 및 `logs/testing log/v5/` 아카이브(10건 × 3종 = 30개 파일):
+    - 버전·세대 라우팅 **`10 / 10 (100%)`**, 독립 판단(Ground Truth) 대비 최종 결론 일치 **`10 / 10 (100%)`** (완전 PASS 8건 + WARN 2건), 세대별 메뉴·특약 격리 **`10 / 10 (100%)`**.
+    - 신규 고난도 3종 1차 적중: `v5-c03`(`2025-04` 개정 `base::art13` 전동킥보드 알릴의무 & 정산금액 분납·갱신형 단서), `v5-c08`(5세대 검진 용종·간병비·특약 일부가입 `R-Part`·부정발화 `U-Neg` 4항목 분리), `v5-c10`(`Ambiguous 2026-05` → 사후 `"2024년 5월"` 입력 시 `2021-07` 실시간 버전·특약·결론 전환).
+    - 포착된 WARN 2건: ① `v5-c07`(5세대 `O82` 280일 분만예정일 미확인 상태 조기 `Filled` 마감 → 1차 제외 추정 후 이어하기 정정 재현), ② `v5-c02`(`2025-04` 치과 G50 MRI에서 `rider_nc::art4-three_major-h4-1`이 24슬롯 면책 경쟁에서 탈락해 개정 단서 원문 미노출).
+- **Round 6 (`v5`) WARN 2건 구조적 해소 및 타겟 Fresh Swarm 재검증 (`v5-c02-re`, `v5-c07-re` PASS → `v5` 10/10 PASS)**:
+  - **#1 동적 단서 확인 시트 항목(`proviso::<clauseId>`)**: [SheetComposer.cs](../runtime/src/InterFacer.Core/Engine/SheetComposer.cs) (`ComposeProvisoFields`), [SheetRuleEvaluator.cs](../runtime/src/InterFacer.Core/Engine/SheetRuleEvaluator.cs) (Pass 1 미검증 단서 가드), [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs), [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs) 구현 → 시스템 프롬프트 증량 없이 `v5-c07-re` Turn 2에서 `proviso::base::art4-disease-2-3` 자동 개설·분만예정일 선제 질문 → Turn 3 즉시 입원 급여 80%(약 88만원) 보상 판정 및 비급여 특약 질문 0건 확인.
+  - **#2 `계약특칙` 오점화 제거 & 동일 전문 `CoverageItem` 친화도 보정**: [master_lexicon_template.json](../data/templates/insurance/master_lexicon_template.json) · [active_menu.json](../data/policies/kb_insurer/kb_personal_silson/active_menu.json)에서 `"특약"`, `"계약"` 제거 및 [ClauseActivationEngine.cs](../runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs) Layer 3 점화 `CoverageItem` 친화도 `+Layer2Weight` 보정 → `v5-c02-re`에서 `계약특칙` 미점화 및 `2025-04` 개정 `rider_nc::art4-three_major-h4-1` 원문 정확 인용 확인.
+  - **검증 & 배포**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 2종 추가, `dotnet build` 경고 0·오류 0, `InterFacer.Core.Tests` **`59 / 59 PASS`**, `runtime/dist/InterFacer.Cli.exe` 재배포 완료.
+- **실사용 수동 테스트 로그(`20261209-22-43-00.log`, `20261209-22-40-10.log`) 진단 기반 3종 구조 개선 (A · B · C 1단계)**:
+  - **A (상품명 어휘 마스킹 & 순수 팩트 선매칭)**: [KeywordTagMatcher.cs](../runtime/src/InterFacer.Core/Engine/KeywordTagMatcher.cs) (`StripProductNames`, 공백 허용 상품명·별칭 정규식 마스킹) 및 [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs) (`StripContractProductNames` + Phase 1 승격 어휘 선매칭에서 `situationSummary`/`userGoal` 제외) 구현 → 사전에 `"비보험"`을 유지한 채 `KB개인실손의료비보험` 내부 부분문자열 `"비보험"`이 `비급여` 태그를 오발화하는 현상 원천 차단.
+  - **B (LLM 태그 축 기반 선택특약 자동 보류 `requireAnyTagWhenFieldFilled`)**: [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [PolicyPackageModels.cs](../compiler/src/InterFacer.Normalizer/Models/PolicyPackageModels.cs), [ContractMenuCompiler.cs](../compiler/src/InterFacer.Normalizer/Pipeline/ContractMenuCompiler.cs), [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs), [ScopePrerequisiteEvaluator.cs](../runtime/src/InterFacer.Core/Engine/ScopePrerequisiteEvaluator.cs), [normalization_rules.json](../data/templates/insurance/normalization_rules.json), [product_manifest.json](../data/policies/kb_insurer/kb_personal_silson/product_manifest.json) 확장 → 전제 필드가 `Filled` 확정되었을 때 LLM이 `비급여`/`산정특례중증`/`건보미적용감면` 태그를 활성화하지 않았으면 자연어 문구 변형(`"급여 항목 비용 발생"` 등)에 관계없이 비급여·중증·미가입 특약을 자동 보류(`keepActiveWhenFilledContainsAny` + `negatedPhrasesToStrip` 이중 보호로 복합 영수증 및 `"해당 확인됨"` 긍정 응답 안전 보존).
+  - **C 1단계 (5세대 개시 경계일 `2026-05-06` 정정)**: PDF 약관 본문(`'26.5.6. 이후 체결된 계약`) 기준에 맞춰 [product_manifest.json](../data/policies/kb_insurer/kb_personal_silson/product_manifest.json)(`2026-01.effectiveTo: "2026-05-05"`, `2026-05.effectiveFrom: "2026-05-06"`), [2026-05/metadata.json](../data/policies/kb_insurer/kb_personal_silson/versions/2026-05/metadata.json), [kb_personal_silson_202601_source.json](../compiler/sources/kb_personal_silson_202601_source.json), [kb_personal_silson_202605_source.json](../compiler/sources/kb_personal_silson_202605_source.json), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md), [case_matrix.md](../testing/case_matrix.md) 일괄 동기화.
+  - **검증 & 배포**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 3종 추가, `dotnet build` 경고 0·오류 0, `InterFacer.Core.Tests` **`62 / 62 PASS`**, `runtime/dist/InterFacer.Cli.exe` 재배포(`appsettings.json` 보존) 완료.
+- **Round 7 (`v5` Run 2) `C01 ~ C10` 일관성 반복 검증 완료 및 Run 1 대비 교차분석**:
+  - [round7_v5_run2_consistency_report.md](../testing/round7_v5_run2_consistency_report.md) 및 `logs/testing log/v5_run2/` 아카이브(10건 × 3종 = 30개 파일):
+    - **일관성 지표**: 버전·세대 라우팅 **`10 / 10 (100%)`** (정정된 `2026-05-05`/`2026-05-06` 경계일 포함), 최종 결론 일치 **`10 / 10 (100%)`**, 세대 격리 **`10 / 10 (100%)`**, 총 턴·시간 **`32턴/146.2s → 30턴/138.3s`** 단축(`C03` `-1턴`, `C10` `-1턴`).
+    - **개선 확정**: `C02`(Fix #2 `2025-04` 개정 `rider_nc::art4-three_major-h4-1` 안정 적중), `C06`/`C07`(Fix A `KB개인실손의료비보험` `"비보험"` 오발화 0건 · Fix C `2026-05-05`/`05-06` 분기), `C09`(가입시기 재질문 0회), `C10`(중복 멘트 해소).
+    - **신규 포착 오류 2건**: ① `r2-c07` Turn 2 `Pass 1(FinalBriefing)` → `Pass 2(proviso::* 개설 강등)` 시 `mode_questionize` 재호출 누락으로 1차 제외 오판 텍스트 노출, ② `r2-c06` Turn 2 `field_cost_category`의 `"(비급여 언급 없음)"` 문구가 `keepActiveWhenFilledContainsAny`를 먼저 통과해 `requireAnyTagWhenFieldFilled` 보류를 우회(`rider_nc::art4-disease-h2-3` 과잉 병기).
+- **Round 7 (`v5` Run 2) 포착 오류 2건 구조적 수정 및 타겟 Fresh Swarm 재검증 (`r2-c06-re`, `r2-c07-re` PASS → Run 1·2 2회 연속 10/10 PASS)**:
+  - **오류 1 수정**: [SheetComposer.cs](../runtime/src/InterFacer.Core/Engine/SheetComposer.cs) Pass 1 KCD 범위 코드(`O00-O99` 등, 단일 예외코드 제외) 결정론적 `proviso::*` 선제 개설 + [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs) `FinalBriefingDowngradedByPass2` 보정 재호출 분기 추가 → `r2-c07-re` Turn 2 Pass 1부터 `proviso::base::art4-disease-2-3` 개설·`AskQuestion` 진입·성급한 제외 추정 0회·Turn 3 약 344일/80%(약 88만원) 즉시 판정 확인.
+  - **오류 2 수정**: [ScopePrerequisiteEvaluator.cs](../runtime/src/InterFacer.Core/Engine/ScopePrerequisiteEvaluator.cs), [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [PolicyPackageModels.cs](../compiler/src/InterFacer.Normalizer/Models/PolicyPackageModels.cs), [ContractMenuCompiler.cs](../compiler/src/InterFacer.Normalizer/Pipeline/ContractMenuCompiler.cs), [normalization_rules.json](../data/templates/insurance/normalization_rules.json), [product_manifest.json](../data/policies/kb_insurer/kb_personal_silson/product_manifest.json)에 `tagAxisPriority: true` 추가 → `r2-c06-re` Turn 2 `RequireRider: false` · 비급여 특약 조항 0건(`base::art4-disease-2-3` 단독 인용, 2턴 완결) 확인.
+  - **검증 & 배포**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 2종 추가, `dotnet build` 경고 0·오류 0, `InterFacer.Core.Tests` **`64 / 64 PASS`**, `runtime/dist/InterFacer.Cli.exe` 재배포 및 [round7_v5_run2_consistency_report.md](../testing/round7_v5_run2_consistency_report.md) 섹션 7 갱신 완료.
+
+---
+
+## 2026-12-10 — Round 8 (`v6`) `Questionize` 집중 검증 (`Q-01 ~ Q-10`) L3 정밀 채점 완료
+- [round8_v6_questionize_report.md](../testing/round8_v6_questionize_report.md) 및 `logs/testing log/v6_questionize/` 아카이브(10건 × 3종 = 30개 파일):
+  - **핵심 합격 지표**: `Q-M2`(일상어 번역) **`10 / 10`**, `Q-M5`(단락 제어 — `Q-05` 1턴 즉시 단락·`Q-04` 부분면책 비단락·`Q-02`/`Q-03` 단서 구제) **`10 / 10`**, `Q-M3`(재질문·부정소거) **`9 / 10`**, `Q-M1`(깔때기) **`8 / 10`**, `Q-M6`(모순·연속 모름·가입시기 사후 번복 `2026-05→2021-07`) **`3 / 4`**, `Guardrail` **`10 / 10`**.
+  - **포착된 개선 과제 4건**: ① **P1 (`Q-08` `Q-M7` FAIL)**: `proviso::*` 동적 생성기가 `Silent Flagging`(`issue_dental_oriental_doctor_scope`) 관할 조항에도 `Pending` 항목을 열어 의사/한의사 면허 직접 질문 유발, ② **P2 (`Q-01`/`Q-04`/`Q-03`)**: 브리핑 입원 80%·통원 공제 이중차감 및 입원 `100/100` 오표기, ③ **P3 (`Q-M4`)**: 탐색 중 선예단 및 `"마지막으로"` 연속 중복, ④ **P4 (`Q-06`/`Q-04`)**: 미언급 부대비용 질문 및 비급여 검사(MRI) 세부 미확인.
+- **Round 8 P1 ~ P4 수정 및 Fresh Swarm 타겟 재검증 (`q01-re`, `q04-re`, `q06-re`, `q08-re`) 완료**:
+  - **P1 (`suppressProvisoQuestion`)**: [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [DomainModels.cs](../compiler/src/InterFacer.Normalizer/Models/DomainModels.cs), [master_issue_template.json](../data/templates/insurance/master_issue_template.json)(`issue_dental_oriental_doctor_scope: true`), [SheetComposer.cs](../runtime/src/InterFacer.Core/Engine/SheetComposer.cs), [SheetRuleEvaluator.cs](../runtime/src/InterFacer.Core/Engine/SheetRuleEvaluator.cs), [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs), [stage1_analyzer.md](../data/prompts/stage1_analyzer.md) 반영 → `q08-re` 1턴 즉답·의사/한의사 직접 질문 **0회**·서류 가이던스 분리 **PASS**.
+  - **P4 (`requireActivatedFieldTag`)**: [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json)(`field_non_medical_incidental_costs: true`) 및 [SheetComposer.cs](../runtime/src/InterFacer.Core/Engine/SheetComposer.cs) 반영 → `q06-re` 미언급 간병비·서류비 헛질문 **0건 PASS**, `q04-re` 실제 언급 간병비 60만원 정상 분리 **PASS**.
+  - **P2 & P3**: [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md) 입원·통원 산식 및 `100/100` 범위 교정(`q01-re`·`q04-re` 산식 오류 **0건 PASS**), [mode_questionize.md](../data/prompts/stage2/mode_questionize.md) `Q-M4` 보강(선예단 0건, 단 `"마지막으로"` 말버릇은 LLM 특성상 `q01-re`에 잔존 확인).
+  - **검증 & 배포**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 2종 추가, `dotnet build` 경고 0·오류 0, `InterFacer.Core.Tests` **`66 / 66 PASS`**, `runtime/dist/InterFacer.Cli.exe` 재배포 및 [round8_v6_questionize_report.md](../testing/round8_v6_questionize_report.md) 섹션 5 갱신 완료.
+
+
+---
+
+## 2026-12-11 — 수동 테스트 로그(`20261211-04-40-25`) 진단 기반 4종 구조·UX 개선 (공시 범위 밖 세션대기 + LLM 문맥 주도 태깅 전환 + 약관 태그 탐색 예시 템플릿 + 재활 필드 가드)
+
+### 작업 배경 및 원인 분석
+- 수동 테스트(`20261211-04-40-25.{log, sheet.log, jsonl}`)에서 미등록 판매기간(`21년 3월` — 3세대, 공시 범위 `2021-07-01 ~ 현재` 이전) 입력 시 `VersionResolutionState`가 `Unresolved`로 고착되어 15턴 동안 `EarlyBriefingBlockedByCSharpGuard` 6회·집요한 가입시기 반복 추궁 루프가 발생.
+- 독립 결함 3건 동시 포착:
+  1. `"팔이 이[상해]서"`에서 `KeywordTagMatcher.MatchUtterance`가 2글자 부분문자열 `"상해"`를 오발화시켜 `sheet.ActivatedTags`에 영구 오염.
+  2. Turn 11에서 Stage 1이 JSON 스키마 예시 문구(`"이용자가 확인하고자 하는 목적 한 줄 요약 (변동 없으면 기존 유지)"`)를 그대로 출력해 `UserGoal`을 덮어씀.
+  3. MRI 단독 청구 시 3대 비급여 조항에 묶인 `field_rehab_musculoskeletal`이 `Pending`으로 고아 개설되어 헛질문 유발 가능성 확인.
+
+### 구현 내용
+1. **공시 계약서 범위 밖(`OutOfCatalogRange`) 즉시 대기 안내 & 가입시기 재질문 상한(`MaxVersionQuestionTurns`) + 플레이스홀더 가드**:
+   - [out_of_catalog_range.txt](../data/prompts/out_of_catalog_range.txt) 신규 외부 템플릿 생성 (*"현재 해당 보험사에서 공시된 계약서(약관) 범위 밖"* 명시 + 가입일 정정 시 즉시 재확인 가능한 세션 대기 안내).
+   - [AppSettingsOptions.cs](../runtime/src/InterFacer.Core/Options/AppSettingsOptions.cs) (`OutOfCatalogRangePath`, `MaxVersionQuestionTurns = 1`), [ConsultationSheetModels.cs](../runtime/src/InterFacer.Core/Models/ConsultationSheetModels.cs) (`VersionResolutionState.OutOfCatalogRange`, `UnregisteredSubscriptionDateText`, `VersionQuestionAskedCount`), [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs) (`RenderOutOfCatalogRangeMessage`), [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs) (`EvaluateSubscriptionDate`, `FormatSupportedVersionRange`, `BuildOutOfCatalogRangeResponseAsync`, Phase 2 `VersionQuestionAskedCount` 상한 도달 시 `Unresolved → Ambiguous` 자동 전환, `IsPromptPlaceholderText` 가드) 구현.
+2. **런타임 태깅을 LLM 문맥 판단 주도 + 결정론적 KCD 전용 + 0-토큰 유일 별칭 구제로 전환**:
+   - [KeywordTagMatcher.cs](../runtime/src/InterFacer.Core/Engine/KeywordTagMatcher.cs)에 `MatchKcdCodesOnly(string utterance)` 추가(컴파일러 `RecallSimulator`용 `MatchUtterance`는 보존).
+   - [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs) Phase 1 승격·Phase 2 본 턴 선매칭을 `MatchKcdCodesOnly`로 전환하고, `Stage1PromotionSweep`의 `SelectedTagIds`도 활성화 엔진에 반영.
+   - [ActiveMenuWhitelistGuard.cs](../runtime/src/InterFacer.Core/Engine/ActiveMenuWhitelistGuard.cs) `FilterAllowedTags`에 0-토큰 유일 별칭 구제 추가(LLM이 `"제왕절개"`, `"간병비"`, `"도수치료"` 등 유의어 출력 시 `active_menu.json` 유일 `tagId`로 자동 구제, 모호한 복수 소속 어휘는 차단).
+3. **도메인 공통 약관 태그 탐색 예시 템플릿(`tag_routing_examples.json`) & `field_rehab_musculoskeletal` 가드**:
+   - [tag_routing_examples.json](../data/templates/insurance/tag_routing_examples.json) 신규 생성(일상 비유·부정 발화·동음이의어 소거·복합 청구·치과/한방+KCD 등 7종 Few-shot 예시).
+   - [PolicyRuntimeModels.cs](../runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [JsonPolicyRepository.cs](../runtime/src/InterFacer.Infrastructure/Storage/Json/JsonPolicyRepository.cs), [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs), [stage1_analyzer.md](../data/prompts/stage1_analyzer.md), [stage1_fact_collection.md](../data/prompts/stage1_fact_collection.md)에 선택적 로딩 및 유효 메뉴 필터링 주입 연동.
+   - [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json) `field_rehab_musculoskeletal`에 `"requireActivatedFieldTag": true` 적용.
+
+### 검증 및 결과
+- **단위·회귀 테스트**: [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 4종 추가 → `dotnet build` **경고 0 / 오류 0**, `InterFacer.Core.Tests` **`70 / 70 PASS`**.
+- **Fresh Swarm 타겟 블라인드 재검증 (`logs/testing log/v7_oob_llmtag/`)**:
+  - `fix-oob` (**4/4 PASS**): Turn 2 `"맞아, 21년 3월 가입"` 입력 즉시 `OutOfCatalogRangeDetected` + 공시 범위(`2021-07-01 ~ 현재`) 밖 대기 안내 반환(Stage 2 미호출·반복 추궁 0회) → Turn 3 `"2024년 3월"` 정정 즉시 `2021-07 (Resolved)` 복귀 및 동일 턴 `FinalBriefing` 완결(`EarlyBriefingBlockedByCSharpGuard` **0회**, 유효 인용 4건).
+  - `fix-llmtag` (**4/4 PASS**): `"다친 게 아니라 어느 날 갑자기 팔이 이상해서... 목디스크... 비급여 MRI... 따뜻한 찜질 물리치료만..."` 1턴 즉시 `FinalBriefing` 완결(`2025-04`), `ActivatedTags`에 `상해` **미포함**(동음이의어 오발화 0건), 도수치료·간병비·서류비 헛질문 **0회**.
+- **바이너리 퍼블리시**: 기존 수동 CLI 창(PID `9588`)이 `runtime/dist/InterFacer.Cli.exe` 파일을 점유 중이어서 최신 단일 실행 파일을 `runtime/dist_latest/InterFacer.Cli.exe`(`appsettings.json` 동기화 완료)에 안전 퍼블리시 및 검증 완료.
+
+
+---
+
+## 2026-12-11 — 2단 복합 태깅 전환 (1차 C# 단순 매칭 후보 힌트 제안 → 2차 Stage 1 LLM 문맥 검수·확정)
+
+### 작업 배경 및 설계 목적
+- 순수 LLM 단독 태깅 전환으로 동음이의어·부정 발화 오발화는 해소되었으나, 복합 청구·희귀 약관어(`전동킥보드`, `제증명료`, `FIMS` 등)에서의 Recall 저하 및 `LexicalMatchBoost(+3)` 무력화 리스크가 존재.
+- 기존 `KeywordTagMatcher` 단순 어휘 매칭을 **자동 ON이 아닌 '1차 후보 힌트 제안기'**로 재활용하고, **Stage 1 LLM이 `matchedTerm`과 원문 문맥을 대조해 최종 채택·기각하는 2단 복합 구조**로 개선(추가 LLM 호출 0회, 시스템 프롬프트 KV 캐시 불변).
+
+### 구현 내용
+1. **1차 후보 힌트 추출기**: [KeywordTagMatcher.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/KeywordTagMatcher.cs)에 `LexicalTagHint(TagId, MatchedTerm, IsKcdCode)` 레코드 및 기존 `IsTermMatched`/`TryMatchKcdPattern`을 재사용하는 `MatchUtteranceHints` 추가.
+2. **동적 힌트 주입 및 확증 편향 방지 규칙**:
+   - [PromptBlockComposer.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs) `BuildFactCollectionMessages` / `BuildStage1Messages` 하단 동적 User 메시지에 `[LEXICAL_CANDIDATE_HINTS]` 블록 선택적 첨부.
+   - [stage1_fact_collection.md](file:///d:/PJ_IF/data/prompts/stage1_fact_collection.md), [stage1_analyzer.md](file:///d:/PJ_IF/data/prompts/stage1_analyzer.md)에 `matchedTerm` 대조 문맥 검수 원칙(긍정 특수어 채택 · 동음이의어/부정 발화 기각 · 비유 추가 선택) 명시.
+3. **2단 검수 오케스트레이션 & `LexicalMatchBoost` 안전 복원**:
+   - [TurnOrchestrator.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs) Phase 1, Phase 1 승격, Phase 1 스윕, Phase 2 전 구간에 1차 후보 추출 → Stage 1 주입 → `ProposedHints / AcceptedHints / RejectedHints` 진단 기록 연동.
+   - 오탐률 0% KCD 코드는 결정론 확정 유지, 일반 어휘는 `(1차 후보 힌트 ∩ LLM 최종 채택 태그)`에만 `LexicalMatchBoost(+3)` 안전 복원.
+
+### 검증 및 결과
+- **빌드 & 단위 테스트**: [MultiVersionOverlayTests.cs](file:///d:/PJ_IF/runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 2종 추가 → `dotnet build` **경고 0 / 오류 0**, `InterFacer.Core.Tests` **`72 / 72 PASS`**, [InterFacer.Cli.exe](file:///d:/PJ_IF/runtime/dist/InterFacer.Cli.exe) 퍼블리시 완료.
+- **Fresh Swarm 블라인드 실전 검증 (`logs/testing log/v8_hybrid_hint/`)**:
+  - `hyb-fp` (**4/4 PASS**): 1차 후보 8개 중 오탐·부정 힌트 3건(`상해[상해]`, `계약특칙[전동킥보드]`, `약제투여[주사]`)을 LLM이 **100% 기각**하고 힌트에 없던 `검사촬영`은 추가 선택 → 1턴 `FinalBriefing` 완결.
+  - `hyb-recall` (**태깅·브리핑 핵심 PASS, `base::art13` 슬롯 경쟁 1건 관찰**): Turn 1 1차 후보(`입원`, `부대비진료비용[제증명료]`, `계약특칙[전동킥보드]`, `급여`, `비급여`, `상급병실[1인실]`, `상해`) 전량 채택(오탐 `외과처치[처치]` 기각), Turn 2 부정 발화 4건(`수술`, `도수치료`, `영양제`, `MRI`) **100% 기각** 및 `검사촬영[엑스레이]`만 채택. 상해 입원 급여(80%)/비급여(70%)·1인실 차액(50%, 일 10만원 한도)·제증명료 제외(`rider_nc::art4-injury-h3-5`) 모두 정확 안내. *(별도 관찰: 5중 복합 청구로 24슬롯이 고득점 조항으로 포화되면서 Layer1 단일 태그 9점인 `base::art13`이 슬롯 밖으로 밀림 — 태깅 이슈 아닌 점수/슬롯 배정 특성).*
+
+
+---
+
+## 2026-12-11 — 슬롯 엔진 고도화 (원문 문자 예산 기반 선별 + 잡음 조항 후순위화 + 세부 일치어 원문 직접 매칭 가점)
+
+### 작업 배경
+- `clauses.json`의 세세한 호(號) 입도(평균 91자, 최소 23자)를 유지하면서 기존 24개 고정 개수 컷으로 인해 짧은 `제4조` 면책 14개(합계 1,268자)가 슬롯 58%를 점유해 `base::art13`(1,457자) 등 핵심 조항을 밀어내는 병목을 구조적으로 해소.
+
+### 구현 내용
+1. **외부 설정화 (하드코딩 배제)**:
+   - [AppSettingsOptions.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Options/AppSettingsOptions.cs), [CLI appsettings.json](file:///d:/PJ_IF/runtime/src/InterFacer.Cli/appsettings.json), [dist/appsettings.json](file:///d:/PJ_IF/runtime/dist/appsettings.json): `Engine.MaxActiveClausesCharBudget = 16000` 추가(`0`이면 기존 24개 개수 컷 하위 호환).
+   - [PolicyRuntimeModels.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Models/PolicyRuntimeModels.cs), [normalization_rules.json](file:///d:/PJ_IF/data/templates/insurance/normalization_rules.json): `unmatchedLayer3ExclusionPenalty: 12`, `notApplicableFieldPenalty: 6`, `directTermInClauseBoost: 6`, `defaultMaxActiveClausesCharBudget: 16000` 추가.
+   - [ConsultationSheetModels.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Models/ConsultationSheetModels.cs): LLM이 문맥 검증 후 채택한 세부 `matchedTerm`을 세션 간 유지하기 위한 `ConfirmedMatchedTerms` 추가.
+2. **슬롯 선별 및 채점 보정**:
+   - [ClauseActivationEngine.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs):
+     - `MaxActiveClausesCharBudget > 0` 시 누적 원문 글자 수 예산(상한 `48개`) 기준 선별 적용.
+     - `Layer 3` 미점화 면책 감점(`-12`), 연결 `requiredFieldIds` 전원 `NotApplicable` 조항 감점(`-6`, `Filled`는 보존), 상위 범용 `tagId`를 제외한 세부 `ConfirmedMatchedTerms`의 조항 원문 직접 매칭 가점(`+6`) 구현.
+   - [TurnOrchestrator.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): Phase 1 승격·스윕·Phase 2에서 LLM 채택 `MatchedTerm` 전달 및 진단 로그 `ActiveChars`·`ConfirmedMatchedTerms` 메트릭 기록.
+
+### 검증 및 결과
+- **빌드·단위 테스트·배포**: [MultiVersionOverlayTests.cs](file:///d:/PJ_IF/runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 3종 추가 → `dotnet build` **경고 0 / 오류 0**, `InterFacer.Core.Tests` **`75 / 75 PASS`**, [InterFacer.Cli.exe](file:///d:/PJ_IF/runtime/dist/InterFacer.Cli.exe) 퍼블리시 완료.
+- **Fresh Swarm 타겟 블라인드 재검증 (`logs/testing log/v9_char_budget/`)**:
+  - `hyb-fp-re` (**4/4 PASS**): `ActiveChars: 13,745`, `ConfirmedMatchedTerms: 물리치료, MRI`, 오탐·부정 힌트 3건(`상해`, `계약특칙`, `약제투여`) 100% 기각, 1턴 `FinalBriefing`, 헛질문 0회.
+  - `hyb-recall-re` (**슬롯 활성화·핵심 3항목 PASS / Stage 2 브리핑 주목도 1건 관찰**): `ActiveChars: 15,990` (36개 조항 ON), `ConfirmedMatchedTerms: 제증명료, 전동킥보드, 1인실` → 기존에 밀렸던 **`base::art13(Procedure:15)`가 `ActiveClauses`에 정상 활성화 성공**. 급여 80% / 비급여 70% / 1인실 50%(일 10만원 한도) / 제증명료 보상 제외 모두 정확 안내. *(관찰: `base::art13`이 `[SOURCE_CLAUSES]` 36개 중 말미 `Procedure`에 배치되고 연결 `issuePatternIds`/`requiredFieldIds`가 없어 Stage 2가 브리핑 본문 인용을 생략함 — 슬롯 탈락 문제는 완전 해소, 후속 과제는 Stage 2 주목도/이슈 연결).*
+
+
+---
+
+## 2026-12-11 — Round 9 (`v10_matrix_combo`) 케이스 매트릭스 신규 조합 6종 블라인드 검증 완료 (`M01 ~ M06`)
+- [round9_v10_matrix_combo_report.md](../testing/round9_v10_matrix_combo_report.md) 및 `logs/testing log/v10_matrix_combo/` 아카이브(6건 × 3종 = 18개 파일):
+  - **핵심 합격 지표**: 버전·세대 라우팅 **`6 / 6 (100%)`**, 2단 복합 태깅 Precision/Recall **`6 / 6 (100%)`**(부정·동음이의 힌트 `건강보험적용`, `간병비`, `미용`, `비중증`, `상해[이상해서]`, `입원` 전원 기각 + `신의료첨단재생`/`계약특칙` LLM 자체 추가), 가드레일 환각 차단 **`0건`**(유효 인용 24/24), `EarlyBriefingBlockedByCSharpGuard` **`0회`**, 독립 판단(Ground Truth) 결론 일치 **`6 / 6 (100%)`**(완전 PASS 4건 `M01/M02/M03/M05` + 미세 관찰 WARN 2건 `M04/M06`, 평균 1.83턴).
+  - **신규 기능 실전 입증**: `M05`(`2020-05` `OutOfCatalogRange` 공시 범위 밖 대기 안내 → `2025-10` 정정 즉시 `2025-04` 복귀 + 3항목 완벽 분리), `M02`/`M03`/`M05`/`M06`(문자 예산 `10.3k~18.0k자` 내 22~48개 조항 여유 활성화).

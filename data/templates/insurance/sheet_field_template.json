@@ -111,6 +111,7 @@
       "writingGuide": "청구 대상에 사설 간병인 비용, 진단서·소견서 등 제증명 발급비, TV시청료, 의사의 임상적 소견과 무관한 검사비용 등 진료 외 부대비용이 포함되어 있는지 서술 기입",
       "questionHint": "청구하시려는 비용에 간병인 비용이나 진단서·서류 발급비 같은 부대비용이 포함되어 있는지 확인",
       "defaultDocHint": "진료비 계산서·영수증 및 세부산정내역서",
+      "requireActivatedFieldTag": true,
       "triggerClauseRoles": ["Exclusion"],
       "triggerAnyTags": ["부대비진료비용"],
       "triggerTextKeywords": []
@@ -132,6 +133,7 @@
       "writingGuide": "받은 재활·물리치료가 찜질·전기자극 등 일반 물리치료인지, 도수치료·체외충격파·증식치료 등 근골격계 이학요법/체외충격파 비급여 치료인지 서술 기입 (해당 특약의 제4조 보상하지 않는 사항에 근골격계 이학요법·체외충격파 면책이 명시된 경우 반드시 triggersExclusion=true 및 해당 clauseId 마킹)",
       "questionHint": "받으신 물리치료가 따뜻한 찜질·전기자극 같은 일반적인 물리치료였는지, 아니면 치료사가 직접 손으로 교정해 주는 치료(도수치료)나 충격파 기기 치료(체외충격파)·인대 강화 주사처럼 별도 비용이 드는 치료였는지 일상 경험으로 확인",
       "defaultDocHint": "진료비 세부산정내역서",
+      "requireActivatedFieldTag": true,
       "triggerClauseRoles": ["Definition", "Coverage", "Exclusion"],
       "triggerAnyTags": ["도수충격파증식"],
       "triggerTextKeywords": []

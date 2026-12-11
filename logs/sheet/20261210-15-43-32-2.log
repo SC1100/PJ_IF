@@ -1,0 +1,134 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-10 15:43:32)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-15-43-32-2.log
+  Main Log     : D:\PJ_IF\logs\20261210-15-43-32-2.log
+================================================================
+
+[15:43:32.172] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154332_bdd397
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:43:43.911] [Turn 1] 사용자 입력: KB실손(2025년 8월)인데 발목 삐어서 외래로 잠깐 진료만 보고 왔어요.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154332_bdd397
+  현재 상태 : <FactCollection>
+  상담 목적 : <발목 염좌로 인한 외래 진료비 보장 여부 확인>
+  상황 요약 : <2025년 8월 가입한 KB실손보험으로, 발목을 삐어 외래 진료를 받은 상황임>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)>
+  선택특약  : <rider_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [상해] 발목 삐어서
+  - 진료 형태 : 외래 통원
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:44:25.125] [Turn 2] 사용자 입력: 아 착각했어요. 외래가 아니라 응급실 거쳐 병실에 7시간 입원했고 비급여 MRI도 찍었어요.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154332_bdd397
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <발목 염좌로 인한 응급실 방문 및 입원 치료비(비급여 MRI 포함) 보장 여부 확인>
+  상황 요약 : <2025년 8월 가입한 KB실손보험으로, 발목을 삐어 응급실을 거쳐 7시간 동안 입원 치료를 받았으며 비급여 MRI 촬영을 진행함>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)
+  선택특약  : rider_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <입원>, <외과처치>, <비급여>, <상해>, <응급진료>, <MRI영상>, <통원>, <검사촬영>
+  활성 조항 : <28개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [상해] 발목 삐어서
+  - 진료 형태 : 입원 (응급실 경유)
+  - 처치/비용 : 비급여 MRI
+
+[상담 시트 항목 (10개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <비급여 MRI 촬영 진행>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <MRI 촬영 및 입원 치료 위주로 진행되었으며, 도수·체외충격파 등 별도의 근골격계 이학요법 언급 없음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <발목을 삐어(염좌) 응급실을 통해 내원함>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <비급여 항목(MRI) 발생 확인>
+  - <[NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <외래 진료가 아닌 응급실 경유 입원 치료로 확인됨>
+  - <[Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <응급실 경유 후 병실에 7시간 동안 입원 치료 받음>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술이나 처치 언급 없이 검사(MRI) 및 입원 치료 위주로 진행됨>
+  - <[Filled] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)>
+      내용: <응급실 방문하여 진료 및 입원 진행>
+  - <[NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 병원 이용 및 본인 결제 상황으로 판단됨 (산재/자보 언급 없음)>
+  - <[Pending] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)>
+
+[포착된 실무 쟁점 (2개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::appendix1-definitions)>
+  - <상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_nc::art4-injury-h3-8)>
+=====================================================
+
+[15:44:54.575] [Turn 3] 사용자 입력: 아니요, 간병인 비용이나 서류 발급비는 포함되어 있지 않아요. 그리고 비급여 실손의료비 특별약관 가입되어 있...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154332_bdd397
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 발목 염좌로 인한 응급실 방문 및 입원 치료비(비급여 MRI 포함) 보장 여부 확인
+  상황 요약 : <2025년 8월 가입한 KB실손보험으로, 발목 염좌로 응급실 방문 후 7시간 입원 및 비급여 MRI 촬영을 진행함. 간병비 및 서류 발급비는 발생하지 않았으며, 비급여 실손의료비 특별약관에 가입된 상태임.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2025-04, 상태: Resolved)
+  선택특약  : <rider_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 입원, 외과처치, 비급여, 상해, 응급진료, MRI영상, 통원, 검사촬영
+  활성 조항 : <30개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [상해] 발목 삐어서
+  - 진료 형태 : 입원 (응급실 경유)
+  - 처치/비용 : 비급여 MRI
+
+[상담 시트 항목 (11개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 비급여 MRI 촬영 진행
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: MRI 촬영 및 입원 치료 위주로 진행되었으며, 도수·체외충격파 등 별도의 근골격계 이학요법 언급 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 발목을 삐어(염좌) 응급실을 통해 내원함
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목(MRI) 발생 확인
+  - [NotApplicable] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 외래 진료가 아닌 응급실 경유 입원 치료로 확인됨
+  - [Filled] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 응급실 경유 후 병실에 7시간 동안 입원 치료 받음
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 처치 언급 없이 검사(MRI) 및 입원 치료 위주로 진행됨
+  - [Filled] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)
+      내용: 응급실 방문하여 진료 및 입원 진행
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 이용 및 본인 결제 상황으로 판단됨 (산재/자보 언급 없음)
+  - <[NotApplicable]> 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: <간병인 비용 및 서류 발급비 포함되지 않음 확인>
+  - <[Filled] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+      내용: <비급여 실손의료비 특별약관 가입 확인됨. 사고 경위상 위험활동이나 특수 면책 사유에 해당하는 정황 없음>
+
+[포착된 실무 쟁점 (3개)]
+  - 실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::appendix1-definitions)
+  - 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_nc::art4-injury-h3-8)
+  - <본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계 (issue_checkup_abnormal_followup <- rider_nc::art4-common-h0-3-sub1)>
+=====================================================
+
+================================================================
+[15:45:15.915] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

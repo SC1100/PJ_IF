@@ -1,0 +1,110 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-10 15:47:42)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-15-47-42.log
+  Main Log     : D:\PJ_IF\logs\20261210-15-47-42.log
+================================================================
+
+[15:47:42.134] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154742_9b33e1
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:48:00.237] [Turn 1] 사용자 입력: 2026년 7월 가입 KB실손(특약2 가입)인데 무릎 다쳐서 병원 갔어요. 입원은 안 했고 수술이나 주사도 ...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154742_9b33e1
+  현재 상태 : <ActiveExploration>
+  상담 목적 : <무릎 부상으로 인한 비급여 MRI 촬영 및 약제비 보장 여부 확인>
+  상황 요약 : <2026년 7월 가입한 KB실손보험(특약2 가입) 이용자가 무릎 부상으로 외래 방문하여 비급여 MRI 촬영과 약 처방을 받음. 입원, 수술, 주사 치료는 없었음.>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Subscribed>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <통원>, <약제투여>, <외과처치>, <검사촬영>, <비급여>, <상해>, <MRI영상>
+  활성 조항 : <28개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [상해] 무릎 다쳐서 병원 방문
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 MRI 촬영, 먹는 약 처방
+
+[상담 시트 항목 (12개)]
+  - <[Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <비급여 MRI 촬영>
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <입원 하지 않음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <무릎 부상(상해)으로 인한 병원 방문>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <MRI 촬영 비용 비급여 발생>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술이나 처치 없음>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <무릎 부상으로 인한 일반 상해 건으로 산정특례 중증질환 해당 없음>
+  - <[NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)>
+      내용: <도수치료, 충격파 등 이학요법 언급 없음>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <외래 통원 방문 및 먹는 약 처방>
+  - <[NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)>
+      내용: <부대비용 언급 없음>
+  - <[Pending] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+  - <[Pending] 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)>
+  - <[NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+      내용: <무릎 상해 건으로 치과·한방 등 세부 면책 대상 질환에 해당하지 않음>
+=====================================================
+
+[15:48:36.908] [Turn 2] 사용자 입력: 자동차보험이나 산재보험으로 처리한 건 아니고 제가 직접 병원비를 결제했어요. 그리고 직업적 업무나 동호회·전...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154742_9b33e1
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 무릎 부상으로 인한 비급여 MRI 촬영 및 약제비 보장 여부 확인
+  상황 요약 : <2026년 7월 가입한 KB실손보험(특약2 가입) 이용자가 주말 일상 등산 중 미끄러져 무릎 인대를 다친 상해로 외래 방문함. 비급여 MRI 촬영과 약 처방을 받았으며, 입원/수술/주사 치료는 없었음. 본인 직접 결제 건이며 전문 스포츠 활동이나 업무 중 사고가 아님을 확인함.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Resolved)
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 약제투여, 외과처치, 검사촬영, 비급여, 상해, MRI영상, <산재자보>, <비중증>, <계약특칙>
+  활성 조항 : 28개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [상해] 무릎 다쳐서 병원 방문
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 MRI 촬영, 먹는 약 처방
+
+[상담 시트 항목 (12개)]
+  - [Filled] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 비급여 MRI 촬영
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원 하지 않음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 무릎 부상(상해)으로 인한 병원 방문
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: MRI 촬영 비용 비급여 발생
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술이나 처치 없음
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 무릎 부상으로 인한 일반 상해 건으로 산정특례 중증질환 해당 없음
+  - [NotApplicable] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: 도수치료, 충격파 등 이학요법 언급 없음
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 외래 통원 방문 및 먹는 약 처방
+  - [NotApplicable] 간병비·제증명료 등 직접 진료 외 부대비용 내역 (field_non_medical_incidental_costs)
+      내용: 부대비용 언급 없음
+  - <[Filled]> 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: <자동차보험 및 산재보험 처리 없이 본인이 직접 병원비를 결제함.>
+  - <[Filled]> 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인 (field_contract_scope_or_special_exclusion)
+      내용: <직업적 업무나 전문 스포츠 활동(전문 등반 등) 중 발생한 사고가 아니며, 주말 일상 등산 중 미끄러져 발생한 상해임.>
+  - [NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 무릎 상해 건으로 치과·한방 등 세부 면책 대상 질환에 해당하지 않음
+=====================================================
+
+================================================================
+[15:49:07.951] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

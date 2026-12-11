@@ -145,6 +145,7 @@ public sealed class EngineSettings
     public bool EnableFactFirstPhase { get; set; } = false;
     public string FactCollectionPromptPath { get; set; } = "data/prompts/stage1_fact_collection.md";
     public int MaxActiveClauses { get; set; } = 24;
+    public int MaxActiveClausesCharBudget { get; set; } = 0;
     public int MaxActivatedClausesHardCap { get; set; } = 48;
     public int MaxJsonRetryCount { get; set; } = 2;
     public int RecentHistoryWindowTurns { get; set; } = 6;
@@ -153,6 +154,8 @@ public sealed class EngineSettings
     public bool EnableShortCircuitExclusion { get; set; } = true;
     public string DefaultBaseVersionStrategy { get; set; } = "Latest";
     public string DisclaimerPath { get; set; } = "data/prompts/disclaimer.txt";
+    public string OutOfCatalogRangePath { get; set; } = "data/prompts/out_of_catalog_range.txt";
+    public int MaxVersionQuestionTurns { get; set; } = 1;
 }
 
 public sealed class StorageSettings

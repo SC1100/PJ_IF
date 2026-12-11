@@ -1,0 +1,59 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-10 15:43:31)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-15-43-31-2.log
+  Main Log     : D:\PJ_IF\logs\20261210-15-43-31-2.log
+================================================================
+
+[15:43:31.896] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154331_97fdb1
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[15:43:48.164] [Turn 1] 사용자 입력: KB실손 가입자인데 일본 오사카 여행 갔다가 급체해서 현지 병원 응급실 진료비 40만원 냈어요. 청구 되나요...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_154331_97fdb1
+  현재 상태 : <FinalBriefing>
+  상담 목적 : <일본 오사카 현지 병원 응급실 진료비 청구 가능 여부 확인>
+  상황 요약 : <일본 여행 중 급체로 인해 현지 병원 응급실에서 진료를 받고 40만원을 지출함>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Unresolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : <외과처치>, <질병>, <응급진료>, <해외병원>, <계약특칙>
+  활성 조항 : <31개>
+  단락 결격 : <확정>
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 급체
+  - 진료 형태 : 응급실
+  - 처치/비용 : 현지 병원 응급실 진료비 40만원
+  - FastTrack : overseas_hospital_only
+
+[상담 시트 항목 (8개)]
+  - <[Pending] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+  - <[Pending] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+  - <[Pending] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+  - <[Pending] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+  - <[Pending] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+  - <[Pending] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+  - <[Filled] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas) [면책감지]>
+      내용: <외국 소재 의료기관 단독 청구 (일본 여행 중 급체로 인해 현지 병원 응급실에서 진료를 받고 40만원을 지출함)>
+  - <[Pending] 응급실 방문 기관 등급 및 응급환자 분류 확인 (field_emergency_room_status)>
+
+[포착된 실무 쟁점 (3개)]
+  - <실질적 입원 치료 필요성 및 자의적 입원 경계 (issue_voluntary_admission <- base::att1-admission)>
+  - <산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계 (issue_severe_disease_causality <- rider_severe::art2-severe-disease)>
+  - <상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계 (issue_emergency_status <- rider_non_severe::art4-disease-3-9)>
+=====================================================
+
+================================================================
+[15:44:54.535] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

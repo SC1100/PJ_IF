@@ -1,0 +1,302 @@
+================================================================
+  InterFacer Live Diagnostic Log (2026-12-11 11:52:33)
+  Text Log     : D:\PJ_IF\logs\20261211-11-52-33.log
+  JSONL Stream : D:\PJ_IF\logs\jsonl\20261211-11-52-33.jsonl
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261211-11-52-33.log
+================================================================
+[11:52:34.049] [Session] SessionStarted — CLI 상담 세션 시작 (gemma4:31b-cloud, 계약 DB 1건 로드)
+    Workspace: D:\PJ_IF
+    Config: D:\PJ_IF\runtime\dist\appsettings.json
+    LocalOverride: (없음)
+    Model: gemma4:31b-cloud
+    Provider: OpenAiCompatible
+    LoadedContracts: KB개인실손의료비보험
+    InspectorWindow: 미실행
+    SheetWindow: 미실행
+    ReadableLog: D:\PJ_IF\logs\20261211-11-52-33.log
+    JsonlStream: D:\PJ_IF\logs\jsonl\20261211-11-52-33.jsonl
+    SheetLog: D:\PJ_IF\logs\sheet\20261211-11-52-33.log
+----------------------------------------------------------------
+[11:52:44.997] [Turn 1] [Input] UserInputReceived — 사용자 입력 수신 (114자, 상태: Opening -> ContextGathering)
+    | KB개인실손 2020년 5월 가입인데요, 녹슨 못에 발을 찔려서 대학병원 응급실에 갔다가 응급환자에는 해당 안 된다고 응급의료관리료 6만원이 나왔고, 상처 치료하면서 파상풍 주사도 맞았어요. 청구 될까요?
+[11:52:45.011] [Turn 1] [ContractMatch] ContractMatchEvaluated — 계약 매칭: ExactMatch (KB개인실손의료비보험)
+    Confidence: ExactMatch
+    Candidates: KB개인실손의료비보험(Alias:KB개인실손)
+[11:52:45.048] [Turn 1] [KeywordMatcher] LexicalTagsMatched — Phase 1 1차 후보 힌트 추출 (4개 -> Stage 1 LLM 문맥 검수 전달)
+    ProposedHints: 약제투여[주사], 외과처치[처치], 예방검진목적[파상풍], 응급진료[응급환자]
+[11:52:45.081] [Turn 1] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 2
+    RequireJsonObject: true
+    PayloadBytes: 38321
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:52:46.372] [Turn 1] [LLM] LlmResponseReceived — API 응답 수신 (1282ms, in=11661 / out=335)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 1282ms
+    PromptTokens: 11661
+    CompletionTokens: 335
+    TotalTokens: 11996
+    RawChars: 720
+    ThinkingChars: 0
+[11:52:46.372] [Turn 1] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 720자 -> 정제 708자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "녹슨 못에 찔린 상해로 인한 응급실 내원 및 파상풍 주사 처치 비용의 보장 여부 확인",   "situationSummary": "2020년 5월 가입자로, 녹슨 못에 발을 찔려 대학병원 응급실에 방문함. 비응급 환자로 판정되어 응급의료...
+[11:52:46.636] [Turn 1] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2020년 5월 -> OutOfCatalogRange(2021-07-01 ~ 현재))
+[11:52:46.639] [Turn 1] [ContractContext] OutOfCatalogRangeDetected — 공시 계약서 범위 밖 가입시기 감지 (2020년 5월 / 공시 범위: 2021-07-01 ~ 현재) -> 세션 대기 안내 반환
+    MentionedSubscriptionDate: 2020년 5월
+    SupportedRange: 2021-07-01 ~ 현재
+    VersionResolutionState: OutOfCatalogRange
+[11:52:46.668] [Turn 1] [Pipeline] TurnCompleted — 턴 완료 (1669ms, 상태=FactCollection, 시트항목 0개)
+    State: FactCollection
+    TotalTurnMs: 1669ms
+    FilledFields: 0
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 0
+    ConflictFields: 0
+    LastLlmElapsedMs: 1282ms
+    | 말씀하신 2020년 5월 가입 계약은 현재 해당 보험사에서 공시된 'KB개인실손의료비보험' 계약서(약관) 범위(2021-07-01 ~ 현재) 밖의 기간에 해당하여, 약관 원문과 직접 대조해 정확한 보장 기준을 안내해 드리기 어렵습니다.
+    | 
+    | 혹시 가입일(또는 기존 실손에서의 전환·재가입일)을 잘못 기억하셨거나 정정하실 날짜가 있다면 바로 이어서 말씀해 주시면 즉시 다시 확인해 드리겠습니다.
+    | 
+    | 해당 시기에 가입하신 계약이 맞다면, 가입 당시 교부받으신 약관이나 보험사 고객센터·모바일 앱을 통해 해당 시기 약관 기준을 확인해 보시길 권합니다.
+----------------------------------------------------------------
+[11:53:19.221] [Turn 2] [Input] UserInputReceived — 사용자 입력 수신 (118자, 상태: FactCollection -> FactCollection)
+    | 아 죄송해요 2020년이 아니라 2025년 10월에 새로 가입했고 비급여 특약도 들었어요! 입원은 안 하고 외래 응급실만 다녀왔고, 급여 처치비 8만원에 비급여 파상풍 주사 4만원, 응급의료관리료 6만원 냈어요.
+[11:53:19.228] [Turn 2] [KeywordMatcher] LexicalTagsMatched — Phase 1 1차 후보 힌트 추출 (8개 -> Stage 1 LLM 문맥 검수 전달)
+    ProposedHints: 입원[입원], 통원[외래], 약제투여[주사], 외과처치[처치], 급여[급여], 비급여[비급여], 예방검진목적[파상풍], 응급진료[응급실]
+[11:53:19.233] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1FactCollection, gemma4:31b-cloud)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 40539
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:53:21.269] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2034ms, in=12328 / out=420)
+    StageRole: Stage1FactCollection
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2034ms
+    PromptTokens: 12328
+    CompletionTokens: 420
+    TotalTokens: 12748
+    RawChars: 882
+    ThinkingChars: 0
+[11:53:21.269] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 882자 -> 정제 870자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "녹슨 못에 찔린 상해로 인한 응급실 내원 비용(응급의료관리료, 처치비, 파상풍 주사)의 보장 여부 확인",   "situationSummary": "2025년 10월 가입자로, 녹슨 못에 발을 찔려 대학병원 응급실에 방문함. 입원 없이 ...
+[11:53:21.270] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 10월 -> Version=2025-04)
+[11:53:21.272] [Turn 2] [FactCollection] FactCollectionEvaluated — Phase 1 기초 사실 수집 완료 (긍정 태그 7개, 버전=2025-04) -> Phase 2 즉시 승격
+    CauseAxis: 상해
+    CauseAndCondition: 녹슨 못에 발을 찔림
+    VisitType: 응급실
+    TreatmentsAndCost: 급여 처치비 8만원, 비급여 파상풍 주사 4만원, 응급의료관리료 6만원
+    VersionState: 2025-04 (Resolved)
+    NeedsSubscriptionDate: false
+    FastTrackRuleId: (없음)
+    PositiveFactTags: 상해, 응급진료, 외과처치, 약제투여, 통원, 급여, 비급여
+    ReadyToPromote: true
+[11:53:21.280] [Turn 2] [KeywordMatcher] LexicalTagsMatched — Phase 1 2단 검수 완료 (KCD 0개, 힌트 채택 6개 / 기각 1개, LLM 확정 7개)
+    PromotedFromFactCollection: true
+    FastTrackRuleId: (없음)
+    ProposedHints: 약제투여[주사], 외과처치[처치], 급여[급여], 비급여[비급여], 상해[상해], 예방검진목적[파상풍], 응급진료[응급실]
+    AcceptedHints: 약제투여, 외과처치, 급여, 비급여, 상해, 응급진료
+    RejectedHints: 예방검진목적[파상풍]
+    LexicalTags: 약제투여, 외과처치, 급여, 비급여, 상해, 응급진료
+    SemanticTags: 상해, 응급진료, 외과처치, 약제투여, 통원, 급여, 비급여
+[11:53:21.313] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage1Analyzer, gemma4:31b-cloud)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 36880
+    Parameters: temperature=0.0, top_p=0.9, keep_alive="30m"
+[11:53:23.456] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2141ms, in=11175 / out=832)
+    StageRole: Stage1Analyzer
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2141ms
+    PromptTokens: 11175
+    CompletionTokens: 832
+    TotalTokens: 12007
+    RawChars: 2115
+    ThinkingChars: 0
+[11:53:23.456] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 2115자 -> 정제 2103자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "detectedGoalSummary": "녹슨 못에 찔린 상해로 인한 응급실 내원 비용(응급의료관리료, 처치비, 파상풍 주사)의 보장 여부 확인",   "situationSummary": "2025년 10월 가입자로, 녹슨 못에 발을 찔려 대학병원 응급실에 방문함. 입원 없이 ...
+[11:53:23.461] [Turn 2] [ContractContext] ContractCluesApplied — 계약 단서 반영 완료 (SubscriptionDate=2025년 10월 -> Version=2025-04, Rider[rider_non_covered]=Subscribed)
+[11:53:23.466] [Turn 2] [Stage1PromotionSweep] PromotionSheetPreFilled — Phase 2 시트 조립 후 사전 스윕 완료 (사전 기입 8건, 재평가 후 조항 46개 ON)
+    PreFilledFieldUpdates: 8
+    RemainingPendingFields: 1
+    ActiveClausesAfterSweep: 46
+[11:53:23.474] [Turn 2] [DetEngine] DeterministicEngineEvaluated — C# 엔진 완료 (조항 46개 ON / 16,119자, 신규 시트항목 9개, Action=AskQuestion)
+    CumulativeTags: 약제투여, 외과처치, 급여, 비급여, 상해, 응급진료, 통원
+    ActiveChars: 16119
+    ConfirmedMatchedTerms: 주사, 처치, 응급실, 외래, 응급환자
+    ActiveClauses: base::appendix1-definitions(Definition:37), rider_nc::art2(Definition:22), base::art3-injury-1(Coverage:44,Pin), rider_nc::art3-injury-1(Coverage:44,Pin), rider_nc::art3-injury-7(Coverage:28,Pin), base::art3-injury-7(Coverage:26,Pin), base::art3-injury-8(Coverage:26,Pin), rider_nc::art3-three_major-1(Coverage:22), rider_nc::art3-three_major-4(Coverage:22), base::art3-injury-3(Coverage:20), base::art3-injury-5to6(Coverage:20,Pin), base::art3-injury-9(Coverage:20,Pin), rider_nc::art3-injury-8(Coverage:20), rider_nc::art3-injury-6(Coverage:19,Pin), rider_nc::art3-three_major-6to7(Coverage:16), rider_nc::art3-three_major-8(Coverage:16), rider_nc::art3-injury-4to5(Coverage:13,Pin), rider_nc::art3-injury-9(Coverage:13,Pin), base::art3-injury-2(Coverage:11), base::art3-injury-4(Coverage:11), rider_nc::art3-three_major-9(Coverage:9,Pin), rider_nc::art5(Limit:16), base::art33(Limit:7), base::art5(Limit:7), base::art4-injury-3-4(Exclusion:36,Pin), rider_nc::art4-injury-h3-8(Exclusion:36,Pin), rider_nc::art4-three_major-h4-9(Exclusion:32,Pin), rider_nc::art4-common-h0-3-sub2(Exclusion:16), base::art4-injury-1-5(Exclusion:11), base::art4-injury-2-1(Exclusion:11), base::art4-injury-2-2(Exclusion:11), base::art4-injury-2-3(Exclusion:11), base::art4-injury-3-1(Exclusion:11), base::art4-injury-3-2(Exclusion:11), rider_nc::art4-injury-h1-5(Exclusion:11), rider_nc::art4-injury-h3-1(Exclusion:11), rider_nc::art4-injury-h3-5(Exclusion:11), rider_nc::art4-injury-h3-2-sub1(Exclusion:8,Pin), rider_nc::art4-injury-h3-2-sub2(Exclusion:8,Pin), rider_nc::art4-injury-h3-2-sub3(Exclusion:8,Pin), rider_nc::art4-injury-h3-2-sub4(Exclusion:8,Pin), rider_nc::art4-injury-h3-3(Exclusion:8,Pin), rider_nc::art4-injury-h3-4(Exclusion:8,Pin), base::art4bis(Exclusion:7), rider_nc::art4-common-h0-2-sub3(Exclusion:7), base::art7(Procedure:9)
+    NewlyComposedFields: field_exam_imaging_checkup, field_treatment_context, field_cost_category, field_outpatient_visit_prescription, field_surgical_functional_purpose, field_emergency_room_status, field_medication_injection_purpose, field_other_insurance_and_overseas, field_contract_scope_or_special_exclusion
+    PendingFields: field_contract_scope_or_special_exclusion
+    ConflictFields: (없음)
+    RequireVersion: false
+    RequireRider: false
+    DetectedIssues: issue_voluntary_admission, issue_emergency_status, issue_dental_oriental_doctor_scope, issue_nutrient_offlabel_purpose
+    ShortCircuit: false
+    ActionMode: AskQuestion
+[11:53:23.501] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 118656
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[11:53:25.733] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (2229ms, in=33682 / out=442)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 2229ms
+    PromptTokens: 33682
+    CompletionTokens: 442
+    TotalTokens: 34124
+    RawChars: 1148
+    ThinkingChars: 0
+[11:53:25.733] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1148자 -> 정제 1136자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [     {       "fieldId": "field_emergency_room_status",       "status": "Filled",       "recordedContent": "대학병원 응급실 방문하였으나, 응급환자 분류에는 해당...
+[11:53:25.740] [Turn 2] [Pipeline] ReadyForBriefingTransitioned — 전 항목 충족 완료 — 동일 턴 내 mode_final_briefing 즉시 전환
+    LlmNextAction: ReadyForBriefing
+    ShortCircuitExcluded: false
+[11:53:25.743] [Turn 2] [LLM] LlmRequestSent — API 요청 전송 (Stage2Reasoner, gemma4:31b-cloud)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    Endpoint: https://ollama.com/v1/chat/completions
+    MessageCount: 4
+    RequireJsonObject: true
+    PayloadBytes: 122838
+    Parameters: temperature=0.3, top_p=0.9, keep_alive="30m"
+[11:53:29.322] [Turn 2] [LLM] LlmResponseReceived — API 응답 수신 (3574ms, in=34811 / out=932)
+    StageRole: Stage2Reasoner
+    Model: gemma4:31b-cloud
+    ElapsedMs: 3574ms
+    PromptTokens: 34811
+    CompletionTokens: 932
+    TotalTokens: 35743
+    RawChars: 1601
+    ThinkingChars: 0
+[11:53:29.322] [Turn 2] [Sanitizer] OutputSanitized — 출력 정제 완료 (원문 1601자 -> 정제 1589자)
+    ExtractJsonMode: true
+    HasThinking: false
+    CleanedPreview: {   "newFieldUpdates": [],   "excludesEntireGoal": false,   "nextAction": "FinalBriefing",   "citedClauseIds": [     "base::art3-injury-1",     "rider_nc::art3-...
+[11:53:29.343] [Turn 2] [Guardrail] GuardrailApplied — 가드레일 검증 완료 (FinalBriefing=True, 유효 인용 5건, 차단 0건)
+    SessionState: FinalBriefing
+    ValidatedClauseIds: base::art3-injury-1, rider_nc::art3-injury-1, base::art4-injury-3-4, rider_nc::art4-injury-h3-8, rider_nc::art4-common-h0-3-sub2
+    DroppedClauseIds: (없음)
+[11:53:29.349] [Turn 2] [Sheet] SheetSnapshot — 상담 시트 스냅샷 (총 9개: Filled 7 / Pending 0 / Unknown 0 / N/A 2 / Conflict 0, 쟁점 4개)
+    | 계약: kb_insurer::kb_personal_silson | 버전: 2025-04 (Resolved) | 상태: FinalBriefing
+    | 특약: rider_non_covered=Subscribed, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+    | 시트 항목 (9개):
+    |   [NotApplicable] field_exam_imaging_checkup | 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위
+    |                   -> 영상 촬영이나 검사 내역 언급 없음.
+    |   [Filled]        field_treatment_context | 진단·증상 및 내원 치료 경위
+    |                   -> 녹슨 못에 발을 찔린 상해로 인해 대학병원 응급실 내원함.
+    |   [Filled]        field_cost_category | 진료비 급여/비급여 및 건강보험 적용·감면 구분
+    |                   -> 급여 처치비 8만원, 비급여 파상풍 주사 4만원, 응급의료관리료 6만원 발생.
+    |   [Filled]        field_outpatient_visit_prescription | 외래 통원 방문 및 약국 처방조제 내역
+    |                   -> 입원 없이 외래 응급실 진료만 받음.
+    |   [Filled]        field_surgical_functional_purpose | 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부
+    |                   -> 상처 치료를 위한 처치 시행함.
+    |   [Filled]        field_emergency_room_status | 응급실 방문 기관 등급 및 응급환자 분류 확인 [면책감지]
+    |                   -> 대학병원 응급실 방문하였으나, 응급환자 분류에는 해당하지 않아 응급의료관리료 6만원 발생함.
+    |   [Filled]        field_medication_injection_purpose | 약제·주사 투여 종류 및 식약처 허가 치료목적 경위
+    |                   -> 상처 치료 과정에서 파상풍 주사 투여받음 (비급여 4만원).
+    |   [NotApplicable] field_other_insurance_and_overseas | 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인
+    |                   -> 국내 병원 이용 및 본인 결제 건으로 확인됨.
+    |   [Filled]        field_contract_scope_or_special_exclusion | 담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인
+    |                   -> 2025년 10월 가입, 비급여 특별약관 가입함. 사고 경위상 위험활동이나 특수 면책 사유 없음.
+    | 활성 조항 (44개, 논리 정렬 순):
+    |   - base::appendix1-definitions (Definition, score=28) : <붙임1> 용어의 정의
+    |   - rider_nc::art2 (Definition, score=16) : 제2조(용어의 정의)
+    |   - base::art3-injury-1 (Coverage, score=32, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제1항
+    |   - rider_nc::art3-injury-1 (Coverage, score=32, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제1항
+    |   - rider_nc::art3-injury-7 (Coverage, score=22, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제7항
+    |   - base::art3-injury-7 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제7항
+    |   - base::art3-injury-8 (Coverage, score=20, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제8항
+    |   - rider_nc::art3-injury-6 (Coverage, score=16, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제6항
+    |   - rider_nc::art3-three_major-1 (Coverage, score=16) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항
+    |   - rider_nc::art3-three_major-4 (Coverage, score=16) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항
+    |   - base::art3-injury-3 (Coverage, score=14) : 제3조(보장종목별 보상내용) (1)상해급여 제3항
+    |   - base::art3-injury-5to6 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제5항~제6항
+    |   - base::art3-injury-9 (Coverage, score=14, Pin) : 제3조(보장종목별 보상내용) (1)상해급여 제9항
+    |   - rider_nc::art3-injury-8 (Coverage, score=14) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제8항
+    |   - rider_nc::art3-injury-4to5 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제4항~제5항
+    |   - rider_nc::art3-injury-9 (Coverage, score=10, Pin) : 비급여 실손의료비 특별약관 제3조 (1)상해비급여 제9항
+    |   - rider_nc::art3-three_major-6to7 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제6항~제7항
+    |   - rider_nc::art3-three_major-8 (Coverage, score=10) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제8항
+    |   - base::art3-injury-2 (Coverage, score=8) : 제3조(보장종목별 보상내용) (1)상해급여 제2항
+    |   - base::art3-injury-4 (Coverage, score=8) : 제3조(보장종목별 보상내용) (1)상해급여 제4항
+    |   - rider_nc::art3-three_major-9 (Coverage, score=6, Pin) : 비급여 실손의료비 특별약관 제3조 (3)3대비급여 제9항
+    |   - rider_nc::art5 (Limit, score=10) : 비급여 실손의료비 특별약관 제5조 (보험가입금액 한도 등)
+    |   - base::art33 (Limit, score=4, Link) : 제33조(다수보험의 처리)
+    |   - base::art5 (Limit, score=4, Link) : 제5조 (보험가입금액 한도 등)
+    |   - base::art4-injury-3-4 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제4호
+    |   - rider_nc::art4-injury-h3-8 (Exclusion, score=30, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제8호
+    |   - rider_nc::art4-three_major-h4-9 (Exclusion, score=26, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (3)3대비급여 제4항 제9호
+    |   - rider_nc::art4-common-h0-3-sub2 (Exclusion, score=10, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목
+    |   - base::art4-injury-1-5 (Exclusion, score=8, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제1항 제5호
+    |   - base::art4-injury-2-1 (Exclusion, score=8, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제1호
+    |   - base::art4-injury-2-2 (Exclusion, score=8, ConditionalWithException/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제2호
+    |   - base::art4-injury-2-3 (Exclusion, score=8, StrictShortCircuit/EncounterWide) : 제4조(보상하지 않는 사항) (1)상해급여 제2항 제3호
+    |   - base::art4-injury-3-1 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제1호
+    |   - base::art4-injury-3-2 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 제4조(보상하지 않는 사항) (1)상해급여 제3항 제2호
+    |   - rider_nc::art4-injury-h1-5 (Exclusion, score=8, StrictShortCircuit/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제1항 제5호
+    |   - rider_nc::art4-injury-h3-1 (Exclusion, score=8, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제1호
+    |   - rider_nc::art4-injury-h3-5 (Exclusion, score=8, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제5호
+    |   - rider_nc::art4-injury-h3-2-sub1 (Exclusion, score=2, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제2호 가목
+    |   - rider_nc::art4-injury-h3-2-sub2 (Exclusion, score=2, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제2호 나목
+    |   - rider_nc::art4-injury-h3-2-sub3 (Exclusion, score=2, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제2호 다목
+    |   - rider_nc::art4-injury-h3-2-sub4 (Exclusion, score=2, Pin, ConditionalWithException/EncounterWide) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제2호 라목
+    |   - rider_nc::art4-injury-h3-3 (Exclusion, score=2, Pin, StrictShortCircuit/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제3호
+    |   - rider_nc::art4-injury-h3-4 (Exclusion, score=2, Pin, ConditionalWithException/ItemSpecific) : 비급여 실손의료비 특별약관 제4조 (1)상해비급여 제3항 제4호
+    |   - base::art7 (Procedure, score=6) : 제7조(보험금의 청구) 
+    | 포착 쟁점 (4개):
+    |   - issue_voluntary_admission (base::appendix1-definitions) : 실질적 입원 치료 필요성 및 자의적 입원 경계
+    |   - issue_emergency_status (base::art4-injury-3-4) : 상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계
+    |   - issue_dental_oriental_doctor_scope (rider_nc::art4-injury-h3-1) : 치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계
+    |   - issue_nutrient_offlabel_purpose (rider_nc::art4-injury-h3-2-sub1) : 영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계
+[11:53:29.350] [Turn 2] [Pipeline] TurnCompleted — 턴 완료 (10126ms, 상태=FinalBriefing, 시트항목 9개)
+    State: FinalBriefing
+    TotalTurnMs: 10126ms
+    FilledFields: 7
+    PendingFields: 0
+    UnknownFields: 0
+    NotApplicableFields: 2
+    ConflictFields: 0
+    LastLlmElapsedMs: 3574ms
+    | ### [약관 원문 기준 안내]
+    | 
+    | 말씀하신 2025년 10월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, 청구하신 항목별 보장 여부는 다음과 같습니다.
+    | 
+    | **1. 급여 처치비 (8만원) → 보상 대상에 포함됩니다.**
+    | 녹슨 못에 찔린 사고는 약관상 '상해'에 해당하며, 이에 따른 급여 의료비는 보상 대상입니다. 약관 [제3조 (1)상해급여 제1항]에 따라, 통원 시에는 본인부담금에서 공제금액(상급종합병원 기준 2만원과 보장대상 의료비의 20% 중 큰 금액)을 뺀 금액을 보상받으실 수 있습니다.
+    | 
+    | **2. 비급여 파상풍 주사 (4만원) → 보상 대상에 포함됩니다.**
+    | 일반적인 예방접종은 보상되지 않지만, 이번 사례처럼 상처 치료를 위해 투여된 파상풍 주사는 '치료 목적의 예방주사'로 보아 보상 대상에 포함됩니다. 약관 [비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 나목]에서 치료 목적으로 사용하는 예방주사는 보상 제외 대상에서 제외(즉, 보상 가능)한다고 명시하고 있습니다. 보상 금액은 약관 [비급여 실손의료비 특별약관 제3조 (1)상해비급여 제1항]에 따라 본인부담금에서 공제금액(상급종합병원 기준 3만원과 보장대상 의료비의 30% 중 큰 금액)을 뺀 금액이 지급됩니다.
+    | 
+    | **3. 응급의료관리료 (6만원) → 약관상 보상 대상에서 제외됩니다.**
+    | 대학병원(상급종합병원) 응급실을 이용하셨으나, 내원 당시 응급환자에 해당하지 않는다고 확인되셨으므로 이 비용은 보상받으실 수 없습니다. 약관 [제4조 (1)상해급여 제3항 제4호] 및 [비급여 특별약관 제4조 (1)상해비급여 제3항 제8호]에서는 응급환자가 아닌 자가 상급종합병원 응급실을 이용하며 발생한 응급의료관리료는 보상하지 않는 사항으로 명시하고 있습니다.
+    | 
+    | ### [실무 심사 주요 쟁점 및 서류 점검 가이던스]
+    | 
+    | 실제 보험금 심사는 제출하신 서류의 기재 내용을 바탕으로 결정됩니다. 원활한 청구를 위해 다음 사항을 점검해 보시기 바랍니다.
+    | 
+    | *   **응급환자 분류 확인**: 응급의료관리료 면책 여부는 '응급실 진료기록부' 상의 응급환자 분류 단계(KTAS 등)를 기준으로 판단합니다. 이미 비응급으로 안내받으셨다면 면책될 가능성이 높으나, 정확한 내용은 진료비 세부산정내역서의 항목 구분을 통해 다시 한번 확인하시기 바랍니다.
+    | *   **주사 치료 목적 증빙**: 파상풍 주사가 단순 예방이 아닌 '상처 치료 목적'으로 처방되었다는 점이 진료기록부나 의사 소견서에 명시되어 있다면 보상 결정에 도움이 됩니다.
+================================================================
+[11:53:50.468] [Session] SessionEnded — CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

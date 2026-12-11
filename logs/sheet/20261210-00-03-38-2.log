@@ -1,0 +1,203 @@
+================================================================
+  InterFacer Live Sheet Log (2026-12-10 00:03:38)
+  Sheet Log    : D:\PJ_IF\logs\sheet\20261210-00-03-38-2.log
+  Main Log     : D:\PJ_IF\logs\20261210-00-03-38-2.log
+================================================================
+
+[00:03:38.946] 세션 시작 (초기 상태)
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_000338_34a0a2
+  현재 상태 : Opening
+  상담 목적 : (파악 중)
+  상황 요약 : (파악 중)
+  매칭 계약 : (미확정) (버전: -, 상태: Unresolved)
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:03:54.125] [Turn 1] 사용자 입력: KB개인실손 가입자인데 허리디스크(M51)로 정형외과에서 비급여 도수치료 3회 받았거든요. 실비 청구 될까요...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_000338_34a0a2
+  현재 상태 : <FactCollection>
+  상담 목적 : <허리디스크로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인>
+  상황 요약 : <허리디스크(M51) 진단으로 정형외과에서 비급여 도수치료를 3회 받은 상황임>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Unresolved)>
+  선택특약  : <rider_severe_non_covered=Unasked>, <rider_non_severe_non_covered=Unasked>, <rider_couple=Unasked>, <rider_family=Unasked>, <rider_family_ext=Unasked>, <rider_nhis_non_subscriber=Unasked>
+  활성 태그 : (없음)
+  활성 조항 : 0개
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=N)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 처치/비용 : 비급여 도수치료 3회
+
+[상담 시트 항목 (0개)]
+  (아직 조립된 항목이 없습니다)
+=====================================================
+
+[00:04:29.437] [Turn 2] 사용자 입력: 입원은 안 했고 당일 정형외과 외래 통원으로 받았어요. 가입 시기는 언제 가입했는지 기억이 안 나고 지금 보...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_000338_34a0a2
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리디스크(M51) 진단으로 정형외과에 외래 통원하여 비급여 도수치료를 3회 받았으며, 가입 시기는 알지 못하는 상황임>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Ambiguous)>
+  선택특약  : rider_severe_non_covered=Unasked, rider_non_severe_non_covered=Unasked, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : <통원>, <외과처치>, <비급여>, <질병>, <도수충격파증식>, <재활물리치료>
+  활성 조항 : <27개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료 3회
+
+[상담 시트 항목 (9개)]
+  - <[Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal) [면책감지]>
+      내용: <비급여 도수치료 3회 시행>
+  - <[NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)>
+      내용: <허리디스크(M51) 일반 질환으로 산정특례 중증질환 해당 없음>
+  - <[NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)>
+      내용: <입원하지 않고 당일 외래 통원 치료함>
+  - <[Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)>
+      내용: <비급여 항목 발생>
+  - <[NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)>
+      내용: <검사 및 영상촬영 언급 없음>
+  - <[Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)>
+      내용: <허리디스크(M51) 진단으로 정형외과 내원>
+  - <[Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)>
+      내용: <정형외과 외래 통원 방문>
+  - <[NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)>
+      내용: <수술 및 외과적 처치 없이 도수치료만 시행>
+  - <[NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)>
+      내용: <국내 병원 진료이며 산재/자보 언급 없음>
+=====================================================
+
+[00:04:56.609] [Turn 3] 사용자 입력: 비급여 특약 이름이 정확히 뭔지 가입돼 있는지 잘 모르겠어요.
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_000338_34a0a2
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리디스크(M51) 진단으로 정형외과에 외래 통원하여 비급여 도수치료를 3회 받았으며, 가입 시기와 비중증 비급여 특약 가입 여부를 알지 못하는 상황임>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2026-05, 상태: Ambiguous)
+  선택특약  : rider_severe_non_covered=Unasked, <rider_non_severe_non_covered=Unknown>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 비급여, 질병, 도수충격파증식, 재활물리치료, <비중증>
+  활성 조항 : <29개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료 3회
+
+[상담 시트 항목 (9개)]
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal) [면책감지]
+      내용: 비급여 도수치료 3회 시행
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 허리디스크(M51) 일반 질환으로 산정특례 중증질환 해당 없음
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원하지 않고 당일 외래 통원 치료함
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목 발생
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 검사 및 영상촬영 언급 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리디스크(M51) 진단으로 정형외과 내원
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 정형외과 외래 통원 방문
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술 및 외과적 처치 없이 도수치료만 시행
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 진료이며 산재/자보 언급 없음
+=====================================================
+
+[00:05:38.897] [Turn 4] 사용자 입력: 방금 KB손해보험 앱으로 증권 확인해 봤어요! 계약일이 2024년 5월로 되어 있고, '비급여 실손의료비 특...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_000338_34a0a2
+  현재 상태 : <ActiveExploration>
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리디스크(M51) 진단으로 정형외과에 외래 통원하여 비급여 도수치료를 3회 받았으며, 2024년 5월 가입 및 비급여 실손의료비 특별약관 가입 사실을 확인한 상황임>
+  매칭 계약 : <kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)>
+  선택특약  : <rider_non_covered=Unasked>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 비급여, 질병, 도수충격파증식, 재활물리치료, 비중증
+  활성 조항 : <27개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료 3회
+
+[상담 시트 항목 (10개)]
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal) [면책감지]
+      내용: 비급여 도수치료 3회 시행
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 허리디스크(M51) 일반 질환으로 산정특례 중증질환 해당 없음
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원하지 않고 당일 외래 통원 치료함
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목 발생
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 검사 및 영상촬영 언급 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리디스크(M51) 진단으로 정형외과 내원
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 정형외과 외래 통원 방문
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술 및 외과적 처치 없이 도수치료만 시행
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 진료이며 산재/자보 언급 없음
+  - <[NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)>
+      내용: <허리디스크(M51) 진단으로 정형외과 진료를 받았으며, 약관상 세부 면책 대상 질환(정신질환, 비만, 요실금 등)에 해당하지 않음>
+=====================================================
+
+[00:06:03.416] [Turn 5] 사용자 입력: 네, 이번에 허리디스크 치료 목적으로 처음 받았고 이전에는 도수치료 받은 적 없어요. 당일 정형외과 외래 통...
+================ 현재 상담 시트 요약 ================
+  세션 ID   : sess_20261210_000338_34a0a2
+  현재 상태 : <FinalBriefing>
+  상담 목적 : 허리디스크로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인
+  상황 요약 : <허리디스크(M51) 진단으로 정형외과에 외래 통원하여 비급여 도수치료를 생애 처음으로 총 3회 받았으며, 회당 15만원(총 45만원)의 비용이 발생함. 2024년 5월 가입 및 비급여 실손의료비 특별약관 가입 사실이 확인됨.>
+  매칭 계약 : kb_insurer::kb_personal_silson (버전: 2021-07, 상태: Resolved)
+  선택특약  : <rider_non_covered=Subscribed>, rider_couple=Unasked, rider_family=Unasked, rider_family_ext=Unasked, rider_nhis_non_subscriber=Unasked
+  활성 태그 : 통원, 외과처치, 비급여, 질병, 도수충격파증식, 재활물리치료, 비중증, <치료목적경계>
+  활성 조항 : <28개>
+  단락 결격 : 해당없음
+
+[기초 사실 수집 (Phase 1, 완료=Y)]
+  - 원인/증상 : [질병] 허리디스크(M51)
+  - 진료 형태 : 외래 통원
+  - 처치/비용 : 비급여 도수치료 3회
+
+[상담 시트 항목 (10개)]
+  - [Filled] 도수·체외충격파·증식치료 등 근골격계 이학요법 내역 (field_rehab_musculoskeletal)
+      내용: <허리디스크(M51) 치료 목적으로 생애 처음 도수치료 총 3회 시행, 회당 15만원(총 45만원) 발생>
+  - [NotApplicable] 산정특례 중증질환 해당 및 현재 치료 진행 여부 (field_severe_disease_status)
+      내용: 허리디스크(M51) 일반 질환으로 산정특례 중증질환 해당 없음
+  - [NotApplicable] 입원 체류 시간·치료 경위 및 병실 등급 (field_admission_stay_details)
+      내용: 입원하지 않고 당일 외래 통원 치료함
+  - [Filled] 진료비 급여/비급여 및 건강보험 적용·감면 구분 (field_cost_category)
+      내용: 비급여 항목 발생
+  - [NotApplicable] 검사·영상촬영 세부 종류 및 건강검진 이상소견 경위 (field_exam_imaging_checkup)
+      내용: 검사 및 영상촬영 언급 없음
+  - [Filled] 진단·증상 및 내원 치료 경위 (field_treatment_context)
+      내용: 허리디스크(M51) 진단으로 정형외과 내원
+  - [Filled] 외래 통원 방문 및 약국 처방조제 내역 (field_outpatient_visit_prescription)
+      내용: 정형외과 외래 통원 방문
+  - [NotApplicable] 수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부 (field_surgical_functional_purpose)
+      내용: 수술 및 외과적 처치 없이 도수치료만 시행
+  - [NotApplicable] 해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인 (field_other_insurance_and_overseas)
+      내용: 국내 병원 진료이며 산재/자보 언급 없음
+  - [NotApplicable] 세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인 (field_specific_disease_kcd_exception)
+      내용: 허리디스크(M51) 진단으로 정형외과 진료를 받았으며, 약관상 세부 면책 대상 질환(정신질환, 비만, 요실금 등)에 해당하지 않음
+
+[포착된 실무 쟁점 (1개)]
+  - <영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계 (issue_nutrient_offlabel_purpose <- rider_nc::art3-three_major-2)>
+=====================================================
+
+================================================================
+[00:06:33.791] CLI 세션이 종료되었습니다. 로그 확인 후 Inspector 창을 닫으셔도 됩니다.
+================================================================

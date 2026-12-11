@@ -1,0 +1,440 @@
+{
+  "sessionId": "sess_20261211_080531_2d4d11",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-11T08:05:31.8662809+09:00",
+  "updatedAt": "2026-12-11T08:12:06.8241746+09:00",
+  "userGoal": "입원 여부에 따른 보험금 보상 기준 차이 확인",
+  "situationSummary": "이용자가 목디스크 증상으로 입원하여 비급여 MRI 촬영을 받았으며, 가입 시기는 2022년 2월(KB개인실손의료비보험)임. 현재 입원 여부가 보상 결과에 영향을 미치는지 질문함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2021-07",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "22년 2월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_non_covered": "Unknown",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "목디스크",
+    "causeAxis": "질병",
+    "visitType": "입원",
+    "treatmentsAndCost": "비급여 MRI 촬영",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "검사촬영",
+      "MRI영상",
+      "입원",
+      "비급여"
+    ],
+    "subscriptionDateAsked": true,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "질병",
+    "검사촬영",
+    "MRI영상",
+    "입원",
+    "비급여",
+    "통원",
+    "한도공제연장"
+  ],
+  "activatedClauseIds": [
+    "rider_nc::art2",
+    "rider_nc::art3-disease-1",
+    "rider_nc::art3-three_major-1",
+    "base::art3-disease-1",
+    "rider_nc::art3-three_major-4",
+    "base::art3-disease-2",
+    "base::art3-disease-3",
+    "base::art3-disease-6",
+    "rider_nc::art3-disease-2",
+    "rider_nc::art3-disease-5",
+    "rider_nc::art3-disease-8",
+    "base::art3-disease-4to5",
+    "rider_nc::art3-disease-3to4",
+    "rider_nc::art5",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art4-disease-h1-4",
+    "rider_nc::art4-disease-h1-5",
+    "rider_nc::art4-disease-h3-5",
+    "rider_nc::art4-three_major-h4-5",
+    "rider_nc::art4-three_major-h3-1",
+    "rider_nc::art4-three_major-h3-4",
+    "rider_nc::art4-three_major-h3-5",
+    "rider_nc::art4-three_major-h3-6",
+    "rider_nc::art4-three_major-h3-7",
+    "rider_nc::art4-three_major-h4-7",
+    "base::art4-disease-1-4",
+    "rider_nc::art4-common-h0-3-sub1",
+    "rider_nc::art4-common-h0-3-sub2",
+    "rider_nc::art4-common-h0-4-sub1",
+    "rider_nc::art4-common-h0-4-sub2",
+    "base::art4bis"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art1",
+        "rider_non_severe::art2-mri",
+        "rider_severe::art2-mri",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-mri-1",
+        "rider_severe::art3-3major-1",
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4",
+        "rider_nc::art4-common-h0-3-sub1",
+        "rider_nc::art4-common-h0-3-sub2"
+      ],
+      "status": "Filled",
+      "recordedContent": "목디스크 증상으로 비급여 MRI 촬영 진행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "rider_non_severe::art3-mri-3to5",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "base::art3-disease-3",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art4-disease-h1-4",
+        "base::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "입원하여 치료 및 검사 진행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-3major-1",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "rider_non_severe::art4-mri-2-2",
+        "rider_non_severe::art4-mri-4-1",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-3",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art4-common-h0-3-sub1",
+        "base::art3-disease-2",
+        "rider_nc::art3-disease-8",
+        "base::art3-disease-4to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 항목으로 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-2",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-mri-8",
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-3",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art3-disease-9",
+        "base::art3-disease-2",
+        "base::art3-disease-6",
+        "rider_nc::art3-disease-5",
+        "rider_nc::art3-disease-8",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-3to4"
+      ],
+      "status": "Filled",
+      "recordedContent": "목 부위의 이상 증세로 내원하여 의사로부터 목디스크 의심 소견을 듣고 MRI 촬영 및 입원 치료를 진행함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-mri-8",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "검사(MRI) 위주의 진료로 수술/처치 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "목디스크는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-6",
+        "rider_nc::art3-disease-5",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-3to4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 치료로 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-mri-1-4",
+        "rider_non_severe::art4-mri-2-1",
+        "rider_non_severe::art4-mri-2-2",
+        "rider_non_severe::art4-mri-2-3",
+        "rider_nc::art4-common-h0-3-sub3"
+      ],
+      "status": "Unknown",
+      "recordedContent": "이용자가 직접 가입한 보험이 아니어서 비급여 실손의료비 특별약관 등 세부 담보 가입 여부를 확인하지 못함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-mri-4-1",
+        "rider_nc::art4-common-h0-4-sub1",
+        "rider_nc::art4-common-h0-4-sub2"
+      ],
+      "status": "Filled",
+      "recordedContent": "목디스크(근골격계 질환)로 인한 진료이며, 약관상 면책 대상인 정신질환, 선천성 뇌질환, 비만, 요실금, 직장/항문 질환 등에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h1-4",
+        "base::art4-disease-1-4",
+        "rider_nc::art4-disease-h1-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 진료 및 일반 질환으로 산재/자보/해외병원 해당 사항 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "rider_nc::art4-disease-h1-4",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_checkup_abnormal_followup",
+      "sourceClauseId": "rider_nc::art4-common-h0-3-sub1",
+      "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "summary": "본인 희망에 의한 건강검진 기본 비용은 보상 제외되지만, 검진 결과 의사 이상 소견에 따라 건강검진센터 등에서 추가로 발생한 검사·처치(예: 용종 절제, 조직검사 등) 비용은 보상 대상으로 명시되어 있어 비용 항목 구분이 핵심입니다.",
+      "documentCheckPoints": [
+        "건강검진 결과통보서 또는 진료기록부(의사 이상 소견 기재 내역)",
+        "진료비 세부산정내역서(기본 검진비와 추가 처치·조직검사 비용의 분리 산정 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "목디스크로 mri 촬영했어",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:06:55.5349345+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "목디스크로 MRI 촬영을 하셨군요. 갑작스러운 검사에 놀라셨을 텐데, 보험 청구가 가능할지 함께 확인해 보겠습니다.\n\n정확한 보장 기준을 안내해 드리기 위해, 가입하신 보험 상품명을 알려주실 수 있을까요? 혹시 'KB개인실손의료비보험'에 가입하셨는지, 그리고 대략 언제쯤 가입하셨는지(예: 20년 5월경) 말씀해 주시면 빠르게 확인해 드리겠습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:06:55.5349345+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "kb개인실손의료비보험,21년 2월 가입했었나? 그럴거야",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:07:59.9529797+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "말씀하신 21년 2월 가입 계약은 현재 해당 보험사에서 공시된 'KB개인실손의료비보험' 계약서(약관) 범위(2021-07-01 ~ 현재) 밖의 기간에 해당하여, 약관 원문과 직접 대조해 정확한 보장 기준을 안내해 드리기 어렵습니다.\n\n혹시 가입일(또는 기존 실손에서의 전환·재가입일)을 잘못 기억하셨거나 정정하실 날짜가 있다면 바로 이어서 말씀해 주시면 즉시 다시 확인해 드리겠습니다.\n\n해당 시기에 가입하신 계약이 맞다면, 가입 당시 교부받으신 약관이나 보험사 고객센터·모바일 앱을 통해 해당 시기 약관 기준을 확인해 보시길 권합니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:07:59.9529797+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "아 222년 2월이구나",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:08:27.9764886+09:00"
+    },
+    {
+      "turn": 3,
+      "role": "assistant",
+      "content": "가입 시기를 22년 2월로 정정해 주셨군요! 확인 감사합니다. 혹시 이번에 병원에 입원해서 촬영하신 건지, 아니면 당일 외래로 방문해서 촬영하신 건지 알려주실 수 있을까요? 그리고 MRI 비용이 급여였는지 비급여였는지도 함께 말씀해 주시면 더 정확하게 확인해 드릴 수 있습니다.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:08:27.9764886+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "user",
+      "content": "입원했어 비급여였던거 같은데",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:08:44.6003343+09:00"
+    },
+    {
+      "turn": 4,
+      "role": "assistant",
+      "content": "입원해서 비급여로 MRI 촬영을 받으셨군요. 확인 감사합니다.\n\n정확한 보장 금액과 한도를 확인해 드리기 위해 한 가지만 더 여쭤보겠습니다. 혹시 이번 MRI 촬영이 단순 건강검진 중에 이상이 발견되어 추가로 받으신 건가요, 아니면 처음부터 통증 등의 증상이 있어 치료 목적으로 촬영하신 건가요?",
+      "citedClauseIds": [
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art2"
+      ],
+      "timestamp": "2026-12-11T08:08:44.6003343+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "user",
+      "content": "이상해서 가봤더니 목디스크 같다고 찍어본대",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:09:17.9146326+09:00"
+    },
+    {
+      "turn": 5,
+      "role": "assistant",
+      "content": "증상이 있어 내원하셨고, 의사 선생님의 권유로 MRI 촬영을 하신 상황이군요. 치료 목적으로 검사를 받으신 것이라 보장 가능성이 열려 있습니다.\n\n마지막으로 가입하신 보험의 세부 구성만 확인하면 될 것 같습니다. 혹시 보험증권이나 앱을 통해 '비급여 실손의료비 특별약관'에 가입되어 있는지 확인이 가능하실까요? 잘 모르시겠다면 '모른다'고 말씀해 주셔도 괜찮습니다.",
+      "citedClauseIds": [
+        "rider_nc::art4-three_major-h3-1",
+        "rider_nc::art4-three_major-h3-4",
+        "rider_nc::art4-three_major-h3-5",
+        "rider_nc::art4-three_major-h3-6",
+        "rider_nc::art4-three_major-h3-7"
+      ],
+      "timestamp": "2026-12-11T08:09:17.9146326+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "user",
+      "content": "잘 모르겠어 내가 가입한게 아니라서",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:09:39.6833366+09:00"
+    },
+    {
+      "turn": 6,
+      "role": "assistant",
+      "content": "말씀하신 2022년 2월 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-03-31 판매 약관)으로 확인해 드리겠습니다.\n\n### [약관 원문 기준 안내]\n\n**목디스크 증상으로 입원하여 촬영하신 비급여 MRI 비용은 '비급여 실손의료비 특별약관'에 가입되어 있으시다면 약관상 보상 대상에 포함됩니다.**\n\n약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항]에 따르면, 질병의 치료 목적으로 의료기관에 입원하여 자기공명영상진단(MRI)을 받은 경우 본인이 실제로 부담한 비용에서 공제금액을 뺀 금액을 보상하도록 정하고 있습니다. 특히 이번 건은 단순 건강검진이 아니라 증상이 있어 의사의 소견에 따라 촬영하신 것이므로, 예방진료 면책 규정([비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목])에도 해당하지 않습니다.\n\n**[보상 한도 및 공제 금액 안내]**\n- **보상 한도**: 연간 300만 원 이내에서 보상합니다.\n- **공제 금액**: 1회당 3만 원과 보장대상 의료비의 30% 중 더 큰 금액을 뺀 나머지 금액을 보상합니다.\n\n다만, 기본형 실손의료보험만 가입되어 있고 '비급여 실손의료비 특별약관'에 가입하지 않으신 경우에는 약관 [제4조의2(특별약관에서 보상하는 사항)]에 따라 비급여 의료비가 보상 대상에서 제외됩니다.\n\n### [추가 확인이 필요한 사항]\n\n현재 비급여 특약 가입 여부를 정확히 알 수 없는 상태입니다. **'비급여 실손의료비 특별약관'에 가입하신 경우**에는 위 안내드린 대로 보상이 가능하지만, **가입하지 않으신 경우**에는 비급여 MRI 비용을 보상받으실 수 없습니다.\n\n보험증권이나 KB손해보험 앱, 또는 고객센터를 통해 해당 특별약관에 가입되어 있는지 꼭 확인해 보시길 권장합니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사 시에는 '실질적인 입원 치료가 필요했는지'가 쟁점이 될 수 있습니다. 단순히 검사만을 위해 짧게 머무신 것이 아니라, 의사의 관찰과 관리가 필요한 입원 상태였음이 증빙되어야 합니다. 청구 시 아래 서류를 함께 준비하시면 도움이 됩니다.\n- **입퇴원확인서**: 정확한 입실 및 퇴실 시간이 기재되어 있어야 합니다.\n- **진료비 세부산정내역서**: MRI 비용이 비급여로 정확히 구분되어 있는지 확인이 필요합니다.\n- **진료기록부 또는 소견서**: 목디스크 의심 소견과 MRI 촬영이 필요했다는 의사의 임상적 소견이 적혀 있어야 합니다.",
+      "citedClauseIds": [
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "base::art4bis"
+      ],
+      "timestamp": "2026-12-11T08:09:39.6833366+09:00"
+    },
+    {
+      "turn": 7,
+      "role": "user",
+      "content": "입원 여부에 따라 달라져?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-11T08:12:06.8241616+09:00"
+    },
+    {
+      "turn": 7,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2022년 2월 가입 기준(4세대 KB개인실손의료비보험, 2021-07-01 ~ 2025-03-31 판매 약관)으로 확인해 드리겠습니다.\n\n**결론부터 말씀드리면, 이번 MRI 촬영은 '입원' 여부와 상관없이 '비급여 실손의료비 특별약관'에 가입되어 있으시다면 보상 대상에 포함됩니다.**\n\n약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항]에 따르면, 자기공명영상진단(MRI)은 입원 또는 통원 구분 없이 치료 목적으로 검사를 받은 경우 보상하도록 정하고 있습니다. 따라서 입원해서 찍으셨든, 당일 외래로 찍으셨든 보상 여부 자체는 달라지지 않습니다.\n\n또한, 단순 건강검진이 아니라 목디스크 증상으로 인해 의사의 소견에 따라 촬영하신 것이므로, 예방진료 면책 규정([비급여 실손의료비 특별약관 제4조 (4)비급여공통 제3호 가목])에도 해당하지 않아 보상이 가능합니다.\n\n**[보상 한도 및 공제 금액 안내]**\n- **보상 한도**: 연간 300만 원 이내에서 보상합니다.\n- **공제 금액**: 1회당 3만 원과 보장대상 의료비의 30% 중 더 큰 금액을 뺀 나머지 금액을 보상합니다.\n\n다만, 기본형 실손의료보험만 가입되어 있고 '비급여 실손의료비 특별약관'에 가입하지 않으신 경우에는 약관 [제4조의2]에 따라 비급여 의료비 전체가 보상 대상에서 제외됩니다.\n\n### [추가 확인이 필요한 사항]\n\n현재 비급여 특약 가입 여부를 정확히 알 수 없는 상태입니다. **'비급여 실손의료비 특별약관'에 가입하신 경우**에는 위 안내드린 대로 보상이 가능하지만, **가입하지 않으신 경우**에는 비급여 MRI 비용을 보상받으실 수 없습니다.\n\n보험증권이나 KB손해보험 앱, 또는 고객센터를 통해 해당 특별약관에 가입되어 있는지 꼭 확인해 보시길 권장합니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n이번 건은 MRI 보상 여부보다 '입원비' 전체의 보상 여부가 쟁점이 될 수 있습니다. 단순히 검사만을 위해 짧게 머무신 것이 아니라, 의사의 관찰과 관리가 필요한 실질적인 입원 상태였음이 증빙되어야 합니다. 청구 시 아래 서류를 함께 준비하시면 도움이 됩니다.\n- **입퇴원확인서**: 정확한 입실 및 퇴실 시간이 기재되어 있어야 합니다.\n- **진료비 세부산정내역서**: MRI 비용이 비급여로 정확히 구분되어 있는지 확인이 필요합니다.\n- **진료기록부 또는 소견서**: 목디스크 의심 소견과 MRI 촬영이 필요했다는 의사의 임상적 소견이 적혀 있어야 합니다.",
+      "citedClauseIds": [
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art2",
+        "rider_nc::art4-common-h0-3-sub1",
+        "base::art4bis"
+      ],
+      "timestamp": "2026-12-11T08:12:06.8241616+09:00"
+    }
+  ]
+}
