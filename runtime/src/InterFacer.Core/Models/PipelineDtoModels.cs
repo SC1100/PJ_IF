@@ -156,6 +156,9 @@ public sealed class Stage2ReasonerResponseDto
     [JsonPropertyName("citedClauseIds")]
     public List<string> CitedClauseIds { get; set; } = new();
 
+    [JsonPropertyName("requestedClauseIds")]
+    public List<string> RequestedClauseIds { get; set; } = new();
+
     [JsonPropertyName("responseMessage")]
     public string ResponseMessage { get; set; } = string.Empty;
 }

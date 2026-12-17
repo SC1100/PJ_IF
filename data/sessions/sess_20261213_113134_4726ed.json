@@ -1,0 +1,332 @@
+{
+  "sessionId": "sess_20261213_113134_4726ed",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:31:34.530544+09:00",
+  "updatedAt": "2026-12-13T11:32:18.6735073+09:00",
+  "userGoal": "계단에서 발목을 삐어 받은 급여 진료 및 비급여 체외충격파 치료 비용의 실비 청구 가능 여부 확인",
+  "situationSummary": "2026년 6월 가입자로, 발목 상해로 정형외과 외래 방문하여 급여 진료 및 물리치료(2만원)와 비급여 체외충격파 치료(12만원)를 함께 받음",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 6월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "계단에서 발목을 삐어서",
+    "causeAxis": "상해",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "급여 물리치료 및 진료비 2만원 (급여)",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "상해",
+      "통원",
+      "급여",
+      "재활물리치료"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "재활물리치료",
+    "급여",
+    "상해",
+    "비중증",
+    "비급여",
+    "도수충격파증식"
+  ],
+  "confirmedMatchedTerms": [
+    "물리치료",
+    "외래",
+    "체외충격파"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-musculo",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "base::att1-outpatient",
+    "base::att1-injury-and-providers",
+    "rider_non_severe::art2-2",
+    "rider_severe::art1",
+    "rider_non_severe::art3-injury-1",
+    "base::art3-injury-1",
+    "base::art3-injury-7to8",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_non_severe::art3-injury-6",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "base::art3-injury-3",
+    "base::art3-injury-4to6",
+    "rider_non_severe::art3-injury-2",
+    "rider_non_severe::art3-injury-7",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-3to5",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-injury-10",
+    "base::art3-injury-2",
+    "rider_non_severe::art5",
+    "base::art5",
+    "rider_non_severe::art4-injury-3-17",
+    "rider_non_severe::art4-injury-3-16",
+    "base::art4-injury-3-5",
+    "rider_non_severe::art4-injury-1-5",
+    "rider_non_severe::art4-injury-2-1",
+    "rider_non_severe::art4-injury-2-2",
+    "rider_non_severe::art4-injury-2-3",
+    "rider_non_severe::art4-injury-3-1",
+    "rider_non_severe::art4-injury-3-5",
+    "base::art4-injury-1-5",
+    "base::art4-injury-2-1",
+    "base::art4-injury-2-2",
+    "base::art4-injury-2-3",
+    "base::art4-injury-3-1",
+    "base::art4-injury-3-2",
+    "base::art4-injury-3-4",
+    "rider_non_severe::art4-common-1-sa",
+    "rider_non_severe::art4-common-2-da",
+    "rider_non_severe::art4-common-2-ja",
+    "rider_non_severe::art4-common-3-da",
+    "rider_non_severe::art4-common-3-ga",
+    "rider_non_severe::art4-common-3-na"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "발목 염좌로 인한 단순 상해 진료로 산정특례 중증질환에 해당하지 않음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-6to7",
+        "rider_severe::art3-injury-8",
+        "base::art3-injury-2",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "base::art3-summary",
+        "rider_non_severe::art3-injury-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "계단에서 발목을 삐어(상해) 정형외과 내원하여 진료 및 물리치료 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "rider_severe::art3-3major-7",
+        "rider_severe::art3-3major-8",
+        "base::art4-injury-3-5",
+        "base::art4-injury-3-1",
+        "base::art4-injury-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 항목(진료비 및 물리치료비 2만원)과 비급여 항목(체외충격파 치료비 12만원)이 함께 발생함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-4to6",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-6to7"
+      ],
+      "status": "Filled",
+      "recordedContent": "정형외과 의원 외래 통원 방문 확인",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-1",
+        "rider_severe::art3-injury-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "외래 통원 진료로 입원 사실 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-injury-1-7",
+        "rider_non_severe::art4-injury-1-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 동네 정형외과 의원 이용, 본인 결제(2만원) 언급됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-musculo",
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-severe-disease",
+        "rider_non_severe::art4-injury-3-17",
+        "rider_non_severe::art4-injury-3-16"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 체외충격파 치료 1회(12만원)를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-injury-3-17"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-1-sa",
+        "rider_non_severe::art4-common-2-ja"
+      ],
+      "status": "Filled",
+      "recordedContent": "계단에서 발목을 삐어 발생한 상해로, 위험활동이나 특수 면책 사유에 해당하지 않는 일상적 사고임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_dental_oriental_doctor_scope",
+      "sourceClauseId": "rider_non_severe::art4-injury-3-1",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "summary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
+      ]
+    },
+    {
+      "issueId": "issue_checkup_abnormal_followup",
+      "sourceClauseId": "rider_non_severe::art4-common-3-ga",
+      "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "summary": "본인 희망에 의한 건강검진 기본 비용은 보상 제외되지만, 검진 결과 의사 이상 소견에 따라 건강검진센터 등에서 추가로 발생한 검사·처치(예: 용종 절제, 조직검사 등) 비용은 보상 대상으로 명시되어 있어 비용 항목 구분이 핵심입니다.",
+      "documentCheckPoints": [
+        "건강검진 결과통보서 또는 진료기록부(의사 이상 소견 기재 내역)",
+        "진료비 세부산정내역서(기본 검진비와 추가 처치·조직검사 비용의 분리 산정 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2026년 6월 가입이고 특약1, 특약2 다 들었어요. 어제 계단에서 발목을 삐어서 동네 정형외과 의원 외래에서 급여 물리치료랑 진료비 2만원만 냈는데 실비 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:31:49.4594441+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 6월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, **이번 발목 상해로 인한 급여 진료비는 약관상 보상 대상에 포함됩니다.**\n\n**1. 보상 대상 여부**\n계단에서 발목을 삐어 발생한 상해로 의료기관에서 급여 치료를 받으셨으므로, 약관 [제3조 보장종목 요약표]의 '상해급여' 보장 기준에 따라 보상받으실 수 있습니다.\n\n**2. 보상 금액 및 공제 기준**\n통원 치료의 경우, 전체 급여 본인부담금에서 약관 [제3조 제1항 <표1>]에 정해진 '통원항목별 공제금액'을 뺀 나머지 금액을 보상합니다.\n\n*   **방문하신 곳:** 동네 정형외과 의원\n*   **공제 금액:** 다음 세 가지 중 가장 큰 금액을 뺍니다.\n    *   정액 공제: 1만원\n    *   정률 공제: 보장대상 의료비의 20%\n    *   건강보험 본인부담률을 곱한 금액\n\n**3. 보상 한도**\n약관 [제5조 제5항]에 따라 통원 1회당 최대 20만원 한도 내에서 보상됩니다.\n\n따라서 총 진료비 2만원에서 위 공제 금액(최소 1만원 이상)을 제외한 나머지 금액이 최종적으로 지급될 예정입니다.",
+      "citedClauseIds": [
+        "base::art3-injury-1",
+        "base::art5"
+      ],
+      "timestamp": "2026-12-13T11:31:49.4594441+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "아 맞다, 영수증 뒷장을 보니까 같은 날에 비급여 체외충격파 치료도 12만원 주고 한 번 받았네요! 이 체외충격파 12만원도 같이 청구할 수 있는지 다시 확인해 주세요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:32:18.6734601+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 6월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, **급여 진료비는 보상 대상에 포함되지만, 비급여 체외충격파 치료비는 보상 대상에서 제외됩니다.**\n\n**1. 급여 진료비 및 물리치료 (보상 가능)**\n발목 상해로 인한 급여 진료비는 약관 [제3조 상해급여]에 따라 보상 대상에 포함됩니다.\n*   **보상 금액:** 통원 1회당 본인부담금에서 공제금액을 뺀 금액을 보상합니다.\n*   **공제 기준:** 방문하신 곳이 의원이므로 **'1만원, 보장대상 의료비의 20%, 건강보험 본인부담률을 곱한 금액' 중 가장 큰 금액**을 뺍니다. (약관 [제3조 <표1>])\n*   **보상 한도:** 통원 1회당 최대 20만원 한도 내에서 보상됩니다. (약관 [제5조 제5항])\n\n**2. 비급여 체외충격파 치료비 (보상 제외)**\n함께 받으신 비급여 체외충격파 치료비 12만원은 **약관상 보상 제외 사유로 명시되어 있어 보상받으실 수 없습니다.**\n*   **근거:** 약관 [특별약관2 제4조 제3항 제17호]에서는 '체외충격파 치료행위에 수반된 일체의 의료비(행위료, 치료재료대, 약제 및 주사비)'를 보상하지 않는 사항으로 정하고 있기 때문입니다.\n\n요약하자면, 전체 비용 중 급여 항목인 2만원에 대해서는 위 공제 기준을 적용하여 청구가 가능하시나, 비급여 체외충격파 비용 12만원은 약관 규정에 따라 보상에서 제외됨을 안내드립니다.",
+      "citedClauseIds": [
+        "base::art3-injury-1",
+        "base::art5",
+        "rider_non_severe::art4-injury-3-17"
+      ],
+      "timestamp": "2026-12-13T11:32:18.6734601+09:00"
+    }
+  ]
+}

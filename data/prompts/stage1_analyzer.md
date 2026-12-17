@@ -28,6 +28,7 @@
      - 이용자가 특정 특약의 가입(`"Subscribed"`), 미가입(`"NotSubscribed"`), 모름(`"Unknown"`)을 언급하면 해당 `scopeId`를 정확히 기입하십시오(`"아마 있을 거예요"`처럼 불확실한 추측은 `"Unknown"`으로 기입).
      - **복합 특약 동시 언급 전수 추출**: 이용자가 한 문장에서 특정 특약은 가입하고 다른 특약은 미가입했다고 함께 밝힌 경우(예: *"중증 비급여(특별약관1)만 넣고 비중증 비급여(특별약관2)는 뺐어요"*), 직전 질문 대상이 아니더라도 언급된 **모든 특약(`rider_severe_non_covered=Subscribed`, `rider_non_severe_non_covered=NotSubscribed`)을 빠짐없이 `riderUpdates` 배열에 함께 기록**하십시오.
      - 직전 턴에 질문한 특약 목록(`currentlyAskedRiderScopeIds`)이 있는 상태에서 이용자가 *"특약은 잘 모르겠어요"*, *"비급여 약관 아마 있었을걸요"*처럼 포괄적으로 답했다면, **`currentlyAskedRiderScopeIds`에 포함된 특약들만 빠짐없이 갱신**하고, 묻지도 언급하지도 않은 선택특약·자격 특약(`rider_non_severe_non_covered`, `rider_severe_non_covered`, `rider_couple`, `rider_family`, `rider_nhis_non_subscriber` 등)은 절대 임의로 `"Unknown"` 처리하지 마십시오.
+     - 단, `currentlyAskedRiderScopeIds`가 비어 있더라도 **이용자가 발화에서 직접 *"특약은 잘 기억이 안 나요 / 비급여 특약 들었는지 몰라요"*처럼 특약 가입 여부를 모른다고 명시한 경우**에는 `availableRiders`의 관련 비급여 특약(`rider_non_covered` 또는 `rider_severe_non_covered`/`rider_non_severe_non_covered`)을 `"Unknown"`으로 기록하십시오(자격 특약 `rider_couple`/`rider_family`/`rider_nhis_non_subscriber`는 제외).
      - **`currentlyAskedRiderScopeIds`가 비어 있고 이용자 발화에도 특약·담보·증권 언급이 전혀 없다면, `riderUpdates`는 반드시 빈 배열 `[]`로 두십시오.** (이용자에게 특약 가입 여부를 물어볼 기회를 박탈하는 선제적 `"Unknown"` 기록 절대 금지)
 5. **출력 형식**: 마크다운 설명이나 코드블록 없이 아래 순수 JSON 스키마만 출력하십시오.
 

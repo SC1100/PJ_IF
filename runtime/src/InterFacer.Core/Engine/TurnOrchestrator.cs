@@ -492,6 +492,9 @@ public sealed class TurnOrchestrator : IChatSessionService
         List<SheetFieldUpdateInput> stage1FieldInputs;
         var stage2UtteranceContext = analysisUtterance;
 
+        var previousVersionIdBeforePhase2 = _sheet.ContractContext.ActiveBaseVersionId;
+        string? versionSwitchNotice = null;
+
         if (promotedFromFactCollection)
         {
             // Phase 1 -> Phase 2 동일 턴 승격 시 중복 Stage 1 호출 없이 정제된 기초 팩트 시트 + 긍정 태그로 즉시 원문 조회
@@ -676,6 +679,15 @@ public sealed class TurnOrchestrator : IChatSessionService
             });
 
             stage1FieldInputs = ConvertStage1FieldUpdates(stage1Dto.FieldUpdates);
+            if (!string.IsNullOrWhiteSpace(previousVersionIdBeforePhase2) &&
+                !string.Equals(previousVersionIdBeforePhase2, _sheet.ContractContext.ActiveBaseVersionId, StringComparison.Ordinal))
+            {
+                // 버전 전환 직전 구버전 기준 proviso::* 업데이트는 신버전에 무효이므로 차단
+                stage1FieldInputs.RemoveAll(u => u.FieldId.StartsWith("proviso::", StringComparison.Ordinal));
+                versionSwitchNotice =
+                    $"이번 턴에 적용 약관 버전이 {previousVersionIdBeforePhase2}에서 {_sheet.ContractContext.ActiveBaseVersionId}로 전환되었습니다. " +
+                    "이전 대화의 구버전 기준 결론·예외 단서·보상 한도를 절대 승계하지 말고, 오직 현재 제공된 [SOURCE_CLAUSES] 원문만을 기준으로 처음부터 새로 판단하십시오.";
+            }
             // KCD 확정 태그 + LLM이 문맥 확인 후 채택한 1차 후보 힌트에만 LexicalMatchBoost(+3) 안전 부여
             effectiveLexicalTags = kcdDeterministicTags
                 .Concat(acceptedHints)
@@ -933,6 +945,11 @@ public sealed class TurnOrchestrator : IChatSessionService
             };
         }
 
+        if (versionSwitchNotice is not null)
+        {
+            pass1Directive = pass1Directive with { VersionSwitchNotice = versionSwitchNotice };
+        }
+
         EmitDeterministicEngineDiagnostics(turnNumber, activationResult, composeResult, scanResult, pass1Directive);
 
         // 4) Stage 2: 신규 조립 시트 기입·판단 및 질문/3축 브리핑 생성
@@ -941,7 +958,7 @@ public sealed class TurnOrchestrator : IChatSessionService
             : "2/2 약관 원문 대조 중");
 
         // 범위 잠금(Scope Lock): Pending 항목 + 신규 조립 항목 + 이번 턴에 Stage 1이 방금 갱신한 항목(Conflict 제외)까지
-        // Stage 2가 약관 원문과 대조해 triggersExclusion 및 보강 내용을 마킹할 수 있도록 허용
+        // (버전 전환 턴에는 구버전 면책 마커가 초기화되었으므로 기존 Filled 항목도 신버전 원문 기준 재평가를 위해 개방)
         var stage1NonConflictFieldIds = stage1FieldInputs
             .Where(u => u.Status != SheetFieldStatus.Conflict)
             .Select(u => u.FieldId)
@@ -949,7 +966,8 @@ public sealed class TurnOrchestrator : IChatSessionService
 
         var scopeLockedFieldIds = _sheet.Fields
             .Where(f => f.Status != SheetFieldStatus.Conflict &&
-                        (f.Status == SheetFieldStatus.Pending ||
+                        (versionSwitchNotice is not null ||
+                         f.Status == SheetFieldStatus.Pending ||
                          combinedNewlyAddedFieldIds.Contains(f.FieldId, StringComparer.Ordinal) ||
                          prePassPendingFieldIds.Contains(f.FieldId) ||
                          stage1NonConflictFieldIds.Contains(f.FieldId)))
@@ -980,6 +998,21 @@ public sealed class TurnOrchestrator : IChatSessionService
 
         if (!isFastTrackDirectBriefing)
         {
+            // 탐색 턴에서 Stage 2가 경량 목차를 보고 전문 열람을 요청한 clauseId는 세션에 보존해 Pass 2·최종 브리핑에서 최우선 보호
+            if (stage2Dto.RequestedClauseIds is { Count: > 0 })
+            {
+                foreach (var reqId in stage2Dto.RequestedClauseIds)
+                {
+                    var trimmedReq = reqId?.Trim();
+                    if (!string.IsNullOrWhiteSpace(trimmedReq) &&
+                        version.ClausesById.ContainsKey(trimmedReq) &&
+                        !_sheet.RequestedClauseIds.Contains(trimmedReq, StringComparer.Ordinal))
+                    {
+                        _sheet.RequestedClauseIds.Add(trimmedReq);
+                    }
+                }
+            }
+
             // Stage 2의 신규 시트 항목 기입 + ExcludesEntireGoal을 C# 엔진(Pass 2)에 반영 및 검증
             var stage2FieldInputs = ConvertStage2FieldUpdates(stage2Dto.NewFieldUpdates, scopeLockedFieldIds, _sheet);
             if (stage2FieldInputs.Count > 0)
@@ -1030,6 +1063,11 @@ public sealed class TurnOrchestrator : IChatSessionService
                     ? new SheetEvaluationInput { ExcludesEntireGoal = stage2Dto.ExcludesEntireGoal }
                     : null);
 
+            if (versionSwitchNotice is not null)
+            {
+                pass2Directive = pass2Directive with { VersionSwitchNotice = versionSwitchNotice };
+            }
+
             finalDirective = pass2Directive;
 
             // 5) 디테일 ②: mode_questionize 호출 후 ReadyForBriefing / 잔여 Pending 0 / 결격 확정 시
@@ -1074,7 +1112,12 @@ public sealed class TurnOrchestrator : IChatSessionService
 
                     finalStage2Dto = briefingDto;
                     finalStage2Raw = briefingRaw;
-                    finalDirective = pass2Directive;
+                    if (versionSwitchNotice is not null)
+            {
+                pass2Directive = pass2Directive with { VersionSwitchNotice = versionSwitchNotice };
+            }
+
+            finalDirective = pass2Directive;
                 }
                 else if (llmRequestedBriefing || string.IsNullOrWhiteSpace(stage2Dto.ResponseMessage))
                 {
@@ -1105,7 +1148,12 @@ public sealed class TurnOrchestrator : IChatSessionService
 
                     finalStage2Dto = questionDto;
                     finalStage2Raw = questionRaw;
-                    finalDirective = pass2Directive;
+                    if (versionSwitchNotice is not null)
+            {
+                pass2Directive = pass2Directive with { VersionSwitchNotice = versionSwitchNotice };
+            }
+
+            finalDirective = pass2Directive;
                 }
             }
             else if (activeDirective.ActionMode == TurnActionMode.FinalBriefing &&
@@ -1141,7 +1189,12 @@ public sealed class TurnOrchestrator : IChatSessionService
 
                 finalStage2Dto = questionDto;
                 finalStage2Raw = questionRaw;
-                finalDirective = pass2Directive;
+                if (versionSwitchNotice is not null)
+            {
+                pass2Directive = pass2Directive with { VersionSwitchNotice = versionSwitchNotice };
+            }
+
+            finalDirective = pass2Directive;
             }
         }
 
@@ -1804,11 +1857,23 @@ public sealed class TurnOrchestrator : IChatSessionService
             var dateEval = EvaluateSubscriptionDate(contract, rawDate);
             if (dateEval.MatchedVersion is not null)
             {
-                _sheet.ContractContext.ActiveBaseVersionId = dateEval.MatchedVersion.VersionId;
+                var previousVersionId = _sheet.ContractContext.ActiveBaseVersionId;
+                var newVersionId = dateEval.MatchedVersion.VersionId;
+                var versionChanged = !string.IsNullOrWhiteSpace(previousVersionId) &&
+                                     !string.Equals(previousVersionId, newVersionId, StringComparison.Ordinal);
+
+                _sheet.ContractContext.ActiveBaseVersionId = newVersionId;
                 _sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
                 _sheet.ContractContext.UnregisteredSubscriptionDateText = null;
-                ContractCatalogMatcher.SyncRiderStatesForVersion(_sheet, contract, dateEval.MatchedVersion.VersionId);
-                changes.Add($"SubscriptionDate={rawDate} -> Version={dateEval.MatchedVersion.VersionId}");
+                ContractCatalogMatcher.SyncRiderStatesForVersion(_sheet, contract, newVersionId);
+
+                if (versionChanged)
+                {
+                    var removedProvisoCount = ResetVersionBoundSheetState(_sheet);
+                    changes.Add($"VersionSwitched({previousVersionId}->{newVersionId}, ResetProviso={removedProvisoCount})");
+                }
+
+                changes.Add($"SubscriptionDate={rawDate} -> Version={newVersionId}");
             }
             else if (dateEval.IsOutOfCatalogRange)
             {
@@ -1976,6 +2041,28 @@ public sealed class TurnOrchestrator : IChatSessionService
             .Max();
 
         return $"{minFrom:yyyy-MM-dd} ~ {maxTo:yyyy-MM-dd}";
+    }
+
+    public static int ResetVersionBoundSheetState(ConsultationSheet sheet)
+    {
+        ArgumentNullException.ThrowIfNull(sheet);
+
+        var removedProvisoCount = sheet.Fields.RemoveAll(
+            f => f.FieldId.StartsWith("proviso::", StringComparison.Ordinal));
+
+        foreach (var field in sheet.Fields)
+        {
+            field.TriggersExclusion = false;
+            field.TriggeredExclusionClauseIds.Clear();
+        }
+
+        sheet.ShortCircuitExcluded = false;
+        sheet.ShortCircuitBlockedByProviso = false;
+        sheet.ExcludesEntireGoal = false;
+        sheet.DetectedIssues.Clear();
+        sheet.ActivatedClauseIds.Clear();
+        sheet.RequestedClauseIds.Clear();
+        return removedProvisoCount;
     }
 
     public static PolicyVersionEntry? MatchVersionByDate(ContractPolicyPackage contract, string rawDateText)

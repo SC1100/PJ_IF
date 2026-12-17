@@ -1,7 +1,7 @@
 {
   "versionId": "2021-07",
-  "totalDistinctLaws": 18,
-  "totalCitationEntries": 43,
+  "totalDistinctLaws": 17,
+  "totalCitationEntries": 42,
   "lawSummary": [
     {
       "lawTitle": "건강보험 행위 급여·비급여 목록 및 급여 상대가치점수",
@@ -31,12 +31,6 @@
       "citingClauseCount": 29
     },
     {
-      "lawTitle": "국민건강보험「국민건강보험법",
-      "lawCategory": "법률",
-      "allCitedProvisions": [],
-      "citingClauseCount": 1
-    },
-    {
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
       "allCitedProvisions": [
@@ -53,7 +47,7 @@
         "제54조",
         "제5조"
       ],
-      "citingClauseCount": 18
+      "citingClauseCount": 21
     },
     {
       "lawTitle": "국민건강보험법 시행령",
@@ -109,7 +103,7 @@
         "제4조",
         "제7조"
       ],
-      "citingClauseCount": 12
+      "citingClauseCount": 13
     },
     {
       "lawTitle": "의료급여법 시행령",
@@ -129,7 +123,7 @@
         "제3조의4",
         "제3조제2항"
       ],
-      "citingClauseCount": 17
+      "citingClauseCount": 18
     },
     {
       "lawTitle": "의약품등 분류번호에 관한 규정",
@@ -175,7 +169,7 @@
         "「관공서의 공휴일에 관한 규정」"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-contract-terms"
       ]
     },
     {
@@ -290,18 +284,6 @@
       ]
     },
     {
-      "statuteRefId": "statute::국민건강보험_국민건강보험법::general",
-      "lawTitle": "국민건강보험「국민건강보험법",
-      "lawCategory": "법률",
-      "provisions": [],
-      "rawCitations": [
-        "「국민건강보험「국민건강보험법」"
-      ],
-      "citedByClauseIds": [
-        "base::appendix1-definitions"
-      ]
-    },
-    {
       "statuteRefId": "statute::nhis_act::general",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
@@ -316,6 +298,7 @@
         "base::art4-injury-3-1",
         "base::art4-disease-2-1",
         "base::art4-disease-3-1",
+        "base::att1-copay-cap",
         "rider_nc::art1"
       ]
     },
@@ -330,7 +313,7 @@
         "「국민건강보험법」 제41조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-nhis-benefits"
       ]
     },
     {
@@ -345,7 +328,7 @@
       ],
       "citedByClauseIds": [
         "rider_nc::art4-injury-h3-7",
-        "rider_nc::art4-disease-h3-7",
+        "rider_nc::art4-disease-h3-8",
         "rider_nc::art4-three_major-h4-8"
       ]
     },
@@ -411,7 +394,8 @@
       "citedByClauseIds": [
         "base::art3-injury-1",
         "base::art3-disease-1",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
+        "base::att1-outpatient",
         "rider_nc::art3-injury-1",
         "rider_nc::art3-disease-1"
       ]
@@ -429,7 +413,7 @@
       ],
       "citedByClauseIds": [
         "base::art3-disease-1",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
         "rider_nc::art3-injury-1",
         "rider_nc::art3-disease-1"
       ]
@@ -448,7 +432,7 @@
       ],
       "citedByClauseIds": [
         "base::art3-injury-1",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
         "rider_nc::art3-disease-1"
       ]
     },
@@ -532,7 +516,7 @@
         "「국민건강보험법 시행령」 별표3"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-copay-cap"
       ]
     },
     {
@@ -581,7 +565,7 @@
         "「약사법」 제2조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-injury-and-providers"
       ]
     },
     {
@@ -595,7 +579,7 @@
         "「약사법」 제2조 제3호"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-injury-and-providers"
       ]
     },
     {
@@ -646,7 +630,7 @@
         "base::art3-disease-1",
         "base::art4-injury-3-2",
         "base::art4-disease-3-2",
-        "base::appendix1-definitions",
+        "base::att1-copay-cap",
         "rider_nc::art1"
       ]
     },
@@ -715,7 +699,7 @@
         "「의료급여법」 제7조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-nhis-benefits"
       ]
     },
     {
@@ -729,7 +713,7 @@
         "「의료급여법 시행령」 제13조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-copay-cap"
       ]
     },
     {
@@ -757,7 +741,7 @@
         "「의료법」 제2조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
         "rider_nc::art4-injury-h3-1",
         "rider_nc::art4-disease-h3-1",
         "rider_nc::art4-three_major-h4-1"
@@ -777,7 +761,8 @@
       "citedByClauseIds": [
         "base::art7",
         "base::art12",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
+        "base::att1-admission",
         "rider_nc::art3-three_major-1"
       ]
     },

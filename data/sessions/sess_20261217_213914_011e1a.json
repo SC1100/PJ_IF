@@ -1,0 +1,40 @@
+{
+  "sessionId": "sess_20261217_213914_011e1a",
+  "state": "Opening",
+  "createdAt": "2026-12-17T21:39:14.8508331+09:00",
+  "updatedAt": "2026-12-17T21:39:14.8509+09:00",
+  "userGoal": "",
+  "situationSummary": "",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": null,
+    "versionResolutionState": "Unresolved",
+    "activeBaseVersionId": null,
+    "candidateVersionIds": [],
+    "confirmedSubscriptionDate": null,
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {},
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": null,
+    "causeAxis": null,
+    "visitType": null,
+    "treatmentsAndCost": null,
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [],
+    "subscriptionDateAsked": false,
+    "isComplete": false
+  },
+  "activatedTags": [],
+  "confirmedMatchedTerms": [],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [],
+  "detectedIssues": [],
+  "messages": []
+}

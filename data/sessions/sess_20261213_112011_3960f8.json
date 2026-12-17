@@ -1,0 +1,207 @@
+{
+  "sessionId": "sess_20261213_112011_3960f8",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:20:11.5513508+09:00",
+  "updatedAt": "2026-12-13T11:20:27.6569604+09:00",
+  "userGoal": "급성 맹장염 수술 및 입원 비용에 대한 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2026년 7월 가입자(기본형)가 급성 맹장염으로 입원 수술 후 급여 본인부담금, 비급여 치료재료대, 1인실 병실료 차액이 발생한 상황",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 7월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_severe_non_covered": "NotSubscribed",
+      "rider_non_severe_non_covered": "NotSubscribed",
+      "rider_couple": "NotSubscribed",
+      "rider_family": "NotSubscribed",
+      "rider_family_ext": "NotSubscribed",
+      "rider_nhis_non_subscriber": "NotSubscribed"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "급성 맹장염(충수염)",
+    "causeAxis": "질병",
+    "visitType": "입원",
+    "treatmentsAndCost": "수술 및 입원 (급여 본인부담금 60만원, 비급여 복강경 치료재료대 80만원, 비급여 1인실 병실료 차액 30만원)",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "입원",
+      "외과처치",
+      "급여",
+      "비급여",
+      "상급병실"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "입원",
+    "외과처치",
+    "급여",
+    "비급여",
+    "질병",
+    "상급병실",
+    "치료재료보조기",
+    "비중증"
+  ],
+  "confirmedMatchedTerms": [
+    "수술",
+    "1인실"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "base::att1-admission",
+    "base::att1-outpatient",
+    "base::art3-disease-1",
+    "base::art3-disease-3to5",
+    "base::art3-disease-9",
+    "base::art3-disease-10",
+    "base::art3-disease-2",
+    "base::art3-disease-6to8",
+    "base::art5",
+    "base::art33",
+    "base::art4-disease-3-1",
+    "base::art4-disease-3-2",
+    "base::art4-disease-3-6",
+    "base::art4-disease-3-7",
+    "base::art4bis",
+    "base::art4-disease-1-4"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "base::art3-disease-3to5",
+        "base::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "급성 맹장염으로 입원하였으며, 1인실 병실료 차액 30만원이 발생함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "base::art3-summary"
+      ],
+      "status": "Filled",
+      "recordedContent": "급성 맹장염(충수염) 진단으로 내원하여 수술 및 입원 치료를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 본인부담금 60만원, 비급여 치료재료대 80만원, 비급여 병실료 차액 30만원 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "입원 수술 건으로 외래 통원 및 약국 처방 내역 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "복강경 수술을 시행하였으며, 비급여 복강경 치료재료대 80만원이 발생함. 질병 치료 목적의 수술임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 병원 이용 및 본인 결제 상황으로 파악됨 (해외/산재/자보 언급 없음)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2026년 7월 가입인데 특약은 하나도 안 들고 기본형만 들었어요. 급성 맹장염(충수염)으로 수술 입원해서 급여 본인부담금 60만원, 비급여 복강경 치료재료대 80만원, 1인실 병실료 차액 30만원이 나왔는데 실비 청구 어떻게 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:20:27.6562545+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 7월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 청구하신 비용 중 **급여 항목은 보상 대상에 포함되지만, 비급여 항목은 보상 대상에서 제외됩니다.**\n\n**1. 급여 본인부담금 (60만원) → 보상 대상 포함**\n급성 맹장염으로 인한 입원 치료비는 약관 [제3조(보장종목별 보상내용)]상 질병급여 보상 대상에 해당합니다. \n- **보상 기준**: 입원 시 국민건강보험법상 본인부담금의 80%를 보상합니다.\n- **한도**: 연간 보험가입금액(최대 5천만원) 한도 내에서 보상됩니다.\n\n**2. 비급여 치료재료대 및 1인실 병실료 차액 (총 110만원) → 보상 대상 제외**\n이용자님께서는 비급여 관련 특별약관에 가입하지 않고 '기본형'만 유지하고 계시므로, 해당 비용은 보상받으실 수 없습니다.\n- **근거**: 약관 [제4조의2(특별약관에서 보상하는 사항)]에 따라, 비급여의료비는 기본형 실손의료보험에서 보상하지 않는 사항으로 명시되어 있습니다. 따라서 복강경 치료재료대와 상급병실료 차액과 같은 비급여 항목은 보상 범위에서 제외됩니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사 시에는 '실질적인 입원 치료의 필요성'을 확인합니다. 약관 [붙임1. 용어의 정의]에 따라 입원은 의사가 치료가 필요하다고 인정하여 6시간 이상 체류하며 관찰과 관리를 받은 경우여야 합니다.\n\n- **점검 서류**: 입퇴원확인서(정확한 입실·퇴실 시간 확인)와 진료비 세부산정내역서를 함께 준비하시어, 급여 항목과 비급여 항목이 명확히 구분되어 있는지 확인하시길 권장합니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "base::art4bis",
+        "base::att1-admission"
+      ],
+      "timestamp": "2026-12-13T11:20:27.6562545+09:00"
+    }
+  ]
+}

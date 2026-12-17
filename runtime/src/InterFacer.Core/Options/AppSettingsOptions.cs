@@ -146,6 +146,10 @@ public sealed class EngineSettings
     public string FactCollectionPromptPath { get; set; } = "data/prompts/stage1_fact_collection.md";
     public int MaxActiveClauses { get; set; } = 24;
     public int MaxActiveClausesCharBudget { get; set; } = 0;
+    public bool EnableBucketedSlotSelection { get; set; } = true;
+    public SlotBucketBudgetsSettings SlotBucketBudgets { get; set; } = new();
+    public bool EnableExplorationOutlineMode { get; set; } = true;
+    public int ExplorationOutlinePreviewChars { get; set; } = 100;
     public int MaxActivatedClausesHardCap { get; set; } = 48;
     public int MaxJsonRetryCount { get; set; } = 2;
     public int RecentHistoryWindowTurns { get; set; } = 6;
@@ -156,6 +160,13 @@ public sealed class EngineSettings
     public string DisclaimerPath { get; set; } = "data/prompts/disclaimer.txt";
     public string OutOfCatalogRangePath { get; set; } = "data/prompts/out_of_catalog_range.txt";
     public int MaxVersionQuestionTurns { get; set; } = 1;
+}
+
+public sealed class SlotBucketBudgetsSettings
+{
+    public int CoverageAndLimitMinChars { get; set; } = 6500;
+    public int ExclusionMinChars { get; set; } = 5500;
+    public int ProcedureAndSpecialMinChars { get; set; } = 2000;
 }
 
 public sealed class StorageSettings

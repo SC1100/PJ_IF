@@ -1,7 +1,7 @@
 {
   "contractGroupId": "kb_insurer::kb_personal_silson",
   "domainId": "insurance",
-  "compiledAt": "2026-12-08T16:02:30+09:00",
+  "compiledAt": "2026-12-13T23:18:00+09:00",
   "compiledFromVersionIds": [
     "2026-01",
     "2021-07",
@@ -324,8 +324,8 @@
         "소멸시효",
         "청약철회",
         "알릴의무",
-        "고지의무",
-        "정산금액"
+        "알릴 의무",
+        "고지의무"
       ],
       "matcherTerms": [
         "다수보험",

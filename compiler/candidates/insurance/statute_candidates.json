@@ -1,6 +1,6 @@
 {
   "domainId": "insurance",
-  "generatedAt": "2026-12-08T16:02:30+09:00",
+  "generatedAt": "2026-12-13T23:18:00+09:00",
   "sourceContractGroupId": "kb_insurer::kb_personal_silson",
   "sourceVersionId": "2026-01",
   "candidates": [
@@ -26,7 +26,7 @@
         "「관공서의 공휴일에 관한 규정」"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-contract-terms"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -70,19 +70,6 @@
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
     {
-      "statuteRefId": "statute::국민건강보험_국민건강보험법::general",
-      "lawTitle": "국민건강보험「국민건강보험법",
-      "lawCategory": "법률",
-      "provisions": [],
-      "rawCitations": [
-        "「국민건강보험「국민건강보험법」"
-      ],
-      "citedByClauseIds": [
-        "base::appendix1-definitions"
-      ],
-      "reviewStatus": "PendingStatuteDictionaryEntry"
-    },
-    {
       "statuteRefId": "statute::nhis_act::general",
       "lawTitle": "국민건강보험법",
       "lawCategory": "법률",
@@ -97,6 +84,7 @@
         "base::art4-injury-3-1",
         "base::art4-disease-2-1",
         "base::art4-disease-3-1",
+        "base::att1-copay-cap",
         "rider_nc::art1"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
@@ -112,7 +100,7 @@
         "「국민건강보험법」 제41조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-nhis-benefits"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -181,7 +169,8 @@
       "citedByClauseIds": [
         "base::art3-injury-1",
         "base::art3-disease-1",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
+        "base::att1-outpatient",
         "rider_nc::art3-injury-1",
         "rider_nc::art3-disease-1"
       ],
@@ -200,7 +189,7 @@
       ],
       "citedByClauseIds": [
         "base::art3-disease-1",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
         "rider_nc::art3-injury-1",
         "rider_nc::art3-disease-1"
       ],
@@ -220,7 +209,7 @@
       ],
       "citedByClauseIds": [
         "base::art3-injury-1",
-        "base::appendix1-definitions",
+        "base::att1-injury-and-providers",
         "rider_nc::art3-disease-1"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
@@ -309,7 +298,7 @@
         "「국민건강보험법 시행령」 별표3"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-copay-cap"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -361,7 +350,7 @@
         "「약사법」 제2조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-injury-and-providers"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -376,7 +365,7 @@
         "「약사법」 제2조 제3호"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-injury-and-providers"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -411,7 +400,7 @@
         "base::art3-disease-1",
         "base::art4-injury-3-2",
         "base::art4-disease-3-2",
-        "base::appendix1-definitions",
+        "base::att1-copay-cap",
         "rider_nc::art1"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
@@ -484,7 +473,7 @@
         "「의료급여법」 제7조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-nhis-benefits"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },
@@ -499,7 +488,7 @@
         "「의료급여법 시행령」 제13조"
       ],
       "citedByClauseIds": [
-        "base::appendix1-definitions"
+        "base::att1-copay-cap"
       ],
       "reviewStatus": "PendingStatuteDictionaryEntry"
     },

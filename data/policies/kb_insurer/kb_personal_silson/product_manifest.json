@@ -172,6 +172,7 @@
           "requireAnyTagWhenFieldFilled": [
             "산정특례중증"
           ],
+          "tagAxisPriority": false,
           "reopenWhenDirectTagIn": [
             "산정특례중증"
           ]

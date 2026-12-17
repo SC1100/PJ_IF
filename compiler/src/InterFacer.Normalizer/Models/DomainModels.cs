@@ -14,6 +14,7 @@ public sealed class MasterTemplatePack
     public required MasterIssueTemplateDocument IssueTemplate { get; init; }
     public MasterStatuteTemplateDocument StatuteTemplate { get; init; } = new();
     public FactCollectionSchemaDocument? FactCollectionSchema { get; init; }
+    public TagRoutingExamplesDocument? TagRoutingExamples { get; init; }
     public string TemplateDirectoryPath { get; init; } = string.Empty;
 }
 
@@ -398,4 +399,35 @@ public sealed class FastTrackExclusionRule
 
     [JsonPropertyName("forceImmediateBriefing")]
     public bool ForceImmediateBriefing { get; set; } = true;
+}
+
+/// <summary>
+/// Stage 1 LLM 2단 복합 태깅(1차 후보 힌트 문맥 검수 및 일상 비유 매핑)용 도메인 공통 Few-shot 탐색 예시
+/// (data/templates/{domainId}/tag_routing_examples.json).
+/// </summary>
+public sealed class TagRoutingExamplesDocument
+{
+    [JsonPropertyName("domainId")]
+    public string DomainId { get; set; } = string.Empty;
+
+    [JsonPropertyName("version")]
+    public string Version { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("examples")]
+    public List<TagRoutingExampleItem> Examples { get; set; } = new();
+}
+
+public sealed class TagRoutingExampleItem
+{
+    [JsonPropertyName("utterance")]
+    public string Utterance { get; set; } = string.Empty;
+
+    [JsonPropertyName("selectedTagIds")]
+    public List<string> SelectedTagIds { get; set; } = new();
+
+    [JsonPropertyName("note")]
+    public string? Note { get; set; }
 }

@@ -68,6 +68,9 @@ public sealed class ConsultationSheet
     [JsonPropertyName("confirmedMatchedTerms")]
     public List<string> ConfirmedMatchedTerms { get; set; } = new();
 
+    [JsonPropertyName("requestedClauseIds")]
+    public List<string> RequestedClauseIds { get; set; } = new();
+
     [JsonPropertyName("activatedClauseIds")]
     public List<string> ActivatedClauseIds { get; set; } = new();
 

@@ -103,4 +103,5 @@ public sealed record TurnDirective
     public IReadOnlyList<string> ShortCircuitClauseIds { get; init; } = Array.Empty<string>();
     public IReadOnlyList<string> NewlyDetectedIssueIds { get; init; } = Array.Empty<string>();
     public IReadOnlyList<ActiveClauseContext> ActiveClauses { get; init; } = Array.Empty<ActiveClauseContext>();
+    public string? VersionSwitchNotice { get; init; }
 }

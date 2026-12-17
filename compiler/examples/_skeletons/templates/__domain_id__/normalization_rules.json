@@ -63,6 +63,10 @@
         "keepActiveWhenFilledContainsAny": [
           "__COMPOSITE_POSITIVE_CONCEPT__"
         ],
+        "requireAnyTagWhenFieldFilled": [
+          "__L2_CONDITION_TAG__"
+        ],
+        "tagAxisPriority": true,
         "reopenWhenDirectTagIn": [
           "__L2_CONDITION_TAG__"
         ]
@@ -115,6 +119,10 @@
     "minActivationScore": 6,
     "capLayer1WhenLayer3Unmatched": true,
     "defaultMaxActiveClauses": 24,
+    "defaultMaxActiveClausesCharBudget": 16000,
+    "unmatchedLayer3ExclusionPenalty": 12,
+    "notApplicableFieldPenalty": 6,
+    "directTermInClauseBoost": 6,
     "sampleKeywordsPerMenuItem": 8
   },
   "singleCharKoreanParticles": [

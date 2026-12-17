@@ -89,6 +89,22 @@ public sealed class PolicyPackageValidator : IPolicyPackageValidator
             }
         }
 
+        // 약관 태그 탐색 예시 템플릿(tag_routing_examples.json) 외래 태그 참조 무결성 검증
+        if (masterPack.TagRoutingExamples?.Examples is { Count: > 0 } routingExamples)
+        {
+            for (var idx = 0; idx < routingExamples.Count; idx++)
+            {
+                var ex = routingExamples[idx];
+                foreach (var exTag in ex.SelectedTagIds)
+                {
+                    if (!string.IsNullOrWhiteSpace(exTag) && !masterTagMap.ContainsKey(exTag))
+                    {
+                        errors.Add($"[미등록 tag_routing_examples 태그] example[{idx}] -> '{exTag}' (마스터 태그 템플릿에 없음)");
+                    }
+                }
+            }
+        }
+
         // SlotFocusRules 외래 태그 참조 무결성 검증
         if (_slotFocusRules is not null)
         {

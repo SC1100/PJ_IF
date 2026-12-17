@@ -34,13 +34,13 @@
 1. 작성 표준 및 `V1~V6` 직렬화 규칙: `compiler/examples/AUTHORING_GUIDE.md`
 2. 원문 패턴(`P01~P25`) 및 컴파일러 경계(`B01~B16`): `compiler/examples/PATTERN_AND_BOUNDARY_SPEC.md`
 3. 실작동 미니 견본 참조: `compiler/examples/insurance_mini_silson/2_source_sample/source.json` (신규 도메인 구축 시 `compiler/examples/_skeletons/` 복사 활용)
-4. 대상 도메인 공통 템플릿 7종 확인 (`data/templates/<domain_id>/`):
-   - `master_tag_template.json`, `master_lexicon_template.json`, `sheet_field_template.json`, `master_issue_template.json`, `master_statute_template.json`, `normalization_rules.json`, `fact_collection_schema.json` (Phase 1 기초 사실 수집 및 Fast-Track 규칙)
+4. 대상 도메인 공통 템플릿 8종 확인 (`data/templates/<domain_id>/`):
+   - `master_tag_template.json`, `master_lexicon_template.json`, `sheet_field_template.json`, `master_issue_template.json`, `master_statute_template.json`, `normalization_rules.json`, `fact_collection_schema.json` (Phase 1 기초 사실 수집 및 Fast-Track 규칙), `tag_routing_examples.json` (Stage 1 맥락 기반 2차 태그 확정용 few-shot 라우팅 예시)
 
 #### Step 2. 기존 패키지 선조회(3분기 판별) 및 도메인 정책(`articleInclusionPolicy`) 기반 조문 선별 브리핑
 1. **기존 상품 패키지 선조회 및 컴파일 유형 3분기 판별 (필수 점검)**:
    - 먼저 `data/policies/` 하위에 대상 계약과 동일한 상품의 `product_manifest.json`이 존재하는지 확인한 뒤, 신규 PDF의 목차·특별약관 구성과 대조하여 아래 **3가지 유형 중 정확히 하나**로 판정한다:
-     - **Case A — 신규 상품 (완전히 다른 계약서)**: 해당 상품의 `product_manifest.json`이 존재하지 않음 → 새 `insurerId` / `productId` 경로로 신규 패키지를 생성하며 **`baseVersionId: null`**(Anchor Base)로 컴파일한다. *(해당 `domainId`의 공통 템플릿도 없는 신규 도메인이면 `compiler/examples/_skeletons/`를 복사해 7종 템플릿부터 신설한다.)*
+     - **Case A — 신규 상품 (완전히 다른 계약서)**: 해당 상품의 `product_manifest.json`이 존재하지 않음 → 새 `insurerId` / `productId` 경로로 신규 패키지를 생성하며 **`baseVersionId: null`**(Anchor Base)로 컴파일한다. *(해당 `domainId`의 공통 템플릿도 없는 신규 도메인이면 `compiler/examples/_skeletons/`를 복사해 8종 템플릿부터 신설한다.)*
      - **Case B — 동일 상품 · 다른 세대 (세대 교체 / 구조 전면 개편)**: 기존 `product_manifest.json`이 존재하나, 특별약관 구성(`scopeIds`)이나 보장 체계 자체가 기존 세대와 다름(예: 4세대 단일 비급여 특약 ↔ 5세대 중증/비중증 2개 특약, 또는 2·3세대 최초 편입) → 억지 Delta를 만들지 않고 기존 매니페스트에 병합하되 **`baseVersionId: null`**로 해당 세대의 첫 Anchor Base(`clauses.json`)를 생성하고, `generationLabel`과 해당 세대 유효 `scopeIds`를 정확히 구분 기록한다.
      - **Case C — 동일 상품 · 동세대 다른 판매기간 (Flat Delta)**: 기존 `product_manifest.json`에 동일 세대의 Anchor 버전이 이미 존재하고 보통약관·주요 특별약관(`scopeIds`) 구조가 동일함 → **`baseVersionId`에 해당 세대의 첫 번째 Anchor 버전 ID를 직접 지정**하고(체이닝 금지!), `generationLabel`을 동일하게 유지하여 변경 조항만 `delta_clauses.json`으로 분리한다.
 2. **도메인 컴파일 목적 및 조문 선별 기준 로드 (하드코딩 금지)**:
@@ -76,7 +76,7 @@
    - **가산형 느슨한 책갈피 & 깔때기 수렴 원칙 준수 (과잉 포착 > 누락)**:
      - 부정 접두사(`비`/`미`) 부분문자열 충돌(`급여`↔`비급여`, `중증`↔`비중증`)만 원천 차단하되,
      - 수록 대상 조문 내 서류명·예시 병명에 의한 연관 태그 발동(예: 청구서류의 `처방조제비`→`약제투여`, 사기계약의 `HIV`→`감염혈액HIV`), 가산형 다중 태그(`상해`+`질병` 동시 부착), 넓은 실무 쟁점(`issuePatternIds`) 포착 및 초반 다수 스코프 동시 활성화는 **초반에 넓게 켜고 런타임 대화로 좁혀가는 의도된 설계이므로 오류로 간주해 인위적으로 마스킹·제거하지 않는다.**
-     - 런타임 깔때기 수렴 및 3-Phase Fact-First 연동을 위한 도메인 제어 메타데이터(`normalization_rules.json`의 `scopePrerequisiteInference` · `slotFocusRules`, `fact_collection_schema.json`의 `requiredFacts` · `fastTrackExclusions`, `sheet_field_template.json`의 `excludeFromStickyPin`, `master_issue_template.json`의 `governingFieldId`) 역시 `source.json`에 수동 기재하지 않고 도메인 템플릿에서만 관리하며, 컴파일 시 `PolicyPackageValidator`가 마스터 태그·필드 외래 참조 무결성을 자동 검증한다.
+     - 런타임 깔때기 수렴·2단계 하이브리드 태깅 및 3-Phase Fact-First 연동을 위한 도메인 제어 메타데이터(`normalization_rules.json`의 `scopePrerequisiteInference` · `slotFocusRules` · `requireAnyTagWhenFieldFilled` · `tagAxisPriority` · `scoring` 감점/가산 파라미터, `fact_collection_schema.json`의 `requiredFacts` · `fastTrackExclusions`, `sheet_field_template.json`의 `excludeFromStickyPin` · `requireActivatedFieldTag` · `suppressProvisoQuestion`, `master_issue_template.json`의 `governingFieldId`, `tag_routing_examples.json`의 `selectedTagIds`) 역시 `source.json`에 수동 기재하지 않고 도메인 템플릿에서만 관리하며, 컴파일 시 `PolicyPackageValidator`가 마스터 태그·필드 외래 참조 무결성을 자동 검증한다.
 
 #### Step 5. 골든 쿼리 검증 (`maxActiveClauses: 24`, `ExitCode: 0` & 리콜 `100%`) 및 런타임 테스트
 1. **컴파일 유형별 골든 쿼리 검증**:

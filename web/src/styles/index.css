@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--if-bg);
+    color: var(--if-text);
+    font-family: var(--if-font-sans);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* 마크다운 브리핑 & 질문 가독성 */
+.if-markdown h1,
+.if-markdown h2,
+.if-markdown h3,
+.if-markdown h4 {
+  font-weight: 700;
+  color: var(--if-text);
+  margin-top: 1.05rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.if-markdown h1:first-child,
+.if-markdown h2:first-child,
+.if-markdown h3:first-child {
+  margin-top: 0;
+}
+
+.if-markdown h3 {
+  font-size: 0.97rem;
+}
+
+.if-markdown p {
+  margin: 0.5rem 0;
+  line-height: 1.72;
+}
+
+.if-markdown p:first-child {
+  margin-top: 0;
+}
+
+.if-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.if-markdown strong {
+  font-weight: 700;
+  color: var(--if-text);
+}
+
+.if-markdown ul,
+.if-markdown ol {
+  margin: 0.5rem 0;
+  padding-left: 1.35rem;
+}
+
+.if-markdown ul {
+  list-style-type: disc;
+}
+
+.if-markdown ol {
+  list-style-type: decimal;
+}
+
+.if-markdown li {
+  margin: 0.25rem 0;
+  line-height: 1.65;
+}
+
+.if-markdown table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0.85rem 0;
+  font-size: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--if-border);
+  border-radius: var(--if-radius-sm);
+}
+
+.if-markdown th,
+.if-markdown td {
+  border-bottom: 1px solid var(--if-border);
+  border-right: 1px solid var(--if-border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.if-markdown th:last-child,
+.if-markdown td:last-child {
+  border-right: 0;
+}
+
+.if-markdown tr:last-child td {
+  border-bottom: 0;
+}
+
+.if-markdown th {
+  background-color: var(--if-surface-soft);
+  font-weight: 600;
+  color: var(--if-text);
+}
+
+.if-markdown blockquote {
+  margin: 0.65rem 0;
+  padding: 0.5rem 0.85rem;
+  border-left: 2.5px solid var(--if-quote-bar);
+  background-color: var(--if-surface-soft);
+  border-radius: 0 var(--if-radius-sm) var(--if-radius-sm) 0;
+  color: var(--if-text-secondary);
+}
+
+.if-markdown code {
+  font-family: var(--if-font-mono);
+  font-size: 0.84em;
+  background-color: var(--if-surface-muted);
+  padding: 0.12rem 0.35rem;
+  border-radius: 6px;
+}
+
+.if-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--if-border);
+  margin: 0.9rem 0;
+}
+
+/* 하단 원문 이동 시 은은한 포커스 하이라이트 */
+@keyframes if-clause-pulse {
+  0% {
+    background-color: var(--if-row-hover-bg);
+  }
+  100% {
+    background-color: var(--if-surface);
+  }
+}
+
+.if-clause-highlight {
+  animation: if-clause-pulse 1.8s ease-out;
+}

@@ -292,29 +292,20 @@ public sealed class ClauseActivationEngine
             : Math.Max(maxActiveClauses, 48);
 
         List<string> topSelectedIds;
-        if (charBudget > 0)
+        var bucketFloorReservedIds = new HashSet<string>(StringComparer.Ordinal);
+        if (charBudget > 0 && engineSettings.EnableBucketedSlotSelection)
         {
-            topSelectedIds = new List<string>();
-            var accumulatedChars = 0;
-            foreach (var item in orderedScored)
-            {
-                if (topSelectedIds.Count >= selectionHardCap || accumulatedChars >= charBudget)
-                {
-                    break;
-                }
-
-                var clauseLen = version.ClausesById.TryGetValue(item.Guide.ClauseId, out var cl) && !string.IsNullOrEmpty(cl.Text)
-                    ? cl.Text.Length
-                    : 0;
-
-                if (topSelectedIds.Count > 0 && accumulatedChars + clauseLen > charBudget)
-                {
-                    continue;
-                }
-
-                topSelectedIds.Add(item.Guide.ClauseId);
-                accumulatedChars += clauseLen;
-            }
+            topSelectedIds = SelectBucketedByCharBudget(
+                orderedScored,
+                version,
+                charBudget,
+                selectionHardCap,
+                engineSettings.SlotBucketBudgets ?? new SlotBucketBudgetsSettings(),
+                bucketFloorReservedIds);
+        }
+        else if (charBudget > 0)
+        {
+            topSelectedIds = SelectFlatByCharBudget(orderedScored, version, charBudget, selectionHardCap);
         }
         else
         {
@@ -341,6 +332,18 @@ public sealed class ClauseActivationEngine
         PruneNotSubscribedExclusionMarkers(sheet, version, notSubscribedScopes);
 
         var stickyPinnedIds = new HashSet<string>(StringComparer.Ordinal);
+
+        // 탐색 턴 경량 목차에서 Stage 2가 원문 열람을 명시 요청한 조항(RequestedClauseIds)은 유효 스코프 내 최우선 보호
+        if (sheet.RequestedClauseIds is { Count: > 0 })
+        {
+            foreach (var reqId in sheet.RequestedClauseIds)
+            {
+                if (!string.IsNullOrWhiteSpace(reqId) && IsEligibleClause(reqId.Trim(), out _, out _))
+                {
+                    stickyPinnedIds.Add(reqId.Trim());
+                }
+            }
+        }
 
         // RE-03: Subscribed 특약의 비해당 근거 Definition 조항 고정 보호
         foreach (var preservedDefId in preservedSubscribedDefinitionIds)
@@ -465,11 +468,11 @@ public sealed class ClauseActivationEngine
             }
         }
 
-        // 5) 여유 안전 상한 적용 (설정 > 0일 때, Sticky/AlwaysOn은 보호하고 비핵심 초과분만 트리밍)
+        // 5) 여유 안전 상한 적용 (설정 > 0일 때, Sticky/AlwaysOn 및 3버킷 최소 보장 선배정 조항을 우선 보호하고 비핵심 초과분만 트리밍)
         var hardCap = engineSettings.MaxActivatedClausesHardCap;
         if (hardCap > 0 && activatedIdList.Count > hardCap)
         {
-            activatedIdList = ApplySafetyCap(activatedIdList, version, stickyPinnedIds, scoreByClauseId, hardCap);
+            activatedIdList = ApplySafetyCap(activatedIdList, version, stickyPinnedIds, bucketFloorReservedIds, scoreByClauseId, hardCap);
         }
 
         // 6) ActiveClauseContext 생성 및 논리 순서 정렬: Definition → Coverage → Limit → Exclusion
@@ -541,6 +544,177 @@ public sealed class ClauseActivationEngine
             _ => 4
         };
     }
+
+    public enum ClauseSlotBucket
+    {
+        CoverageAndLimit = 0,
+        Exclusion = 1,
+        ProcedureAndSpecial = 2
+    }
+
+    public static ClauseSlotBucket GetSlotBucket(string? clauseRole)
+    {
+        if (string.IsNullOrWhiteSpace(clauseRole))
+        {
+            return ClauseSlotBucket.ProcedureAndSpecial;
+        }
+
+        return clauseRole.Trim().ToLowerInvariant() switch
+        {
+            "definition" or "coverage" or "limit" => ClauseSlotBucket.CoverageAndLimit,
+            "exclusion" => ClauseSlotBucket.Exclusion,
+            _ => ClauseSlotBucket.ProcedureAndSpecial
+        };
+    }
+
+    private static List<string> SelectFlatByCharBudget(
+        IReadOnlyList<ScoredBookmark> orderedScored,
+        PolicyVersionPackage version,
+        int charBudget,
+        int selectionHardCap)
+    {
+        var selected = new List<string>();
+        var accumulatedChars = 0;
+        foreach (var item in orderedScored)
+        {
+            if (selected.Count >= selectionHardCap || accumulatedChars >= charBudget)
+            {
+                break;
+            }
+
+            var clauseLen = GetClauseTextLength(version, item.Guide.ClauseId);
+            if (selected.Count > 0 && accumulatedChars + clauseLen > charBudget)
+            {
+                continue;
+            }
+
+            selected.Add(item.Guide.ClauseId);
+            accumulatedChars += clauseLen;
+        }
+
+        return selected;
+    }
+
+    /// <summary>
+    /// 역할별 3버킷(보장·정의·한도 / 면책·예외 단서 / 계약 특칙·절차) 최소 보장 예산(Reserved Floor) 선배정 후,
+    /// 미사용·잔여 예산을 공유 풀(Shared Overflow)로 합산해 전체 고득점 순으로 유연 배분합니다.
+    /// </summary>
+    private static List<string> SelectBucketedByCharBudget(
+        IReadOnlyList<ScoredBookmark> orderedScored,
+        PolicyVersionPackage version,
+        int totalCharBudget,
+        int selectionHardCap,
+        SlotBucketBudgetsSettings bucketSettings,
+        HashSet<string> floorReservedIds)
+    {
+        var covFloor = Math.Max(0, bucketSettings.CoverageAndLimitMinChars);
+        var exclFloor = Math.Max(0, bucketSettings.ExclusionMinChars);
+        var procFloor = Math.Max(0, bucketSettings.ProcedureAndSpecialMinChars);
+        var sumFloor = covFloor + exclFloor + procFloor;
+
+        if (sumFloor > totalCharBudget && sumFloor > 0)
+        {
+            var scale = (double)totalCharBudget / sumFloor;
+            covFloor = (int)(covFloor * scale);
+            exclFloor = (int)(exclFloor * scale);
+            procFloor = Math.Max(0, totalCharBudget - covFloor - exclFloor);
+        }
+
+        var bucketFloors = new Dictionary<ClauseSlotBucket, int>
+        {
+            [ClauseSlotBucket.CoverageAndLimit] = covFloor,
+            [ClauseSlotBucket.Exclusion] = exclFloor,
+            [ClauseSlotBucket.ProcedureAndSpecial] = procFloor
+        };
+
+        var selected = new List<string>();
+        var selectedSet = new HashSet<string>(StringComparer.Ordinal);
+        var totalUsedChars = 0;
+
+        // Pass A: 역할별 3버킷 최소 보장 예산 독립 선배정 (짧은 면책 조항 다수가 selectionHardCap을 선점해 절차·특칙 버킷을 굶기지 않도록 ProcedureAndSpecial을 Exclusion보다 먼저 배정)
+        foreach (var bucket in new[]
+                 {
+                     ClauseSlotBucket.CoverageAndLimit,
+                     ClauseSlotBucket.ProcedureAndSpecial,
+                     ClauseSlotBucket.Exclusion
+                 })
+        {
+            var floor = bucketFloors[bucket];
+            if (floor <= 0)
+            {
+                continue;
+            }
+
+            var bucketUsedChars = 0;
+            foreach (var item in orderedScored)
+            {
+                if (selected.Count >= selectionHardCap || bucketUsedChars >= floor || totalUsedChars >= totalCharBudget)
+                {
+                    break;
+                }
+
+                if (selectedSet.Contains(item.Guide.ClauseId))
+                {
+                    continue;
+                }
+
+                var role = version.ClausesById.TryGetValue(item.Guide.ClauseId, out var cl) ? cl.ClauseRole : null;
+                if (GetSlotBucket(role) != bucket)
+                {
+                    continue;
+                }
+
+                var clauseLen = GetClauseTextLength(version, item.Guide.ClauseId);
+                if (totalUsedChars + clauseLen > totalCharBudget)
+                {
+                    continue;
+                }
+
+                // 버킷 첫 조항이 버킷 최소 예산보다 크더라도 전체 잔여 예산 안에 들어오면 최소 1개는 보존
+                if (bucketUsedChars > 0 && bucketUsedChars + clauseLen > floor)
+                {
+                    continue;
+                }
+
+                selected.Add(item.Guide.ClauseId);
+                selectedSet.Add(item.Guide.ClauseId);
+                floorReservedIds.Add(item.Guide.ClauseId);
+                bucketUsedChars += clauseLen;
+                totalUsedChars += clauseLen;
+            }
+        }
+
+        // Pass B: 미사용 버킷 잔여분 + 공유 풀을 합쳐 전체 고득점 순으로 유연 채움
+        foreach (var item in orderedScored)
+        {
+            if (selected.Count >= selectionHardCap || totalUsedChars >= totalCharBudget)
+            {
+                break;
+            }
+
+            if (selectedSet.Contains(item.Guide.ClauseId))
+            {
+                continue;
+            }
+
+            var clauseLen = GetClauseTextLength(version, item.Guide.ClauseId);
+            if (selected.Count > 0 && totalUsedChars + clauseLen > totalCharBudget)
+            {
+                continue;
+            }
+
+            selected.Add(item.Guide.ClauseId);
+            selectedSet.Add(item.Guide.ClauseId);
+            totalUsedChars += clauseLen;
+        }
+
+        return selected;
+    }
+
+    private static int GetClauseTextLength(PolicyVersionPackage version, string clauseId)
+        => version.ClausesById.TryGetValue(clauseId, out var cl) && !string.IsNullOrEmpty(cl.Text)
+            ? cl.Text.Length
+            : 0;
 
     private static (int Score, bool HasNoUnmatchedLayer3) CalculateScore(
         ClauseBookmarkGuide bm,
@@ -625,6 +799,7 @@ public sealed class ClauseActivationEngine
         List<string> candidateIds,
         PolicyVersionPackage version,
         HashSet<string> stickyPinnedIds,
+        HashSet<string> bucketFloorReservedIds,
         Dictionary<string, (int Score, bool HasNoUnmatchedLayer3)> scoreByClauseId,
         int hardCap)
     {
@@ -646,7 +821,8 @@ public sealed class ClauseActivationEngine
 
         var remainingSlots = Math.Max(0, hardCap - protectedIds.Count);
         var keptTrimmable = trimmableIds
-            .OrderByDescending(id => scoreByClauseId.TryGetValue(id, out var m) ? m.Score : 0)
+            .OrderByDescending(id => bucketFloorReservedIds.Contains(id))
+            .ThenByDescending(id => scoreByClauseId.TryGetValue(id, out var m) ? m.Score : 0)
             .ThenByDescending(id => scoreByClauseId.TryGetValue(id, out var m) && m.HasNoUnmatchedLayer3)
             .Take(remainingSlots);
 

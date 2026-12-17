@@ -1,0 +1,388 @@
+{
+  "sessionId": "sess_20261213_112239_37d7f6",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:22:39.576218+09:00",
+  "updatedAt": "2026-12-13T11:23:00.9476823+09:00",
+  "userGoal": "고열 및 복통으로 인한 응급실 방문 및 1인실 입원 비용의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2026년 7월 가입자로 중증/비중증 비급여 특약 모두 가입함. 단순 고열과 복통으로 상급종합병원 응급실 방문(비응급 판정, 비급여 응급의료관리료 및 급여 치료비 발생) 후 1인실 1일 입원(비급여 병실료 차액 발생)함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 7월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "단순 고열과 복통",
+    "causeAxis": "질병",
+    "visitType": "응급실 방문 및 입원",
+    "treatmentsAndCost": "비응급 응급의료관리료(비급여) 7만원, 급여 검사·치료비 10만원, 1인실 비급여 병실료 차액 25만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "응급진료",
+      "입원",
+      "상급병실",
+      "급여",
+      "비급여",
+      "검사촬영"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "입원",
+    "검사촬영",
+    "급여",
+    "비급여",
+    "질병",
+    "응급진료",
+    "상급병실",
+    "비중증"
+  ],
+  "confirmedMatchedTerms": [
+    "검사",
+    "응급실",
+    "비급여병실"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-cost-terms",
+    "rider_non_severe::art2-mri",
+    "base::att1-admission",
+    "rider_non_severe::art1",
+    "base::att1-outpatient",
+    "rider_non_severe::art2-injection",
+    "rider_non_severe::art2-2",
+    "rider_non_severe::art2-musculo",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "rider_severe::art1",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-disease-6",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-disease-1",
+    "base::art3-disease-9",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-3to5",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "base::art3-disease-3to5",
+    "rider_non_severe::art3-disease-5",
+    "base::art3-disease-10",
+    "base::art3-disease-2",
+    "base::art3-disease-6to8",
+    "base::art5",
+    "rider_non_severe::art5",
+    "base::art33",
+    "rider_non_severe::art4-disease-3-9",
+    "rider_non_severe::art4-disease-3-5",
+    "rider_non_severe::art4-common-3-ga",
+    "rider_non_severe::art4-disease-3-1",
+    "rider_non_severe::art4-common-3-da",
+    "rider_non_severe::art4-common-3-na",
+    "rider_non_severe::art4-disease-1-4",
+    "base::art4-disease-3-1",
+    "base::art4-disease-3-2",
+    "base::art4-disease-3-6",
+    "base::art4-disease-3-7",
+    "base::art4-disease-1-4"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-cost-terms",
+        "rider_severe::art2-cost-terms",
+        "base::att1-admission",
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "rider_non_severe::art4-disease-1-4",
+        "rider_severe::art4-disease-1-4",
+        "base::art4-disease-1-4",
+        "rider_non_severe::art3-mri-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "1인실에 1일간 입원하여 치료받음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-mri",
+        "rider_non_severe::art4-common-3-ga",
+        "rider_severe::art4-common-3-ga",
+        "rider_non_severe::art4-common-3-da",
+        "rider_non_severe::art4-common-3-na",
+        "rider_severe::art4-common-3-na",
+        "rider_non_severe::art1",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 항목으로 검사 및 치료를 받았음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "base::art3-disease-1",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-mri-2",
+        "rider_severe::art3-disease-2to4",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "base::art3-summary"
+      ],
+      "status": "Filled",
+      "recordedContent": "단순 고열과 복통 증상으로 대학병원(상급종합병원) 응급실 내원함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "base::art3-disease-1",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-9",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4",
+        "rider_non_severe::art4-common-3-ga",
+        "rider_severe::art4-common-3-ga",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2",
+        "rider_non_severe::art3-mri-1",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 응급의료관리료(7만원), 급여 검사 및 치료비(10만원), 비급여 병실료 차액(25만원) 발생함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_severe::art3-disease-1",
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-2to4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "응급실 방문 후 즉시 입원 치료로 이어짐.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 고열 및 복통으로 산정특례 대상 중증질환에 해당하지 않음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-disease-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술이나 처치 언급 없이 검사 및 치료비 위주로 발생함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_emergency_room_status",
+      "title": "응급실 방문 기관 등급 및 응급환자 분류 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-3-9",
+        "rider_severe::art4-disease-3-9",
+        "rider_severe::art4-3major-4-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "상급종합병원 응급실 방문하였으나 비응급 환자로 판정받음.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-9"
+      ],
+      "documentCheckHint": "응급실 진료기록부 및 진료비 세부산정내역서(응급의료관리료 구분)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-3-da",
+        "rider_severe::art4-common-3-da",
+        "rider_non_severe::art4-common-1-sa",
+        "rider_non_severe::art4-common-2-ja"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 고열 및 복통으로 내원하였으며, 위험활동이나 예방진료 등 특수 면책 사유에 해당하지 않음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-1-4",
+        "rider_severe::art4-disease-1-4",
+        "base::art4-disease-1-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 대학병원 이용 및 본인 결제 건으로 산재/자보 해당 없음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-4-na",
+        "rider_severe::art4-common-4-na",
+        "rider_non_severe::art4-common-4-ga"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "고열 및 복통 증상으로 치과, 한방, 임신/출산 등 세부 면책 대상 질환에 해당하지 않음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_voluntary_admission",
+      "sourceClauseId": "base::att1-admission",
+      "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+      "summary": "약관상 입원은 자택 치료가 곤란하여 6시간 이상 체류하며 의사 관찰·관리하에 치료받는 경우를 뜻하며, 통원 치료가 가능하다고 인정됨에도 환자 본인이 자의적으로 입원하거나 정당한 이유 없이 의사 지시를 따르지 않은 경우 입원의료비 심사 쟁점이 됩니다.",
+      "documentCheckPoints": [
+        "입퇴원확인서(입실·퇴실 시간 및 체류 시간)",
+        "입원 경과기록지 및 간호기록지(입원 중 실질적 처치·관찰 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_non_severe::art2-injection",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issueId": "issue_emergency_status",
+      "sourceClauseId": "rider_non_severe::art4-disease-3-9",
+      "title": "상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계",
+      "summary": "권역응급의료센터 또는 상급종합병원 응급실 이용 시 응급의료법상 '응급환자'에 해당하지 않는 경우 비급여 응급의료관리료가 보상 제외되므로 내원 당시 증상 및 응급 분류 기재가 중요합니다.",
+      "documentCheckPoints": [
+        "응급실 진료기록부(내원 경위, 생체징후 및 응급환자 분류 기재)",
+        "진료비 세부산정내역서(응급의료관리료 급여/비급여 산정 구분)"
+      ]
+    },
+    {
+      "issueId": "issue_checkup_abnormal_followup",
+      "sourceClauseId": "rider_non_severe::art4-common-3-ga",
+      "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "summary": "본인 희망에 의한 건강검진 기본 비용은 보상 제외되지만, 검진 결과 의사 이상 소견에 따라 건강검진센터 등에서 추가로 발생한 검사·처치(예: 용종 절제, 조직검사 등) 비용은 보상 대상으로 명시되어 있어 비용 항목 구분이 핵심입니다.",
+      "documentCheckPoints": [
+        "건강검진 결과통보서 또는 진료기록부(의사 이상 소견 기재 내역)",
+        "진료비 세부산정내역서(기본 검진비와 추가 처치·조직검사 비용의 분리 산정 내역)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2026년 7월 가입이고 특약1, 특약2 다 들었어요. 어제 밤에 단순 고열과 복통으로 대학병원(상급종합병원) 응급실에 갔는데 비응급 환자 판정을 받아서 응급의료관리료(비급여) 7만원이랑 급여 검사·치료비 10만원이 나왔고, 이어서 1인실에 하루 입원해서 비급여 병실료 차액 25만원이 나왔어요. 실비 청구 어떻게 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:23:00.9466779+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 7월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 청구하신 항목별 보상 여부는 다음과 같습니다.\n\n**1. 급여 검사 및 치료비 (10만원) → 약관상 보상 대상에 포함됩니다.**\n- **결론**: 질병으로 인한 급여 의료비는 보통약관 [제3조 (2)질병급여 제1항]에 따라 보상 대상입니다.\n- **보상 기준**: \n  - **입원 시**: 본인부담금의 80%를 보상합니다.\n  - **통원 시**: 본인부담금에서 공제금액(의료기관 종류에 따라 1~2만원 또는 보장대상 의료비의 20% 등 중 큰 금액)을 뺀 금액을 보상합니다.\n\n**2. 비급여 응급의료관리료 (7만원) → 약관상 보상 대상에서 제외됩니다.**\n- **결론**: 비응급 환자로 판정받으신 경우, 이 비용은 보상받으실 수 없습니다.\n- **근거**: 특별약관2(비중증 비급여) [제4조 (2)질병비급여 제3항 제9호]에 따르면, 응급환자에 해당하지 않는 분이 상급종합병원 응급실을 이용하며 발생한 '응급의료관리료'는 보상하지 않는 사항으로 명시되어 있습니다.\n\n**3. 1인실 비급여 병실료 차액 (25만원) → 약관상 보상 대상에 포함됩니다.**\n- **결론**: 상급병실 이용으로 인해 추가 부담하신 비용은 특별약관2 [제3조 (2)질병비급여 제1항]에 따라 보상 대상입니다.\n- **보상 기준**: 비급여 병실료 차액의 50%를 보상하며, 1일 평균 금액 10만원을 한도로 합니다.\n\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사는 제출하신 서류의 기재 문구를 기준으로 진행됩니다. 아래 내용을 미리 점검해 보시기 바랍니다.\n\n- **응급환자 분류 확인**: 비급여 응급의료관리료의 면책 여부는 '응급실 진료기록부' 상의 응급환자 분류(Triage) 결과에 따라 결정됩니다. 이미 비응급 판정을 받으셨으므로 해당 항목은 제외될 가능성이 매우 높습니다.\n- **입원 적정성 확인**: 약관상 입원은 의사가 치료가 필요하다고 인정하여 6시간 이상 체류하며 관찰·관리하에 치료를 받은 경우를 뜻합니다. '입퇴원확인서' 상의 입실·퇴실 시간과 '간호기록지' 상의 실질적인 처치 내역이 확인되어야 입원 의료비로 인정받으실 수 있습니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art4-disease-3-9",
+        "rider_non_severe::art2-cost-terms"
+      ],
+      "timestamp": "2026-12-13T11:23:00.9466779+09:00"
+    }
+  ]
+}

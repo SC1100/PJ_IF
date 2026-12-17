@@ -1086,3 +1086,191 @@
 - [round9_v10_matrix_combo_report.md](../testing/round9_v10_matrix_combo_report.md) 및 `logs/testing log/v10_matrix_combo/` 아카이브(6건 × 3종 = 18개 파일):
   - **핵심 합격 지표**: 버전·세대 라우팅 **`6 / 6 (100%)`**, 2단 복합 태깅 Precision/Recall **`6 / 6 (100%)`**(부정·동음이의 힌트 `건강보험적용`, `간병비`, `미용`, `비중증`, `상해[이상해서]`, `입원` 전원 기각 + `신의료첨단재생`/`계약특칙` LLM 자체 추가), 가드레일 환각 차단 **`0건`**(유효 인용 24/24), `EarlyBriefingBlockedByCSharpGuard` **`0회`**, 독립 판단(Ground Truth) 결론 일치 **`6 / 6 (100%)`**(완전 PASS 4건 `M01/M02/M03/M05` + 미세 관찰 WARN 2건 `M04/M06`, 평균 1.83턴).
   - **신규 기능 실전 입증**: `M05`(`2020-05` `OutOfCatalogRange` 공시 범위 밖 대기 안내 → `2025-10` 정정 즉시 `2025-04` 복귀 + 3항목 완벽 분리), `M02`/`M03`/`M05`/`M06`(문자 예산 `10.3k~18.0k자` 내 22~48개 조항 여유 활성화).
+
+
+---
+
+## 2026-12-11 — 역할별 3버킷 슬롯 보존 · 원문/탐색 경량 뷰 물리 분리(`ClauseContextProjector`) 및 `M04`/`M06` 정밀 보강
+
+### 작업 배경
+- 문자 예산 단일 풀 적용 후 복합 케이스(`M02`·`M03`·`M06`)에서 `AskQuestion` 탐색 턴에도 48개 조항 전문(최대 42.3k 토큰)이 과잉 투입되고, `hyb-recall`의 `base::art13`이 36번 말미에 묻히며, `M04`(4세대 비급여 주사료 3대비급여 우선 분류)·`M06`(Turn 1 명시적 모름 수용 및 `base::art33` 원문 인용) 보강 수요가 확인됨.
+
+### 구현 내용
+1. **역할별 3버킷 최소 보장 예산 + 잔여 공유 (`ClauseActivationEngine`)**:
+   - [AppSettingsOptions.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Options/AppSettingsOptions.cs) (`SlotBucketBudgetsSettings`: 보장 `6500` / 면책 `5500` / 절차 `2000`, `EnableBucketedSlotSelection`, `EnableExplorationOutlineMode`, `ExplorationOutlinePreviewChars: 100`) 및 [CLI/dist appsettings.json](file:///d:/PJ_IF/runtime/dist/appsettings.json) 외부화.
+   - [ClauseActivationEngine.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs) `SelectBucketedByCharBudget` 구현(예외·면책 및 특칙·절차 영역 독립 보존 + 미사용 잔여 공유 + `sheet.RequestedClauseIds` 최우선 보호).
+2. **원문 ↔ 내부 탐색·질문 뷰 물리 분리 (`ClauseContextProjector`)**:
+   - [ClauseContextProjector.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/ClauseContextProjector.cs) 신규 SRP 모듈 생성 및 [PromptBlockComposer.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs) · [TurnOrchestrator.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs) · [ConsultationSheetModels.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Models/ConsultationSheetModels.cs) · [PipelineDtoModels.cs](file:///d:/PJ_IF/runtime/src/InterFacer.Core/Models/PipelineDtoModels.cs) 연동.
+   - `AskQuestion`/`ResolveConflict`: `[EXPLORATION_FOCUS_CLAUSES]`(핵심 선별 원문) + `[EXPLORATION_CLAUSE_INDEX]`(나머지 경량 목차) + `requestedClauseIds` 핸드오프.
+   - `FinalBriefing`: DB 무변형 전문을 `[1-A. 보장·정의·한도]` / `[1-B. 면책·예외 단서]` / `[1-C. 계약 특칙·절차]` 3개 물리 섹션으로 분리.
+3. **프롬프트 보강 (`M04` · `M06` · `1-C` 연계)**:
+   - [00_common_rules.md](file:///d:/PJ_IF/data/prompts/stage2/00_common_rules.md), [mode_questionize.md](file:///d:/PJ_IF/data/prompts/stage2/mode_questionize.md)(`RequireVersion=false`/`Ambiguous` 가입시기 재질문 금지 + `requestedClauseIds`), [mode_final_briefing.md](file:///d:/PJ_IF/data/prompts/stage2/mode_final_briefing.md)(특칙 우선 적용 원칙 + `[1-C]`/`base::art33` 본문 반영 및 인용 필수), [stage1_fact_collection.md](file:///d:/PJ_IF/data/prompts/stage1_fact_collection.md), [stage1_analyzer.md](file:///d:/PJ_IF/data/prompts/stage1_analyzer.md)(명시적 특약 모름 수용).
+4. **아키텍처 문서 최신화**: [architecture.md](file:///d:/PJ_IF/docs/architecture.md) 4.3절에 2단 복합 태깅·3버킷 슬롯·`ClauseContextProjector` 분리 구조 반영.
+
+### 검증 및 결과
+- **빌드·단위 테스트·배포**: [MultiVersionOverlayTests.cs](file:///d:/PJ_IF/runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs) 회귀 테스트 3종 추가 → `dotnet build` **경고 0 / 오류 0**, `InterFacer.Core.Tests` **`78 / 78 PASS`**, [InterFacer.Cli.exe](file:///d:/PJ_IF/runtime/dist/InterFacer.Cli.exe) 퍼블리시 완료.
+- **Fresh Swarm 타겟 블라인드 재검증 3건 (`logs/testing log/v11_tiered_bucket/`, `3 / 3 PASS`)**:
+  - **`hyb-recall-re2` (PASS)**: `[1-C]` 분리로 5중 복합 청구에서도 **`base::art13`(계약 후 알릴 의무) 본문 상세 안내 + DB 원문 전문 인용** 완결 (`AskQuestion` 23.7k vs `FinalBriefing` 33.1k 토큰, **-28.4% 경량화**).
+  - **`m04-re` (PASS)**: 4세대 **3대비급여 주사료(`rider_nc::art3-three_major-1`, `art3-three_major-2`) 연 250만원·50회 한도 & 3만 vs 30% 공제** 정확 안내 (`AskQuestion` `31,478 → 22,867 토큰`, **-27.4% 절감**).
+  - **`m06-re` (PASS)**: 가입시기 재질문 **0회**, **`base::art33`(다수보험 비례분담) 본문 안내 + 5세대/4세대 원문 인용** 모두 완결 (`AskQuestion` Turn 1 `42,319 → 31,271 토큰`, **-26.1% 절감**, `3,296ms → 2,449ms`).
+
+
+
+---
+
+## 2026-12-11 — 체크포인트 일괄 정리 (컴파일러 · `architecture.md` 동기화 및 1페이지 핵심 구조 지도 `quick_map.md` 신설)
+
+### 작업 배경 및 목적
+- 다중버전(`Flat Anchor + Delta`) · `OutOfCatalogRange` · 2단 복합 태깅 · 문자 예산 + 3버킷 슬롯 · `ClauseContextProjector`까지 누적된 런타임 고도화 구조를 **컨트랙트 컴파일러(`InterFacer.Normalizer`)와 설계 문서(`docs/architecture.md`)에 1:1 정렬**하고, 작업 공백 뒤에도 3분 안에 전체 구조를 복기할 수 있는 **1페이지 핵심 구조 지도(`docs/quick_map.md`)**를 신설하여 안정적인 중간 체크포인트 확립.
+
+### 주요 변경 내역
+1. **컨트랙트 컴파일러(`compiler/`) 런타임 최신 스키마 동기화**:
+   - [NormalizerOptions.cs](../compiler/src/InterFacer.Normalizer/Options/NormalizerOptions.cs): `ScoringConfig`에 런타임 최신 4종 파라미터(`DefaultMaxActiveClausesCharBudget: 16000`, `UnmatchedLayer3ExclusionPenalty: 12`, `NotApplicableFieldPenalty: 6`, `DirectTermInClauseBoost: 6`, `Layer3Weight: 16`) 동기화.
+   - [DomainModels.cs](../compiler/src/InterFacer.Normalizer/Models/DomainModels.cs), [Program.cs](../compiler/src/InterFacer.Normalizer/Program.cs), [PolicyPackageValidator.cs](../compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs): 8번째 도메인 공통 템플릿 `tag_routing_examples.json` 모델·선택 로더·`selectedTagIds` 마스터 태그 외래 참조 무결성 검증 추가.
+   - [tag_routing_examples.json (스켈레톤)](../compiler/examples/_skeletons/templates/__domain_id__/tag_routing_examples.json) 신설 및 [normalization_rules.json (스켈레톤)](../compiler/examples/_skeletons/templates/__domain_id__/normalization_rules.json) 최신 필드(`requireAnyTagWhenFieldFilled`, `tagAxisPriority`, 신규 `scoring` 4종) 동기화.
+   - [COMPILE_PROMPT.md](../compiler/COMPILE_PROMPT.md): 도메인 공통 템플릿 7종 → **8종**(`tag_routing_examples.json` 포함) 및 최신 도메인 제어 메타데이터 반영.
+2. **아키텍처 명세서([architecture.md](architecture.md)) 최신화**:
+   - 2.2절(실제 `runtime/` · `compiler/` 폴더 트리, `ClauseContextProjector.cs`, `out_of_catalog_range.txt`, `tag_routing_examples.json`, `docs/quick_map.md`), 3.1절(템플릿 8종 + Flat Anchor/Delta 트리), 3.5절(`ConsultationSheet` 신규 필드 4종), 5.1절(2단 하이브리드 부정·오인 발화, `OutOfCatalogRange`, `MaxVersionQuestionTurns`), 6.1절(`appsettings.json` 현행 `Engine`/`Diagnostics` 전체 키) 일괄 정렬.
+3. **1페이지 핵심 구조 지도([quick_map.md](quick_map.md)) 신설**:
+   - 5단계 한 턴 흐름도(Mermaid), 핵심 7개 C# 파일 역할표, `appsettings.json`·템플릿 8종·프롬프트·Flat Anchor+Delta 치트시트, 증상별 트러블슈팅 지도(8종), 복붙 실행 명령어 3종 수록.
+
+### 검증 결과
+- `dotnet build InterFacer.sln -m:1 --disable-build-servers`: 전 프로젝트(`InterFacer.Normalizer` 포함 6개 프로젝트) **경고 0개 / 오류 0개**.
+- `dotnet test InterFacer.sln --no-build`: **`78 / 78 PASS (100%)`** (런타임 코드·배포 바이너리 변경 없음).
+
+
+
+---
+
+## 2026-12-13 — Round 10 (`v12_benchmark_40`) 40건 대규모 블라인드 벤치마크 완료 (Freeze 기준선 확립)
+
+### 작업 배경 및 방법론
+- `v11` 체크포인트 빌드(`runtime/dist/InterFacer.Cli.exe`, 단위 테스트 `78/78 PASS`, 코드 Freeze)를 대상으로 기존 회귀(G1 12건) · `v11` 신규 구조 스트레스(G2 8건) · 미탐험 약관 사각지대(G3 12건) · 극한 사용자 UX(G4 8건) 등 **비중복 40개 시나리오(`B01 ~ B40`)** 대규모 블라인드 검증을 수행.
+- 코디네이터 `Gemini 4 Neon (High)` / Fresh 블라인드 워커 40기 `Gemini 4 Neon (Medium)` (8 Wave × 5건, 5초 시차 실행)로 전수 완주 후 자동 지표 집계 + Ground Truth 1:1 채점 완료.
+
+### 산출물
+- 케이스 스위트 및 정답지: [round10_v12_40case_suite.md](../testing/round10_v12_40case_suite.md)
+- 종합 성적표 및 약점 히트맵: [round10_v12_40case_report.md](../testing/round10_v12_40case_report.md)
+- 40건 × 4종 아카이브(`160 / 160` 파일): `logs/testing log/v12_benchmark_40/` (`b01` ~ `b40`)
+
+### 핵심 결과 요약
+- **L0 버전·세대 라우팅**: **`40 / 40 (100.0%)`** / **Guardrail 환각 차단**: **`0 / 40`** / **크래시·예외**: **`0건`**
+- **Ground Truth 종합 판정**: **`34 PASS (85.0%)` / `4 WARN (10.0%)` / `2 FAIL (5.0%)`** — 핵심 보장·면책 방향 일치 **`38 / 40 (95.0%)`**
+  - G1 회귀 `10P / 1W / 1F`, G2 v11 스트레스 `7P / 1W / 0F`, G3 미탐험 사각지대 `10P / 1W / 1F`, G4 극한 UX `7P / 1W / 0F`.
+- **성능·토큰**: 평균 **`1.60 턴`**, 평균 응답 **`6.75초`**, Stage 2 입력 토큰 탐색 **`21,992 tok (2.00s)`** vs 최종 **`26,652 tok (2.68s)`** (**-17.5% 토큰 / -25.4% 지연**).
+- **발굴된 4대 후속 개선 후보 (Freeze 유지, 별도 수정 판단 대기)**:
+  1. **[P0 엔진 / `B11`]**: `U-Resume` 세대 전환 시 이전 5세대 `proviso::*` 및 직전 브리핑 이력 잔존으로 4세대 원문과 모순 오판(`B37` 대조로 원인 특정).
+  2. **[P1 프롬프트 / `B28`]**: 5세대 특약2 비급여 주사료 면책(`art4-injury-3-15`) 원문 첨부 후 4세대식 기억으로 오판.
+  3. **[P1 4세대 원문 / `B04`·`B32`·`B12`]**: 4세대 `art3-three_major-1` `<표1>` 깨짐, `<붙임1>` 6시간 입원 정의 미인용, `art4-disease-h3-7` 7호·8호 병합.
+  4. **[P2 프롬프트 / `B17`·`B38`]**: '프롤로 주사' 증식치료/주사료 한도 혼용, 상급병실료 차액 산식 오계산.
+
+
+
+---
+
+## 2026-12-13 — Round 10 40건 벤치마크 발굴 결함 4묶음 일괄 교정 · 4세대 재컴파일 · 9건 블라인드 재검증 완료 (`9/9 PASS`)
+
+### 수정 내역 (전 항목 원인별 최소·정공법 교정)
+1. **[P0 엔진] `U-Resume` 버전/세대 전환 시 구버전 `proviso::*` 및 종속 마커 초기화 (`B11`)**:
+   - [EngineModels.cs](../runtime/src/InterFacer.Core/Models/EngineModels.cs), [PromptBlockComposer.cs](../runtime/src/InterFacer.Core/Engine/PromptBlockComposer.cs), [TurnOrchestrator.cs](../runtime/src/InterFacer.Core/Engine/TurnOrchestrator.cs): `ResetVersionBoundSheetState()` 신설(버전 변경 시 구 `proviso::*` 제거, `TriggersExclusion`/`ShortCircuitExcluded`/`DetectedIssues`/`ActivatedClauseIds`/`RequestedClauseIds` 초기화, 신버전 평가용 `scopeLockedFieldIds` 개방, `[VERSION_SWITCH_RE_EVALUATE]` Recency 안내 주입).
+   - [MultiVersionOverlayTests.cs](../runtime/tests/InterFacer.Core.Tests/MultiVersionOverlayTests.cs): `VersionSwitch_5thTo4th_ResetsStaleProvisoAndExclusionMarkers_PreventingB11CarryOver` 회귀 테스트 추가.
+2. **[P1 4세대 원문] 4세대 3개 버전(`2021-07` · `2025-04` · `2026-01`) 원문 3종 대칭 교정 및 재컴파일 (`B04` · `B32` · `B12`)**:
+   - `compiler/sources/kb_personal_silson_{202107,202504,202601}_source.json`: ① `rider_nc::art3-three_major-1` `<표1>` GFM 파이프 표(`V5b`) 정비, ② `base::appendix1-definitions`(2,838자 단일 덩어리) → 5세대와 동일한 7개 `base::att1-*` 블록(`base::att1-admission` 포함, `V5a`) 분리(`2026-01` `"노동절"` 원문 보존), ③ `rider_nc::art4-disease-h3-7`(HIV) / `h3-8`(외국 의료기관) 분리.
+   - `InterFacer.Normalizer` 3버전 재컴파일 전원 `ExitCode: 0` (`195/195` 무변형, `2026-01` Flat Delta `modified:7` 100% 복원, `product_manifest.json` 4버전 스케줄 보존).
+   - **단위 테스트 포착 보너스 교정**: [ClauseActivationEngine.cs](../runtime/src/InterFacer.Core/Engine/ClauseActivationEngine.cs) `SelectBucketedByCharBudget` Pass A 배정 순서를 `CoverageAndLimit → ProcedureAndSpecial → Exclusion`으로 교정하고 `ApplySafetyCap`에 3-버킷 선배정(`floorReservedIds`) 우선 보호 추가(짧은 면책 35+개가 `hardCap=48`을 선점해 `ProcedureAndSpecial` 버킷을 굶기는 숨은 결함 영구 차단).
+3. **[P1·P2 템플릿 & Stage 2 프롬프트] 5세대 특약2 주사료 면책 · 프롤로 증식치료 분류 · 상급병실료 차액 산식 (`B28` · `B17` · `B38`)**:
+   - [master_issue_template.json](../data/templates/insurance/master_issue_template.json), [sheet_field_template.json](../data/templates/insurance/sheet_field_template.json), [mode_final_briefing.md](../data/prompts/stage2/mode_final_briefing.md): 5세대 특약2 주사치료 독립 면책 호 대조(`triggersExclusion` 마킹 포함), 프롤로 주사=`field_rehab_musculoskeletal`(증식치료 연 350만/50회), 상급병실료 차액 `min(차액×50%, 총입원일수×10만원)` 규칙 반영.
+
+### 검증 결과
+- **빌드 · 자동 테스트 · 배포**: `dotnet build` **경고 0 / 오류 0**, `InterFacer.Core.Tests` **`79 / 79 PASS (100%)`**, `runtime/dist/InterFacer.Cli.exe` 퍼블리시 완료.
+- **Fresh 블라인드 재검증 (`logs/testing log/v12_fix_verify/`)**: 타겟 7건(`v-b11`, `v-b28-r2`, `v-b04`, `v-b32`, `v-b12`, `v-b17-r2`, `v-b38`) + 부작용 대조군 2건(`v-b16-r2`, `v-b37`) = **`9 / 9 전원 PASS (100%)`** ([round10_v12_40case_report.md](../testing/round10_v12_40case_report.md) 섹션 3 반영).
+
+---
+
+## 2026-12-17 — 웹서비스화 1차 기반 구축 (`InterFacer.Api` 백엔드 호스트 + 디자인 교체 친화적 `web/` 프론트 뼈대)
+
+### 작업 배경 및 목적
+- [Orchestrate.md](../Orchestrate.md) 설계안을 기반으로 기존 코어 엔진·데이터(`InterFacer.Core`, `InterFacer.Infrastructure`, `data/`, `compiler/`)를 **1줄도 수정하지 않고(Zero Engine Regression)** ASP.NET Core Web API 호스트와 SPA 프론트엔드 뼈대를 구축.
+- 프론트엔드 디자인 초안 피드백·수정 기간 동안에도 바로 동작 확인이 가능하고, 디자인 확정 시 **스타일 토큰(`tokens.css`)과 프레젠테이션 컴포넌트만 교체해 즉시 반영**할 수 있도록 로직/통신 계층과 뷰 계층을 완전히 분리.
+
+### 주요 변경 내역
+1. **백엔드 Web API 호스트 (`runtime/src/InterFacer.Api`, `net11.0` → 기존 `net8.0` 코어·인프라 참조)**:
+   - [ApiBootstrapExtensions.cs](../runtime/src/InterFacer.Api/Bootstrap/ApiBootstrapExtensions.cs), [Program.cs](../runtime/src/InterFacer.Api/Program.cs): 무상태 인프라 Singleton 등록 + Per-Turn `TurnOrchestrator` 생성 구조, CORS 및 선택적 정적 파일(`WebApi:StaticFilesRoot`) 외부 설정 연동.
+   - [SessionExecutionLock.cs](../runtime/src/InterFacer.Api/Services/SessionExecutionLock.cs): `ConcurrentDictionary<string, SemaphoreSlim>` 기반 동일 `sessionId` 동시 턴/삭제 직렬화 락.
+   - [TurnDtoMapper.cs](../runtime/src/InterFacer.Api/Services/TurnDtoMapper.cs): CLI 문자열 파싱 없이 `ConsultationSheet` + `IPolicyRepository` + `CrossVersionClauseComparer`로부터 본문 마크다운, DB 무변형 `CitedClauses`, `Ambiguous` 세대 비교 `VersionDiffCaveat`, `Disclaimer`, `SheetSnapshot` 구조화 JSON 투영.
+   - [HealthEndpoints.cs](../runtime/src/InterFacer.Api/Endpoints/HealthEndpoints.cs), [ContractEndpoints.cs](../runtime/src/InterFacer.Api/Endpoints/ContractEndpoints.cs), [SessionEndpoints.cs](../runtime/src/InterFacer.Api/Endpoints/SessionEndpoints.cs), [TurnEndpoints.cs](../runtime/src/InterFacer.Api/Endpoints/TurnEndpoints.cs): 7개 REST + Channel 기반 SSE(`/api/sessions/{id}/turns/stream`) 엔드포인트 구현.
+   - [appsettings.json](../runtime/src/InterFacer.Api/appsettings.json): `BaseUrl`/`ModelName`/`ApiKey` 공란 기본값 원칙 + `appsettings.Local.json` 자동 딥 머지 + `WebApi` 옵션 외부화.
+2. **백엔드 통합·단위 테스트 (`runtime/tests/InterFacer.Api.Tests`)**:
+   - [WebApiEndpointsTests.cs](../runtime/tests/InterFacer.Api.Tests/WebApiEndpointsTests.cs): Kestrel 인프로세스 실 HTTP/SSE 통합 검증 (Health/Contracts 동적 메타, 세션 CRUD, 입력 검증/이력 복원, SSE `progress`/`result` 스트리밍, 동일 세션 동시 요청 직렬화 락).
+   - [TurnDtoMapperTests.cs](../runtime/tests/InterFacer.Api.Tests/TurnDtoMapperTests.cs): `Ambiguous` `FinalBriefing` 시 DB 무변형 원문·`CrossVersionClauseComparer` 세대 비교·면책 고지 투영 검증.
+3. **디자인 교체 친화적 프론트엔드 뼈대 (`web/`, React 19 + Vite 6 + TypeScript + Tailwind CSS v4)**:
+   - **디자인 토큰 및 외부 설정**: [tokens.css](../web/src/styles/tokens.css), [index.css](../web/src/styles/index.css), [.env.example](../web/.env.example), [env.ts](../web/src/config/env.ts), [quickPrompts.ts](../web/src/config/quickPrompts.ts).
+   - **로직·통신 계층 (디자인 독립)**: [consultation.ts](../web/src/types/consultation.ts), [consultationApi.ts](../web/src/api/consultationApi.ts), [httpConsultationApi.ts](../web/src/api/httpConsultationApi.ts) (`fetch` + `ReadableStream` POST SSE 파서), [mockConsultationApi.ts](../web/src/api/mockConsultationApi.ts) (백엔드/LLM 없이 전 상태를 미리 보는 Mock 프리뷰 어댑터), [useContracts.ts](../web/src/hooks/useContracts.ts), [useSessions.ts](../web/src/hooks/useSessions.ts), [useConsultation.ts](../web/src/hooks/useConsultation.ts).
+   - **모듈형 기본 UI 컴포넌트**: `components/layout/` (`AppShell`, `TopBar`, `Sidebar`), `components/chat/` (`OpeningEmptyState`, `MessageList`, `ChatComposer`, `ProgressBanner`, `OutOfRangeBanner`), `components/briefing/` (`BriefingMarkdown`, `CitedClausesAccordion`, `VersionDiffCompareCard`, `DisclaimerFooter`), `components/sheet/` (`LiveSheetPanel`), [ConsultationPage.tsx](../web/src/pages/ConsultationPage.tsx).
+4. **솔루션 및 저장소 정비**: [InterFacer.sln](../InterFacer.sln)에 `InterFacer.Api`, `InterFacer.Api.Tests` 편입 및 루트 [.gitignore](../.gitignore) 신설.
+
+### 검증 결과
+- `dotnet build d:\PJ_IF\InterFacer.sln -m:1 --disable-build-servers`: 전 8개 프로젝트 **경고 0 / 오류 0**.
+- `dotnet test d:\PJ_IF\InterFacer.sln --no-build`: `InterFacer.Core.Tests` **`79 / 79 PASS`** 유지 + `InterFacer.Api.Tests` **`6 / 6 PASS`**.
+- `web/`: `tsc --noEmit && vite build` **오류 0** (프로덕션 번들 빌드 성공).
+
+---
+
+## 2026-12-17 — 초기 화면 테스트용 빠른 시작 예시(Quick Prompts) 제거
+
+### 변경 내역
+- [OpeningEmptyState.tsx](../web/src/components/chat/OpeningEmptyState.tsx), [ConsultationPage.tsx](../web/src/pages/ConsultationPage.tsx): LLM 혼선 방지를 위해 테스트용 '빠른 시작 예시' 칩 UI 및 `onSelectPrompt` 연결 제거.
+- `web/src/config/quickPrompts.ts` 삭제.
+- 검증: `web/` `tsc --noEmit && vite build` 오류 0 확인.
+
+---
+
+## 2026-12-17 — 프론트엔드 시각디자인 시안 v1·v2 전면 반영 (웜 아이보리 단일 컬럼 + 항목별 `ⓘ` 인라인 근거 원문)
+
+### 작업 배경 및 목적
+- [design_draft_v1.md](../design_draft_v1.md) 및 [design_draft_v2.md](../design_draft_v2.md) 시안을 기존 로직(`api/`, `hooks/`, `types/`) 및 코어 엔진(`InterFacer.Core`) **무수정(Zero Engine Regression)** 상태로 프론트엔드 UI·토큰 계층에 전면 반영.
+
+### 주요 변경 내역
+1. **디자인 토큰 및 타이포 ([tokens.css](../web/src/styles/tokens.css), [index.css](../web/src/styles/index.css))**:
+   - 따뜻한 아이보리(`#FAF8F4`) · 순백 카드(`#FFFFFF`, `24px` 라운드) · 샌드 베이지 사용자 말풍선(`#EFEBE1`) · 파스텔 세이지(`보상 대상 명시`) · 웜 허니(`조건 확인 필요`) · 소프트 스톤(`보상 제외 명시`) · 웜 차콜(`#2E2A27`) 팔레트 및 하단 원문 이동 하이라이트 애니메이션 적용.
+2. **단일 컬럼 집중형 레이아웃 & 미니멀 헤더 ([AppShell.tsx](../web/src/components/layout/AppShell.tsx), [TopBar.tsx](../web/src/components/layout/TopBar.tsx), [Sidebar.tsx](../web/src/components/layout/Sidebar.tsx), [LiveSheetPanel.tsx](../web/src/components/sheet/LiveSheetPanel.tsx))**:
+   - 상단 헤더를 `≡` + InterFacer 브리지 SVG 로고 / `● 매칭 상품명` 알약 배지 + `새 상담` 버튼으로 미니멀화.
+   - 최근 상담 목록, 동적 지원 약관, 진단용 `라이브 상담 시트` 토글 및 `Live API / Mock 프리뷰` 전환은 좌측 `≡` 슬라이드 드로어 내부로 수납.
+3. **최종 브리핑 v2 3축 카드 & 항목별 `ⓘ` 인라인 근거 원문**:
+   - [briefingParser.ts](../web/src/utils/briefingParser.ts): 코어 무수정 상태로 `bodyMarkdown` + `citedClauses` + `sheetSnapshot`을 3축(요약 · 조건 분기 · 서류 체크포인트)과 항목별 최유사 원문 조항으로 구조화(세부 마크다운 폴백·전문 펼침 포함).
+   - [InlineClauseInfoItem.tsx](../web/src/components/briefing/InlineClauseInfoItem.tsx): `ⓘ` 3상태(기본 웜 토프 `#B5ADA3` → 호버 크림 앰버 행 하이라이트 → 클릭 웜 차콜 솔리드 + 박스 내 세로 인용선 핵심 1줄 + `원문 전체 보기 ↓`).
+   - [FinalBriefingReport.tsx](../web/src/components/briefing/FinalBriefingReport.tsx), [CitedClausesAccordion.tsx](../web/src/components/briefing/CitedClausesAccordion.tsx), [VersionDiffCompareCard.tsx](../web/src/components/briefing/VersionDiffCompareCard.tsx), [DisclaimerFooter.tsx](../web/src/components/briefing/DisclaimerFooter.tsx): `원문 전체 보기 ↓` 클릭 시 하단 접이식 원문 바 자동 오픈·스크롤·하이라이트 연동.
+4. **상담 채팅 & 캡슐 입력창 ([OpeningEmptyState.tsx](../web/src/components/chat/OpeningEmptyState.tsx), [MessageList.tsx](../web/src/components/chat/MessageList.tsx), [ChatComposer.tsx](../web/src/components/chat/ChatComposer.tsx), [ConsultationPage.tsx](../web/src/pages/ConsultationPage.tsx), [mockConsultationApi.ts](../web/src/api/mockConsultationApi.ts))**:
+   - 탐색 질문 카드 하단 `잘 모르겠어요 (건너뛰기)` 점선 아이보리 칩 배치, 하단 플로팅 캡슐 입력창 + 원형 `↑` 버튼 + 안심 문구 반영, 시안 v2 데모(비타민 수액·먹는 약) Mock 시나리오 보강.
+
+### 검증 결과
+- `web/`: `tsc --noEmit && vite build` **오류 0** (번들 빌드 성공, 코어/백엔드 무변경).
+
+---
+
+## 2026-12-17 — Mock 프리뷰 제거 · 실 LLM 백엔드 연동 구성 · 마크다운/브리핑 UI 버그 2건 수정
+
+### 변경 내역
+1. **로컬 실 LLM 연결 설정**:
+   - `runtime/src/InterFacer.Api/appsettings.Local.json` (Git 비추적) 생성하여 CLI와 동일한 LLM 연결 설정 적용.
+   - [InterFacer.Api.csproj](../runtime/src/InterFacer.Api/InterFacer.Api.csproj): `appsettings.Local.json`을 `Content Include` → `Content Update`로 교정하여 `Microsoft.NET.Sdk.Web` 중복 항목 오류(`NETSDK1022`) 방지 및 출력 폴더 자동 복사 보장.
+2. **Mock 프리뷰 모드 완전 제거**:
+   - `web/src/api/mockConsultationApi.ts` 삭제 및 [consultationApi.ts](../web/src/api/consultationApi.ts), [httpConsultationApi.ts](../web/src/api/httpConsultationApi.ts), [env.ts](../web/src/config/env.ts), [.env.example](../web/.env.example), [TopBar.tsx](../web/src/components/layout/TopBar.tsx), [Sidebar.tsx](../web/src/components/layout/Sidebar.tsx), [OpeningEmptyState.tsx](../web/src/components/chat/OpeningEmptyState.tsx), [ConsultationPage.tsx](../web/src/pages/ConsultationPage.tsx)에서 Mock 분기 전부 제거(항상 실 `HttpConsultationApi` 연동).
+3. **UI 버그 2건 수정**:
+   - [BriefingMarkdown.tsx](../web/src/components/briefing/BriefingMarkdown.tsx): CommonMark 규격상 `**통원(외래)**이었나요`처럼 문장부호·한글 조사가 `**`와 맞닿아 굵게가 깨지는 현상 전처리 보정.
+   - [briefingParser.ts](../web/src/utils/briefingParser.ts): 축 1 도입 문장만 헤드라인으로 사용하여 첫 번째 항목과 문장이 중복되는 현상 제거 및 구분자 없는 문장의 40자 강제 말줄임·중복 출력 해소.
+
+### 검증 결과
+- `dotnet build d:\PJ_IF\InterFacer.sln -m:1 --disable-build-servers`: 전 8개 프로젝트 **경고 0 / 오류 0** 및 `appsettings.Local.json` 출력 복사 확인.
+- `dotnet test d:\PJ_IF\InterFacer.sln --no-build`: `InterFacer.Core.Tests` **`79 / 79 PASS`** + `InterFacer.Api.Tests` **`6 / 6 PASS`**.
+- `web/`: `tsc --noEmit && vite build` **오류 0**.
+
+---
+
+## 2026-12-17 — 웹 로컬 통합 실행 스크립트(`start_web.ps1`, `start_web.bat`) 추가
+
+### 변경 내역
+- [start_web.ps1](../start_web.ps1): `InterFacer.Api` 새 창 실행 → `/api/health` 응답 대기(초기 프록시 `ECONNREFUSED` 방지) → `web/` Vite 개발 서버 새 창 실행(브라우저 자동 열기 제외, UTF-8 BOM + 파라미터 외부화).
+- [start_web.bat](../start_web.bat): 탐색기 더블클릭 실행용 래퍼 배치 파일.
+- [docs/quick_map.md](quick_map.md): 원클릭 실행 명령어 추가 및 구 Mock 안내 문구 정비.
+- 검증: PowerShell AST 파서 구문 오류 0건 확인.

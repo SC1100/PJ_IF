@@ -188,7 +188,7 @@ public sealed class ScoringConfig
     public int Layer2Weight { get; set; } = 4;
 
     [JsonPropertyName("layer3Weight")]
-    public int Layer3Weight { get; set; } = 12;
+    public int Layer3Weight { get; set; } = 16;
 
     [JsonPropertyName("lexicalMatchBoost")]
     public int LexicalMatchBoost { get; set; } = 3;
@@ -201,6 +201,18 @@ public sealed class ScoringConfig
 
     [JsonPropertyName("defaultMaxActiveClauses")]
     public int DefaultMaxActiveClauses { get; set; } = 24;
+
+    [JsonPropertyName("defaultMaxActiveClausesCharBudget")]
+    public int DefaultMaxActiveClausesCharBudget { get; set; } = 16000;
+
+    [JsonPropertyName("unmatchedLayer3ExclusionPenalty")]
+    public int UnmatchedLayer3ExclusionPenalty { get; set; } = 12;
+
+    [JsonPropertyName("notApplicableFieldPenalty")]
+    public int NotApplicableFieldPenalty { get; set; } = 6;
+
+    [JsonPropertyName("directTermInClauseBoost")]
+    public int DirectTermInClauseBoost { get; set; } = 6;
 
     [JsonPropertyName("sampleKeywordsPerMenuItem")]
     public int SampleKeywordsPerMenuItem { get; set; } = 8;

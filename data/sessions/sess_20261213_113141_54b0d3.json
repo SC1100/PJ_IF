@@ -1,0 +1,69 @@
+{
+  "sessionId": "sess_20261213_113141_54b0d3",
+  "state": "ContextGathering",
+  "createdAt": "2026-12-13T11:31:41.7710932+09:00",
+  "updatedAt": "2026-12-13T11:32:16.5510654+09:00",
+  "userGoal": "확인 가능한 보험 상품 목록 문의",
+  "situationSummary": "감기 진료비 청구 가능 여부를 확인하려 했으나, 가입 중인 삼성화재 운전자보험이 지원 대상이 아님을 인지하고 현재 지원 가능한 상품 목록을 궁금해함",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": null,
+    "versionResolutionState": "Ambiguous",
+    "activeBaseVersionId": null,
+    "candidateVersionIds": [],
+    "confirmedSubscriptionDate": null,
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {},
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": null,
+    "causeAxis": null,
+    "visitType": null,
+    "treatmentsAndCost": null,
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [],
+    "subscriptionDateAsked": false,
+    "isComplete": false
+  },
+  "activatedTags": [],
+  "confirmedMatchedTerms": [],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "삼성화재 다이렉트 운전자보험 들었는데 어제 감기로 병원 다녀온 진료비 실비 청구 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:31:53.727517+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "감기로 병원에 다녀오셨군요. 갑작스러운 컨디션 난조로 고생 많으셨겠습니다.\n\n말씀하신 '삼성화재 다이렉트 운전자보험'의 경우, 현재 저희가 상세 약관 분석을 지원하고 있는 상품 목록에 포함되어 있지 않습니다. 정확한 보장 기준은 가입하신 상품의 약관 원문을 확인해야 안내가 가능하여, 현재로서는 청구 가능 여부를 확답드리기 어려운 점 양해 부탁드립니다.\n\n혹시 삼성화재 외에 KB손해보험의 '개인실손의료비보험' 등 다른 실손보험에 가입하신 내역이 있으실까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:31:53.727517+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "아 그렇군요, 그럼 여기서는 어떤 보험 상품 약관만 확인할 수 있나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:32:16.5510299+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "현재 저희 서비스에서는 'KB개인실손의료비보험'의 약관 분석을 지원하고 있습니다. 혹시 해당 보험에 가입되어 있으시거나, 다른 KB손해보험의 실손보험 상품을 이용 중이신가요? 가입하신 상품이 맞다면, 정확한 보장 내용 확인을 위해 대략 언제쯤(몇 년 몇 월경) 가입하셨는지도 함께 말씀해 주세요!",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:32:16.5510299+09:00"
+    }
+  ]
+}

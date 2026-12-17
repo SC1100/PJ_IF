@@ -44,6 +44,7 @@ Console.WriteLine();
 
 var statuteTemplatePath = Path.Combine(templateDir, "master_statute_template.json");
 var factCollectionSchemaPath = Path.Combine(templateDir, "fact_collection_schema.json");
+var tagRoutingExamplesPath = Path.Combine(templateDir, "tag_routing_examples.json");
 var masterPack = new MasterTemplatePack
 {
     TagTemplate = LoadJson<MasterTagTemplateDocument>(Path.Combine(templateDir, "master_tag_template.json")),
@@ -55,6 +56,9 @@ var masterPack = new MasterTemplatePack
         : new MasterStatuteTemplateDocument { DomainId = opt.DomainId },
     FactCollectionSchema = File.Exists(factCollectionSchemaPath)
         ? LoadJson<FactCollectionSchemaDocument>(factCollectionSchemaPath)
+        : null,
+    TagRoutingExamples = File.Exists(tagRoutingExamplesPath)
+        ? LoadJson<TagRoutingExamplesDocument>(tagRoutingExamplesPath)
         : null,
     TemplateDirectoryPath = templateDir
 };

@@ -1,0 +1,303 @@
+{
+  "sessionId": "sess_20261213_111624_edd716",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:16:24.8009578+09:00",
+  "updatedAt": "2026-12-13T11:16:40.2268764+09:00",
+  "userGoal": "일본 현지 병원 응급실에서 치료받은 급성 장염 의료비의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2025년 9월 가입자이며, 일본 여행 중 급성 장염으로 현지 병원 응급실에서 치료받고 40만원을 지출함.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2025-04",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2025년 9월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "급성 장염",
+    "causeAxis": "질병",
+    "visitType": "응급실",
+    "treatmentsAndCost": "일본 현지 병원 응급실 치료비 40만원 (급여/비급여 미확인(Unknown))",
+    "fastTrackExclusionRuleId": "overseas_hospital_only",
+    "positiveFactTags": [
+      "질병",
+      "응급진료",
+      "해외병원"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "질병",
+    "응급진료",
+    "해외병원",
+    "계약특칙"
+  ],
+  "confirmedMatchedTerms": [
+    "응급실"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "base::art1",
+    "base::art2",
+    "rider_nc::art1",
+    "base::art3-disease-1",
+    "base::art3-disease-2",
+    "base::art3-disease-3",
+    "base::art3-disease-4to5",
+    "rider_nc::art3-disease-1",
+    "rider_nc::art3-disease-2",
+    "rider_nc::art3-disease-3to4",
+    "rider_nc::art3-disease-8",
+    "base::art3-disease-6",
+    "base::art3-disease-7",
+    "base::art3-disease-8",
+    "base::art3-disease-9",
+    "rider_nc::art3-disease-5",
+    "rider_nc::art3-disease-6",
+    "rider_nc::art3-disease-7",
+    "rider_nc::art3-disease-9",
+    "rider_nc::art3-three_major-2",
+    "rider_nc::art3-three_major-6to7",
+    "rider_nc::art3-three_major-8",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art5",
+    "base::art4-disease-3-6",
+    "rider_nc::art4-disease-h3-9",
+    "rider_nc::art4-disease-h3-7",
+    "base::art4-disease-3-1",
+    "base::art4-disease-3-2",
+    "rider_nc::art4-disease-h3-1",
+    "rider_nc::art4-disease-h3-5",
+    "addendum_y2k::art1",
+    "base::art4bis",
+    "base::art15",
+    "base::art12",
+    "base::art13",
+    "base::art14",
+    "base::art6",
+    "rider_couple::main",
+    "rider_family::main",
+    "rider_family_ext::main",
+    "rider_nhis_non_subscriber::main"
+  ],
+  "shortCircuitExcluded": true,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": true,
+  "fields": [
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-1",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-6to7",
+        "rider_nc::art3-three_major-8"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-1",
+        "rider_nc::art3-disease-2",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-8",
+        "rider_nc::art4-disease-h3-7",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "외국 소재 의료기관 단독 청구 (2025년 9월 가입자이며, 일본 여행 중 급성 장염으로 현지 병원 응급실에서 치료받고 40만원을 지출함.)",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-1",
+        "rider_nc::art3-disease-3to4"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::art3-disease-3",
+        "rider_nc::art3-disease-2"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_emergency_room_status",
+      "title": "응급실 방문 기관 등급 및 응급환자 분류 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-3-6",
+        "rider_nc::art4-disease-h3-9"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "응급실 진료기록부 및 진료비 세부산정내역서(응급의료관리료 구분)"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "외국 소재 의료기관 단독 청구 (2025년 9월 가입자이며, 일본 여행 중 급성 장염으로 현지 병원 응급실에서 치료받고 40만원을 지출함.)",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "외국 소재 의료기관 단독 청구 (2025년 9월 가입자이며, 일본 여행 중 급성 장염으로 현지 병원 응급실에서 치료받고 40만원을 지출함.)",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "addendum_y2k::art1",
+        "base::art4bis"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "proviso::rider_nc::art4-disease-h3-7",
+      "title": "[예외 단서 확인] 비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제7호",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "status": "Pending",
+      "recordedContent": null,
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_nc::art3-three_major-2",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issueId": "issue_emergency_status",
+      "sourceClauseId": "base::art4-disease-3-6",
+      "title": "상급종합병원·권역응급의료센터 방문 시 응급환자 해당 여부 경계",
+      "summary": "권역응급의료센터 또는 상급종합병원 응급실 이용 시 응급의료법상 '응급환자'에 해당하지 않는 경우 비급여 응급의료관리료가 보상 제외되므로 내원 당시 증상 및 응급 분류 기재가 중요합니다.",
+      "documentCheckPoints": [
+        "응급실 진료기록부(내원 경위, 생체징후 및 응급환자 분류 기재)",
+        "진료비 세부산정내역서(응급의료관리료 급여/비급여 산정 구분)"
+      ]
+    },
+    {
+      "issueId": "issue_dental_oriental_doctor_scope",
+      "sourceClauseId": "rider_nc::art4-disease-h3-1",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "summary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2025년 9월 가입이고 비급여 특약도 들었어요. 지난주 일본 도쿄 여행 갔다가 급성 장염이 심하게 와서 일본 현지 병원 응급실에서 치료받고 40만원 결제했어요. 귀국해서 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:16:40.2262159+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2025년 9월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, 안타깝게도 **일본 현지 병원에서 지출하신 의료비는 약관상 보상 대상에서 제외됩니다.**\n\n비급여 특별약관에 가입하셨더라도, 약관 [비급여 실손의료비 특별약관 제4조 (2)질병비급여 제3항 제7호]에서는 **'국민건강보험법 제42조의 요양기관이 아닌 외국에 있는 의료기관에서 발생한 의료비'**를 보상하지 않는 사항으로 명시하고 있기 때문입니다.\n\n실손의료보험은 기본적으로 국내 의료법 및 국민건강보험법 체계 내의 요양기관(병원, 약국 등)에서 발생한 비용을 보상하는 상품으로, 해외 현지 병원 이용료는 보장 범위에 포함되지 않습니다.",
+      "citedClauseIds": [
+        "rider_nc::art4-disease-h3-7"
+      ],
+      "timestamp": "2026-12-13T11:16:40.2262159+09:00"
+    }
+  ]
+}

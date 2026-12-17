@@ -1,0 +1,19 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+.vs/
+
+# Local secrets & overrides
+**/appsettings.Local.json
+**/.env.local
+**/.env.*.local
+
+# Frontend (web/)
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Runtime logs & temp
+*.user
+*.suo
+*.log

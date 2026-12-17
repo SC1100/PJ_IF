@@ -1,0 +1,329 @@
+{
+  "sessionId": "sess_20261213_111634_1fea27",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:16:34.2458494+09:00",
+  "updatedAt": "2026-12-13T11:16:57.0531919+09:00",
+  "userGoal": "무릎 인대 상해로 인한 급여 진료비 및 제한적 의료기술 비급여 시술비의 실손보험 청구 가능 여부 및 중복 보상 확인",
+  "situationSummary": "2026년 7월 가입자(특약1, 2 가입)가 퇴근길 낙상으로 무릎 인대를 다쳐 정형외과 외래 진료를 받았으며, 급여 15만원과 제한적 의료기술 비급여 시술 80만원이 발생함. 타사 실손보험 중복 가입 상태임.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 7월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "퇴근길에 넘어져서 무릎 인대가 다침",
+    "causeAxis": "상해",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "급여 진료비 15만원, 보건복지부 고시 기준 외 '제한적 의료기술' 비급여 시술 80만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "상해",
+      "통원",
+      "급여",
+      "비급여",
+      "외과처치",
+      "신의료첨단재생",
+      "계약특칙"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "외과처치",
+    "급여",
+    "비급여",
+    "상해",
+    "신의료첨단재생",
+    "계약특칙",
+    "비중증"
+  ],
+  "confirmedMatchedTerms": [
+    "시술",
+    "외래"
+  ],
+  "requestedClauseIds": [
+    "base::art33"
+  ],
+  "activatedClauseIds": [
+    "base::att1-outpatient",
+    "rider_non_severe::art2-2",
+    "rider_non_severe::art2-severe-disease",
+    "base::art3-injury-1",
+    "rider_non_severe::art3-injury-1",
+    "rider_non_severe::art3-injury-3to5",
+    "rider_non_severe::art3-injury-6",
+    "base::art3-injury-3",
+    "base::art3-injury-4to6",
+    "base::art3-injury-7to8",
+    "rider_severe::art3-injury-3to5",
+    "rider_severe::art3-injury-6to7",
+    "rider_non_severe::art3-injury-7",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-injury-9",
+    "rider_severe::art3-injury-9",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-injury-3-14",
+    "rider_severe::art4-injury-3-9-ga",
+    "rider_non_severe::art4-injury-3-10",
+    "rider_non_severe::art4-injury-3-11",
+    "rider_non_severe::art4-injury-3-12",
+    "rider_non_severe::art4-injury-3-13",
+    "rider_non_severe::art4-injury-3-18",
+    "rider_non_severe::art4-injury-3-9",
+    "rider_non_severe::art4-common-4-ma",
+    "rider_severe::art4-injury-3-10",
+    "rider_severe::art4-injury-3-11",
+    "rider_severe::art4-injury-3-9-na-to-ra",
+    "base::art4-injury-3-5",
+    "rider_non_severe::art4-injury-1-5",
+    "rider_non_severe::art4-injury-2-1",
+    "rider_non_severe::art4-injury-2-2",
+    "rider_non_severe::art4-injury-2-3",
+    "base::art4-injury-1-5",
+    "base::art4-injury-2-1",
+    "base::art4-injury-2-2",
+    "base::art4-injury-2-3",
+    "rider_severe::art4-injury-1-5",
+    "rider_severe::art4-injury-2-1",
+    "rider_severe::art4-injury-2-2",
+    "rider_severe::art4-injury-2-3",
+    "rider_non_severe::art4-injury-3-1",
+    "rider_non_severe::art4-injury-3-5",
+    "base::art4bis",
+    "rider_non_severe::art4-common-1-sa"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "base::art3-injury-7to8",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-injury-6to7",
+        "rider_severe::art3-injury-9"
+      ],
+      "status": "Filled",
+      "recordedContent": "퇴근길에 넘어져 무릎 인대를 다친 상해 사고로 정형외과 내원함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-3",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-6",
+        "rider_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-8",
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-injury-9",
+        "base::art4-injury-3-5",
+        "base::art4-injury-2-2",
+        "rider_non_severe::art4-injury-2-2",
+        "rider_severe::art4-injury-2-2",
+        "base::art4-injury-3-1",
+        "base::art4-injury-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 진료비 15만원 및 비급여 시술비 80만원 발생함.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-injury-1",
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-3to5",
+        "base::art3-injury-7to8",
+        "rider_non_severe::art3-injury-1",
+        "rider_severe::art3-injury-6to7"
+      ],
+      "status": "Filled",
+      "recordedContent": "정형외과 외래 통원 진료를 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::art3-injury-4to6",
+        "rider_non_severe::art3-injury-3to5",
+        "rider_severe::art3-injury-3to5",
+        "rider_non_severe::art3-injury-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "외래 통원 진료로 입원 사실 없음.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-injury-9",
+        "rider_non_severe::art3-injury-7",
+        "rider_non_severe::art3-mri-8",
+        "rider_severe::art3-injury-9",
+        "rider_non_severe::art4-injury-3-14",
+        "rider_severe::art4-injury-3-9-ga",
+        "rider_non_severe::art4-injury-3-10",
+        "rider_non_severe::art4-injury-3-11",
+        "rider_non_severe::art4-injury-3-12",
+        "rider_non_severe::art4-injury-3-13",
+        "rider_non_severe::art4-injury-3-18",
+        "rider_non_severe::art4-injury-3-9",
+        "rider_severe::art4-injury-3-10",
+        "rider_severe::art4-injury-3-11",
+        "rider_severe::art4-injury-3-9-na-to-ra",
+        "rider_non_severe::art4-common-4-ma"
+      ],
+      "status": "Filled",
+      "recordedContent": "보건복지부 고시 기준 외 '제한적 의료기술' 비급여 시술을 받음.",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-injury-3-10"
+      ],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-4-ma",
+        "base::art4-injury-1-5",
+        "base::art4-injury-2-1",
+        "base::art4-injury-2-2",
+        "base::art4-injury-2-3",
+        "rider_non_severe::art4-injury-1-5",
+        "rider_non_severe::art4-injury-2-1",
+        "rider_non_severe::art4-injury-2-2",
+        "rider_non_severe::art4-injury-2-3",
+        "rider_severe::art4-injury-1-5",
+        "rider_severe::art4-injury-2-1",
+        "rider_severe::art4-injury-2-2",
+        "rider_severe::art4-injury-2-3",
+        "base::art4bis"
+      ],
+      "status": "Filled",
+      "recordedContent": "타사 실손보험 중복 가입 상태임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-injury-1-7"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 정형외과 외래 진료로 해외 병원 이용 사실 없으며, 산재·자동차보험 언급 없이 본인 부담 비용 청구 목적임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_severe_disease_causality",
+      "sourceClauseId": "rider_severe::art3-injury-3to5",
+      "title": "산정특례 대상 질환과의 직접 인과관계 및 치료 종료 여부 경계",
+      "summary": "중증 비급여(특별약관1)는 산정특례 대상 질환 및 의학적으로 인과관계가 분명한 합병증 치료를 대상으로 하되, 원 질환 치료가 종료·완전관해된 뒤 재발방지 호르몬제·추적관찰 면역억제제만 복용하거나 단순 신체 기능회복 목적의 이학요법을 받는 경우는 미해당 쟁점이 발생할 수 있습니다.",
+      "documentCheckPoints": [
+        "산정특례 등록 확인 내역 또는 진료비 계산서·영수증(산정특례 적용 구분)",
+        "진료기록부 또는 의사 소견서(산정특례 질환의 진행·치료 중 여부 및 합병증 인과관계 기재)"
+      ]
+    },
+    {
+      "issueId": "issue_dental_oriental_doctor_scope",
+      "sourceClauseId": "rider_non_severe::art4-injury-3-1",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "summary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2026년 7월 가입이고 특약1, 특약2 다 들었어요. 퇴근길에 넘어져서 무릎 인대가 다쳐 정형외과 외래에서 급여 진료비 15만원이랑, 보건복지부 고시 기준 외로 시행된 '제한적 의료기술' 비급여 시술 80만원을 받았어요. 그리고 타사 실손보험도 하나 더 가입돼 있는데 실비 청구 어떻게 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:16:57.0524762+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 7월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 청구하신 비용 중 **급여 진료비는 보상 대상에 포함되지만, 제한적 의료기술 비급여 시술비는 보상 대상에서 제외됩니다.**\n\n**1. 급여 진료비 (15만원) → 보상 가능**\n- **판단**: 퇴근길 낙상으로 인한 무릎 인대 상해 치료는 약관 [제3조(1)상해급여 제1항]에 따라 보상 대상에 포함됩니다.\n- **보상 기준**: 통원 1회당 본인부담금에서 공제금액을 뺀 금액을 보상합니다. \n- **공제금액**: 방문하신 정형외과가 일반 의원급이라면 1만원, 종합병원/상급종합병원이라면 2만원과 보장대상 의료비의 20%, 건강보험 본인부담률 중 가장 큰 금액을 차감하고 지급합니다(약관 [제3조(1)상해급여 제1항 <표1>] 및 [제5조]).\n\n**2. 제한적 의료기술 비급여 시술비 (80만원) → 보상 제외**\n- **판단**: 말씀하신 '제한적 의료기술' 시술비는 **약관 [실손의료보험 특별약관2 제4조(1)상해비급여 제3항 제10호]에 따라 보상하지 않는 사항으로 명시되어 있습니다.**\n- **이유**: 해당 조항은 「신의료기술평가에 관한 규칙」에 따른 '제한적 의료기술'과 관련하여 소요된 비용을 명백한 면책(보상 제외) 사유로 정하고 있기 때문입니다.\n\n**3. 타사 실손보험 중복 가입 관련 → 비례분담 보상**\n- **판단**: 타사 보험에 중복 가입하신 경우, 두 보험사에서 각각 전액을 받는 것이 아니라 **약관 [제33조(다수보험의 처리)]에 따라 실제 발생한 의료비를 나누어 지급하는 '비례분담' 방식이 적용됩니다.**\n- **결과**: 보상 대상인 급여 진료비에 대해 두 보험사가 보장책임액 비율에 따라 나누어 지급하게 됩니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n- **비급여 시술 항목 확인**: 이번 시술이 약관상 면책되는 '제한적 의료기술'인지, 아니면 보상이 가능한 다른 비급여 항목인지 정확히 판별하기 위해 **[진료비 세부산정내역서]**를 통해 정확한 시술 명칭과 코드를 확인하시기 바랍니다. 만약 해당 시술이 제한적 의료기술이 아닌 일반 비급여 항목으로 분류된다면 보상 가능성이 달라질 수 있습니다.",
+      "citedClauseIds": [
+        "base::art3-injury-1",
+        "base::art5",
+        "rider_non_severe::art3-injury-1",
+        "rider_non_severe::art5",
+        "rider_non_severe::art4-injury-3-10",
+        "base::art33"
+      ],
+      "timestamp": "2026-12-13T11:16:57.0524762+09:00"
+    }
+  ]
+}

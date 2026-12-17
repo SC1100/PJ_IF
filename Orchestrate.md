@@ -1,84 +1,281 @@
-# [컨트랙트 컴파일러 세션 전달] 알파테스트 반영분 컴파일러·템플릿 변경 내역 및 최종 검증 지시서
+# [웹서비스화 전담 세션 전달] InterFacer 웹 백엔드 · 프론트엔드 아키텍처 및 구현 설계서
 
-> **작성 기준일**: 2026-12-02  
-> **수신**: 컨트랙트 컴파일러(`compiler/`) 전담 세션  
-> **목적**: 외부 알파테스트 5개 세션(`logs/AlphaTest log/`) 분석을 통해 도출·반영된 **컴파일러 C# 스키마·검증기·시뮬레이터·도메인 공통 템플릿·패키지 산출물 변경 사항**에 대해, 컴파일러 세션 관점에서 누락·부작용·경계 허점이 없는지 **최종 교차 감사 및 검증**을 수행한다.  
-> *(주의: 별도 지시 전까지 `runtime/` 코드는 수정하지 않는다.)*
-
----
-
-## 1. 이번 업데이트에서 컴파일러 및 도메인 템플릿에 반영된 5대 변경 사항
-
-### ① 선택특약 복구형 전제조건 자동 추론 및 컴파일 (`scopePrerequisiteInference` → `product_manifest.json`)
-- **배경**: 급여 단독 확정 건에도 비급여 특약을 묻거나, 일반 질환(목디스크·턱관절 등 비중증) 확정 건에도 산정특례 전용인 `rider_severe_non_covered` 확인을 강제하던 현상 해결(단, 이용자 번복이나 복합 영수증 추가 발화 시 즉시 복구되어야 함).
-- **반영 위치**:
-  - `compiler/src/InterFacer.Normalizer/Options/NormalizerOptions.cs` (`ScopePrerequisiteInferenceRule`)
-  - `compiler/src/InterFacer.Normalizer/Models/PolicyPackageModels.cs` (`PolicyScopeDefinition.Prerequisites`, `ScopePrerequisiteRule`)
-  - `compiler/src/InterFacer.Normalizer/Pipeline/ContractMenuCompiler.cs` (`AttachScopePrerequisites`)
-  - `data/templates/insurance/normalization_rules.json` (v3.4.0 — `"비급여"`, `"(중증 비급여"`, `"국민건강보험 미가입자"` 3종 규칙 선언)
-- **핵심 동작**: `source.json` 수동 입력 없이 Stage N5에서 스코프 `displayName` 매칭으로 `product_manifest.json`의 `scopes[].prerequisites`(`fieldId`, `suppressWhenFieldNotApplicable`, `suppressWhenFilledContainsAny`, `negatedPhrasesToStrip`, `keepActiveWhenFilledContainsAny`, `reopenWhenDirectTagIn`)를 자동 부착함.
-
-### ② 범용 공유 시트 칸 핀 제외 마커(`excludeFromStickyPin`) 및 `RecallSimulator` 시트 조립 정합화
-- **배경**: 수십 개 조항이 공통으로 매달리는 범용 공유 칸(`field_treatment_context`, `field_cost_category`, `field_contract_scope_or_special_exclusion`)이 모든 활성 조항을 영구 고정(`Sticky Pin`)해 48슬롯을 포화시키던 현상 및 `Layer 2` 공통 태그만으로 슬롯 끝에 걸린 변두리 조항이 미언급 시트 빈칸(수술·보조기 등)을 열던 현상 해결.
-- **반영 위치**:
-  - `compiler/src/InterFacer.Normalizer/Models/DomainModels.cs` (`SheetFieldTemplateEntry.ExcludeFromStickyPin`)
-  - `compiler/src/InterFacer.Normalizer/Validation/RecallSimulator.cs` (`IsTopicGrounded` — 런타임 `SheetComposer`와 동일하게 `Layer 1 / Layer 3` 토픽 매칭 핵심 조항 및 `isAlwaysOn`/순수 정의 조항 기준으로 시트 조립 일치화)
-  - `data/templates/insurance/sheet_field_template.json` (v1.2.0 — 공유 칸 3종 `excludeFromStickyPin: true` 부여 및 치과 면허 구분 질문 금지·일상어 `questionHint` 보강)
-
-### ③ 실무 쟁점 플레이북 지배 시트 항목 연동 (`governingFieldId`)
-- **배경**: 2시간 응급실 수액 귀가 등 통원 건(`field_admission_stay_details = NotApplicable`)에서도 다중 필드 조항(`base::art4-disease-1-4` 등) 때문에 `issue_voluntary_admission`(입원 적정성) 쟁점이 계속 살아남던 현상 해결.
-- **반영 위치**:
-  - `compiler/src/InterFacer.Normalizer/Models/DomainModels.cs` (`IssuePlaybookEntry.GoverningFieldId`)
-  - `data/templates/insurance/master_issue_template.json` (v3.2.0 — 8종 전 플레이북에 `governingFieldId` 연결 및 `issue_dental_oriental_doctor_scope` 의료법 제2조 해석 명확화)
-
-### ④ 비급여 MRI 면책 조항군 구조 추론 보강 (`GQ-20`) 및 법령 사전 좌표(`statuteRefIds`) 해설 강화
-- **배경**: 연세대 치과대학병원 턱관절 장애 비급여 MRI 케이스(`23-03-05`)에서 `rider_non_severe::art4-mri-4-1`이 `MRI영상`(`Coverage` 전용) 미부착으로 점수가 낮아 탈락하던 현상과, `의료법 제2조`의 `'한의사를 제외한 의사'` 단서에서 `'치과의사'`를 `'의사'`로 오독하던 현상 해결.
-- **반영 위치**:
-  - `data/templates/insurance/normalization_rules.json`: `matchInCoverageItem: "자기공명영상진단"`, `onlyForRoles: ["Exclusion"]`, `addTag: "검사촬영"`(`Layer 1`) 추가 (`Layer 3` 과잉 점수 오염 없이 치과+영상 복합 발화 시 24슬롯 리콜 확보)
-  - `compiler/sources/golden_queries_kb_silson.json`: `GQ-20` (치과대학병원 턱관절 비급여 MRI → `rider_non_severe::art4-mri-4-1`, `art4-disease-3-1`, `issue_dental_oriental_doctor_scope`) 추가 (`20/20 PASS`)
-  - `data/templates/insurance/master_statute_template.json`: `statute::medical_service_act::art2`에 의료인 5종 분리(`'치과의사'`는 `'의사'`에서 제외) 및 일반 이용자 대상 면허 추측 질문 금지 기준 명시 *(런타임 Stage 2 `[REFERENCED_STATUTES]` 블록에 자동 주입 연결 완료)*
-
-### ⑤ 무결성 검증기(`PolicyPackageValidator`) · 스켈레톤 · 미니 예제 · 가이드 문서 동기화
-- **반영 위치**:
-  - `compiler/src/InterFacer.Normalizer/Validation/PolicyPackageValidator.cs`: `governingFieldId` 및 `scopePrerequisiteInference`(`fieldId`, `reopenWhenDirectTagIn`), `manifest.Scopes[].prerequisites` 외래 참조 무결성 검증 추가 및 `validation_report.json` 내 `ScopePrerequisiteRules` 요약 출력 추가
-  - `compiler/examples/_skeletons/templates/__domain_id__/*`, `compiler/examples/insurance_mini_silson/*` (재컴파일 완료)
-  - `compiler/examples/COMPILE_PROMPT.md`, `compiler/examples/AUTHORING_GUIDE.md`, `docs/policy_normalization.md`
+> **작성 기준일**: 2026-12-15  
+> **수신**: 웹서비스화(Backend API + Frontend UI) 전담 세션  
+> **기준 체크포인트**:
+> - 코어 런타임·컴파일러: `InterFacer.sln` **경고 0 / 오류 0**, `InterFacer.Core.Tests` **`79 / 79 PASS`**
+> - 블라인드 품질 기준선: Round 10 (`v12_benchmark_40`) 40건 검증 + 발굴 결함 9/9 타겟·대조군 재검증 완료 (`testing/round10_v12_40case_report.md`)
+> - 탑재 약관 데이터: `kb_insurer::kb_personal_silson` 4개 버전 통합 (`2021-07`, `2025-04`, `2026-01` 4세대 / `2026-05` 5세대)
+> - 참고 기준 문서: `docs/quick_map.md` (1페이지 전체 지도), `docs/architecture.md` (엔진 상세 명세), `docs/worklog.md` (작업 로그)
 
 ---
 
-## 2. 컨트랙트 컴파일러 세션 최종 검증 요청 사항 (Checklist)
+## 0. 작업 경계 및 절대 원칙 (Zero Engine Regression)
 
-컴파일러 세션에서는 사전 브리핑 원칙에 따라 아래 5가지 항목을 정밀 점검하고 결과를 보고해 주세요:
-
-1. **원문 순수성 및 결정론 재현성 검증**:
-   - `compiler/sources/kb_personal_silson_202605_source.json`에 수동 태그·시트·전제조건 혼입이 `0건`인지 확인하고, `InterFacer.Normalizer`로 실운영(`kb_personal_silson`, 20건 골든) 및 격리 미니 예제(`insurance_mini_silson`, 10건 골든) 재실행 시 모두 `ExitCode: 0` 및 원문 무변형 `100%`가 재현되는지 확인.
-2. **구조 추론(`자기공명영상진단` → `검사촬영`) 교차 오염 감사**:
-   - `normalization_rules.json`에 추가된 `matchInCoverageItem: "자기공명영상진단"` (`Exclusion` → `검사촬영`) 규칙이 `art4-mri-*` 25개 면책 조항의 태그 분포와 기존 골든 쿼리(`GQ-01 ~ GQ-20`) 슬롯 순위에 부작용(일반 검사 발화 시 MRI 무관 면책 과다 진입 등)을 일으키지 않는지 점수 분포 감사.
-3. **`scopePrerequisiteInference` 경계 조건 및 타 보험 약관 일반화 적합성 점검**:
-   - `product_manifest.json`에 컴파일된 3개 스코프(`rider_severe_non_covered`, `rider_non_severe_non_covered`, `rider_nhis_non_subscriber`)의 `prerequisites` 문구 패턴(`suppressWhenFilledContainsAny` vs `negatedPhrasesToStrip` vs `keepActiveWhenFilledContainsAny`)에 부정 접두사 부분문자열 누수(예: `"국민건강보험 적용"`이 `"국민건강보험 적용 제외/미적용"` 문장에 오작동할 가능성 등)가 없는지 꼼꼼히 대조 및 필요 시 패턴 정교화 제안.
-4. **검증기(`PolicyPackageValidator`) 네거티브 차단 동작 검증**:
-   - 존재하지 않는 `governingFieldId` 또는 잘못된 `scopePrerequisiteInference`의 `fieldId` / `reopenWhenDirectTagIn`이 들어왔을 때 검증기가 무음 통과 없이 정확히 오류 메시지(`ExitCode: 2`)로 차단하는지 임시 격리 입력 또는 테스트로 확인.
-5. **법령 사전(`master_statute_template.json`) 후속 일괄 확충 대비 좌표 정합성 확인**:
-   - `compiler/candidates/insurance/statute_candidates.json`(61건 대기 큐)의 `statuteRefId` 슬러그·조항 포맷이 `external_refs.json` 및 `metadata.json`의 `statuteRefIds`와 1:1 정확히 맞물리는지 확인하여, 다음 단계에서 사용자가 법령 사전을 일괄 채워 넣을 때 문제될 지점이 없는지 최종 점검.
-
+1. **사전 보고 및 확인 원칙**: 모든 코드 생성·수정 착수 전, 사용자에게 ① 요구사항 이해, ② 확인/결정 사항(하단 6절 3가지 포함), ③ 구체적 구현 계획을 브리핑하고 승인받은 뒤 실행한다.
+2. **코어 엔진·데이터 불변 경계**:
+   - `runtime/src/InterFacer.Core/`의 상담 알고리즘(태깅·슬롯·시트·가드레일), `data/prompts/`, `data/templates/`, `data/policies/`, `compiler/`는 **별도 합의 전까지 수정하지 않는다.**
+   - 웹 응답 구조화를 위해 `InterFacer.Core`에 읽기 전용 보조 속성이나 DTO 확장이 불가피할 경우에도 **기존 `InterFacer.Cli`와 79개 단위 테스트 100% 하위 호환**을 반드시 유지한다.
+3. **데이터/설정 분리 (하드코딩 배제)**:
+   - API URL, CORS Origin, LLM 연결값(`BaseUrl`, `ModelName`, `ApiKey`), 타임아웃, 페이지 크기 등은 모두 외부 설정(`appsettings.json` / `appsettings.Local.json` / 환경변수 `.env`)으로 주입하며 기본 배포 파일의 키·URL은 공란(`""`) 원칙을 유지한다.
+4. **유보 작업과의 분리**:
+   - 법령·시행령 사전 확충 및 전 버전(2·3세대 등) 약관 추가는 데이터 계층 작업이므로, **웹 계층이 특정 보험사·특정 버전·특정 세대명을 하드코딩하지 않도록** `IPolicyRepository` 메타데이터(`product_manifest.json`)를 동적으로 조회해 렌더링한다.
 
 ---
 
-## 3. [검증 완료 회신] 컨트랙트 컴파일러 세션 교차 감사 및 정밀 보완 결과 (2026-12-02)
+## 1. 전체 웹 아키텍처 개요
 
-컴파일러 세션에서 위 5개 체크리스트를 전수 시뮬레이션·감사하여 발견된 경계 허점 4건을 컴파일러 C# 코어 및 도메인 템플릿·산출물에 모두 반영·검증 완료했습니다 (`runtime/` 코드는 무수정, `InterFacer.Core.Tests` `46/46 PASS` 확인):
+기존 `InterFacer.Core`(순수 C# 엔진)와 `InterFacer.Infrastructure`(LLM·프롬프트·JSON/SQLite 저장소)는 이미 콘솔(`InterFacer.Cli`)과 분리되어 있으므로, **엔진 재작성 없이 ASP.NET Core Web API 호스트(`InterFacer.Api`)와 SPA 프론트엔드(`web/`)를 얹는 구조**를 채택한다.
 
-1. **체크리스트 1 (원문 순수성 & 수동 전제조건 차단 — PASS & 강화 완료)**:
-   - `source.json` 수동 데이터 혼입 `0건` 및 결정론적 재현성 `100%` 확인.
-   - `PolicyNormalizationPipeline`에서 `rawSource.Scopes` 참조 공유를 분리하고, `PolicyPackageValidator`에 `source.json` 내 수동 `prerequisites` 유입 시 `[수동 전제조건 혼입 금지]`(`ExitCode: 2`) 차단 규칙을 추가해 네거티브 테스트 통과 확인.
-2. **체크리스트 2 (MRI 면책 슬롯 과점 해소 & `art3-mri-1` 시트/링크 보강 — 보완 완료)**:
-   - `ScopeInferenceRule`에 `onlyWhenLayer3Empty: true` 게이팅을 도입하여 자체 세부 L3(`정신질환`, `비만요실금`, `영양비타민호르몬` 등)가 없는 `art4-mri-4-1`(`치과·한방 MRI` 등 7개)에만 `검사촬영`을 부여함으로써, 일반 `"검사"` 발화 시 무관 질병 MRI 면책 15개가 슬롯을 잠식하던 부작용을 제거하고 `GQ-20` 상위 리콜도 유지(`20/20 PASS`).
-   - `자기공명영상진단` 보장(`Coverage`) 조항에 `상해`·`질병` 추론, `link_to_scope_mri_definition`(`-> art2-mri`) 자동 링크, `field_exam_imaging_checkup`(`Coverage` 역할 + `"자기공명영상진단"` 키워드) 매핑을 보강하여 일반 비급여 검사 발화에서도 `rider_non_severe::art3-mri-1`이 상위 진입하며 검사 종류 시트 칸을 즉시 열도록 개선(`310`개 조항 시트 매핑).
-3. **체크리스트 3 (`scopePrerequisiteInference` 경계 누수 3종 정밀 교정 — 수정 완료, `15/15` 경계 케이스 PASS)**:
-   - `국민건강보험 미가입자`: 긍정 전제어(`"건강보험 미적용"` 등)를 스스로 지우던 역방향 `negatedPhrasesToStrip` 버그 및 `"비급여 대상"`에 오매칭되던 `"급여 대상"` 부분문자열을 제거하고, 실제 부정 어구(`"미적용 없음"`, `"미적용 아님"`, `"미가입 아님"` 등) 및 `"적용 제외"` 유지 조건으로 재설계.
-   - `(중증 비급여`: 일반 질환 서술(`"목디스크로 현재 치료 진행 중"`)에서 억제를 풀어버리던 범용 `"치료 진행 중"`·`"합병증 치료"` 단독 조건을 `"산정특례 등록"`, `"산정특례 치료"` 등 산정특례 결합 어구로 한정.
-   - `비급여`: `"비급여 해당 없음"`, `"비급여는 아니"`, `"비급여 발생 없음"`, `"비급여 제외"` 등 부정 변형을 `negatedPhrasesToStrip`에 확충하고 `"급여 대상"` 부분문자열을 `"요양급여 대상"`, `"건강보험 급여"`로 치환.
-4. **체크리스트 4 (검증기 네거티브 차단 — `ExitCode: 2` 전수 확인 완료)**.
-5. **체크리스트 5 (법령 인용 좌표 `statuteRefIds` 개별 조·별표 원자화 — 고아 항목 해소 & 다중 계약 재사용 규격 확립)**:
-   - `StatuteCitationExtractor`에서 괄호 내 타 하위법령(`시행령 별표2` 등) 혼입을 제거하고, 복수 조문 연속 인용을 개별 조문·별표 단위 원자 좌표(`statute::{slug}::{single_prov}`, 예: `art9-1` + `tbl2`, `art3-4` + `art3-3`, `art5` + `tbl4`)로 분리 추출하도록 고도화.
-   - `master_statute_template.json`(v1.1.0, `15종`) 및 외장 별표(`statute::copay_special_criteria::tbl4`)를 원자 좌표로 정렬하여 고아 항목 `0건`(`15/15` 전원 매칭) 및 대기 큐 `statute_candidates.json`(`62건`, 고유 법령 `29종` / 원자 인용 `77건`) 1:1 무결성 확보 완료.
+```mermaid
+flowchart LR
+    subgraph FE["Frontend SPA (web/ · React + Vite + TS)"]
+        UI_SIDE["좌측 사이드바\n세션 목록 · 이어하기 · 지원상품"]
+        UI_CHAT["중앙 상담 채팅\nSSE 진행표시 · 3축 브리핑\n접이식 원문/버전차이 카드"]
+        UI_SHEET["우측 토글 패널\n라이브 상담 시트 · 특약 · 쟁점"]
+    end
+
+    subgraph BE["Backend API (runtime/src/InterFacer.Api · ASP.NET Core .NET 8)"]
+        EP["Minimal API / Controllers\nREST + SSE (/turns/stream)"]
+        LOCK["SessionExecutionLock\n세션별 SemaphoreSlim 직렬화"]
+        SVC["WebConsultationService\n로드 -> TurnOrchestrator -> DTO 투영"]
+    end
+
+    subgraph CORE["기존 재사용 계층 (무수정)"]
+        ENG["InterFacer.Core\nTurnOrchestrator · CrossVersionClauseComparer"]
+        INF["InterFacer.Infrastructure\nConfigurableLlmClient · JsonPolicyRepository\nJsonSessionRepository"]
+        DATA["data/\npolicies/ · templates/ · prompts/ · sessions/"]
+    end
+
+    UI_SIDE <-- "REST (JSON)" --> EP
+    UI_CHAT <-- "POST SSE (progress / result)" --> EP
+    UI_SHEET <-- "sheetSnapshot JSON" --> EP
+    EP --> LOCK --> SVC
+    SVC --> ENG
+    ENG --> INF
+    INF --> DATA
+```
+
+### 목표 폴더 배치
+```text
+d:\PJ_IF\
+├── InterFacer.sln                      # InterFacer.Api 및 Api.Tests 프로젝트 편입
+├── runtime/
+│   ├── src/
+│   │   ├── InterFacer.Core/            # [재사용] 순수 C# 엔진
+│   │   ├── InterFacer.Infrastructure/  # [재사용] LLM · 파일/DB 스토리지 · 진단
+│   │   ├── InterFacer.Cli/             # [유지] 기존 콘솔 CLI (영향 없음)
+│   │   ├── InterFacer.Inspector/       # [유지] 기존 콘솔 뷰어
+│   │   └── InterFacer.Api/             # ★ [신설] ASP.NET Core .NET 8 Web API 호스트
+│   │       ├── Program.cs              # DI 구성, CORS, Swagger(Dev), 예외 미들웨어, 정적파일(선택)
+│   │       ├── Endpoints/              # Health, Contracts, Sessions, Turns(REST + SSE)
+│   │       ├── Services/               # WebConsultationService, SessionExecutionLock, TurnDtoMapper
+│   │       ├── Contracts/              # Request/Response DTO (API 전용 계약 모델)
+│   │       ├── Options/                # WebApiOptions (AllowedOrigins, MaxTurnTimeout 등)
+│   │       └── appsettings.json        # 공란 기본값 원칙 + appsettings.Local.json 자동 병합
+│   └── tests/
+│       ├── InterFacer.Core.Tests/      # [유지] 기존 79건 회귀 보호
+│       └── InterFacer.Api.Tests/       # ★ [신설] WebApplicationFactory API/SSE/동시성 테스트
+└── web/                                # ★ [신설] Frontend SPA (React + Vite + TypeScript)
+    ├── package.json
+    ├── vite.config.ts                  # 개발 시 /api -> InterFacer.Api 프록시
+    ├── .env.example                    # VITE_API_BASE_URL 등 외부 설정
+    └── src/
+        ├── api/                        # REST + SSE(fetch ReadableStream) 클라이언트
+        ├── types/                      # 백엔드 DTO 1:1 TypeScript 타입
+        ├── hooks/                      # useSession, useTurnStream, useContracts
+        ├── components/
+        │   ├── layout/                 # AppShell, Sidebar, TopBar(디버그 패널 토글)
+        │   ├── chat/                   # MessageList, ChatComposer, ProgressBanner, OutOfRangeBanner
+        │   ├── briefing/               # BriefingMarkdown, CitedClausesAccordion, VersionDiffCompareCard, DisclaimerFooter
+        │   └── sheet/                  # LiveSheetPanel, RiderStatusBadges, SheetFieldCard, OperationalIssuesBox
+        └── pages/                      # ConsultationPage
+```
+
+---
+
+## 2. 백엔드 상세 설계 (`runtime/src/InterFacer.Api`)
+
+### 2.1 DI 수명주기 및 다중 요청 동시성 전략 (핵심!)
+현재 `TurnOrchestrator`는 인스턴스 내부에 `_sheet`, `_turnCounter`, `_lastTurnDiff` 상태를 보유한다. 따라서 웹 서버에서는 **절대 `TurnOrchestrator`를 Singleton으로 등록하지 않는다.**
+
+| 컴포넌트 | DI 수명주기 | 이유 |
+| :--- | :---: | :--- |
+| `InterFacerSettings`, `WorkspacePathResolver` | **Singleton** | 시작 시 `appsettings.json` + `appsettings.Local.json` 병합 로드 |
+| `IPolicyRepository` (`JsonPolicyRepository`) | **Singleton** | 전 상품·버전(Flat Anchor+Delta 합성) 메모리 캐시 1회 로드 |
+| `IPromptProvider` (`FilePromptProvider`) | **Singleton** | 외부 프롬프트 로더 |
+| `ILlmClient` (`ConfigurableLlmClient`) | **Singleton** | `HttpClient` 연결 풀 재사용 |
+| `ISessionRepository` (`JsonSessionRepository`) | **Singleton** | 추후 `SqliteSessionRepository`로 1줄 교체 가능 |
+| `IContractCatalogMatcher`, `PromptBlockComposer`, `ResponseGuardrail` | **Singleton** | 무상태(Stateless) 결정론 컴포넌트 |
+| `SessionExecutionLock` (`ConcurrentDictionary<string, SemaphoreSlim>`) | **Singleton** | 동일 `sessionId` 동시 턴 요청(더블클릭 등) 직렬화 및 시트 파일 경합 방지 |
+| `TurnOrchestrator` | **Per-Turn 생성** (`WebConsultationService` 내부) | 턴 진입 시 `await orchestrator.ResumeSessionAsync(sessionId, ct)`로 최신 시트 로드 → `ProcessTurnAsync(msg, progress, ct)` 실행(내부 자동 저장) → DTO 투영 후 폐기 |
+
+> **진단 싱크(`IDiagnosticSink`) 처리**: CLI의 `LaunchInspectorWindow` 같은 윈도우 실행 로직은 API 호스트에서 호출하지 않는다. API에서는 `JsonlDiagnosticSink`(파일 전용) 또는 설정 스위치 기반 `NullDiagnosticSink`를 주입한다.
+
+### 2.2 API 엔드포인트 명세 (초슬림 7개)
+
+| Method | Path | 역할 | 비고 |
+| :---: | :--- | :--- | :--- |
+| `GET` | `/api/health` | 서버·LLM 설정 유효성·로드된 계약/버전 수 반환 | 설정 미입력 시 안내 메시지 포함 |
+| `GET` | `/api/contracts` | 등록된 상품 목록 + 각 상품의 지원 판매기간·세대·특약 메타 반환 | `IPolicyRepository.GetAllContracts()` 동적 조회 |
+| `POST` | `/api/sessions` | 새 상담 세션 생성 + Opening 메시지 + 초기 시트 스냅샷 반환 | 즉시 `ISessionRepository.SaveAsync()`로 저장 |
+| `GET` | `/api/sessions` | 최근 세션 요약 목록 (`?limit=20`) | `ISessionRepository.ListRecentAsync()` |
+| `GET` | `/api/sessions/{sessionId}` | 세션 상세(대화 이력 + 각 턴별 인용 원문 해결 + 최신 시트 스냅샷) | 새로고침·이어하기(`U-Resume`) 복원용 |
+| `DELETE` | `/api/sessions/{sessionId}` | 세션 삭제 | `ISessionRepository.DeleteAsync()` |
+| `POST` | `/api/sessions/{sessionId}/turns` | 동기 턴 처리 (`{ "message": "..." }` → `TurnResultDto`) | 테스트·Swagger·단순 클라이언트용 |
+| `POST` | `/api/sessions/{sessionId}/turns/stream` | **SSE 스트리밍 턴 처리** (`text/event-stream`) | `TurnOrchestrator`의 `IProgress<string>`을 실시간 전달 |
+
+#### SSE 이벤트 프로토콜 (`/api/sessions/{sessionId}/turns/stream`)
+- `event: progress` — `data: {"stage":"1/2 상담 내용 분석 중","elapsedMs":420}` (Phase 1 / Stage 1 / 약관 대조 / 최종 브리핑 단계마다 즉시 flush)
+- `event: result` — `data: <TurnResultDto JSON>` (최종 구조화 응답 전체)
+- `event: error` — `data: {"code":"LLM_TIMEOUT","message":"..."}` (오류 시 안전한 사용자 메시지 반환, 내부 스택트레이스 미노출)
+
+### 2.3 핵심 응답 DTO 계약 (CLI 텍스트 파싱 금지 → 구조화 JSON)
+프론트엔드가 CLI 문자열을 정규식으로 찢어 쓰지 않도록, `TurnDtoMapper`가 `orchestrator.CurrentSheet`와 `IPolicyRepository`에서 **구조화된 필드**를 직접 조립한다.
+
+```json
+{
+  "sessionId": "sess_20261215_120000_ab12cd",
+  "turnNumber": 2,
+  "stateLabel": "FinalBriefing",
+  "responseKind": "FinalBriefing",
+  "bodyMarkdown": "### [약관 원문 기준 안내]\n...",
+  "citedClauses": [
+    {
+      "clauseId": "base::art3-disease-1",
+      "scopeId": "base",
+      "clauseRole": "Coverage",
+      "articleTitle": "제3조(보장종목별 보상내용) (2)질병급여 제1항",
+      "breadcrumb": "KB개인실손의료비보험 보통약관 > 제2관 > 제3조 > 제1항",
+      "parentLeadText": "...",
+      "text": "DB 무변형 원문 전체",
+      "sourcePage": 13,
+      "versionId": "2026-05"
+    }
+  ],
+  "versionDiffCaveat": {
+    "boundaryDates": ["2025-04-01", "2026-01-01", "2026-05-06"],
+    "comparisons": [
+      {
+        "currentClauseId": "rider_non_severe::art4-disease-3-17",
+        "otherVersionId": "2026-01",
+        "otherGeneration": "4세대",
+        "otherEffectiveRange": "2026-01-01 ~ 2026-05-05",
+        "matchKind": "CrossScopeTagMatch",
+        "otherArticleTitle": "비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항",
+        "otherClauseId": "rider_nc::art3-three_major-1",
+        "otherText": "DB 무변형 이전 버전 원문",
+        "otherSourcePage": 42
+      }
+    ]
+  },
+  "disclaimer": "본 안내는 입력해 주신 사실관계와...",
+  "sheetSnapshot": {
+    "userGoal": "...",
+    "situationSummary": "...",
+    "shortCircuitExcluded": false,
+    "contractContext": {
+      "contractGroupId": "kb_insurer::kb_personal_silson",
+      "displayName": "KB개인실손의료비보험",
+      "activeBaseVersionId": "2026-05",
+      "generationLabel": "5세대",
+      "effectiveRange": "2026-05-06 ~ 현재",
+      "versionResolutionState": "Resolved",
+      "confirmedSubscriptionDate": "2026-05-06",
+      "unregisteredSubscriptionDateText": null,
+      "riders": [
+        { "scopeId": "rider_severe_non_covered", "displayName": "특별약관1(중증 비급여)", "state": "Subscribed" }
+      ]
+    },
+    "activatedTags": ["임신출산불임", "입원", "급여", "질병"],
+    "fields": [
+      {
+        "fieldId": "field_cost_category",
+        "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+        "status": "Filled",
+        "recordedContent": "건강보험 급여 본인부담금 110만원",
+        "triggersExclusion": false,
+        "documentCheckHint": "진료비 계산서·영수증"
+      }
+    ],
+    "detectedIssues": [
+      {
+        "issueId": "issue_voluntary_admission",
+        "title": "실질적 입원 치료 필요성 및 자의적 입원 경계",
+        "summary": "...",
+        "documentCheckPoints": ["입퇴원확인서", "입원 경과기록지"]
+      }
+    ]
+  },
+  "metrics": {
+    "elapsedMs": 6120,
+    "promptTokens": 24741,
+    "completionTokens": 859
+  }
+}
+```
+
+> **구현 팁**:
+> - `bodyMarkdown`: `CurrentSheet.History`의 최신 Assistant `Content`에는 이미 원문 부록과 면책 고지가 제외된 순수 본문(`StoredMessage`)이 저장되어 있다. `OutOfCatalogRange`나 `AskQuestion`의 경우에는 `ChatTurnResponse.AssistantMessage`를 그대로 사용한다.
+> - `responseKind`: `"Question"` | `"Conflict"` | `"OutOfCatalogRange"` | `"FinalBriefing"` | `"ContextGathering"` 중 하나로 명시해 프론트엔드에서 배너/카드 스타일을 깔끔하게 분기한다.
+> - `versionDiffCaveat`: `VersionResolutionState == Ambiguous`이고 `CitedClauseIds`가 존재할 때, 기존 `CrossVersionClauseComparer`를 그대로 호출해 타 버전 비교 조항을 결정론적으로 채운다.
+
+---
+
+## 3. 프론트엔드 상세 설계 (`web/` — React + Vite + TypeScript)
+
+### 3.1 화면 레이아웃 (3영역 반응형)
+- **상단 바 (`TopBar`)**: 서비스 타이틀 + 현재 매칭된 상품·세대·판매기간 뱃지(예: `KB개인실손 · 5세대 · 2026-05-06~현재`) + **우측 `[상담 시트 보기]` 토글 스위치** (일반 사용자 모드 ↔ 검증/진단 모드 전환).
+- **좌측 사이드바 (`Sidebar`)**:
+  - `[+ 새 상담]` 버튼
+  - 지원 약관 안내 카드(`GET /api/contracts` 동적 표시: 현재 지원 상품과 공시 판매기간 범위)
+  - 최근 상담 목록(목적 한 줄 요약 + 상태 뱃지 + 삭제 버튼, 클릭 시 `GET /api/sessions/{id}`로 복원해 즉시 이어하기).
+- **중앙 상담 채팅 (`ChatArea`)**:
+  - **초기 빈 화면(Opening)**: 지원 상품 안내 + 빠른 시작 예시 칩(예: "4세대 도수치료 청구", "5세대 제왕절개 280일", "가입시기를 모를 때").
+  - **진행 상태 인디케이터 (`ProgressBanner`)**: SSE `event: progress` 수신 시 단계별 스텝 애니메이션 표시(6~7초 체감 대기시간 대폭 단축).
+  - **응답 메시지 렌더링**:
+    - `OutOfCatalogRange` 응답: 공시 판매기간 범위 밖 안내 전용 주의 배너 + "가입일 정정 입력" 안내.
+    - `FinalBriefing` 응답:
+      1. 3축 브리핑 마크다운 본문 (`react-markdown` + `remark-gfm` — GFM 표·목록·강조 깔끔 렌더링)
+      2. **`[근거 약관 원문 (N건)]` 접이식 아코디언 카드**: 조항 제목·`p.XX`·경로 뱃지 표시, 펼치면 DB 무변형 원문 표시(원문 훼손·변형 0%).
+      3. **`[가입시기(판매기간)별 약관 원문 차이 주의]` 비교 카드** (`versionDiffCaveat` 존재 시에만 노출): 개정 경계일 뱃지와 함께 현재 기준 버전 원문 vs 이전 세대/기간 원문을 탭/분할 뷰로 직관적 비교.
+      4. **면책 고지 푸터**: 본문과 시각적으로 분리된 차분한 안내 박스.
+      5. **이어하기 안내 힌트**: *"서류 내용이나 가입일을 추가로 입력하면 즉시 다시 판단합니다"*.
+- **우측 토글형 라이브 상담 시트 패널 (`LiveSheetPanel`)**:
+  - 기존 `InterFacer.Inspector` 콘솔 뷰어의 웹 버전.
+  - 표시 항목: ① 계약·버전·해결상태(`Resolved`/`Ambiguous`/`OutOfCatalogRange`), ② 선택특약 상태 뱃지(`Subscribed`/`NotSubscribed`/`Unasked`/`Unknown`), ③ 활성 태그 칩, ④ 상담 시트 항목 카드(`Filled`/`Pending`/`Unknown`/`NotApplicable`/`Conflict` 색상 구분 + `[면책감지]` 뱃지 + `proviso::*` 단서 뱃지), ⑤ 포착된 실무 심사 쟁점 및 서류 체크리스트, ⑥ 턴별 응답시간·토큰 메트릭(접힘).
+
+### 3.2 핵심 프론트엔드 구현 주의사항
+- `POST` 기반 SSE이므로 브라우저 기본 `EventSource`(GET 전용) 대신 `fetch()` + `ReadableStream` SSE 파서(또는 `@microsoft/fetch-event-source`)를 사용하고, 컴포넌트 언마운트/취소 시 `AbortController`로 안전 정리한다.
+- 전송 중 중복 제출 방지(버튼 비활성화 + 백엔드 `SessionExecutionLock` 이중 방어).
+- 다중 턴 이어하기(`U-Resume`) 시 과거 턴의 인용 원문 카드도 그대로 펼쳐볼 수 있도록 `GET /api/sessions/{id}`에서 턴별 `citedClauses`를 함께 복원한다.
+
+---
+
+## 4. 단계별 구현 로드맵 (Phase W1 ~ W4)
+
+| 단계 | 목표 | 주요 산출물 | 완료 검증 기준 |
+| :---: | :--- | :--- | :--- |
+| **Phase W1** | 백엔드 API 호스트 완성 | `InterFacer.Api` 프로젝트, `InterFacer.sln` 편입, 7개 REST+SSE 엔드포인트, `SessionExecutionLock`, `TurnDtoMapper`, `InterFacer.Api.Tests` | `dotnet build` 경고 0·오류 0 / `InterFacer.Core.Tests` **`79/79` 유지** + `InterFacer.Api.Tests` (생성·목록·턴·SSE·동시성·삭제) 전원 PASS |
+| **Phase W2** | 프론트엔드 핵심 채팅 MVP | `web/` Vite+React+TS 셋업, 채팅·SSE 진행표시·3축 마크다운·접이식 근거 원문 카드·버전차이 비교 카드·세션 목록/이어하기 | `npm run build` / `tsc --noEmit` 오류 0 / 로컬 연동 실대화 턴 정상 동작 |
+| **Phase W3** | 라이브 상담 시트 & UX 완성 | 우측 토글형 `LiveSheetPanel`, `OutOfCatalogRange` 배너, 지원 상품 모달, 오류/타임아웃 복구 UI, 반응형 드로어 | 일반 모드 / 시트 모드 전환 및 모바일 뷰포트 레이아웃 깨짐 0건 |
+| **Phase W4** | 실전 브라우저 E2E 검증 & 문서화 | 대표 5대 시나리오 브라우저 검증(`O82` 280일, 4·5세대 도수, `Ambiguous` 비교 카드, `OutOfCatalogRange` 정정, `U-Resume` 이어하기), `docs/architecture.md`·`docs/quick_map.md`·`docs/worklog.md` 갱신 | 5대 시나리오 UI 렌더링·원문 무변형·이어하기 정상 확인 |
+
+---
+
+## 5. 2차 확장 슬롯 (1차 웹 MVP 이후 단계)
+
+1차 웹 MVP는 현재 안정적으로 검증된 **JSON 세션 저장소 + 단일 사용자 로컬 실행(무인증)**으로 빠르게 완성하되, 다음 확장 지점을 인터페이스로 열어둔다:
+1. **스토리지 전환**: `Storage.Provider = "Sqlite"` 활성화 (`SqliteSessionRepository` 구현, 기존 `ISessionRepository` 인터페이스 무변경).
+2. **사용자 인증 및 세션 격리**: `UserId` 소유권 필터 추가(JWT/OAuth) + 세션 접근 권한 검증.
+3. **개인정보 보호·운영 관측**: 진단 로그 내 민감 의료 텍스트 비식별화 마스킹, 세션 TTL 자동 만료, 레이트 리밋.
+4. **배포 패키징**: `web/dist`를 `InterFacer.Api` 정적 파일(`wwwroot/`)로 통합 서빙하거나 Docker Compose(Nginx + .NET API)로 분리 배포.
+
+---
+
+## 6. [웹 세션 착수 시 사용자 확인 사항]
+
+웹서비스화 전담 세션은 작업을 시작하기 전, 사전 브리핑 단계에서 아래 3가지를 사용자에게 최종 확인하고 Phase W1에 착수한다:
+1. **프론트엔드 스택 확정**: 본 설계안의 **React + Vite + TypeScript**로 갈지, 다른 스택(Next.js / Blazor 등)을 원하는지 확인.
+2. **기본 화면 모드**: 초기 진입 시 우측 `LiveSheetPanel`을 **접힘(일반 이용자 중심, 토글로 열기)**으로 둘지, **펼침(검증·데모 중심)**으로 둘지 확인.
+3. **1차 저장소·인증 범위**: 1차 MVP를 **기존 JSON 저장소 · 무인증 로컬 실행**으로 먼저 완성한 뒤 2차에서 SQLite/인증을 붙일지 확인.

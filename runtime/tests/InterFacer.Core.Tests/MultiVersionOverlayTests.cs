@@ -2060,6 +2060,259 @@ public sealed class MultiVersionOverlayTests
         }
     }
 
+    [Fact]
+    public void BucketedSlotSelection_PreservesExclusionAndProcedureFloors_UnderHeavyCoverageLoad()
+    {
+        var repo = new JsonPolicyRepository(
+            new StorageSettings
+            {
+                TemplatesRootPath = "data/templates",
+                PoliciesRootPath = "data/policies",
+                SessionsRootPath = "data/sessions"
+            },
+            _resolver);
+
+        var contract = repo.GetContract("kb_insurer::kb_personal_silson")!;
+        var templates = repo.GetDomainTemplates("insurance")!;
+        var v25 = contract.VersionsById["2025-04"];
+        var engine = new ClauseActivationEngine();
+
+        var sheet = ConsultationSheet.CreateNew("sess_bucket_3floor");
+        ContractCatalogMatcher.InitializeContractContext(sheet, contract, "Latest");
+        sheet.ContractContext.ActiveBaseVersionId = "2025-04";
+        sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
+        sheet.ContractContext.RiderStates["rider_non_covered"] = RiderSubscriptionState.Subscribed;
+        sheet.ContractContext.RiderStates["rider_couple"] = RiderSubscriptionState.NotSubscribed;
+        sheet.ContractContext.RiderStates["rider_family"] = RiderSubscriptionState.NotSubscribed;
+        sheet.ContractContext.RiderStates["rider_family_ext"] = RiderSubscriptionState.NotSubscribed;
+        sheet.ContractContext.RiderStates["rider_nhis_non_subscriber"] = RiderSubscriptionState.NotSubscribed;
+
+        // 타이트한 10,000자 예산에서도 3버킷 최소 보장(보장 4500 / 면책 3500 / 절차 2000)으로
+        // Coverage, Exclusion(제증명료), Procedure(base::art13) 3개 영역이 모두 독립 보존되어야 함
+        var tags = new[] { "입원", "부대비진료비용", "계약특칙", "급여", "비급여", "상해", "상급병실" };
+        var result = engine.Activate(
+            contract,
+            v25,
+            sheet,
+            templates.NormalizationRules.Scoring,
+            new EngineSettings
+            {
+                MaxActiveClauses = 24,
+                MaxActiveClausesCharBudget = 10000,
+                EnableBucketedSlotSelection = true,
+                SlotBucketBudgets = new SlotBucketBudgetsSettings
+                {
+                    CoverageAndLimitMinChars = 4500,
+                    ExclusionMinChars = 3500,
+                    ProcedureAndSpecialMinChars = 2000
+                },
+                MaxActivatedClausesHardCap = 48
+            },
+            tags,
+            tags,
+            templates,
+            confirmedMatchedTerms: new[] { "전동킥보드", "제증명료", "1인실" });
+
+        Assert.Contains(result.ActiveClauses, c => ClauseActivationEngine.GetSlotBucket(c.Clause.ClauseRole) == ClauseActivationEngine.ClauseSlotBucket.CoverageAndLimit);
+        Assert.Contains(result.ActiveClauses, c => ClauseActivationEngine.GetSlotBucket(c.Clause.ClauseRole) == ClauseActivationEngine.ClauseSlotBucket.Exclusion);
+        Assert.Contains(result.ActiveClauses, c => c.Clause.ClauseId == "base::art13");
+        Assert.Contains(result.ActiveClauses, c => c.Clause.ClauseId == "rider_nc::art4-injury-h3-5");
+    }
+
+    [Fact]
+    public void ClauseContextProjector_SeparatesExplorationOutlineFromFinalBriefingThreeSections()
+    {
+        var repo = new JsonPolicyRepository(
+            new StorageSettings
+            {
+                TemplatesRootPath = "data/templates",
+                PoliciesRootPath = "data/policies",
+                SessionsRootPath = "data/sessions"
+            },
+            _resolver);
+
+        var contract = repo.GetContract("kb_insurer::kb_personal_silson")!;
+        var templates = repo.GetDomainTemplates("insurance")!;
+        var v25 = contract.VersionsById["2025-04"];
+        var engine = new ClauseActivationEngine();
+
+        var sheet = ConsultationSheet.CreateNew("sess_projector_test");
+        ContractCatalogMatcher.InitializeContractContext(sheet, contract, "Latest");
+        sheet.ContractContext.ActiveBaseVersionId = "2025-04";
+        sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
+        sheet.ContractContext.RiderStates["rider_non_covered"] = RiderSubscriptionState.Subscribed;
+        sheet.ContractContext.RiderStates["rider_couple"] = RiderSubscriptionState.NotSubscribed;
+        sheet.ContractContext.RiderStates["rider_family"] = RiderSubscriptionState.NotSubscribed;
+        sheet.ContractContext.RiderStates["rider_family_ext"] = RiderSubscriptionState.NotSubscribed;
+        sheet.ContractContext.RiderStates["rider_nhis_non_subscriber"] = RiderSubscriptionState.NotSubscribed;
+
+        var tags = new[] { "입원", "부대비진료비용", "계약특칙", "급여", "비급여", "상해", "상급병실" };
+        var activation = engine.Activate(
+            contract,
+            v25,
+            sheet,
+            templates.NormalizationRules.Scoring,
+            new EngineSettings
+            {
+                MaxActiveClauses = 24,
+                MaxActiveClausesCharBudget = 16000,
+                EnableBucketedSlotSelection = true,
+                MaxActivatedClausesHardCap = 48
+            },
+            tags,
+            tags,
+            templates,
+            confirmedMatchedTerms: new[] { "전동킥보드", "제증명료", "1인실" });
+
+        var settings = new InterFacerSettings
+        {
+            Engine = new EngineSettings
+            {
+                EnableExplorationOutlineMode = true,
+                ExplorationOutlinePreviewChars = 100
+            }
+        };
+        var promptProvider = new FilePromptProvider(_resolver);
+        var composer = new PromptBlockComposer(promptProvider, settings);
+
+        // 1) AskQuestion(탐색 턴): FocusClauses + 경량 목차([EXPLORATION_CLAUSE_INDEX])로 분리되어 브리핑보다 훨씬 짧음
+        var askDirective = new TurnDirective
+        {
+            ActionMode = TurnActionMode.AskQuestion,
+            ActiveClauses = activation.ActiveClauses
+        };
+        var askMessages = composer.BuildStage2Messages(sheet, contract, templates, askDirective, Array.Empty<string>(), "전동킥보드 사고 1인실 입원");
+        var askUserPrompt = askMessages[^1].Content;
+        Assert.Contains("[EXPLORATION_FOCUS_CLAUSES]", askUserPrompt);
+        Assert.Contains("[EXPLORATION_CLAUSE_INDEX]", askUserPrompt);
+        Assert.DoesNotContain("[SOURCE_CLAUSES: COVERAGE_AND_LIMIT]", askUserPrompt);
+
+        // 2) FinalBriefing(최종 브리핑 턴): 3개 원문 섹션([1-A], [1-B], [1-C])으로 물리적 분리 + 전문 포함
+        var briefDirective = new TurnDirective
+        {
+            ActionMode = TurnActionMode.FinalBriefing,
+            ActiveClauses = activation.ActiveClauses
+        };
+        var briefMessages = composer.BuildStage2Messages(sheet, contract, templates, briefDirective, Array.Empty<string>(), "전동킥보드 사고 1인실 입원");
+        var briefUserPrompt = briefMessages[^1].Content;
+        Assert.Contains("[SOURCE_CLAUSES: COVERAGE_AND_LIMIT]", briefUserPrompt);
+        Assert.Contains("[SOURCE_CLAUSES: EXCLUSION_AND_PROVISO]", briefUserPrompt);
+        Assert.Contains("[SOURCE_CLAUSES: PROCEDURE_AND_SPECIAL]", briefUserPrompt);
+        Assert.Contains("base::art13", briefUserPrompt);
+        Assert.True(askUserPrompt.Length < briefUserPrompt.Length,
+            $"Expected AskQuestion prompt ({askUserPrompt.Length}) to be shorter than FinalBriefing prompt ({briefUserPrompt.Length})");
+    }
+
+    [Fact]
+    public void RequestedClauseIds_ProtectedByClauseActivationEngine_AndPromotedToFocusClauses()
+    {
+        var repo = new JsonPolicyRepository(
+            new StorageSettings
+            {
+                TemplatesRootPath = "data/templates",
+                PoliciesRootPath = "data/policies",
+                SessionsRootPath = "data/sessions"
+            },
+            _resolver);
+
+        var contract = repo.GetContract("kb_insurer::kb_personal_silson")!;
+        var templates = repo.GetDomainTemplates("insurance")!;
+        var v25 = contract.VersionsById["2025-04"];
+        var engine = new ClauseActivationEngine();
+
+        var sheet = ConsultationSheet.CreateNew("sess_req_clause");
+        ContractCatalogMatcher.InitializeContractContext(sheet, contract, "Latest");
+        sheet.ContractContext.ActiveBaseVersionId = "2025-04";
+        sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
+        sheet.RequestedClauseIds.Add("base::art33");
+
+        // 태그에 계약특칙/한도공제연장이 없더라도 Stage 2가 목차에서 명시 요청한 base::art33은 최우선 보호 + FocusClauses 승격
+        var activation = engine.Activate(
+            contract,
+            v25,
+            sheet,
+            templates.NormalizationRules.Scoring,
+            new EngineSettings { MaxActiveClauses = 6, MaxActivatedClausesHardCap = 12 },
+            new[] { "상해", "급여" },
+            new[] { "상해", "급여" },
+            templates);
+
+        Assert.Contains(activation.ActiveClauses, c => c.Clause.ClauseId == "base::art33" && c.IsStickyPinned);
+
+        var proj = ClauseContextProjector.BuildExplorationProjection(
+            sheet,
+            new TurnDirective { ActionMode = TurnActionMode.AskQuestion, ActiveClauses = activation.ActiveClauses },
+            Array.Empty<string>(),
+            100);
+        Assert.Contains(proj.FocusClauses, c => c.Clause.ClauseId == "base::art33");
+    }
+
+    [Fact]
+    public void VersionSwitch_5thTo4th_ResetsStaleProvisoAndExclusionMarkers_PreventingB11CarryOver()
+    {
+        var repo = new JsonPolicyRepository(
+            new StorageSettings
+            {
+                TemplatesRootPath = "data/templates",
+                PoliciesRootPath = "data/policies",
+                SessionsRootPath = "data/sessions"
+            },
+            _resolver);
+
+        var contract = repo.GetContract("kb_insurer::kb_personal_silson")!;
+        var templates = repo.GetDomainTemplates("insurance")!;
+        var v21 = contract.VersionsById["2021-07"];
+        var engine = new ClauseActivationEngine();
+        var composer = new SheetComposer();
+
+        var sheet = ConsultationSheet.CreateNew("sess_b11_switch");
+        ContractCatalogMatcher.InitializeContractContext(sheet, contract, "Latest");
+        sheet.ContractContext.ActiveBaseVersionId = "2026-05";
+        sheet.ContractContext.VersionResolutionState = VersionResolutionState.Ambiguous;
+        sheet.ActivatedTags.AddRange(new[] { "임신출산불임", "입원", "급여", "질병" });
+        sheet.Fields.Add(new SheetField
+        {
+            FieldId = "field_specific_disease_kcd_exception",
+            Status = SheetFieldStatus.Filled,
+            RecordedContent = "진단코드 O82 (제왕절개분만)",
+            TriggersExclusion = true,
+            TriggeredExclusionClauseIds = new List<string> { "base::art4-disease-2-3" }
+        });
+        // 5세대에서 생성되었던 280일 예외 단서 항목
+        sheet.Fields.Add(new SheetField
+        {
+            FieldId = "proviso::base::art4-disease-2-3",
+            Status = SheetFieldStatus.Filled,
+            RecordedContent = "분만예정일 2027-04-20, 280일 경과 충족"
+        });
+        sheet.ShortCircuitBlockedByProviso = true;
+
+        // 4세대(2021-07)로 버전 전환 시 구버전 proviso::* 제거 및 버전 종속 마커 초기화
+        var removedCount = TurnOrchestrator.ResetVersionBoundSheetState(sheet);
+        sheet.ContractContext.ActiveBaseVersionId = "2021-07";
+        sheet.ContractContext.VersionResolutionState = VersionResolutionState.Resolved;
+
+        Assert.Equal(1, removedCount);
+        Assert.DoesNotContain(sheet.Fields, f => f.FieldId.StartsWith("proviso::", StringComparison.Ordinal));
+        Assert.False(sheet.Fields.Single(f => f.FieldId == "field_specific_disease_kcd_exception").TriggersExclusion);
+        Assert.False(sheet.ShortCircuitBlockedByProviso);
+
+        // 4세대(2021-07)에서는 base::art4-disease-2-3에 280일 예외 단서가 없으므로 proviso::*가 재생성되지 않아야 함
+        var activation = engine.Activate(
+            contract,
+            v21,
+            sheet,
+            templates.NormalizationRules.Scoring,
+            new EngineSettings { MaxActiveClauses = 24, MaxActiveClausesCharBudget = 16000 },
+            new[] { "임신출산불임", "입원", "급여", "질병" },
+            new[] { "임신출산불임", "입원", "급여", "질병" },
+            templates);
+
+        var newProvisos = composer.ComposeProvisoFields(sheet, activation.ActiveClauses, templates);
+        Assert.DoesNotContain("proviso::base::art4-disease-2-3", newProvisos);
+        Assert.DoesNotContain(sheet.Fields, f => f.FieldId == "proviso::base::art4-disease-2-3");
+    }
+
     private sealed class SimpleScriptedLlm : ILlmClient
     {
         private readonly Func<LlmCompletionRequest, object> _handler;

@@ -1,0 +1,209 @@
+{
+  "sessionId": "sess_20261213_111132_c106d5",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:11:32.7956316+09:00",
+  "updatedAt": "2026-12-13T11:11:48.5487248+09:00",
+  "userGoal": "감기로 인한 내과 외래 진료비 및 약제비의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2025년 10월에 가입한 보험으로, 감기 증상으로 내과 외래 방문하여 급여 진료비와 약제비 총 2만원을 지출함 (비급여 없음)",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2025-04",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2025년 10월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_non_covered": "Unasked",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "감기",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "건강보험 급여 진료비 및 약국 약제비 (비급여 전혀 없음)",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "통원",
+      "약제투여",
+      "급여"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "약제투여",
+    "급여",
+    "질병"
+  ],
+  "confirmedMatchedTerms": [
+    "약제비",
+    "외래"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "base::art3-disease-1",
+    "base::art3-disease-6",
+    "base::art3-disease-8",
+    "base::art3-disease-2",
+    "base::art3-disease-4to5",
+    "base::art3-disease-7",
+    "base::art3-disease-3",
+    "base::art3-disease-9",
+    "base::art33",
+    "base::art5",
+    "base::art4-disease-3-1",
+    "base::art4-disease-3-2",
+    "base::art4-disease-3-3",
+    "base::art7"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4",
+        "rider_nc::art4-common-h0-3-sub2"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "단순 감기 진료로 검사 및 영상촬영 내역 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "base::art3-disease-6",
+        "base::art3-disease-7",
+        "base::art3-disease-8",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-5",
+        "rider_nc::art3-disease-6",
+        "rider_nc::art3-disease-7",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-6to7",
+        "rider_nc::art3-three_major-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "감기 증상으로 동네 내과 의원 방문",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "rider_nc::art3-disease-8",
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-8",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2"
+      ],
+      "status": "Filled",
+      "recordedContent": "건강보험 급여 항목만 발생, 비급여 전혀 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-4to5",
+        "base::art3-disease-6",
+        "base::art3-disease-8",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-5",
+        "rider_nc::art3-disease-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "내과 외래 방문 및 약국 약제비 지출 (총 2만원)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_medication_injection_purpose",
+      "title": "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
+      "sourceClauseIds": [
+        "rider_nc::art3-three_major-2",
+        "base::art4-disease-3-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "감기 치료를 위한 약제 처방",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-5"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 일반 병원 이용, 산재/자보 처리 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손의료비보험 2025년 10월 가입인데 감기로 동네 내과 의원 외래 가서 건강보험 급여 진료비랑 약국 약제비 합쳐서 2만원만 냈어요. 비급여는 전혀 없고요. 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:11:48.5480577+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2025년 10월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, **감기로 인한 내과 외래 진료비와 약제비는 약관상 보상 대상에 포함됩니다.**\n\n약관 [제3조(보장종목별 보상내용) (2)질병급여 제1항]에 따라 피보험자가 질병으로 의료기관에 통원하여 치료를 받은 경우, 국민건강보험법상 본인부담금(일부본인부담금 및 전액본인부담금 포함)을 보상하도록 명시되어 있습니다. 또한 [제3조 제6항]에 따라 같은 날 외래 진료와 처방조제를 함께 받은 경우 이를 합산하여 통원 1회로 처리하여 보상합니다.\n\n**보상 금액 및 한도 안내**\n- **보상 방식**: 외래 진료비와 약제비를 합산한 금액에서 **통원 공제금액**을 뺀 나머지 금액을 보상합니다.\n- **공제금액**: 방문하신 곳이 '의원'급 의료기관이므로, **1만원과 보장대상 의료비의 20% 중 더 큰 금액**을 한 번 차감합니다.\n- **한도**: 질병급여의 경우 입원과 통원을 합산하여 연간 5천만원 한도 내에서 보상됩니다.\n\n이번 사례처럼 총 지출 비용이 2만원인 경우, 위 공제금액(최소 1만원)을 제외한 나머지 금액에 대해 청구가 가능합니다.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-6"
+      ],
+      "timestamp": "2026-12-13T11:11:48.5480577+09:00"
+    }
+  ]
+}

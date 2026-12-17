@@ -304,11 +304,42 @@ public sealed class PromptBlockComposer
 
         AppendRecentHistory(messages, sheet);
 
-        var sourceClausesPayload = directive.ActiveClauses.Select(c => new
+        var effectiveEditableFieldIds = editableFieldIds
+            ?? sheet.Fields
+                .Where(f => f.Status == SheetFieldStatus.Pending ||
+                            newlyComposedFieldIds.Contains(f.FieldId, StringComparer.Ordinal))
+                .Select(f => f.FieldId)
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+
+        var useExplorationOutline = _settings.Engine.EnableExplorationOutlineMode &&
+                                    directive.ActionMode != TurnActionMode.FinalBriefing;
+
+        ClauseContextProjector.ExplorationClauseProjection? explorationProjection = null;
+        ClauseContextProjector.FinalBriefingClauseProjection? briefingProjection = null;
+        IReadOnlyList<ActiveClauseContext> statuteSourceClauses;
+
+        if (useExplorationOutline)
+        {
+            explorationProjection = ClauseContextProjector.BuildExplorationProjection(
+                sheet,
+                directive,
+                effectiveEditableFieldIds,
+                _settings.Engine.ExplorationOutlinePreviewChars);
+            statuteSourceClauses = explorationProjection.FocusClauses;
+        }
+        else
+        {
+            briefingProjection = ClauseContextProjector.BuildFinalBriefingProjection(directive);
+            statuteSourceClauses = directive.ActiveClauses;
+        }
+
+        static object ProjectFullClause(ActiveClauseContext c) => new
         {
             clauseId = c.Clause.ClauseId,
             scopeId = c.Clause.ScopeId,
             clauseRole = c.Clause.ClauseRole,
+            coverageItem = c.Clause.CoverageItem,
             exclusionMode = c.Bookmark.ExclusionMode,
             exclusionScope = c.Bookmark.EffectiveExclusionScope,
             statuteRefIds = c.Bookmark.StatuteRefIds.Count > 0 ? c.Bookmark.StatuteRefIds : null,
@@ -317,10 +348,10 @@ public sealed class PromptBlockComposer
             breadcrumb = c.Clause.Breadcrumb,
             parentLeadText = c.Clause.ParentLeadText,
             text = c.Clause.Text
-        });
+        };
 
         // 활성 조항들에 찍힌 법령 좌표(statuteRefIds) 중 법령 사전(master_statute_template.json)에 등록된 항목만 추출
-        var referencedStatutesPayload = directive.ActiveClauses
+        var referencedStatutesPayload = statuteSourceClauses
             .SelectMany(c => c.Bookmark.StatuteRefIds.Select(statuteRefId => (StatuteRefId: statuteRefId, ClauseId: c.Clause.ClauseId)))
             .GroupBy(x => x.StatuteRefId, StringComparer.Ordinal)
             .Where(g => templates.StatuteEntriesById.ContainsKey(g.Key))
@@ -339,14 +370,6 @@ public sealed class PromptBlockComposer
                 };
             })
             .ToList();
-
-        var effectiveEditableFieldIds = editableFieldIds
-            ?? sheet.Fields
-                .Where(f => f.Status == SheetFieldStatus.Pending ||
-                            newlyComposedFieldIds.Contains(f.FieldId, StringComparer.Ordinal))
-                .Select(f => f.FieldId)
-                .Distinct(StringComparer.Ordinal)
-                .ToList();
 
         var pendingRiderScopes = directive.PendingRiderScopeIds.Select(scopeId => new
         {
@@ -500,6 +523,7 @@ public sealed class PromptBlockComposer
             shortCircuitExcluded = directive.ShortCircuitExcluded,
             shortCircuitBlockedByProviso = directive.ShortCircuitBlockedByProviso,
             shortCircuitClauseIds = directive.ShortCircuitClauseIds,
+            versionSwitchNotice = directive.VersionSwitchNotice,
             retryGuidance
         };
 
@@ -513,12 +537,48 @@ public sealed class PromptBlockComposer
         });
 
         var sb = new StringBuilder();
-        sb.AppendLine("## 1. 판정 기준 약관 원문 (`[SOURCE_CLAUSES]` — 보장·면책 판단의 유일한 기준)");
-        sb.AppendLine(JsonSerializer.Serialize(sourceClausesPayload, PromptJsonOptions));
-        sb.AppendLine();
+        if (useExplorationOutline && explorationProjection is not null)
+        {
+            sb.AppendLine("## 1-A. 탐색·면책 판별 핵심 원문 (`[EXPLORATION_FOCUS_CLAUSES]` — 시트 기입·단서 질문·면책 마킹 기준)");
+            sb.AppendLine(JsonSerializer.Serialize(explorationProjection.FocusClauses.Select(ProjectFullClause), PromptJsonOptions));
+            sb.AppendLine();
+            if (explorationProjection.OutlineIndex.Count > 0)
+            {
+                sb.AppendLine("## 1-B. 기타 활성 약관 경량 목차 (`[EXPLORATION_CLAUSE_INDEX]` — 내부 탐색 참조용, 최종 브리핑에서 전문 확인이 꼭 필요한 조항은 requestedClauseIds에 기재)");
+                var outlinePayload = explorationProjection.OutlineIndex.Select(o => new
+                {
+                    clauseId = o.ClauseId,
+                    scopeId = o.ScopeId,
+                    clauseRole = o.ClauseRole,
+                    coverageItem = o.CoverageItem,
+                    articleTitle = o.ArticleTitle,
+                    breadcrumb = o.Breadcrumb,
+                    exclusionMode = o.ExclusionMode,
+                    exclusionScope = o.ExclusionScope,
+                    briefPreview = o.BriefPreview
+                });
+                sb.AppendLine(JsonSerializer.Serialize(outlinePayload, PromptJsonOptions));
+                sb.AppendLine();
+            }
+        }
+        else if (briefingProjection is not null)
+        {
+            sb.AppendLine("## 1-A. 보장·정의·한도 원문 (`[SOURCE_CLAUSES: COVERAGE_AND_LIMIT]` — 특칙 조항이 일반 보장보다 우선 적용)");
+            sb.AppendLine(JsonSerializer.Serialize(briefingProjection.CoverageAndLimitClauses.Select(ProjectFullClause), PromptJsonOptions));
+            sb.AppendLine();
+            sb.AppendLine("## 1-B. 보상 제외(면책) 및 예외 단서 원문 (`[SOURCE_CLAUSES: EXCLUSION_AND_PROVISO]` — 면책·예외 단서 독립 보존 영역)");
+            sb.AppendLine(JsonSerializer.Serialize(briefingProjection.ExclusionClauses.Select(ProjectFullClause), PromptJsonOptions));
+            sb.AppendLine();
+            if (briefingProjection.ProcedureAndSpecialClauses.Count > 0)
+            {
+                sb.AppendLine("## 1-C. 계약 특칙·절차 원문 (`[SOURCE_CLAUSES: PROCEDURE_AND_SPECIAL]` — 계약 후 알릴 의무·청구 절차 등)");
+                sb.AppendLine(JsonSerializer.Serialize(briefingProjection.ProcedureAndSpecialClauses.Select(ProjectFullClause), PromptJsonOptions));
+                sb.AppendLine();
+            }
+        }
         if (referencedStatutesPayload.Count > 0)
         {
-            sb.AppendLine("## 1-B. 약관 내 인용 법령·시행령·고시 사전 (`[REFERENCED_STATUTES]` — 원문 내 법령 용어·범위 해석 참조)");
+            sb.AppendLine("## 1-D. 약관 내 인용 법령·시행령·고시 사전 (`[REFERENCED_STATUTES]` — 원문 내 법령 용어·범위 해석 참조)");
             sb.AppendLine(JsonSerializer.Serialize(referencedStatutesPayload, PromptJsonOptions));
             sb.AppendLine();
         }
@@ -539,6 +599,12 @@ public sealed class PromptBlockComposer
             sb.AppendLine("## 6. [최우선 주의] 가입시기 미확인(Ambiguous) — 이전 판매기간·세대 약관 원문 차이 (`[CROSS_VERSION_DIFF_WARNING]`)");
             sb.AppendLine("※ 이용자의 가입시기가 확인되지 않아 최신 약관으로 우선 조회했으나, 아래 조항은 이전 판매기간·세대와 보장/면책 기준 자체가 다릅니다. 반드시 본문 첫 결론과 [추가 확인이 필요한 사항] 모두에서 경계일(boundaryDate) 이전 세대/기간 원문 기준과 이후 세대/기간 원문 기준(보상 가능/제외 여부 및 핵심 한도·공제 차이 포함)을 양쪽으로 명확히 분기 안내하십시오.");
             sb.AppendLine(JsonSerializer.Serialize(versionDiffClauseComparisons, PromptJsonOptions));
+        }
+        if (!string.IsNullOrWhiteSpace(directive.VersionSwitchNotice))
+        {
+            sb.AppendLine();
+            sb.AppendLine("## [최우선 주의] 적용 약관 버전 전환 재판단 (`[VERSION_SWITCH_RE_EVALUATE]`)");
+            sb.AppendLine(directive.VersionSwitchNotice);
         }
 
         messages.Add(LlmChatMessage.User(sb.ToString().TrimEnd()));

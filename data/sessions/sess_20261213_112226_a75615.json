@@ -1,0 +1,341 @@
+{
+  "sessionId": "sess_20261213_112226_a75615",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:22:26.495187+09:00",
+  "updatedAt": "2026-12-13T11:22:45.2164407+09:00",
+  "userGoal": "충치 치료(신경치료 및 크라운 보철) 비용의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "2026년 6월 가입자로, 치과 외래에서 충치(K02)로 인해 급여 신경치료비(5만원)와 비급여 크라운 보철비(55만원)를 지출함",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2026년 6월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_severe_non_covered": "Subscribed",
+      "rider_non_severe_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "충치(진단코드 K02)",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "신경치료(급여 본인부담금 5만원), 크라운 보철(비급여 55만원)",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "통원",
+      "치과한방",
+      "급여",
+      "비급여",
+      "외과처치"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "치과한방",
+    "통원",
+    "외과처치",
+    "급여",
+    "비급여",
+    "질병"
+  ],
+  "confirmedMatchedTerms": [
+    "처치",
+    "K02",
+    "외래"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "base::att1-outpatient",
+    "rider_non_severe::art2-severe-disease",
+    "rider_severe::art2-severe-disease",
+    "rider_non_severe::art2-injection",
+    "base::att1-admission",
+    "rider_non_severe::art2-mri",
+    "rider_severe::art1",
+    "base::art3-disease-1",
+    "base::art3-disease-6to8",
+    "rider_non_severe::art3-disease-1",
+    "base::art3-disease-2",
+    "base::art3-disease-3to5",
+    "base::art3-disease-9",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-disease-6",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-disease-10",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-3to5",
+    "base::art5",
+    "rider_non_severe::art5",
+    "base::art33",
+    "base::art4-disease-3-7",
+    "rider_non_severe::art4-disease-3-1",
+    "rider_non_severe::art4-common-2-da",
+    "base::art4-disease-3-1",
+    "base::art4-disease-3-2",
+    "base::art4-disease-3-6",
+    "rider_non_severe::art4-disease-3-5",
+    "rider_non_severe::art4-disease-3-10",
+    "rider_non_severe::art4-disease-3-11",
+    "rider_non_severe::art4-disease-3-12",
+    "rider_non_severe::art4-disease-3-13",
+    "rider_non_severe::art4-disease-3-14",
+    "rider_non_severe::art4-disease-3-15",
+    "rider_non_severe::art4-disease-3-19",
+    "rider_non_severe::art4-disease-3-4"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "base::att1-admission",
+        "base::art3-disease-3to5",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "외래 통원 진료로 입원 사실 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-8",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8",
+        "base::art3-summary"
+      ],
+      "status": "Filled",
+      "recordedContent": "충치(K02)로 인해 동네 치과 의원 내원하여 신경치료 및 크라운 보철 치료를 받음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5",
+        "base::art3-disease-9",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "base::art4-disease-3-7",
+        "rider_non_severe::art4-disease-3-1",
+        "rider_severe::art4-disease-3-1",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2",
+        "rider_non_severe::art4-disease-3-4",
+        "rider_severe::art4-disease-3-4",
+        "rider_non_severe::art3-mri-6",
+        "rider_non_severe::art3-mri-7",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "급여 본인부담금 5만원 및 비급여 보철비 55만원 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "base::art3-disease-1",
+        "base::art3-disease-3to5",
+        "base::art3-disease-6to8",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7"
+      ],
+      "status": "Filled",
+      "recordedContent": "치과 의원 외래 방문 확인",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "rider_non_severe::art4-disease-3-10",
+        "rider_non_severe::art4-disease-3-11",
+        "rider_non_severe::art4-disease-3-12",
+        "rider_non_severe::art4-disease-3-13",
+        "rider_non_severe::art4-disease-3-14",
+        "rider_non_severe::art4-disease-3-15",
+        "rider_non_severe::art4-disease-3-19",
+        "rider_non_severe::art4-disease-3-4",
+        "rider_severe::art4-disease-3-10-ga",
+        "rider_severe::art4-disease-3-10-na-to-ra",
+        "rider_severe::art4-disease-3-11",
+        "rider_severe::art4-disease-3-12",
+        "rider_severe::art4-disease-3-4",
+        "rider_non_severe::art3-disease-6",
+        "rider_non_severe::art3-mri-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "신경치료 및 크라운 보철 처치 시행",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "충치(K02)는 산정특례 대상 중증질환에 해당하지 않는 일반 질환임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_specific_disease_kcd_exception",
+      "title": "세부 면책 대상 질환(질병코드) 및 약관 예외 요건 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-3-1",
+        "rider_severe::art4-disease-3-1",
+        "rider_non_severe::art4-common-2-da",
+        "rider_severe::art4-common-2-da"
+      ],
+      "status": "Filled",
+      "recordedContent": "충치(K02)로 일반 치과 의원에서 치료받음. 의료법 제2조에 따라 치과의사가 시행한 치과치료(K00~K08)의 비급여 의료비에 해당함",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-1"
+      ],
+      "documentCheckHint": "진단서(한국표준질병사인분류 코드 기재), 진료비 세부산정내역서 및 진료기록부"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "base::art4-disease-1-5",
+        "rider_non_severe::art4-disease-1-5",
+        "rider_severe::art4-disease-1-5"
+      ],
+      "status": "Filled",
+      "recordedContent": "국내 동네 치과 의원 이용, 산재/자보 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-1-sa",
+        "rider_non_severe::art4-common-2-ja"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 특별약관1(중증), 특별약관2(비중증) 모두 가입 확인됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_non_severe::art2-injection",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issueId": "issue_dental_oriental_doctor_scope",
+      "sourceClauseId": "rider_non_severe::art4-disease-3-1",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "summary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2026년 6월 가입이고 특약1, 특약2 다 들었어요. 충치(진단코드 K02) 때문에 동네 치과 의원 외래에서 신경치료 건강보험 급여 본인부담금 5만원이랑 비급여 크라운 보철비 55만원이 나왔는데 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:22:45.2157758+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2026년 6월 가입 기준(5세대 KB개인실손의료비보험, 2026-05-06 ~ 현재 판매 약관)으로 확인해 드리면, 이번 치과 치료비는 **급여 항목은 보상 대상에 포함되지만, 비급여 항목은 보상에서 제외됩니다.**\n\n**1. 급여 신경치료비 (보상 가능)**\n- **결론**: 건강보험이 적용된 급여 본인부담금은 약관상 보상 대상에 포함됩니다.\n- **근거**: 약관 [제3조(보장종목별 보상내용) (2)질병급여 제1항]에 따라 질병으로 통원 치료를 받은 경우 급여의료비(본인부담금)를 보상하도록 정하고 있습니다.\n- **보상 금액**: 통원 1회당 본인부담금에서 공제금액(의원급 기준: 1만원, 보장대상 의료비의 20%, 건강보험 본인부담률 중 큰 금액)을 뺀 금액을 보상합니다.\n\n**2. 비급여 크라운 보철비 (보상 제외)**\n- **결론**: 치과 의원에서 치료받으신 비급여 보철비는 약관상 보상 대상에서 제외됩니다.\n- **근거**: 약관 [특별약관2 제4조(보상하지 않는 사항) (2)질병비급여 제3항 제1호]에서는 치과치료(K00~K08)의 비급여 의료비를 보상하지 않는 사항으로 명시하고 있습니다.\n- **상세 설명**: 해당 조항의 예외로 '의사'의 의료행위는 보상한다고 되어 있으나, 의료법 제2조에 따라 치과 의원에서 진료를 수행하는 '치과의사'는 '의사'에 포함되지 않습니다. 따라서 충치(K02) 치료를 위해 치과의사가 시행한 비급여 크라운 보철비는 보상 범위에 해당하지 않습니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사는 제출하신 서류의 기재 내용을 바탕으로 이루어집니다. 정확한 보상 금액 확인을 위해 다음 서류를 준비하시길 권장합니다.\n\n- **진료비 계산서·영수증**: '급여' 항목과 '비급여' 항목이 명확히 구분되어 있는지 확인하십시오. (급여 부분만 보상 대상이 됩니다.)\n- **진료비 세부산정내역서**: 구체적으로 어떤 처치(신경치료 등)에 비용이 발생했는지 확인하는 서류입니다.\n- **진단서 또는 진료확인서**: 진단코드(K02)가 기재되어 있는지 확인하십시오.",
+      "citedClauseIds": [
+        "base::art3-disease-1",
+        "rider_non_severe::art4-disease-3-1",
+        "rider_non_severe::art3-disease-1"
+      ],
+      "timestamp": "2026-12-13T11:22:45.2157758+09:00"
+    }
+  ]
+}

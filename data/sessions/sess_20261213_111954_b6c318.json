@@ -1,0 +1,334 @@
+{
+  "sessionId": "sess_20261213_111954_b6c318",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:19:54.9442659+09:00",
+  "updatedAt": "2026-12-13T11:20:17.4886998+09:00",
+  "userGoal": "목·어깨 디스크로 인한 비급여 도수치료, 프롤로 주사, MRI 촬영 비용의 실비 청구 가능 여부 확인",
+  "situationSummary": "2025년 5월 KB개인실손보험 가입자(비급여 특약 포함)로, 목·어깨 디스크 진단 하에 정형외과 외래에서 비급여 도수치료(20만원), 프롤로 주사(15만원), MRI 촬영(60만원)을 받았음.",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Resolved",
+    "activeBaseVersionId": "2025-04",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": "2025년 5월",
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_non_covered": "Subscribed",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "목이랑 어깨 디스크",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "비급여 도수치료 20만원, 비급여 프롤로 주사 15만원, 비급여 MRI 촬영 60만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "통원",
+      "비급여",
+      "재활물리치료",
+      "도수충격파증식",
+      "약제투여",
+      "검사촬영",
+      "MRI영상"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "약제투여",
+    "검사촬영",
+    "비급여",
+    "질병",
+    "MRI영상",
+    "도수충격파증식",
+    "재활물리치료"
+  ],
+  "confirmedMatchedTerms": [
+    "주사",
+    "촬영",
+    "MRI",
+    "도수치료",
+    "외래"
+  ],
+  "requestedClauseIds": [],
+  "activatedClauseIds": [
+    "rider_nc::art2",
+    "rider_nc::art3-three_major-1",
+    "rider_nc::art3-three_major-4",
+    "rider_nc::art3-disease-1",
+    "base::art3-disease-1",
+    "rider_nc::art3-three_major-2",
+    "base::art3-disease-6",
+    "base::art3-disease-8",
+    "rider_nc::art3-disease-5",
+    "rider_nc::art3-disease-7",
+    "rider_nc::art3-disease-8",
+    "base::art3-disease-2",
+    "base::art3-disease-4to5",
+    "base::art3-disease-7",
+    "base::art3-disease-9",
+    "rider_nc::art3-disease-3to4",
+    "rider_nc::art3-disease-6",
+    "rider_nc::art3-disease-9",
+    "rider_nc::art3-three_major-6to7",
+    "rider_nc::art3-three_major-8",
+    "rider_nc::art5",
+    "base::art33",
+    "base::art5",
+    "rider_nc::art4-common-h0-3-sub2",
+    "rider_nc::art4-disease-h3-5",
+    "rider_nc::art4-three_major-h4-5",
+    "rider_nc::art4-common-h0-3-sub1",
+    "rider_nc::art4-common-h0-3-sub3",
+    "rider_nc::art4-disease-h3-1",
+    "rider_nc::art4-disease-h3-2-sub1",
+    "rider_nc::art4-disease-h3-2-sub2",
+    "rider_nc::art4-disease-h3-2-sub3",
+    "rider_nc::art4-disease-h3-2-sub4",
+    "rider_nc::art4-disease-h3-3",
+    "base::art7"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4",
+        "rider_nc::art4-common-h0-3-sub2",
+        "rider_nc::art4-common-h0-3-sub1"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 MRI 촬영 (비용 60만원)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 도수치료 (비용 20만원)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-1",
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art3-disease-8",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "base::art3-disease-9",
+        "rider_nc::art3-three_major-8",
+        "rider_nc::art4-common-h0-3-sub1",
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2",
+        "rider_nc::art4-common-h0-4-sub5"
+      ],
+      "status": "Filled",
+      "recordedContent": "도수치료, 프롤로 주사, MRI 촬영 모두 비급여로 처리됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-1",
+        "rider_nc::art3-disease-8",
+        "base::art3-disease-2",
+        "base::art3-disease-4to5",
+        "base::art3-disease-6",
+        "base::art3-disease-7",
+        "base::art3-disease-8",
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-5",
+        "rider_nc::art3-disease-6",
+        "rider_nc::art3-disease-7",
+        "rider_nc::art3-disease-9",
+        "rider_nc::art3-three_major-6to7",
+        "rider_nc::art3-three_major-8"
+      ],
+      "status": "Filled",
+      "recordedContent": "목 및 어깨 디스크로 인한 정형외과 진료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_nc::art3-disease-1",
+        "base::art3-disease-1",
+        "base::art3-disease-4to5",
+        "base::art3-disease-6",
+        "base::art3-disease-8",
+        "rider_nc::art3-disease-3to4",
+        "rider_nc::art3-disease-5",
+        "rider_nc::art3-disease-7"
+      ],
+      "status": "Filled",
+      "recordedContent": "정형외과 외래 통원 진료 확인",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_medication_injection_purpose",
+      "title": "약제·주사 투여 종류 및 식약처 허가 치료목적 경위",
+      "sourceClauseIds": [
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art4-disease-h3-2-sub1",
+        "rider_nc::art4-disease-h3-2-sub2",
+        "rider_nc::art4-disease-h3-2-sub3",
+        "rider_nc::art4-disease-h3-2-sub4",
+        "rider_nc::art4-disease-h3-3"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 프롤로 주사 투여 (비용 15만원)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서, 의사 처방전 또는 소견서"
+    },
+    {
+      "fieldId": "field_surgical_functional_purpose",
+      "title": "수술·처치·재료 내용 및 신체 필수 기능 개선 목적 여부",
+      "sourceClauseIds": [
+        "base::art3-disease-9",
+        "rider_nc::art3-disease-9",
+        "rider_nc::art3-three_major-9"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "수술이나 절개 등의 외과적 처치 언급 없음 (검사 및 보존적 치료 위주)",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "수술기록지, 의사 소견서(필수 기능 개선 목적 명시) 및 진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-common-h0-3-sub3",
+        "rider_nc::art4-common-h0-1-sub7",
+        "rider_nc::art4-common-h0-2-sub9"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 특별약관 가입 확인됨. 목·어깨 디스크 치료 목적으로 정형외과 내원하였으며, 단순 예방진료나 외모개선, 일상생활 무지장 치료에 해당하지 않는 질병 치료 목적임.",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_nc::art4-disease-h1-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 이용 및 본인 결제 상황으로 파악됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_nc::art3-three_major-2",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issueId": "issue_checkup_abnormal_followup",
+      "sourceClauseId": "rider_nc::art4-common-h0-3-sub1",
+      "title": "본인 희망 건강검진 비용과 이상소견 추가 의료비용 분리 경계",
+      "summary": "본인 희망에 의한 건강검진 기본 비용은 보상 제외되지만, 검진 결과 의사 이상 소견에 따라 건강검진센터 등에서 추가로 발생한 검사·처치(예: 용종 절제, 조직검사 등) 비용은 보상 대상으로 명시되어 있어 비용 항목 구분이 핵심입니다.",
+      "documentCheckPoints": [
+        "건강검진 결과통보서 또는 진료기록부(의사 이상 소견 기재 내역)",
+        "진료비 세부산정내역서(기본 검진비와 추가 처치·조직검사 비용의 분리 산정 내역)"
+      ]
+    },
+    {
+      "issueId": "issue_dental_oriental_doctor_scope",
+      "sourceClauseId": "rider_nc::art4-disease-h3-1",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "summary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 2025년 5월 가입이고 비급여 특약도 들었어요. 목이랑 어깨 디스크 때문에 정형외과 외래에서 이번 달에 비급여 도수치료 20만원, 비급여 프롤로 주사 15만원, 비급여 MRI 촬영 60만원을 다 받았는데 실비 청구 어떻게 되나요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:20:17.4880365+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n말씀하신 2025년 5월 가입 기준(4세대 KB개인실손의료비보험, 2025-04-01 ~ 2025-12-31 판매 약관)으로 확인해 드리면, 청구하신 세 가지 항목 모두 **약관상 보상 대상에 포함됩니다.**\n\n**1. 비급여 도수치료 (20만원)**\n- **결론: 보상 대상에 포함됩니다.**\n- **근거:** 약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제1항]에 따라 도수치료는 보상 대상으로 명시되어 있습니다. \n- **보상 기준:** 1회당 3만원과 보장대상의료비의 30% 중 큰 금액을 공제하고 보상합니다. 연간 350만원 한도 내에서 최대 50회까지 보상 가능합니다.\n\n**2. 비급여 프롤로 주사 (15만원)**\n- **결론: 보상 대상에 포함됩니다.**\n- **근거:** 약관 [비급여 실손의료비 특별약관 제2조]에서 증식치료(프롤로 주사 등)를 보상 대상으로 정의하고 있으며, [제3조 (3)3대비급여 제1항]에 따라 보상합니다.\n- **보상 기준:** 1회당 3만원과 보장대상의료비의 30% 중 큰 금액을 공제하고 보상합니다. 연간 250만원 한도 내에서 최대 50회까지 보상 가능합니다.\n\n**3. 비급여 MRI 촬영 (60만원)**\n- **결론: 보상 대상에 포함됩니다.**\n- **근거:** 약관 [비급여 실손의료비 특별약관 제2조] 및 [제3조 (3)3대비급여 제1항]에 따라 자기공명영상진단(MRI)은 보상 대상으로 명시되어 있습니다.\n- **보상 기준:** 1회당 3만원과 보장대상의료비의 30% 중 큰 금액을 공제하고 보상합니다. 연간 300만원 한도 내에서 보상 가능합니다.\n\n**[통원 공제 적용 안내]**\n이번 진료처럼 하루에 여러 종류의 치료(도수치료, 주사, MRI)를 함께 받으신 경우, 약관 [비급여 실손의료비 특별약관 제3조 (3)3대비급여 제4항]에 따라 **각 치료행위를 각각 1회로 보고 각각의 공제금액과 보상한도를 적용**합니다. 따라서 각 항목별로 공제금액이 각각 차감된 후 보상금이 계산됩니다.\n\n### [실무 심사 주요 쟁점 및 서류 점검 가이던스]\n\n실제 보험금 심사는 제출하신 서류의 기재 내용을 바탕으로 이루어집니다. 원활한 지급을 위해 다음 사항을 점검하시기 바랍니다.\n\n- **주사료 치료 목적 확인:** 프롤로 주사와 같은 비급여 주사는 원칙적으로 영양제나 비타민제와 구분되어 '치료 목적'임이 확인되어야 합니다. **진료비 세부산정내역서** 상의 약제 코드와 **의사 소견서(또는 진료기록부)**에 디스크 치료를 위해 해당 주사가 처방되었다는 근거가 명확히 기재되어 있는지 확인하시기 바랍니다.\n- **필요 서류:** 보험금 청구를 위해 **진료비 계산서(영수증), 진료비 세부산정내역서, 그리고 진단명과 치료 내용이 확인되는 진단서 또는 진료확인서**를 함께 준비해 주세요.",
+      "citedClauseIds": [
+        "rider_nc::art3-three_major-1",
+        "rider_nc::art3-three_major-4",
+        "rider_nc::art2",
+        "rider_nc::art3-three_major-2",
+        "rider_nc::art4-disease-h3-2-sub1"
+      ],
+      "timestamp": "2026-12-13T11:20:17.4880365+09:00"
+    }
+  ]
+}

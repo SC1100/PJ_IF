@@ -89,60 +89,83 @@ flowchart TB
 
 ```text
 InterFacer.sln
-├── src/
-│   ├── InterFacer.Core/                  # 순수 C# Class Library (외부 NuGet 의존성 제로 지향)
-│   │   ├── Models/                       # 계약/약관, 메타데이터, 상담 시트(필드), 쟁점, 브리핑, LLM 요청/응답 모델
-│   │   ├── Abstractions/                 # ILlmClient, IPromptProvider, IChatSessionService, IContractCatalogMatcher, IContractSourceProvider, IPolicyRepository, ISessionRepository, IDiagnosticSink
-│   │   ├── Engine/
-│   │   │   ├── BasicChatSessionService.cs# 1단계 API·멀티턴 대화 검증용 기본 세션 처리기 (추후 TurnOrchestrator로 DI 교체)
-│   │   │   ├── TurnOrchestrator.cs       # 본 상담 전체 실행(초반 누적발화 합산 + Stage1 -> C# 엔진 -> PromptBlockComposer -> Stage2 -> 가드레일)
-│   │   │   ├── SessionStateMachine.cs    # 세션 라이프사이클 및 이어하기(Resume) 전이
-│   │   │   ├── ContractCatalogMatcher.cs # 상품명·별칭 및 향후 상품별 키워드·태그 기반 계약 매칭기
-│   │   │   ├── KeywordTagMatcher.cs      # 계약 메뉴판 기반 단일명사·순화어·KCD코드 0-토큰 선매칭
-│   │   │   ├── ClauseActivationEngine.cs # 3-Layer 책갈피 점수화(배타 소거 배제) + Sticky 유지 + 논리 순서 정렬
-│   │   │   ├── SheetComposer.cs          # ON된 조항의 requiredFieldIds 단일 매핑 기반 최소 상담 시트 동적 조립 (AI 호출 0회)
-│   │   │   ├── VersionAndRiderScanner.cs # 개정 이력(Diff) 및 특약(Rider) 지연 확인 스캔
-│   │   │   ├── SheetRuleEvaluator.cs     # 말 번복(Conflict), 무질문 쟁점 마킹, Unknown 패스, 단서 보호형 결격 단락 평가
-│   │   │   ├── PromptBlockComposer.cs    # 정적 프리픽스 고정 + Stage 2 행동 모드별(1공통+3모드) 규칙 블록 동적 조립기
-│   │   │   ├── LlmOutputSanitizer.cs     # <think> 추론 블록 및 마크다운 코드펜스 비파괴 제거·JSON 추출기
-│   │   │   └── ResponseGuardrail.cs      # JSON 파싱 검증, 원문 ClauseId 실존 확인, DB 원문 및 면책 문구 비파괴 결합
-│   │   ├── Options/                      # 강타입 설정 바인딩 모델 (AppSettingsOptions 등)
-│   │   └── Utilities/                    # WorkspacePathResolver 등 실행 경로 해석 유틸리티
+├── runtime/
+│   ├── src/
+│   │   ├── InterFacer.Core/                  # 순수 C# Class Library (외부 NuGet 의존성 제로 지향)
+│   │   │   ├── Models/                       # 계약/약관, 메타데이터, 상담 시트(필드), 쟁점, 브리핑, LLM 요청/응답 모델
+│   │   │   ├── Abstractions/                 # ILlmClient, IPromptProvider, IChatSessionService, IContractCatalogMatcher, IContractSourceProvider, IPolicyRepository, ISessionRepository, IDiagnosticSink
+│   │   │   ├── Engine/
+│   │   │   │   ├── BasicChatSessionService.cs# 1단계 API·멀티턴 대화 검증용 기본 세션 처리기 (추후 TurnOrchestrator로 DI 교체)
+│   │   │   │   ├── TurnOrchestrator.cs       # 본 상담 전체 실행(Stage 0 -> Phase 1/Stage 1 -> C# 엔진 -> ClauseContextProjector -> PromptBlockComposer -> Stage 2 -> 가드레일)
+│   │   │   │   ├── SessionStateMachine.cs    # 세션 라이프사이클 및 이어하기(Resume) 전이
+│   │   │   │   ├── ContractCatalogMatcher.cs # 상품명·별칭 및 향후 상품별 키워드·태그 기반 계약 매칭기
+│   │   │   │   ├── KeywordTagMatcher.cs      # 계약 메뉴판 기반 1차 후보 힌트 추출기 (순화어·KCD코드·단일명사 → Stage 1 LLM 2차 맥락 검증)
+│   │   │   │   ├── ClauseActivationEngine.cs # 3-Layer 책갈피 점수화 + 3-버킷 최저 보장 슬롯(Coverage/Exclusion/Procedure) + 글자수 예산
+│   │   │   │   ├── ClauseContextProjector.cs # 모드별 조항 투영기 (탐색 턴 경량 목차 vs FinalBriefing 3분할 원문)
+│   │   │   │   ├── SheetComposer.cs          # ON된 조항의 requiredFieldIds 단일 매핑 기반 최소 상담 시트 동적 조립 (AI 호출 0회)
+│   │   │   │   ├── VersionAndRiderScanner.cs # 개정 이력(Diff) 및 특약(Rider) 지연 확인 스캔
+│   │   │   │   ├── SheetRuleEvaluator.cs     # 말 번복(Conflict), 무질문 쟁점 마킹, Unknown 패스, 단서 보호형 결격 단락 평가
+│   │   │   │   ├── PromptBlockComposer.cs    # 정적 프리픽스 고정 + Stage 2 행동 모드별(1공통+3모드) 규칙 블록 및 조항 뷰 동적 조립기
+│   │   │   │   ├── LlmOutputSanitizer.cs     # <think> 추론 블록 및 마크다운 코드펜스 비파괴 제거·JSON 추출기
+│   │   │   │   └── ResponseGuardrail.cs      # JSON 파싱 검증, 원문 ClauseId 실존 확인, DB 원문 및 면책/버전차이 문구 비파괴 결합
+│   │   │   ├── Options/                      # 강타입 설정 바인딩 모델 (AppSettingsOptions 등)
+│   │   │   └── Utilities/                    # WorkspacePathResolver 등 실행 경로 해석 유틸리티
+│   │   │
+│   │   ├── InterFacer.Infrastructure/        # 외부 통신·파일·DB 구현 계층
+│   │   │   ├── Llm/                          # ConfigurableLlmClient (OpenAI/Ollama 호환 /chat/completions, JSON 복구 재시도)
+│   │   │   ├── Prompts/                      # FilePromptProvider (외부 마크다운 프롬프트 로딩)
+│   │   │   ├── Storage/
+│   │   │   │   ├── Json/                     # 1차 구현: JsonPolicyRepository (templates + Flat Anchor/Delta policies 로드), JsonSessionRepository
+│   │   │   │   └── Sqlite/                   # 2차 확장 슬롯: SqlitePolicyRepository, SqliteSessionRepository
+│   │   │   └── Diagnostics/                  # JsonlDiagnosticSink (별도 Inspector·Sheet 창용 스트림 출력)
+│   │   │
+│   │   ├── InterFacer.Cli/                   # 이용자용 콘솔 채팅 앱 (실행 진입점)
+│   │   │   ├── Program.cs                    # 설정 로더(appsettings.Local.json 자동 병합), 채팅 루프, Inspector 자동 실행 옵션
+│   │   │   └── appsettings.json              # 외부 설정 집중 관리 (배포 시 BaseUrl·ModelName·ApiKey 공란 기본값 원칙)
+│   │   │
+│   │   ├── InterFacer.Inspector/             # 별도 창으로 실행되는 실시간 관측(디버그·시트) 콘솔 뷰어
+│   │   │   └── Program.cs                    # 세션 로그 스트림을 실시간 Tail하여 시트·ON조항·파이프라인 출력
+│   │   │
+│   │   └── InterFacer.Api/                   # ASP.NET Core Web API 호스트 (net11.0, 코어 무수정 재사용)
+│   │       ├── Bootstrap/                    # DI 수명주기(Singleton 인프라 + Per-Turn Orchestrator), CORS, 정적파일(선택)
+│   │       ├── Endpoints/                    # REST 7종 + SSE(/api/sessions/{id}/turns/stream)
+│   │       ├── Services/                     # WebConsultationService, SessionExecutionLock, TurnDtoMapper
+│   │       ├── Contracts/                    # API 전용 구조화 DTO (CLI 문자열 파싱 금지)
+│   │       ├── Options/                      # WebApiOptions (AllowedOrigins, 타임아웃, 메시지 상한 등)
+│   │       └── appsettings.json              # 공란 기본값 원칙 + appsettings.Local.json 딥 머지
 │   │
-│   ├── InterFacer.Infrastructure/        # 외부 통신·파일·DB 구현 계층
-│   │   ├── Llm/                          # ConfigurableLlmClient (OpenAI/Ollama 호환 /chat/completions, JSON 복구 재시도)
-│   │   ├── Prompts/                      # FilePromptProvider (외부 마크다운 프롬프트 로딩)
-│   │   ├── Storage/
-│   │   │   ├── Json/                     # 1차 구현: JsonPolicyRepository (templates + policies 로드), JsonSessionRepository
-│   │   │   └── Sqlite/                   # 2차 확장 슬롯: SqlitePolicyRepository, SqliteSessionRepository
-│   │   └── Diagnostics/                  # JsonlDiagnosticSink (별도 Inspector 창용 스트림 출력)
-│   │
-│   ├── InterFacer.Normalizer/            # [정규화 컴파일러 도구] 약관 원문 기반 패키지·메뉴판·법령색인 생성 및 검증 CLI
-│   │   ├── Abstractions/                 # IDocumentSourceExtractor, IClauseDecomposer, IRuleMarkerExtractor 등
-│   │   ├── Pipeline/                     # 6-Stage 정규화 파이프라인 및 외부 법령 인용 추출기
-│   │   ├── Validation/                   # 원문 불변성·참조 무결성·단서 안전성 검증기 및 리콜 시뮬레이터
-│   │   └── appsettings.json              # 정규화기 전용 외부 설정 주입 파일
-│   │
-│   ├── InterFacer.Cli/                   # 이용자용 콘솔 채팅 앱 (실행 진입점)
-│   │   ├── Program.cs                    # 설정 로더(appsettings.Local.json 자동 병합), 채팅 루프, Inspector 자동 실행 옵션
-│   │   └── appsettings.json              # 외부 설정 집중 관리 (BaseUrl·ModelName·ApiKey 공란 기본값 원칙)
-│   │
-│   └── InterFacer.Inspector/             # 별도 창으로 실행되는 실시간 관측(디버그) 콘솔 뷰어
-│       └── Program.cs                    # 세션 로그 스트림을 실시간 Tail하여 시트·ON조항·파이프라인 출력
+│   └── tests/
+│       ├── InterFacer.Core.Tests/            # xUnit 기반 파서·클라이언트·결정론적 엔진·시나리오 단위 테스트 (79건)
+│       └── InterFacer.Api.Tests/             # Kestrel 인프로세스 REST/SSE·동시성 락·DTO 매퍼 통합 테스트
 │
-├── tests/
-│   └── InterFacer.Core.Tests/            # xUnit 기반 파서·클라이언트·결정론적 엔진·시나리오 단위 테스트
+├── web/                                      # Frontend SPA (React + Vite + TypeScript + Tailwind CSS, 디자인-로직 분리)
+│   ├── src/styles/tokens.css                 # 색상·타이포·간격·반경·레이아웃 중앙 디자인 토큰
+│   ├── src/types/                            # 백엔드 DTO 1:1 TypeScript 타입
+│   ├── src/api/                              # HttpConsultationApi(REST+SSE) & MockConsultationApi(디자인 프리뷰)
+│   ├── src/hooks/                            # useContracts, useSessions, useConsultation (디자인 독립 상태 계층)
+│   └── src/components/                       # layout / chat / briefing / sheet 모듈형 프레젠테이션 컴포넌트
 │
-├── data/                                 # 로컬 데이터 루트 (실행 파일과 함께 업로드/배포)
-│   ├── prompts/                          # 외부 프롬프트 (chat_default.md, stage0_context_gathering.md, stage1_analyzer.md, stage2/*.md, disclaimer.txt)
-│   ├── templates/                        # 도메인 공통 템플릿 (정규화 기준이자 런타임에 함께 참조하는 시트 항목·쟁점·규칙 사전)
-│   ├── policies/                         # 계약 원문을 정규화한 상품별 패키지 (manifest + active_menu + 버전별 원문/가이드/법령색인)
-│   └── sessions/                         # 저장된 상담 시트 및 대화 이력 (이어하기용)
+├── compiler/
+│   ├── COMPILE_PROMPT.md                     # 신규 계약서·신규 세대·동세대 Delta 컴파일 시동 프롬프트
+│   ├── examples/                             # 작성 가이드(AUTHORING_GUIDE), 패턴 규격서, _skeletons(8종 템플릿 뼈대)
+│   └── src/
+│       └── InterFacer.Normalizer/            # [정규화 컴파일러 도구] Flat Anchor+Delta 패키지·메뉴판·법령색인 생성 및 검증 CLI
+│           ├── Abstractions/                 # IDocumentSourceExtractor, IClauseDecomposer, IRuleMarkerExtractor 등
+│           ├── Pipeline/                     # 6-Stage 정규화 파이프라인, Flat Delta 산출 및 외부 법령 인용 추출기
+│           ├── Validation/                   # 원문 불변성·참조 무결성·단서 안전성·Round-Trip 검증기 및 리콜 시뮬레이터
+│           └── appsettings.json              # 정규화기 전용 외부 설정 주입 파일
+│
+├── data/                                     # 로컬 데이터 루트 (실행 파일과 함께 업로드/배포)
+│   ├── prompts/                              # 외부 프롬프트 (chat_default.md, stage0_context_gathering.md, stage1_fact_collection.md, stage1_analyzer.md, stage2/*.md, disclaimer.txt, out_of_catalog_range.txt)
+│   ├── templates/                            # 도메인 공통 템플릿 8종 (정규화 기준이자 런타임에 함께 참조하는 시트 항목·쟁점·규칙·태그 라우팅 사전)
+│   ├── policies/                             # 계약 원문을 정규화한 상품별 패키지 (manifest + active_menu + 세대별 Anchor clauses.json / 동세대 Flat delta_clauses.json)
+│   └── sessions/                             # 저장된 상담 시트 및 대화 이력 (이어하기용)
 └── docs/
-    ├── architecture.md                   # 본 문서 (런타임 엔진 및 전체 아키텍처)
-    ├── policy_normalization.md           # 약관 분석·정규화 및 태그·마커·법령색인 전용 설계서
-    ├── reminder.md                       # 작업자 개인 리마인더 문서
-    └── worklog.md                        # 작업 이력 로그
+    ├── quick_map.md                          # ★ 1페이지 핵심 구조 지도 (흐름도·핵심 7파일·설정 스위치·트러블슈팅 지도)
+    ├── architecture.md                       # 본 문서 (런타임 엔진 및 전체 아키텍처 상세 명세)
+    ├── policy_normalization.md               # 약관 분석·정규화 및 태그·마커·법령색인 전용 설계서
+    ├── reminder.md                           # 작업자 개인 리마인더 문서
+    └── worklog.md                            # 작업 이력 로그
 ```
 
 > **실행 모드 분리 원칙**: `appsettings.json`의 `Diagnostics.LaunchInspectorWindow`를 `true`로 두면 `InterFacer.Cli` 실행 시 별도 윈도우로 `InterFacer.Inspector`가 함께 떠서 내부 동작을 실시간 검증할 수 있다. 이를 `false`로 바꾸면 이용자에게 채팅 창만 노출되는 **순수 사용자 모드**로 즉시 동작한다.
@@ -164,23 +187,37 @@ InterFacer.sln
 ```text
 data/
 ├── templates/
-│   └── insurance/                       # 정규화 기준 틀 + 실제 상담 런타임 시 함께 참조되는 공통 템플릿
+│   └── insurance/                       # 정규화 기준 틀 + 실제 상담 런타임 시 함께 참조되는 공통 템플릿 8종
 │       ├── master_tag_template.json     # 3-Layer 표준 태그 풀
 │       ├── master_lexicon_template.json # 원문 신호어 + 단일명사 일상어 + KCD 코드 풀
 │       ├── sheet_field_template.json    # ★ 정규화된 개별 상담 시트 항목(필드) 템플릿 풀
 │       ├── master_issue_template.json   # 실무 심사 쟁점 본문·서류 체크포인트 템플릿
-│       └── normalization_rules.json     # 정규화·법령추출·자동링크·런타임 점수 규칙
+│       ├── master_statute_template.json # 외부 법령·시행령·고시·별표 표준 매핑 테이블
+│       ├── normalization_rules.json     # 정규화·법령추출·자동링크·런타임 점수 및 감점/가산 규칙
+│       ├── fact_collection_schema.json  # Phase 1 기초 사실 수집 및 Fast-Track 선행 제외 규칙
+│       └── tag_routing_examples.json    # Stage 1 맥락 기반 2차 태그 확정용 few-shot 라우팅 예시
 │
 └── policies/
     └── <insurer_id>/                    # 예: kb_insurer
         └── <product_id>/                # 예: kb_personal_silson
-            ├── product_manifest.json    # 계약 정보, 특약(Rider) 구성, 판매기간 목록
-            ├── active_menu.json         # 계약 선택 직후 작동하는 전용 태그 메뉴판 (AI 선택지 + C# 매처 사전)
+            ├── product_manifest.json    # 계약 정보, 세대별 특약(Rider) 구성, 판매기간 목록(effectiveFrom~To, baseVersionId)
+            ├── active_menu.json         # 계약 선택 직후 작동하는 전용 태그 메뉴판 (AI 선택지 + C# 1차 후보 힌트 사전)
             └── versions/
-                └── 2026-05/
-                    ├── clauses.json     # 100% 무변형 원문 스트링 목록
-                    ├── metadata.json    # 3-Layer 태그, requiredFieldIds(시트 항목 단일 매핑), 단서 마커, 연관조항·쟁점 포인터
-                    └── external_refs.json # 약관 내 인용된 외부 법령·시행령·규칙·고시 조문 색인
+                ├── 2021-07/             # [4세대 Anchor] baseVersionId: null → 전체 원문 보유
+                │   ├── clauses.json     # 100% 무변형 원문 스트링 목록
+                │   ├── metadata.json    # 3-Layer 태그, requiredFieldIds(시트 항목 단일 매핑), 단서 마커, 연관조항·쟁점 포인터
+                │   ├── external_refs.json
+                │   └── validation_report.json
+                ├── 2025-04/             # [4세대 Flat Delta] baseVersionId: "2021-07" → Anchor 대비 변경분만 저장
+                │   ├── delta_clauses.json
+                │   ├── metadata.json
+                │   ├── external_refs.json
+                │   └── validation_report.json
+                └── 2026-05/             # [5세대 신규 Anchor] 세대 교체로 스코프 구조 변경 → 독립 clauses.json
+                    ├── clauses.json
+                    ├── metadata.json
+                    ├── external_refs.json
+                    └── validation_report.json
 ```
 
 ### 3.2 상품 매니페스트 (`product_manifest.json`) 및 개별 시트 항목 템플릿 (`sheet_field_template.json`)
@@ -333,13 +370,17 @@ data/
     "contractGroupId": "kb_insurer::kb_personal_silson",
     "versionResolutionState": "Unresolved",
     "activeBaseVersionId": "2026-05",
-    "candidateVersionIds": ["2021-07", "2026-05"],
+    "candidateVersionIds": ["2021-07", "2025-04", "2026-01", "2026-05"],
     "confirmedSubscriptionDate": null,
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
     "riderStates": {
       "rider_non_severe_non_covered": "Unasked"
     }
   },
   "activatedTags": ["통원", "약제투여", "영양비타민호르몬", "비급여"],
+  "confirmedMatchedTerms": ["비타민 수액", "처방"],
+  "requestedClauseIds": [],
   "activatedClauseIds": ["base::3-disease-1", "rider_non_severe::4-disease-3-2"],
   "shortCircuitExcluded": false,
   "fields": [
@@ -477,16 +518,17 @@ sequenceDiagram
   - 3축이 모두 파악되면 추가 턴 없이 **동일 턴에 `ActiveExploration`으로 승격**한다. 승격 직후 정제된 `CollectedFacts` + `PositiveFactTags`(및 원 발화 KCD 코드)로 약관 조항 활성화(`Activate`) 및 정밀 시트 조립(`SheetComposer`)을 수행한 뒤, **조립된 정밀 시트와 특약 목록을 대상으로 `Stage 1 Analyzer` 1회 사전 스윕(Pre-fill)**을 실행해 Phase 1 누적 대화에서 이미 언급된 사실·특약·가입시기를 먼저 반영하고 C# 엔진을 재평가하여 중복 재질문을 원천 차단한다.
   - **여지없는 절대 면책 Fast-Track (`fastTrackExclusions`)**: `overseas_hospital_only`(외국 소재 의료기관 단독 청구) · `pure_cosmetic_only`(단순 외모개선 미용 단독) 등 예외 여지 없는 절대 면책이 감지되면 잔여 기초 질문과 사전 스윕을 모두 생략하고 즉시 Phase 2 원문 조회 → `ShortCircuitExcluded = true` → **질문 모드 없이 동일 턴 즉시 `FinalBriefing`으로 면책 근거를 안내**한다.
 
-#### 1) Stage 1 — 경량 분석 및 기존 시트 기입기 (`Analyzer` + `KeywordTagMatcher` + `ActiveMenuWhitelistGuard`)
+#### 1) Stage 1 — 2단 복합 태깅(1차 후보 힌트 → 2차 LLM 문맥 검수) 및 기존 시트 기입기 (`Analyzer` + `KeywordTagMatcher` + `ActiveMenuWhitelistGuard`)
 - **목적**: 일상 자연어를 계약 메뉴판(`active_menu.json`) 내 표준 태그로 역매핑하고, **이미 상담 시트에 열려 있던 항목**에 대한 이용자의 답변 내용을 서술해 채운다.
 - **처리 규칙**:
-  - **C# `KeywordTagMatcher` (토큰 0원)**: `active_menu.json`의 단일 명사·순화어·KCD 질병코드를 선매칭한다.
-  - **정적 프리픽스 고정 & Stage 1 LLM**: KV/Prompt 캐시 효율을 극대화하기 위해 변하지 않는 규칙과 `active_menu.json` 경량 메뉴를 상단에 고정하고 변하는 시트 요약과 발화를 하단에 배치한다. AI는 자의적 태그 창작 없이 주입된 메뉴판 안에서만 문맥상 연관된 `tagId`를 고르며(긍·부정 구분 없이 관련 주제 태그 선택), 기존 열린 시트 항목에 대해 파악된 사실 내용(`recordedContent`)을 작성한다.
-  - **C# 화이트리스트 & `implies` 자동 확장**: 메뉴판 밖의 임의 문자열은 폐기하고 유효 태그의 상위 함의(`implies`)를 합산한다.
+  - **1차 C# `KeywordTagMatcher.MatchUtteranceHints` (토큰 0원, 후보 힌트 제안)**: 계약 상품명 마스킹(`StripProductNames`) 후 `active_menu.json`의 어휘·순화어·KCD 질병코드를 매칭해 `LexicalTagHint(TagId, MatchedTerm, IsKcdCode)` 목록을 추출한다. 오탐률 0% KCD 코드는 결정론 확정하고, 일반 한국어 어휘는 시트에 바로 켜지 않고 하단 동적 User 메시지의 `[LEXICAL_CANDIDATE_HINTS]`로만 전달한다.
+  - **2차 Stage 1 LLM 문맥 검수 & `tag_routing_examples.json`**: 정적 시스템 프롬프트에 `active_menu.json` 경량 메뉴와 도메인 공통 Few-shot 탐색 예시(`tag_routing_examples.json`)를 고정(KV 캐시 보존)하고, LLM이 1차 후보 힌트의 `matchedTerm`과 원문 문맥을 대조해 실제 해당하는 태그만 채택·동음이의어(`이상해서→상해`)·부정 발화(`주사 안 맞음`)는 기각하며, 힌트에 없는 일상 비유는 메뉴판에서 추가 선택한다.
+  - **C# 화이트리스트 + 0-토큰 유일 별칭 구제 & `implies` 자동 확장**: `ActiveMenuWhitelistGuard`가 공식 `tagId` 및 `matcherTerms` 유일 별칭을 통과시키고 `implies` 상위 함의를 자동 합산하며, LLM이 채택한 세부 `matchedTerm`(상위 범용 `tagId` 제외)은 `sheet.ConfirmedMatchedTerms`에 누적 보존해 원문 직접 매칭 가점에 활용한다.
 
 #### 2) 중간 단계 — C# 결정론적 엔진 (`DeterministicRuleEngine`, AI 호출 0회)
-1. **3-Layer 책갈피 활성화 · `SlotFocusRules` 집중 필터 · Scope 공정 동점 분배 · 복구형 특약 전제조건 · 깔때기형 Sticky 유지 (`ClauseActivationEngine` + `ScopePrerequisiteEvaluator`)**:
-   - 업로드된 `normalization_rules.json`의 점수 가중치에 따라 `Layer 1 · 2 · 3` 일치 점수를 합산해 상위 `MaxActiveClauses` 조항 및 `isAlwaysOn`·`linkedClauseIds` 연관 조항을 ON 한다.
+1. **3-Layer 책갈피 활성화 · 역할별 3버킷 문자 예산 슬롯 · 잡음 감점/세부 일치어 가점 · 복구형 특약 전제조건 · 깔때기형 Sticky 유지 (`ClauseActivationEngine` + `ScopePrerequisiteEvaluator`)**:
+   - 업로드된 `normalization_rules.json`의 점수 가중치(`Layer 1·2·3` + LLM 검증 힌트 `LexicalMatchBoost` + 세부 `ConfirmedMatchedTerms` 원문 직접 매칭 `DirectTermInClauseBoost` - 미점화 `Layer 3` 면책 감점 `UnmatchedLayer3ExclusionPenalty` - `NotApplicable` 마감 전용 조항 감점 `NotApplicableFieldPenalty`)로 전 조항을 점수화한다.
+   - **역할별 3버킷 최소 보장 예산 + 잔여 공유 (`SelectBucketedByCharBudget`)**: `MaxActiveClausesCharBudget`(기본 `16,000자`) 활성화 시 단순 조항 개수 컷 대신 **보장·정의·한도(`CoverageAndLimitMinChars`), 면책·예외 단서(`ExclusionMinChars`), 계약 특칙·절차(`ProcedureAndSpecialMinChars`)** 3개 역할 버킷의 최소 보장 예산을 독립 선배정하여 짧은 면책 호들이 슬롯을 과점하거나 예외·특칙 영역이 침범받는 문제를 차단하고, 미사용·잔여 예산은 공유 풀(`Shared Overflow`)로 합산해 고득점 순으로 유연 배분한다. (탐색 턴에서 Stage 2가 목차로부터 명시 요청한 `sheet.RequestedClauseIds`는 `StickyPin`과 동일하게 최우선 보호한다.)
    - **`SlotFocusRules` (외부 설정 기반 슬롯 과부하 방지)**: `normalization_rules.json`의 `slotFocusRules`가 활성화되면, ① 상호배타 축 그룹(`["상해", "질병"]`) 중 **단일 축만 확정된 경우** 반대 축 전용 조항(`Layer 1/2`)을 후보에서 배제(복합 상해+질병 시 양쪽 모두 유지)하고, ② 특화 담보 면책 게이트(`자기공명영상진단`→`MRI영상`, `3대비급여`→3대비급여 태그군) 미충족 시 해당 특화 면책 조항의 불필요한 진입을 차단한다.
    - **동점 구간 `ScopeId` 라운드로빈 공정 분배 (`OrderWithScopeFairTieBreak`)**: `(Score, HasNoUnmatchedLayer3)` 동점 구간에서 `ClauseId` 알파벳순 편중(`base`·`rider_non_severe` 우선, `rider_severe` 탈락)을 방지하기 위해 `ScopeId`별 라운드로빈 교차 선정을 수행한다.
    - **미질문 `OptionalRider` `Unknown` 방어 및 미확인(`Unknown`) 특약 `base::art4bis` 보호**: 이용자가 특약을 언급하지 않았고 직전 턴 질문 대상에도 없다면 선제적 `Unknown` 오염을 차단하며, 특약이 `NotSubscribed` 또는 `Unknown`으로 확정되어 비급여 담당 특약이 부재할 때는 필수 계약 라우팅 면책 조항(`base::art4bis`)을 자동 고정(Pin)해 Stage 2가 `[특약 가입 시]` vs `[특약 미가입 시]` 양쪽 분기를 원문 근거와 함께 안내할 수 있게 한다.
@@ -505,10 +547,13 @@ sequenceDiagram
    - `"모름"` 응답은 중간 재요청 없이 즉시 `Unknown`으로 확정 기록한다.
    - 이미 `Filled`된 사실만으로 적용 대상 약관 전체에서 명백한 보상 제외 요건이 성립하면 `shortCircuitExcluded = true`로 즉시 `FinalBriefing`에 진입한다. 단, `exclusionMode == "ConditionalWithException"`(`"다만, ~는 보상"` 단서 포함) 조항은 예외 요건 항목까지 판별되기 전에는 조기 단락 평가를 발동하지 않는다.
 
-#### 3) Stage 2 — 법령 사전 좌표 주입(`PromptBlockComposer`) · 면책 마킹 잠금 연동 및 무응답 방지 가드
+#### 3) Stage 2 — 원문 ↔ 내부 탐색 뷰 분리(`ClauseContextProjector` + `PromptBlockComposer`) · 법령 사전 좌표 주입 및 무응답 방지 가드
+- **원문 계층과 탐색·질문 턴 내부 참조 계층의 물리적 분리 (`ClauseContextProjector`)**:
+  - **탐색·질문 턴 (`AskQuestion` / `ResolveConflict`, `EnableExplorationOutlineMode=true`)**: 모든 조항의 장문 DB 원문을 덤프하지 않고, ① 현재 `Pending`/`Conflict`/`proviso::*`·`Layer 3` 점화 면책·명시 요청 조항만 선별 전문(**`[EXPLORATION_FOCUS_CLAUSES]`**)으로 제공하고, ② 나머지 활성 조항은 내부 탐색 전용 경량 목차(**`[EXPLORATION_CLAUSE_INDEX]`**: `clauseId`·조항명·경로·역할·앞 100자 프리뷰)로 압축 전달하여 탐색 턴 입력 토큰을 대폭 절감한다. Stage 2가 목차에서 최종 판단에 필요한 조항을 발견하면 `requestedClauseIds`로 요청해 최종 브리핑 시 전문 로딩을 보장한다.
+  - **최종 브리핑 턴 (`FinalBriefing`)**: 경량 목차 없이 DB 무변형 원문 전문만 투입하되, 단일 평면 배열 대신 **`[1-A. 보장·정의·한도 원문]` / `[1-B. 보상 제외(면책) 및 예외 단서 원문]` / `[1-C. 계약 특칙·절차 원문]`** 3개 물리 섹션으로 분리해 특칙 우선 적용 및 알릴의무·다수보험 인용 누락을 방지한다.
 - **규칙 블록 동적 조립 및 외부 법령 사전 좌표 주입 (`PromptBlockComposer`, 1 공통 + 3 행동 모드 + `[REFERENCED_STATUTES]`)**:
   - 외부 `data/prompts/stage2/`의 **`00_common_rules.md`(공통 베이스)** 뒤에 이번 턴 C# 엔진이 확정한 단일 행동 모드 파일(`mode_questionize.md` / `mode_conflict.md` / `mode_final_briefing.md`) 1개만 동적으로 결합해 호출한다.
-  - 판정 기준인 `[SOURCE_CLAUSES]`(`clauses.json`), 활성 조항들의 `statuteRefIds` 좌표를 `master_statute_template.json`에서 찾아 매칭한 인용 법령·시행령 해설 블록인 **`[REFERENCED_STATUTES]`**(예: `의료법 제2조`상 `'치과의사'`는 `'의사'`에 미포함), 그리고 보조 실무 맥락인 `[OPERATIONAL_CONTEXT_ISSUES]`(`detectedIssues`)를 물리적으로 분리해 주입한다.
+  - 판정 기준인 원문 블록(`clauses.json`), 인용 법령·시행령 해설 블록인 **`[REFERENCED_STATUTES]`**(탐색 턴에는 `FocusClauses` 기준 경량 주입, 최종 브리핑에는 전체 활성 조항 기준 주입), 그리고 보조 실무 맥락인 `[OPERATIONAL_CONTEXT_ISSUES]`(`detectedIssues`)를 물리적으로 분리해 주입한다.
 - **시트 작성 및 면책 마킹 범위(`editableFieldIds`)**: Stage 2는 현재 `Pending` 항목과 신규 조립 항목뿐 아니라 **이번 턴에 Stage 1이 방금 갱신한 항목(`Conflict` 제외)** 에 대해서도 `[SOURCE_CLAUSES]` 원문과 대조하여 `triggersExclusion = true` 및 `triggeredExclusionClauseIds`를 마킹할 수 있다. 이를 통해 2턴 이후 답변으로 밝혀진 면책 사안에서도 단락 평가와 시트 `[면책감지]` 표기가 누락 없이 작동한다.
 - **조기 브리핑 차단 시 무응답 데드락 원천 방지**: Stage 2가 성급히 `ReadyForBriefing`(`""`)을 반환했으나 C# 가드가 미해결 항목·특약 때문에 차단해 보정 재호출(`retryGuidance`)할 때는 `ReadyForBriefing` 및 빈 `responseMessage` 반환을 검증기에서 원천 거부하며, 최후 폴백 질문 생성기까지 이중 배치해 빈 문자열 출력 현상을 100% 차단한다.
 - **단번에 조건 충족·결격 확정 시 단일 턴 즉시 브리핑 전환 (`ReadyForBriefing`)**:
@@ -527,11 +572,12 @@ sequenceDiagram
 
 | 예외 상황 | 처리 방식 |
 | :--- | :--- |
-| **부정 표현 발화** (예: "비급여는 아니에요", "주사는 안 맞고 약만 탔어요") | 키워드·태그 단계에서 반대 조항을 강제 소거하지 않고 관련 책갈피 조항을 함께 ON. AI가 대화 문맥을 읽고 해당 없는 조항의 시트 항목은 `NotApplicable`로 즉시 닫으며 실제 해당하는 원문만 적용. |
+| **부정·오인 표현 발화** (예: "비급여는 아니에요", "다친 게 아니라 이상해서", "주사는 안 맞고 약만 탔어요") | **2단계 하이브리드 태깅**: 1차로 C# `KeywordTagMatcher`가 발화에서 어휘 후보 힌트(`CandidateTagHints`)만 추출해 Stage 1 프롬프트에 제공하고, 2차로 Stage 1 LLM이 대화 전체 문맥과 `tag_routing_examples.json` 예시를 대조해 부정·비유·무관 표현 후보를 기각하고 실제 해당 태그만 확정. 이미 열린 조항의 비해당 시트 항목은 `NotApplicable`로 즉시 닫고 해당 태그에 감점(`notApplicableFieldPenalty`)을 적용. |
 | **핵심 항목에 "모르겠어요" 응답** | 대화 도중 재차 확인을 요구하지 않고 **즉시 `Unknown`으로 시트에 기록 후 다음 질문으로 진행**.<br/>① 다른 확인 사실에서 결격(보상 제외)이 확정되면 `Unknown` 항목 확인 요청 자체를 생략(헛수고 방지).<br/>② 결격 사유가 없고 해당 `Unknown` 항목에서 보장 여부가 갈릴 때만(`Decisive Unknown`) 최종 브리핑에서 사실 여부에 따른 결과 차이를 서술하며 확인 안내. |
 | **경계 사례(Edge Case) 감지** (예: 치료 목적성 경계, 실질 입원 인정 등) | 이용자에게 *"의사가 권유했나요, 본인이 요청했나요?"*처럼 되묻지 않음(백서 4.3절). 내부 시트 `detectedIssues`에 포착해 두었다가 최종 브리핑의 3번째 축에서 의무기록·서류 중심 가이던스로 안내. |
 | **이용자가 앞서 한 말을 뒤집음 (`Conflict`)** | 앞뒤 답변이 명백히 모순되는 예외 상황이므로 기존 `recordedContent`를 덮어쓰지 않고 어느 쪽이 실제 사실인지 확인 후 반영. |
-| **가입 시기 또는 특약 가입 여부를 모름** | 다중 판매기간 상품에서는 Stage 0 / Phase 1에서 가입시기를 1회 자연스럽게 선제 확인한다. 이용자가 모른다고 답하면 `Ambiguous`로 재추궁 없이 진행하되, 활성 조항이 `VersionDiffIndex` 개정 경계에 걸릴 경우 ① `PromptBlockComposer`가 면책 모드 변화 우선순위로 `[CROSS_VERSION_DIFF_WARNING]`을 최하단(Recency 위치)에 주입하고 ② `ResponseGuardrail`이 인용 조항의 이전 판매기간·세대 원문을 **`[가입시기(판매기간)별 약관 원문 차이 주의]`** 블록으로 100% 결정론적 비파괴 병기한다. 전 기간 공통 조항이면 불필요한 경계 유보 없이 즉시 안내한다. |
+| **가입 시기 또는 특약 가입 여부를 모름** | 다중 판매기간 상품에서는 Stage 0 / Phase 1에서 가입시기를 최대 `Engine.MaxVersionQuestionTurns`(기본 1회)까지만 자연스럽게 확인한다. 이용자가 모른다고 답하거나 상한 도달 시 `Ambiguous`로 확정해 재추궁 없이 진행하되, 활성 조항이 `VersionDiffIndex` 개정 경계에 걸릴 경우 ① `PromptBlockComposer`가 면책 모드 변화 우선순위로 `[CROSS_VERSION_DIFF_WARNING]`을 최하단(Recency 위치)에 주입하고 ② `ResponseGuardrail`이 인용 조항의 이전 판매기간·세대 원문을 **`[가입시기(판매기간)별 약관 원문 차이 주의]`** 블록으로 100% 결정론적 비파괴 병기한다. 전 기간 공통 조항이면 불필요한 경계 유보 없이 즉시 안내한다. |
+| **공시 계약서 범위 밖 가입시기 (`OutOfCatalogRange`)** | 이용자가 입력한 가입일이 해당 상품의 등록 판매기간 범위 밖이면(예: 2010년 가입, 판매 개시 이전), C# 엔진이 `versionResolutionState = OutOfCatalogRange`로 판정하고 `data/prompts/out_of_catalog_range.txt` 안내 문구를 출력한 뒤 **세션 대기 상태**로 유지한다(임의 타 세대 조항으로 오판·진행 금지). 이후 이용자가 올바른 가입시기를 정정 입력하면 해당 버전으로 즉시 복귀해 상담을 이어간다. |
 | **브리핑 출력 후 미확인 정보 확보 (이어하기)** | 저장된 `sessionId`를 불러오거나 같은 창에서 추가 사실을 입력하면 `FinalBriefing` → `ActiveExploration`으로 복귀해 **해당 시트 항목·버전·특약만 증분 기입**하고 결론을 즉시 재계산. |
 | **상품 자체가 DB에 없거나 미특정** | 원문 없는 임의 추측을 배제(백서 7.3절)하고, 현재 DB 지원 상품 목록 안내 또는 상품명 확인 요청. |
 
@@ -612,14 +658,28 @@ URL, 모델 호출명, API 키는 코드나 기본 배포 설정에 특정 값�
   },
   "Engine": {
     "Stage2PromptsDirectory": "data/prompts/stage2",
-    "MaxActiveClauses": 8,
+    "EnableFactFirstPhase": true,
+    "FactCollectionPromptPath": "data/prompts/stage1_fact_collection.md",
+    "MaxActiveClauses": 24,
+    "MaxActiveClausesCharBudget": 16000,
+    "EnableBucketedSlotSelection": true,
+    "SlotBucketBudgets": {
+      "CoverageAndLimitMinChars": 6500,
+      "ExclusionMinChars": 5500,
+      "ProcedureAndSpecialMinChars": 2000
+    },
+    "EnableExplorationOutlineMode": true,
+    "ExplorationOutlinePreviewChars": 100,
+    "MaxActivatedClausesHardCap": 48,
     "MaxJsonRetryCount": 2,
     "RecentHistoryWindowTurns": 6,
     "EnableLazyVersionResolution": true,
     "EnableLazyRiderResolution": true,
     "EnableShortCircuitExclusion": true,
     "DefaultBaseVersionStrategy": "Latest",
-    "DisclaimerPath": "data/prompts/disclaimer.txt"
+    "DisclaimerPath": "data/prompts/disclaimer.txt",
+    "OutOfCatalogRangePath": "data/prompts/out_of_catalog_range.txt",
+    "MaxVersionQuestionTurns": 1
   },
   "Storage": {
     "Provider": "Json",
@@ -631,8 +691,13 @@ URL, 모델 호출명, API 키는 코드나 기본 배포 설정에 특정 값�
   "Diagnostics": {
     "Enabled": true,
     "LaunchInspectorWindow": true,
+    "LaunchSheetWindow": true,
     "LogDirectory": "logs",
-    "LogFullLlmPayloads": true
+    "JsonlSubDirectory": "jsonl",
+    "SheetLogSubDirectory": "sheet",
+    "MaxRetainedLogFiles": 100,
+    "LogFullLlmPayloads": true,
+    "TurnSummaryMaxChars": 0
   }
 }
 ```

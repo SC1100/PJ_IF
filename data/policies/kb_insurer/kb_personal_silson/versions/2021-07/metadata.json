@@ -72,7 +72,8 @@
       "isAlwaysOn": false,
       "linkedClauseIds": [
         "base::art5",
-        "base::art33"
+        "base::art33",
+        "base::att1-admission"
       ],
       "issuePatternIds": [],
       "statuteRefIds": [
@@ -230,7 +231,9 @@
       "exclusionScope": "None",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-outpatient"
+      ],
       "issuePatternIds": [],
       "statuteRefIds": [],
       "clauseSpecificNote": null
@@ -322,7 +325,8 @@
       "isAlwaysOn": false,
       "linkedClauseIds": [
         "base::art5",
-        "base::art33"
+        "base::art33",
+        "base::att1-admission"
       ],
       "issuePatternIds": [],
       "statuteRefIds": [
@@ -457,7 +461,9 @@
       "exclusionScope": "None",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-outpatient"
+      ],
       "issuePatternIds": [],
       "statuteRefIds": [],
       "clauseSpecificNote": null
@@ -696,7 +702,9 @@
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-admission"
+      ],
       "issuePatternIds": [
         "issue_voluntary_admission"
       ],
@@ -1015,7 +1023,9 @@
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-admission"
+      ],
       "issuePatternIds": [
         "issue_voluntary_admission"
       ],
@@ -1605,18 +1615,132 @@
       "clauseSpecificNote": null
     },
     {
-      "clauseId": "base::appendix1-definitions",
+      "clauseId": "base::att1-contract-terms",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::public_holidays_reg::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::att1-injury-and-providers",
+      "tagLayers": {
+        "layer1": [],
+        "layer2": [
+          "상해"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::medical_service_act::art2",
+        "statute::pharmaceutical_affairs_act::art2",
+        "statute::medical_service_act::art3",
+        "statute::nhis_act::art42-1-4",
+        "statute::nhis_act::art42-1-5",
+        "statute::pharmaceutical_affairs_act::art2-3",
+        "statute::nhis_act::art42-1-3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::att1-admission",
       "tagLayers": {
         "layer1": [
           "입원",
+          "약제투여",
+          "외과처치",
+          "검사촬영"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [
+        "field_admission_stay_details"
+      ],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [
+        "issue_voluntary_admission"
+      ],
+      "statuteRefIds": [
+        "statute::medical_service_act::art3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::att1-outpatient",
+      "tagLayers": {
+        "layer1": [
           "통원",
           "약제투여",
           "외과처치",
-          "검사촬영",
+          "검사촬영"
+        ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_act::art42-1-3"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::att1-nhis-benefits",
+      "tagLayers": {
+        "layer1": [
           "계약특칙"
         ],
+        "layer2": [],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
+        "statute::nhis_act::art41",
+        "statute::medical_aid_act::art7"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::att1-copay-cap",
+      "tagLayers": {
+        "layer1": [],
         "layer2": [
-          "상해",
           "한도공제연장"
         ],
         "layer3": []
@@ -1627,25 +1751,34 @@
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
       "linkedClauseIds": [],
-      "issuePatternIds": [
-        "issue_voluntary_admission"
-      ],
+      "issuePatternIds": [],
       "statuteRefIds": [
-        "statute::public_holidays_reg::general",
-        "statute::medical_service_act::art2",
-        "statute::pharmaceutical_affairs_act::art2",
-        "statute::medical_service_act::art3",
-        "statute::nhis_act::art42-1-4",
-        "statute::nhis_act::art42-1-5",
-        "statute::pharmaceutical_affairs_act::art2-3",
-        "statute::nhis_act::art42-1-3",
-        "statute::nhis_act::art41",
-        "statute::medical_aid_act::art7",
-        "statute::국민건강보험_국민건강보험법::general",
+        "statute::nhis_act::general",
         "statute::nhis_decree::tbl3",
         "statute::medical_aid_act::general",
         "statute::medical_aid_decree::art13"
       ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "base::att1-payout-and-multi",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "한도공제연장"
+        ],
+        "layer3": []
+      },
+      "requiredFieldIds": [],
+      "exclusionMode": "None",
+      "exclusionScope": "None",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [],
       "clauseSpecificNote": null
     },
     {
@@ -1759,7 +1892,8 @@
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
       "linkedClauseIds": [
-        "rider_nc::art5"
+        "rider_nc::art5",
+        "base::att1-admission"
       ],
       "issuePatternIds": [],
       "statuteRefIds": [
@@ -1865,7 +1999,9 @@
       "exclusionScope": "None",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-outpatient"
+      ],
       "issuePatternIds": [],
       "statuteRefIds": [],
       "clauseSpecificNote": null
@@ -1993,7 +2129,8 @@
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
       "linkedClauseIds": [
-        "rider_nc::art5"
+        "rider_nc::art5",
+        "base::att1-admission"
       ],
       "issuePatternIds": [],
       "statuteRefIds": [
@@ -2079,7 +2216,9 @@
       "exclusionScope": "None",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-outpatient"
+      ],
       "issuePatternIds": [],
       "statuteRefIds": [],
       "clauseSpecificNote": null
@@ -2581,7 +2720,9 @@
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-admission"
+      ],
       "issuePatternIds": [
         "issue_voluntary_admission"
       ],
@@ -3115,7 +3256,9 @@
       "exclusionScope": "EncounterWide",
       "extractedKcdCodes": [],
       "isAlwaysOn": false,
-      "linkedClauseIds": [],
+      "linkedClauseIds": [
+        "base::att1-admission"
+      ],
       "issuePatternIds": [
         "issue_voluntary_admission"
       ],
@@ -3610,22 +3753,18 @@
     {
       "clauseId": "rider_nc::art4-disease-h3-7",
       "tagLayers": {
-        "layer1": [
-          "계약특칙"
-        ],
+        "layer1": [],
         "layer2": [
           "질병",
           "비급여"
         ],
         "layer3": [
-          "감염혈액HIV",
-          "해외병원"
+          "감염혈액HIV"
         ]
       },
       "requiredFieldIds": [
         "field_cost_category",
-        "field_specific_disease_kcd_exception",
-        "field_other_insurance_and_overseas"
+        "field_specific_disease_kcd_exception"
       ],
       "exclusionMode": "ConditionalWithException",
       "exclusionScope": "EncounterWide",
@@ -3634,7 +3773,34 @@
       "linkedClauseIds": [],
       "issuePatternIds": [],
       "statuteRefIds": [
-        "statute::medical_service_act::general",
+        "statute::medical_service_act::general"
+      ],
+      "clauseSpecificNote": null
+    },
+    {
+      "clauseId": "rider_nc::art4-disease-h3-8",
+      "tagLayers": {
+        "layer1": [
+          "계약특칙"
+        ],
+        "layer2": [
+          "질병",
+          "비급여"
+        ],
+        "layer3": [
+          "해외병원"
+        ]
+      },
+      "requiredFieldIds": [
+        "field_other_insurance_and_overseas"
+      ],
+      "exclusionMode": "StrictShortCircuit",
+      "exclusionScope": "EncounterWide",
+      "extractedKcdCodes": [],
+      "isAlwaysOn": false,
+      "linkedClauseIds": [],
+      "issuePatternIds": [],
+      "statuteRefIds": [
         "statute::nhis_act::art42"
       ],
       "clauseSpecificNote": null

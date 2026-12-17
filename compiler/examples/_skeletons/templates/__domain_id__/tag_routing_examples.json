@@ -1,0 +1,17 @@
+{
+  "domainId": "__DOMAIN_ID__",
+  "version": "1.0.0",
+  "description": "Stage 1 LLM이 일상어·비유·동음이의어·부정 발화에서 [ACTIVE_CONTRACT_MENU]의 공식 tagId를 정확히 탐색·검수하도록 돕는 도메인 공통 Few-shot 탐색 예시 스켈레톤",
+  "examples": [
+    {
+      "utterance": "__EVERYDAY_METAPHOR_UTTERANCE_EXAMPLE__",
+      "selectedTagIds": ["__VALID_MASTER_TAG_ID_1__", "__VALID_MASTER_TAG_ID_2__"],
+      "note": "일상 비유 표현을 메뉴판 description과 대조해 공식 tagId로 연결하는 예시"
+    },
+    {
+      "utterance": "__NEGATION_OR_HOMONYM_UTTERANCE_EXAMPLE__",
+      "selectedTagIds": ["__VALID_MASTER_TAG_ID_1__"],
+      "note": "부정 발화·동음이의어에 해당하는 1차 후보 힌트는 기각하고 실제 긍정 사실만 채택하는 예시"
+    }
+  ]
+}

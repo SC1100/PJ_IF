@@ -1,0 +1,336 @@
+{
+  "sessionId": "sess_20261213_111115_ca98d4",
+  "state": "FinalBriefing",
+  "createdAt": "2026-12-13T11:11:15.4974392+09:00",
+  "updatedAt": "2026-12-13T11:12:04.7812017+09:00",
+  "userGoal": "어깨 회전근개 파열로 인한 비급여 도수치료 비용의 실손보험 청구 가능 여부 확인",
+  "situationSummary": "어깨 회전근개 파열로 정형외과 의원 외래에 방문하여 비급여 도수치료(15만원)를 받았으며, 가입 시기와 비급여 특약 가입 여부는 확인이 불가능한 상태임",
+  "contractContext": {
+    "sourceType": "StandardPolicyDb",
+    "contractGroupId": "kb_insurer::kb_personal_silson",
+    "versionResolutionState": "Ambiguous",
+    "activeBaseVersionId": "2026-05",
+    "candidateVersionIds": [
+      "2021-07",
+      "2025-04",
+      "2026-01",
+      "2026-05"
+    ],
+    "confirmedSubscriptionDate": null,
+    "unregisteredSubscriptionDateText": null,
+    "versionQuestionAskedCount": 0,
+    "riderStates": {
+      "rider_severe_non_covered": "Unasked",
+      "rider_non_severe_non_covered": "Unknown",
+      "rider_couple": "Unasked",
+      "rider_family": "Unasked",
+      "rider_family_ext": "Unasked",
+      "rider_nhis_non_subscriber": "Unasked"
+    },
+    "lastAskedRiderScopeIds": []
+  },
+  "collectedFacts": {
+    "causeAndCondition": "어깨 회전근개 파열",
+    "causeAxis": "질병",
+    "visitType": "외래 통원",
+    "treatmentsAndCost": "비급여 도수치료 15만원",
+    "fastTrackExclusionRuleId": null,
+    "positiveFactTags": [
+      "질병",
+      "통원",
+      "비급여",
+      "재활물리치료",
+      "도수충격파증식"
+    ],
+    "subscriptionDateAsked": false,
+    "isComplete": true
+  },
+  "activatedTags": [
+    "통원",
+    "비급여",
+    "질병",
+    "도수충격파증식",
+    "재활물리치료",
+    "비중증"
+  ],
+  "confirmedMatchedTerms": [
+    "도수치료",
+    "외래"
+  ],
+  "requestedClauseIds": [
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art4-disease-3-17"
+  ],
+  "activatedClauseIds": [
+    "rider_non_severe::art2-musculo",
+    "rider_non_severe::art2-severe-disease",
+    "base::att1-outpatient",
+    "rider_non_severe::art2-injection",
+    "rider_non_severe::art2-2",
+    "rider_non_severe::art2-mri",
+    "base::att1-admission",
+    "rider_non_severe::art3-disease-1",
+    "rider_non_severe::art3-disease-2to4",
+    "rider_non_severe::art3-disease-5",
+    "rider_non_severe::art3-mri-6",
+    "rider_non_severe::art3-mri-7",
+    "base::art3-disease-1",
+    "base::art3-disease-6to8",
+    "rider_non_severe::art3-disease-6",
+    "rider_non_severe::art3-mri-1",
+    "rider_non_severe::art3-mri-2",
+    "rider_non_severe::art3-mri-8",
+    "base::art3-disease-2",
+    "base::art3-disease-3to5",
+    "rider_non_severe::art3-mri-3to5",
+    "rider_non_severe::art5",
+    "base::art5",
+    "base::art33",
+    "rider_non_severe::art4-disease-3-17",
+    "rider_non_severe::art4-disease-3-18",
+    "base::art4-disease-3-7",
+    "rider_non_severe::art4-disease-3-1",
+    "rider_non_severe::art4-disease-3-5",
+    "rider_non_severe::art4-common-1-sa",
+    "rider_non_severe::art4-common-2-da",
+    "rider_non_severe::art4-common-2-ja",
+    "rider_non_severe::art4-common-3-da",
+    "rider_non_severe::art4-common-3-ga",
+    "base::art4bis"
+  ],
+  "shortCircuitExcluded": false,
+  "shortCircuitBlockedByProviso": false,
+  "excludesEntireGoal": false,
+  "fields": [
+    {
+      "fieldId": "field_rehab_musculoskeletal",
+      "title": "도수·체외충격파·증식치료 등 근골격계 이학요법 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art2-musculo",
+        "rider_severe::art2-musculo",
+        "rider_non_severe::art2-severe-disease",
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art4-disease-3-17",
+        "rider_non_severe::art4-disease-3-18"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 도수치료 15만원 시행",
+      "conflictingContent": null,
+      "triggersExclusion": true,
+      "triggeredExclusionClauseIds": [
+        "rider_non_severe::art4-disease-3-17"
+      ],
+      "documentCheckHint": "진료비 세부산정내역서"
+    },
+    {
+      "fieldId": "field_severe_disease_status",
+      "title": "산정특례 중증질환 해당 및 현재 치료 진행 여부",
+      "sourceClauseIds": [
+        "rider_severe::art2-severe-disease",
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-disease-1"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "회전근개 파열은 산정특례 중증질환에 해당하지 않는 일반 질환임",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "산정특례 등록 확인 내역, 진료비 영수증(산정특례 구분) 또는 의사 소견서"
+    },
+    {
+      "fieldId": "field_cost_category",
+      "title": "진료비 급여/비급여 및 건강보험 적용·감면 구분",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-8",
+        "base::art4-disease-3-7",
+        "base::art4-disease-3-1",
+        "base::art4-disease-3-2",
+        "rider_non_severe::art3-mri-7",
+        "base::art3-disease-1",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "비급여 항목 발생",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증의 급여 및 비급여 항목란"
+    },
+    {
+      "fieldId": "field_exam_imaging_checkup",
+      "title": "검사·영상촬영 세부 종류 및 건강검진 이상소견 경위",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-1",
+        "rider_severe::art3-3major-4to6"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "도수치료 외 별도의 검사나 영상촬영 언급 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 세부산정내역서 및 건강검진 결과통보서(이상소견 기재)"
+    },
+    {
+      "fieldId": "field_admission_stay_details",
+      "title": "입원 체류 시간·치료 경위 및 병실 등급",
+      "sourceClauseIds": [
+        "rider_severe::art3-3major-4to6",
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "base::art3-disease-3to5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "외래 통원 진료로 입원 사실 없음",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "입퇴원확인서 및 진료비 계산서·영수증(상급병실료 차액란)"
+    },
+    {
+      "fieldId": "field_treatment_context",
+      "title": "진단·증상 및 내원 치료 경위",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_non_severe::art3-disease-5",
+        "rider_non_severe::art3-mri-6",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "rider_severe::art3-disease-8",
+        "rider_non_severe::art3-mri-7",
+        "base::art3-disease-1",
+        "base::art3-disease-6to8",
+        "base::art3-disease-2",
+        "base::art3-disease-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "어깨 회전근개 파열로 인한 진료",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진단서, 진료확인서 또는 초진차트"
+    },
+    {
+      "fieldId": "field_outpatient_visit_prescription",
+      "title": "외래 통원 방문 및 약국 처방조제 내역",
+      "sourceClauseIds": [
+        "rider_non_severe::art3-disease-1",
+        "rider_non_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-1",
+        "rider_severe::art3-disease-2to4",
+        "rider_severe::art3-disease-5to7",
+        "base::art3-disease-1",
+        "base::art3-disease-6to8",
+        "base::art3-disease-3to5"
+      ],
+      "status": "Filled",
+      "recordedContent": "정형외과 의원 외래 통원 방문",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "외래 진료비 영수증 및 약국 약제비 영수증"
+    },
+    {
+      "fieldId": "field_other_insurance_and_overseas",
+      "title": "해외 의료기관 이용 · 산재/자동차보험 처리 · 고의/지시불이행 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-disease-1-5",
+        "rider_severe::art4-disease-1-5"
+      ],
+      "status": "NotApplicable",
+      "recordedContent": "국내 병원 이용 및 본인 결제 상황으로 판단됨",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "진료비 계산서·영수증 및 산재·자동차보험 처리 확인 자료(해당 시)"
+    },
+    {
+      "fieldId": "field_contract_scope_or_special_exclusion",
+      "title": "담보 가입 구성 및 특수 면책·위험활동·포괄 비급여 확인",
+      "sourceClauseIds": [
+        "rider_non_severe::art4-common-1-sa",
+        "rider_non_severe::art4-common-2-ja",
+        "rider_severe::art4-common-1-sa",
+        "rider_severe::art4-common-2-ja"
+      ],
+      "status": "Unknown",
+      "recordedContent": "이용자가 증권 및 앱 확인이 불가능하여 비급여 특약 가입 여부를 알지 못함",
+      "conflictingContent": null,
+      "triggersExclusion": false,
+      "triggeredExclusionClauseIds": [],
+      "documentCheckHint": "보험증권(가입 담보·특별약관 목록) 및 사고 경위 확인 자료"
+    }
+  ],
+  "detectedIssues": [
+    {
+      "issueId": "issue_nutrient_offlabel_purpose",
+      "sourceClauseId": "rider_non_severe::art2-injection",
+      "title": "영양제·비타민제 투여의 허가사항 치료목적 및 주사료 특칙 경계",
+      "summary": "영양제·비타민제는 원칙적으로 면책이나 약관상 보상 질병 치료를 위해 약사법령 허가사항 또는 승인된 비급여 기준대로 투여된 경우 예외가 존재합니다. 단, 항암제·항생제·희귀의약품을 제외한 비급여 주사치료 비용은 일반 질병비급여가 아닌 3대비급여(주사료) 담보 여부에 따라 갈리므로 약제 분류 확인이 필요합니다.",
+      "documentCheckPoints": [
+        "진료비 세부산정내역서(투여 약제 코드·식약처 분류 및 행위료 구분)",
+        "진료기록부 또는 의사 소견서(질병 치료 목적 및 허가사항 범위 내 처방 근거)"
+      ]
+    },
+    {
+      "issueId": "issue_dental_oriental_doctor_scope",
+      "sourceClauseId": "rider_non_severe::art4-disease-3-1",
+      "title": "치과(K00~K08)·한방 비급여 면책 및 의료법상 의과 '의사' 의료행위 경계",
+      "summary": "치과치료(K00~K08, 치아·잇몸·턱관절장애 K07.6 등 포함) 및 한방치료 비급여는 원칙적으로 보상 제외되며, 의료법 제2조상 '치과의사'와 '한의사'는 모두 '의사'(의과)와 별개 면허이므로 일반 치과의사·치과대학병원 치과의사의 K00~K08 비급여 진료비는 예외 단서에 해당하지 않아 면책됩니다. 다만 치과대학병원·한방병원 내 의과 협진 등 실제 의과 '의사' 면허자의 의료행위로 발생한 비급여 의료비이거나 급여 본인부담금인 경우 결과가 달라지므로 진료과목·담당 의료인 면허 및 급여/비급여 항목 분리를 서류로 확인해야 합니다.",
+      "documentCheckPoints": [
+        "진료비 계산서·영수증 및 세부산정내역서(급여/비급여 구분, 의과/치과/한방 진료과목 및 담당 의료인 면허 구분)",
+        "진단서 또는 진료확인서(한국표준질병사인분류 K00~K08 해당 여부 확인)"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "KB개인실손 가입자인데 언제 가입했는지랑 특약 들었는지는 기억이 안 나요. 어깨 회전근개 파열로 정형외과 의원 외래에서 비급여 도수치료 15만원 받았는데 실비 청구 될까요?",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:11:37.1087507+09:00"
+    },
+    {
+      "turn": 1,
+      "role": "assistant",
+      "content": "어깨 회전근개 파열로 고생이 많으시네요. 정형외과에서 받으신 도수치료 비용의 청구 가능 여부를 확인해 드리겠습니다.\n\n정확한 안내를 위해 한 가지만 확인 부탁드립니다. 혹시 가입하신 보험의 증권이나 앱을 통해 '비급여 실손의료비' 관련 특별약관에 가입되어 있으신지 확인이 가능하실까요? 가입 여부에 따라 보상 가능 여부가 달라질 수 있어 여쭤봅니다. (잘 모르시는 경우 그대로 말씀해 주셔도 괜찮습니다.)",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-17"
+      ],
+      "timestamp": "2026-12-13T11:11:37.1087507+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "지금 증권도 없고 앱도 안 깔려 있어서 비급여 특약 들었는지 확인이 안 돼요. 그냥 잘 모르겠어요.",
+      "citedClauseIds": null,
+      "timestamp": "2026-12-13T11:12:04.7811792+09:00"
+    },
+    {
+      "turn": 2,
+      "role": "assistant",
+      "content": "### [약관 원문 기준 안내]\n\n가입 시기가 확인되지 않아 현재 판매 중인 최신 약관(5세대, 2026-05-06 ~ 현재) 기준으로 먼저 안내드리면, **말씀하신 비급여 도수치료 비용은 약관상 보상 대상에서 제외됩니다.**\n\n최신 약관 [실손의료보험 특별약관2 제4조 (2) 질병비급여 제3항 제17호]에서는 도수치료와 같은 '근골격계 이학요법치료'와 그에 수반된 일체의 의료비를 보상하지 않는 사항으로 명시하고 있기 때문입니다. 또한, 기본형 실손의료보험(보통약관 [제4조의2])에서도 비급여 의료비는 보상하지 않도록 정하고 있습니다.\n\n다만, 만약 도수치료 외에 건강보험이 적용된 '급여' 항목의 진료비가 함께 발생했다면, 해당 금액은 보통약관 [제3조 (2) 질병급여] 기준에 따라 보상받으실 수 있습니다. 이 경우 정형외과 의원 통원 기준에 따라 본인부담금에서 공제금액(1만원과 보장대상 의료비의 20% 중 큰 금액)을 뺀 금액이 지급됩니다.\n\n### [추가 확인이 필요한 사항]\n\n고객님의 가입 시기와 특약 가입 여부에 따라 결과가 완전히 달라질 수 있으므로, 아래 내용을 반드시 확인해 보시기 바랍니다.\n\n**1. 가입 시기에 따른 보상 여부 차이**\n- **2026년 5월 6일 이전 가입자(4세대 등):** 이전 약관(비급여 실손의료비 특별약관 제3조)에서는 도수치료를 보상 대상으로 정하고 있습니다. 이 경우 연간 350만원, 50회 한도 내에서 1회당 3만원과 보장대상의료비의 30% 중 큰 금액을 공제하고 보상받으실 수 있습니다.\n- **2026년 5월 6일 이후 가입자(5세대):** 앞서 안내드린 대로 약관상 보상 제외 대상에 해당하여 보상이 어렵습니다.\n\n**2. 비급여 특약 가입 여부 확인**\n- **'실손의료보험 특별약관2(비중증 비급여 실손의료비)'에 가입한 경우:** 가입 시기에 따라 위와 같이 보상 여부가 결정됩니다.\n- **해당 특약에 가입하지 않은 경우:** 기본형 약관 [제4조의2]에 따라 비급여 의료비는 보상 대상에서 제외됩니다.\n\n따라서 **보험증권이나 KB손해보험 앱, 또는 고객센터**를 통해 **①정확한 가입일**과 **②비급여 특별약관 가입 여부**를 꼭 확인하시어 청구를 진행하시길 권유드립니다.",
+      "citedClauseIds": [
+        "rider_non_severe::art4-disease-3-17",
+        "base::art4bis",
+        "rider_non_severe::art3-disease-1",
+        "base::art3-disease-1"
+      ],
+      "timestamp": "2026-12-13T11:12:04.7811792+09:00"
+    }
+  ]
+}

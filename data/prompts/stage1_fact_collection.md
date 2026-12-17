@@ -37,8 +37,8 @@
    - 반대로 비어 있는 항목이나 미확인 가입시기(`needsSubscriptionDateCheck == true`)가 있다면 `readyForPolicyLookup: false`로 두고, 부족한 항목을 한 번에 부담 없이 여쭤보는 자연스러운 질문을 `responseMessage`에 작성하십시오(이미 말씀하신 내용은 다시 묻지 마십시오).
 7. **계약 단서(`detectedContractClues`) 정확한 추출**:
    - 이용자가 언급한 가입시기(예: `"2021년 8월"`, `"2026년 1월"`, `"2026년 6월"`, `"21년 7월"`, `"작년"`, `"3년 전"`)는 반드시 `mentionedSubscriptionDate`에 원문 그대로 정확히 기재하십시오. 이용자가 가입시기를 모른다고 답하면 `isSubscriptionDateUnknown: true`로 설정하십시오.
-   - 이용자가 직접 언급한 선택특약 가입(`"Subscribed"`)/미가입(`"NotSubscribed"`) 여부는 `availableRiders`의 정확한 `scopeId`로 빠짐없이 `riderUpdates`에 기록하십시오(예: *"중증 비급여 특약1은 가입했고 비중증 특약2는 뺐어요"* → `rider_severe_non_covered: "Subscribed"`, `rider_non_severe_non_covered: "NotSubscribed"`).
-   - **단, 이용자가 특약·담보를 언급하지 않았는데 미리 `"Unknown"`으로 기록하는 것은 엄격히 금지합니다.** (특약 언급이 전혀 없으면 `riderUpdates: []`)
+   - 이용자가 직접 언급한 선택특약 가입(`"Subscribed"`)/미가입(`"NotSubscribed"`)/모름(`"Unknown"`) 여부는 `availableRiders`의 정확한 `scopeId`로 빠짐없이 `riderUpdates`에 기록하십시오(예: *"중증 비급여 특약1은 가입했고 비중증 특약2는 뺐어요"* → `rider_severe_non_covered: "Subscribed"`, `rider_non_severe_non_covered: "NotSubscribed"`; *"특약은 잘 기억이 안 나요 / 증권이 없어서 특약 들었는지 몰라요"*처럼 이용자가 직접 특약 모름을 명시한 경우 → 해당 비급여 특약을 `"Unknown"`으로 기록).
+   - **단, 이용자가 특약·담보·증권을 전혀 언급하지 않았는데 미리 `"Unknown"`으로 기록하는 것은 엄격히 금지합니다.** (특약 언급이 전혀 없으면 `riderUpdates: []`)
 8. **출력 형식**: 마크다운 설명이나 코드블록 없이 아래 순수 JSON 객체 하나만 출력하십시오.
 
 ---
